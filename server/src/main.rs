@@ -1,3 +1,14 @@
+use server::{accept_clients, open_server};
+
+mod server;
+
+
 fn main() {
-    println!("Hello, world!");
+    let listener = match open_server() {
+        Some(value) => value,
+        None => return
+    }; 
+
+    accept_clients(listener);
 }
+
