@@ -15,12 +15,12 @@ impl Parser {
     pub fn parse(
         &mut self,
         input: &[u8]
-    ) -> Result<Vec<String>, ParserError> {
+    ) -> Result<(Vec<String>, usize), ParserError> {
 
-        match input.get(0)? {
-            b'*' => parse_array(&input[1..]),
-            b'$' => parse_bulk(&input[1..]),
-            ch   => return ParseError::InvalidCommand,
+        match *input.get(0).ok_or(ParserError::Incomplete)? {
+            b'*' => self.parse_array(&input[1..]),
+            b'$' => self.parse_bulk(&input[1..]).map(|(s, _bytes_used)| (vec![s], _bytes_used)),
+            ch   => return Err(ParserError::InvalidCommand),
         }
 
         
@@ -30,12 +30,12 @@ impl Parser {
     fn parse_bulk(
         &mut self,
         input: &[u8]
-    ) -> Result<(String, usize), Error> {
+    ) -> Result<(String, usize), ParserError> {
         //usize es la cantidad de bytes o caracteres del input que se consumieron
 
 
         //buscamos el CLRF que cierra la longitud del bulk string
-        let (len, len_bytes_used) = find_length(input)?;
+        let (len, len_bytes_used) = self.find_length(input)?;
 
         let start = len_bytes_used;
         let end = start + len;
@@ -46,7 +46,7 @@ impl Parser {
             return Err(ParserError::Incomplete);
         }
 
-        let data = String::from_utf8_lossy(&input[start..end]).into_owned();;  
+        let data = String::from_utf8_lossy(&input[start..end]).into_owned();
         let cant_used = end + 2;                  
 
         Ok((data, cant_used))
@@ -55,34 +55,52 @@ impl Parser {
 
     fn parse_array(
         &mut self,
-        input: &str
-    ) -> Result<Vec<str>, Error> {
+        input: &[u8]
+    ) -> Result<(Vec<String>, usize), ParserError> {
 
-        let (len, len_bytes_used) = find_length(input)?;
+        let (len, len_bytes_used) = self.find_length(input)?;
+        let mut data = Vec::with_capacity(len);
+        let mut cant_used = len_bytes_used;
 
-        while true {
-
-
-
+        for _ in 0..len { //deberemos hacer len iteraciones, ya que serían len elementos
+            let first_byte = match input.get(cant_used) {
+                Some(b) => *b,
+                None    => return Err(ParserError::Incomplete),
+            };
+            match first_byte {
+                b'$' => {
+                    let (result, used) = self.parse_bulk(&input[cant_used + 1..])?;
+                    cant_used += 1 + used;
+                    data.push(result);
+                },
+                _ => return Err(ParserError::InvalidType),
+            }
         }
+
+        Ok((data, cant_used))
 
     }
 
 
 
-    fn find_length(input: &[u8]) -> Result<(usize, usize), ParserError> {
+    fn find_length(
+        &mut self,
+        input: &[u8]
+    ) -> Result<(usize, usize), ParserError> {
         //buscamos el CLRF que cierra la longitud del bulk string
         let mut i = 0;
         while i + 1 < input.len() && !(input[i] == b'\r' && input[i + 1] == b'\n') { 
             i += 1; 
         }
-        if i + 1 >= input.len() { return Err(ParseError::Incomplete); }
+        if i + 1 >= input.len() { return Err(ParserError::Incomplete); }
 
+        //extrae la length
         let len_str = match std::str::from_utf8(&input[..i]) {
             Ok(s)  => s,
             Err(_) => return Err(ParserError::BadLength),
         };
 
+        //la parsea a usize, que tiraria error si el valor es por ejemplo un string
         let len = match len_str.parse::<usize>() {
             Ok(n)  => n,
             Err(_) => return Err(ParserError::BadLength),
@@ -103,7 +121,26 @@ mod tests {
     use super::*;
 
     #[test]
-    fn test_to_do() {
-        //TODO:
+    fn bulk_ok() {
+        let mut parser = Parser::new();
+        let raw = b"5\r\nhello\r\n";
+        let (data, used) = parser.parse_bulk(&raw[..]).expect("No parseo correctamente");
+
+        assert_eq!(data, "hello");              // contenido correcto
+        assert_eq!(used, raw.len());            // consumió todos los bytes
+    }
+
+    #[test]
+    fn array_ok() {
+        let mut parser = Parser::new();
+
+
+        let raw = b"*3\r\n$3\r\nSET\r\n$3\r\nkey\r\n$5\r\nvalue\r\n";
+
+        //hacemos [1..] ya que parse_array no recibe el *
+        let (data, used) = parser.parse_array(&raw[1..]).expect("No parseo correctamente");
+
+        assert_eq!(parts, ["SET", "key", "value"]);
+        assert_eq!(used, raw.len() - 1);        // -1 porque quitamos el '*'
     }
 }
