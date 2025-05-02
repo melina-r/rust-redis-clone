@@ -1,50 +1,72 @@
 use std::{
-    io::prelude::*,
-    net::{Shutdown, TcpListener, TcpStream},
-    thread
+    io::{Read, Write}, net::{Shutdown, TcpListener, TcpStream}, thread::{self}
 };
 
 const SERVER_ADDR: &str = "127.0.0.1:7882";
 
-pub fn open_server() -> Option<TcpListener>{
-    match TcpListener::bind(SERVER_ADDR) {
-        Ok(listener) => {
-            println!("Server conectado. Esperando conexiones...");
-            Some(listener)
-        },
-        Err(_) => {
-            println!("Hubo un error al levantar el servidor.");
-            None
-        } 
-    }
+pub struct Server {
+    listener: TcpListener
 }
 
-pub fn accept_clients(listener: TcpListener) {
-    let mut children = vec![];
-
-    for stream in listener.incoming() {
-        let stream = match stream {
-            Ok(val) => val,
+impl Server {
+    pub fn new() -> Option<Server> {
+        let listener = match TcpListener::bind(SERVER_ADDR) {
+            Ok(listener) => {
+                println!("Server conectado. Esperando conexiones...");
+                listener
+            },
             Err(_) => {
-                println!("Hubo un error al aceptar la conexión.");
-                return;
-            } 
+                println!("Hubo un error al levantar el servidor.");
+                return None;
+            }
         };
 
+        Some(Server{ listener })
+    }
+
+    fn conect_client(&self, stream: TcpStream) {
         println!("Conexión establecida!");
-        children.push(thread::spawn(move || {
-            handle_connection(stream);
-        }));
+        self.handle_connection(stream);
     }
 
-    for child in children {
-        if child.join().is_err() {
-            println!("Hubo un error al hacer join del hilo.");
-        };
+    pub fn accept_clients(&self) {
+        for stream in self.listener.incoming() {
+            match stream {
+                Ok(val) => {
+                    self.conect_client(val);
+                },
+                Err(_) => {
+                    println!("Hubo un error al aceptar la conexión.");
+                    return;
+                } 
+            };
+        }
     }
+
+    fn handle_connection(&self, mut stream: TcpStream) {
+        let client_thread = thread::spawn(move || {
+            let mut buffer = [0; 1024];
+            let mut bytes_read = read_from_stream(&mut stream, &mut buffer);
+            while bytes_read != 0 {
+                let msg = convert_to_string(&buffer, bytes_read);
+                println!("Mensaje recibido: {}", msg);
+                
+                send_response(&mut stream, msg);
+        
+                bytes_read = read_from_stream(&mut stream, &mut buffer)
+            }
+        
+            let _ = stream.shutdown(Shutdown::Both);
+        });
+
+        let _ = client_thread.join();
+    }
+
 }
 
-fn read_from_stream(stream: &mut TcpStream, buffer: &mut [u8; 1024]) -> usize {
+
+// ESTOS MÉTODOS DESPUÉS SE REEMPLAZAN CON EL USO DEL PARSER
+fn read_from_stream(mut stream: &TcpStream, buffer: &mut [u8; 1024]) -> usize {
     match stream.read(buffer) {
         Ok(value) => {value},
         Err(_) => {
@@ -72,21 +94,6 @@ fn send_response(stream: &mut TcpStream, msg: String) {
 
 fn convert_to_string(buffer: &[u8; 1024], size: usize) -> String {
     String::from_utf8_lossy(&buffer[..size]).to_string()
-}
-
-fn handle_connection(mut stream: TcpStream) {
-    let mut buffer = [0; 1024];
-    let mut bytes_read = read_from_stream(&mut stream, &mut buffer);
-    while bytes_read != 0 {
-        let msg = convert_to_string(&buffer, bytes_read);
-        println!("Mensaje recibido: {}", msg);
-        
-        send_response(&mut stream, msg);
-
-        bytes_read = read_from_stream(&mut stream, &mut buffer)
-    }
-
-    let _ = stream.shutdown(Shutdown::Both);
 }
 
 

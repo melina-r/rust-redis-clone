@@ -1,14 +1,14 @@
-use server::{accept_clients, open_server};
+use server::Server;
 
 mod server;
 
 
 fn main() {
-    let listener = match open_server() {
-        Some(value) => value,
+    let server = match Server::new() {
+        Some(svr) => svr,
         None => return
-    }; 
-
-    accept_clients(listener);
+    };
+    
+    server.accept_clients();
 }
 
