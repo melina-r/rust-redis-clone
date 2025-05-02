@@ -1,10 +1,10 @@
 mod client;
 use std::io::{self};
-use client::{close_conection, conect_to_server, get_response, send_message};
+use client::Client;
 
 fn main() {
-    let mut stream = match conect_to_server() {
-        Some(value) => value,
+    let mut client = match Client::new() {
+        Some(clt) => clt,
         None => return,
     };
 
@@ -21,18 +21,18 @@ fn main() {
             break;
         }
 
-        if send_message(&mut stream, trimmed).is_err() {
+        if client.send_message(trimmed).is_err() {
             println!("Error al enviar mensaje.");
             break;
         }
 
-        let response = get_response(&mut stream);
+        let response = client.get_response();
         if response.is_empty() {
             break;
         }
         println!("{}", response);
     }
 
-    close_conection(&mut stream);
+    client.end_conection();
     println!("Terminated.");
 }
