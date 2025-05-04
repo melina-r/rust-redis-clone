@@ -13,20 +13,10 @@ pub struct Config{
 }
 
 #[derive(Debug, PartialEq)]
-enum ConfigParameter{
+pub enum ConfigParameter{
     ParamIpv4(Ipv4Addr),
     ParamString(String),
     ParamUsize(usize),
-}
-
-impl ConfigParameter{
-    fn to_string(&self) -> String{
-        match self{
-            ConfigParameter::ParamIpv4(val) => val.to_string(),
-            ConfigParameter::ParamString(val) => val.to_string(),
-            ConfigParameter::ParamUsize(val) => val.to_string(),
-        }
-    }
 }
 
 impl Config{
@@ -62,6 +52,46 @@ impl Config{
                 }
             }
         }
+    }
+
+    fn set_value(&mut self, array: Vec<String>) -> Result< (), ConfigError>{
+        let mut values_to_change: &Vec<String>;
+        let mut found = false;
+        for parameter in &mut self.configuraciones{
+            if array[0] == parameter[0]{
+                found = true;
+                if !array[1].contains('"'){
+                    let array_values: Vec<&str> = array[1].split_ascii_whitespace().collect();
+                    values_to_change = parameter;
+                    found = true;
+                    let mut iterator = 0;
+                    while(iterator < array_values.len()){
+                        match Self::validate_value(&parameter[iterator+1], &array_values[iterator].to_string()){
+                            true => parameter[iterator+1] = array_values[iterator].to_string(),
+                            false => return Err(ConfigError::MissingValue),
+                        };
+                        iterator += 1;
+                    }
+                }else{
+                    match Self::validate_value(&parameter[1], &array[1]){
+                        true => parameter[1] = array[1].to_string(),
+                        false => return Err(ConfigError::MissingValue),
+                    };
+                }
+            } 
+        }
+        match found{
+            true => Ok(()),
+            false => Err(ConfigError::InvalidKeyword),
+        }        
+    }
+
+    fn validate_value(param_value: &String, client_value: &String) -> bool{
+        let is_string = param_value.parse::<usize>().is_err() && client_value.parse::<usize>().is_err() &&
+        param_value.parse::<Ipv4Addr>().is_err() && client_value.parse::<Ipv4Addr>().is_err();
+        let is_usize = param_value.parse::<usize>().is_ok() && client_value.parse::<usize>().is_ok();
+        let is_ipv4 =  param_value.parse::<Ipv4Addr>().is_ok() && client_value.parse::<Ipv4Addr>().is_ok();
+        is_string || is_usize || is_ipv4
     }
 
     pub fn get_for_client(&mut self, array: Vec<String>) -> Result<String, ConfigError>{
@@ -188,15 +218,15 @@ impl Config{
     fn parse_parameters(&self, conf_value: Option<&str>, vector: &mut Vec<String>) -> Result<Vec<ConfigParameter>,ConfigError>{
         let mut vec: Vec<ConfigParameter> = Vec::new();
         if let Some(values) = conf_value{
-            let iter = values.split_ascii_whitespace();
-            for value in iter{
-                match value.find('"') == Some(0){
-                    true => {let mut string_value = String::from(value);
-                            string_value.remove(string_value.len()-1);
-                            string_value.remove(0);
-                            vector.push(string_value)},
-                    false => vector.push(value.to_string()),
-                }
+            match values.contains('"'){
+                true => {let mut string_value = String::from(values);
+                        string_value.remove(string_value.len()-1);
+                        string_value.remove(0);
+                        vector.push(string_value);},
+                false => {let iter = values.split_ascii_whitespace();
+                        for value in iter{
+                            vector.push(value.to_string());
+                        }},
             }
         }else{
             return Err(ConfigError::MissingValue)
@@ -304,7 +334,7 @@ mod tests {
 
         let string_result = config.get_for_client(vec_string).unwrap();
 
-        assert_eq!("1) \"password_test\"\n2) \"pass_123456\"\n3) \"password_with_quotes_test\"\n4) \"pass_123456\"\n", string_result);
+        assert_eq!("1) \"password_test\"\n2) \"pass_123456\"\n3) \"password_with_quotes_test\"\n4) \"pass 123456\"\n", string_result);
     }
 
     #[test]
@@ -318,7 +348,7 @@ mod tests {
 
         let string_result = config.get_for_client(vec_string).unwrap();      
 
-        assert_eq!("1) \"password_test\"\n2) \"pass_123456\"\n3) \"password_with_quotes_test\"\n4) \"pass_123456\"\n5) \"port_test\"\n6) \"6379\"\n", string_result);
+        assert_eq!("1) \"password_test\"\n2) \"pass_123456\"\n3) \"password_with_quotes_test\"\n4) \"pass 123456\"\n5) \"port_test\"\n6) \"6379\"\n", string_result);
 
     
     }
@@ -334,7 +364,7 @@ mod tests {
         let string_result = config.get_for_client(vec_string).unwrap();
         let result_as_vec: Vec<&str> = string_result.split('\n').collect();
         
-        assert_eq!("1) \"port_test\"\n2) \"6379\"\n3) \"ip_test\"\n4) \"127.0.0.1\"\n5) \"password_test\"\n6) \"pass_123456\"\n7) \"password_with_quotes_test\"\n8) \"pass_123456\"\n9) \"replicaof\"\n10) \"127.0.0.1 6379\"\n", string_result);
+        assert_eq!("1) \"port_test\"\n2) \"6379\"\n3) \"ip_test\"\n4) \"127.0.0.1\"\n5) \"password_test\"\n6) \"pass_123456\"\n7) \"password_with_quotes_test\"\n8) \"pass 123456\"\n9) \"replicaof\"\n10) \"127.0.0.1 6379\"\n", string_result);
     }
 
     #[test]
@@ -378,6 +408,108 @@ mod tests {
 
         assert_eq!(ConfigParameter::ParamIpv4(localhost), vec_config[0]);
         assert_eq!(ConfigParameter::ParamUsize(6379), vec_config[1]);
+    }
+
+    #[test]
+    fn test15_client_set_test_usize(){
+        let path = "src/config/redis_test.config";
+        let mut config = Config::build_config(path).unwrap();
+        
+        let mut changes_vec: Vec<String> = Vec::new();
+        changes_vec.push("port_test".to_string());
+        changes_vec.push("6987".to_string());
+        let mut vec_get: Vec<String> = Vec::new();
+        vec_get.push("port_test".to_string());
+
+        let _ = config.set_value(changes_vec);
+        let result = config.get_for_client(vec_get).unwrap();
+        
+
+        assert_eq!("1) \"port_test\"\n2) \"6987\"\n", &result);
+    }
+
+    #[test]
+    fn test16_client_set_test_ip(){
+        let path = "src/config/redis_test.config";
+        let mut config = Config::build_config(path).unwrap();
+        
+        let mut changes_vec: Vec<String> = Vec::new();
+        changes_vec.push("ip_test".to_string());
+        changes_vec.push("128.9.6.7".to_string());
+        let mut vec_get: Vec<String> = Vec::new();
+        vec_get.push("ip_test".to_string());
+
+        let _ = config.set_value(changes_vec);
+        let result = config.get_for_client(vec_get).unwrap();
+        
+
+        assert_eq!("1) \"ip_test\"\n2) \"128.9.6.7\"\n", &result);
+    }
+
+    #[test]
+    fn test17_client_set_test_string(){
+        let path = "src/config/redis_test.config";
+        let mut config = Config::build_config(path).unwrap();
+        
+        let mut changes_vec: Vec<String> = Vec::new();
+        changes_vec.push("password_test".to_string());
+        changes_vec.push("new_password_123465".to_string());
+        let mut vec_get: Vec<String> = Vec::new();
+        vec_get.push("password_test".to_string());
+
+        let _ = config.set_value(changes_vec);
+        let result = config.get_for_client(vec_get).unwrap();
+        
+
+        assert_eq!("1) \"password_test\"\n2) \"new_password_123465\"\n", &result);
+    }
+
+    #[test]
+    fn test18_client_set_multiple_values(){
+        let path = "src/config/redis_test.config";
+        let mut config = Config::build_config(path).unwrap();
+        
+        let mut changes_vec: Vec<String> = Vec::new();
+        changes_vec.push("replicaof".to_string());
+        changes_vec.push("128.9.8.7 6997".to_string());
+        let mut vec_get: Vec<String> = Vec::new();
+        vec_get.push("replicaof".to_string());
+
+        let _ = config.set_value(changes_vec);
+        let result = config.get_for_client(vec_get).unwrap();
+        
+
+        assert_eq!("1) \"replicaof\"\n2) \"128.9.8.7 6997\"\n", &result);
+    }
+
+    #[test]
+    fn test19_client_set_non_existing_keyword(){
+        let path = "src/config/redis_test.config";
+        let mut config = Config::build_config(path).unwrap();
+        
+        let mut changes_vec: Vec<String> = Vec::new();
+        changes_vec.push("non_existing".to_string());
+        changes_vec.push("128.9.8.7 6997".to_string());
+        
+        let result = config.set_value(changes_vec);
+        
+
+        assert_eq!(Err(ConfigError::InvalidKeyword), result);
+    }
+
+    #[test]
+    fn test20_client_set_invalid_value(){
+        let path = "src/config/redis_test.config";
+        let mut config = Config::build_config(path).unwrap();
+        
+        let mut changes_vec: Vec<String> = Vec::new();
+        changes_vec.push("ip_test".to_string());
+        changes_vec.push("6997".to_string());
+        
+        let result = config.set_value(changes_vec);
+        
+
+        assert_eq!(Err(ConfigError::MissingValue), result);
     }
 
     
