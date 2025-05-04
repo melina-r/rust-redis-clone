@@ -8,6 +8,29 @@ pub enum HashData {
     Set(HashSet<String>)
 }
 
+impl HashData {
+    pub fn to_text(&self) -> Option<&String> {
+        match self {
+            HashData::Text(content) => Some(content),
+            _ => None,
+        }
+    }
+
+    pub fn to_list(&self) -> Option<&Vec<String>> {
+        match self {
+            HashData::List(content) => Some(content),
+            _ => None,
+        }
+    }
+
+    pub fn to_set(&self) -> Option<&HashSet<String>> {
+        match self {
+            HashData::Set(content) => Some(content),
+            _ => None,
+        }
+    }
+}
+
 pub struct Node {
     hashlslots: HashMap<u16, Vec<HashData>>,
 }
