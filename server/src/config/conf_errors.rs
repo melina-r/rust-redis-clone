@@ -7,7 +7,6 @@ pub enum ConfigError {
     MissingWhitespace,
     MissingValue,
     InvalidKeyword,
-    InvalidValue,
 }
 
 impl fmt::Display for ConfigError {
@@ -17,7 +16,6 @@ impl fmt::Display for ConfigError {
             ConfigError::MissingWhitespace => "Missing Whitespace between instruction and value", 
             ConfigError::MissingValue => "Missing Value",
             ConfigError::InvalidKeyword => "Invalid Command",
-            ConfigError::InvalidValue => "Invalid Value",
         }; 
         write!(f, "{}", message)
     }
