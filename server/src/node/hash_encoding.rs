@@ -34,3 +34,4 @@ pub mod hash_encoding {
         crc16(key.as_bytes()) % SLOTS_CANT
     }
 }
+

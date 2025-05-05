@@ -1,4 +1,3 @@
-use core::hash;
 use std::collections::{HashMap, HashSet, VecDeque};
 
 use super::hash_encoding::hash_encoding;
