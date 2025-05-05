@@ -1,2 +1,2 @@
-pub mod hash_encoding;
+pub mod encoding;
 pub mod node;
