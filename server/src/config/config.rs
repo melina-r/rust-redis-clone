@@ -3,8 +3,8 @@ use crate::config::conf_errors::ConfigError;
 
 
 /*
-Instructions on config file:
-
+ToDo:
+Implementar CONFIG REWRITE de ser necesario
 */
 
 #[derive(Debug, PartialEq)]
