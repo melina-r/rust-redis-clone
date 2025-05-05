@@ -140,7 +140,7 @@ mod tests {
         //hacemos [1..] ya que parse_array no recibe el *
         let (data, used) = parser.parse_array(&raw[1..]).expect("No parseo correctamente");
 
-        assert_eq!(parts, ["SET", "key", "value"]);
+        assert_eq!(data, ["SET", "key", "value"]);
         assert_eq!(used, raw.len() - 1);        // -1 porque quitamos el '*'
     }
 }
