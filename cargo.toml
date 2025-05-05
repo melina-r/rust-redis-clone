@@ -1,0 +1,3 @@
+[workspace]
+members = ["server", "client", "protocol", "commands"]
+resolver = "3"
