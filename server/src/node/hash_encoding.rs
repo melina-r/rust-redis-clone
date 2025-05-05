@@ -1,6 +1,7 @@
 
 pub mod hash_encoding {
-    const SLOTS_CANT: u16 = 16384;
+    const SLOTS_CANT: u16 = 16384; 
+
 
     fn crc16(data: &[u8]) -> u16 {
         let mut crc: u16 = 0;
