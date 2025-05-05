@@ -1,11 +1,13 @@
 use std::{
     io::{Read, Write}, net::{Shutdown, TcpListener, TcpStream}, thread::{self}
 };
+use protocol::parser::Parser;
+use protocol::serializer::Serializer;
 
 const SERVER_ADDR: &str = "127.0.0.1:7882";
 
 pub struct Server {
-    listener: TcpListener
+    listener: TcpListener,
 }
 
 impl Server {
@@ -45,15 +47,35 @@ impl Server {
 
     fn handle_connection(&self, mut stream: TcpStream) {
         let client_thread = thread::spawn(move || {
+            let mut parser = Parser::new();
+            let mut serializer: Serializer = Serializer::new();
             let mut buffer = [0; 1024];
             let mut bytes_read = read_from_stream(&mut stream, &mut buffer);
             while bytes_read != 0 {
-                let msg = convert_to_string(&buffer, bytes_read);
-                println!("Mensaje recibido: {}", msg);
-                
-                send_response(&mut stream, msg);
+                let msg_parsed;// = convert_to_string(&buffer, bytes_read);
+                //let msg_parsed = parser.parse(&buffer);
+
+                match parser.parse(&buffer) {
+                    Ok((parse_result, br)) => {
+                        msg_parsed = parse_result;
+                        let msg = msg_parsed.join(" ");
+                        println!("Mensaje recibido: {}", msg);
+                        bytes_read = br; 
+                        
+                        let response = serializer.serialize_simple_string("OK"); //TODO: aca la respuesta depende del comando al que se llamo
+
+                        send_response(&mut stream, response);
+                        bytes_read = read_from_stream(&mut stream, &mut buffer);
+                    },
+                    Err(err) => {
+                        let err_msg = err.to_string();
+                        let resp_bytes = serializer.serialize_error(&err_msg);
+                        send_response(&mut stream, resp_bytes);
+                        bytes_read = read_from_stream(&mut stream, &mut buffer)
+                    }
+                }
+
         
-                bytes_read = read_from_stream(&mut stream, &mut buffer)
             }
         
             let _ = stream.shutdown(Shutdown::Both);
@@ -68,6 +90,7 @@ impl Server {
 // ESTOS MÉTODOS DESPUÉS SE REEMPLAZAN CON EL USO DEL PARSER
 fn read_from_stream(mut stream: &TcpStream, buffer: &mut [u8; 1024]) -> usize {
     match stream.read(buffer) {
+
         Ok(value) => {value},
         Err(_) => {
             println!("Hubo un error al leer del socket.");
@@ -76,13 +99,13 @@ fn read_from_stream(mut stream: &TcpStream, buffer: &mut [u8; 1024]) -> usize {
     }
 }
 
-fn send_response(stream: &mut TcpStream, msg: String) {
-    let mut response = "Mensaje recibido!";
+fn send_response(stream: &mut TcpStream, response: Vec<u8>) {
+    /* let mut response = "Mensaje recibido!";
     if msg == "ping" {
         response = "pong!";
-    }
+    } */
 
-    if stream.write_all(response.as_bytes()).is_err() {
+    if stream.write_all(&response/* .as_bytes() */).is_err() {
         println!("Error al enviar la respuesta.");
         return;
     }

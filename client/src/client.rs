@@ -1,11 +1,14 @@
 use std::{io::{Read, Write}, net::TcpStream};
 
+use protocol::serializer::Serializer;
+
 
 const SERVER_ADDR: &str = "127.0.0.1:7882";
 
 
 pub struct Client {
-    stream: TcpStream
+    stream: TcpStream,
+    serializer: Serializer
 }
 
 impl Client {
@@ -20,8 +23,10 @@ impl Client {
             }
         };
 
+        let serializer = Serializer::new();
+
         println!("Successfully connected to server in port 7881");
-        Some(Client{ stream })
+        Some(Client{ stream, serializer })
     }
 
     pub fn end_conection(&self) {
@@ -36,7 +41,18 @@ impl Client {
     }
 
     pub fn send_message(&mut self, buffer: &str) -> Result<(), std::io::Error> {
-        self.stream.write_all(buffer.as_bytes())?;
+        //self.stream.write_all(buffer.as_bytes())?;
+
+        //TODO: esto separa por espacios, pero habria que ver que hacer en caso de que se tenga que mandar justamente algo con espacios
+        let data: Vec<String> = buffer
+            .split_whitespace()
+            .map(str::to_string)
+            .collect();
+
+        let req_bytes = self.serializer.serialize_bulk_strings_array(&data);
+
+        //let to_send = buffer.replace("\\r\\n", "\r\n");
+        self.stream.write_all(&req_bytes)?;
         Ok(())
     }
 
