@@ -264,6 +264,38 @@ impl ListCommands{
 
     }
 
+    pub fn linsert(&self, node: &mut Node, mut elements: Vec<String>) -> Result<String, CommandError>{
+        if elements.len() != 4{
+            return Err(CommandError::InvalidArrayStringSize);
+        }
+
+        let key_source_list= elements.remove(0);
+        let position_to_insert = elements.remove(0);
+        let pivot = elements.remove(0);
+        let value_to_insert = elements.remove(0);
+
+        let list_len :usize;
+        match self.search_in_slot(node, &key_source_list){
+            Ok(val_list) => {match val_list.iter().position(|x|* x == pivot){
+                Some(pos) => {match position_to_insert.as_str(){
+                    "AFTER" => val_list.insert(pos+1,value_to_insert),
+                    "BEFORE" => val_list.insert(pos,value_to_insert),
+                    &_ => return Err(CommandError::InvalidArrayStringValue),
+                }},
+                None => return Ok(":-1\r\n".to_string()),};
+                list_len = val_list.len();
+            },
+            Err(comm_err) => match comm_err{
+                CommandError::InvalidType => return Err(CommandError::InvalidType),
+                CommandError::NoValueAssociated => return Ok(":0\r\n".to_string()),
+                _ => return Err(CommandError::InvalidType),
+            }
+        }
+
+        Ok(self.parse_usize_resp(list_len))
+
+    }
+
     fn parse_bulk_string_to_string(&self, bulk_string: &String) -> Result<String, String>{
         let nil_value = String::from("$-1\r\n");
         let mut string = String::from(bulk_string);
@@ -321,7 +353,25 @@ mod test{
     use crate::{commands::errors::CommandError, node::node::{HashData, Node}};
     use super::ListCommands;
 
-    
+    fn compare_lists(mut node: Node, key: String, elements: Vec<String>){
+
+        let mut list = VecDeque::new();
+        let mut list_referencing = &mut list;
+        match node.get_element(&key){
+            Ok(value) => if let HashData::List(val) = value{
+                list_referencing = val;
+            }
+            Err(_) => (),
+        }
+
+        let mut result: VecDeque<String> = VecDeque::new();
+        for value in elements{
+            result.push_back(value);
+        }
+
+
+        assert_eq!(result, *list_referencing);
+    }
     #[test]
     fn test01_rpush_creates_new_list_and_push(){
         let list_comm = ListCommands::new();
@@ -332,21 +382,8 @@ mod test{
 
         let _ = list_comm.rpush(&mut node, elements);
         
-        let mut list = VecDeque::new();
-        let mut list_referencing = &mut list;
-        match node.get_element(&"Herramientas".to_string()){
-            Ok(value) => if let HashData::List(val) = value{
-                list_referencing = val;
-            }
-            Err(_) => (),
-        }
-
-        let mut result: VecDeque<String> = VecDeque::new();
-        result.push_back("pala".to_string());
-        result.push_back("martillo".to_string());
-        result.push_back("destornillador".to_string());
-
-        assert_eq!(result, *list_referencing);
+        let compare_list = vec!["pala".to_string(),"martillo".to_string(),"destornillador".to_string()];
+        self::compare_lists(node, "Herramientas".to_string(), compare_list);
 
     }
 
@@ -362,24 +399,9 @@ mod test{
         
         let more_elements: Vec<String> = vec!["Herramientas".to_string(), "pinza".to_string(), "llave_inglesa".to_string()];
         let _ = list_comm.rpush(&mut node, more_elements);
-        let mut list = VecDeque::new();
-        let mut list_referencing = &mut list;
-        match node.get_element(&"Herramientas".to_string()){
-            Ok(value) => if let HashData::List(val) = value{
-                list_referencing = val;
-            }
-            Err(_) => (),
-        }
 
-        let mut result: VecDeque<String> = VecDeque::new();
-        result.push_back("pala".to_string());
-        result.push_back("martillo".to_string());
-        result.push_back("destornillador".to_string());
-        result.push_back("pinza".to_string());
-        result.push_back("llave_inglesa".to_string());
-
-
-        assert_eq!(result, *list_referencing);
+        let compare_list = vec!["pala".to_string(),"martillo".to_string(),"destornillador".to_string(), "pinza".to_string(), "llave_inglesa".to_string()];
+        self::compare_lists(node, "Herramientas".to_string(), compare_list);
 
     }
 
@@ -393,21 +415,8 @@ mod test{
 
         let _ = list_comm.lpush(&mut node, elements);
         
-        let mut list = VecDeque::new();
-        let mut list_referencing = &mut list;
-        match node.get_element(&"Herramientas".to_string()){
-            Ok(value) => if let HashData::List(val) = value{
-                list_referencing = val;
-            }
-            Err(_) => (),
-        }
-
-        let mut result: VecDeque<String> = VecDeque::new();
-        result.push_back("destornillador".to_string());
-        result.push_back("martillo".to_string());
-        result.push_back("pala".to_string());
-
-        assert_eq!(result, *list_referencing);
+        let compare_list = vec!["destornillador".to_string(), "martillo".to_string(), "pala".to_string()];
+        self::compare_lists(node, "Herramientas".to_string(), compare_list);
 
     }
 
@@ -423,24 +432,9 @@ mod test{
         
         let more_elements: Vec<String> = vec!["Herramientas".to_string(), "pinza".to_string(), "llave_inglesa".to_string()];
         let _ = list_comm.lpush(&mut node, more_elements);
-        let mut list = VecDeque::new();
-        let mut list_referencing = &mut list;
-        match node.get_element(&"Herramientas".to_string()){
-            Ok(value) => if let HashData::List(val) = value{
-                list_referencing = val;
-            }
-            Err(_) => (),
-        }
-
-        let mut result: VecDeque<String> = VecDeque::new();
-        result.push_back("llave_inglesa".to_string());
-        result.push_back("pinza".to_string());
-        result.push_back("destornillador".to_string());
-        result.push_back("martillo".to_string());
-        result.push_back("pala".to_string());
-
-
-        assert_eq!(result, *list_referencing);
+        
+        let compare_list = vec!["llave_inglesa".to_string(),"pinza".to_string(),"destornillador".to_string(), "martillo".to_string(), "pala".to_string()];
+        self::compare_lists(node, "Herramientas".to_string(), compare_list);
     }
 
     #[test]
@@ -477,21 +471,9 @@ mod test{
         let set_message: Vec<String> = vec!["Herramientas".to_string(),"2".to_string(), "llave_allen".to_string()];
         let _ = list_comm.lset(&mut node, set_message);
 
-        let mut list = VecDeque::new();
-        let mut list_referencing = &mut list;
-        match node.get_element(&"Herramientas".to_string()){
-            Ok(value) => if let HashData::List(val) = value{
-                list_referencing = val;
-            }
-            Err(_) => (),
-        }
+        let compare_list = vec!["pala".to_string(),"martillo".to_string(),"llave_allen".to_string()];
+        self::compare_lists(node, "Herramientas".to_string(), compare_list);
 
-        let mut result: VecDeque<String> = VecDeque::new();
-        result.push_back("pala".to_string());
-        result.push_back("martillo".to_string());
-        result.push_back("llave_allen".to_string());
-
-        assert_eq!(result, *list_referencing);
 
     }
 
@@ -505,21 +487,8 @@ mod test{
         let set_message: Vec<String> = vec!["Herramientas".to_string(),"-2".to_string(), "llave_allen".to_string()];
         let _ = list_comm.lset(&mut node, set_message);
 
-        let mut list = VecDeque::new();
-        let mut list_referencing = &mut list;
-        match node.get_element(&"Herramientas".to_string()){
-            Ok(value) => if let HashData::List(val) = value{
-                list_referencing = val;
-            }
-            Err(_) => (),
-        }
-
-        let mut result: VecDeque<String> = VecDeque::new();
-        result.push_back("pala".to_string());
-        result.push_back("llave_allen".to_string());
-        result.push_back("destornillador".to_string());
-
-        assert_eq!(result, *list_referencing);
+        let compare_list = vec!["pala".to_string(), "llave_allen".to_string(), "destornillador".to_string()];
+        self::compare_lists(node, "Herramientas".to_string(), compare_list);
 
     }
 
@@ -646,20 +615,8 @@ mod test{
         let move_message: Vec<String> = vec!["Herramientas".to_string(),"Items".to_string(), "RIGHT".to_string(), "LEFT".to_string()];
         let result_move = list_comm.lmove(&mut node, move_message);
         
-        let mut list= VecDeque::new();
-        let mut list_source_referencing = &mut list;
-        match node.get_element(&"Herramientas".to_string()){
-            Ok(value) => if let HashData::List(val) = value{
-                list_source_referencing = val;
-            }
-            Err(_) => (),
-        }
-
-        let mut result_source: VecDeque<String> = VecDeque::new();
-        result_source.push_back("pala".to_string());
-        result_source.push_back("martillo".to_string());
-
-        assert_eq!(*list_source_referencing, result_source);
+        let compare_list = vec!["pala".to_string(), "martillo".to_string()];
+        self::compare_lists(node, "Herramientas".to_string(), compare_list);
         assert_eq!(Ok("$14\r\ndestornillador\r\n".to_string()), result_move);
 
     }
@@ -676,20 +633,8 @@ mod test{
         let move_message: Vec<String> = vec!["Herramientas".to_string(),"Items".to_string(), "LEFT".to_string(), "LEFT".to_string()];
         let result_move = list_comm.lmove(&mut node, move_message);
         
-        let mut list= VecDeque::new();
-        let mut list_source_referencing = &mut list;
-        match node.get_element(&"Herramientas".to_string()){
-            Ok(value) => if let HashData::List(val) = value{
-                list_source_referencing = val;
-            }
-            Err(_) => (),
-        }
-
-        let mut result_source: VecDeque<String> = VecDeque::new();
-        result_source.push_back("martillo".to_string());
-        result_source.push_back("destornillador".to_string());
-
-        assert_eq!(*list_source_referencing, result_source);
+        let compare_list = vec!["martillo".to_string(), "destornillador".to_string()];
+        self::compare_lists(node, "Herramientas".to_string(), compare_list);
         assert_eq!(Ok("$4\r\npala\r\n".to_string()), result_move);
 
     }
@@ -706,22 +651,8 @@ mod test{
         let move_message: Vec<String> = vec!["Herramientas".to_string(),"Items".to_string(), "LEFT".to_string(), "RIGHT".to_string()];
         let result_move = list_comm.lmove(&mut node, move_message);
         
-        let mut list= VecDeque::new();
-        let mut list_destination_referencing = &mut list;
-        match node.get_element(&"Items".to_string()){
-            Ok(value) => if let HashData::List(val) = value{
-                list_destination_referencing = val;
-            }
-            Err(_) => (),
-        }
-
-        let mut result_destination: VecDeque<String> = VecDeque::new();
-        result_destination.push_back("espada".to_string());
-        result_destination.push_back("hoz".to_string());
-        result_destination.push_back("pala".to_string());
-
-
-        assert_eq!(*list_destination_referencing, result_destination);
+        let compare_list = vec!["espada".to_string(), "hoz".to_string(), "pala".to_string()];
+        self::compare_lists(node, "Items".to_string(), compare_list);
         assert_eq!(Ok("$4\r\npala\r\n".to_string()), result_move);
 
     }
@@ -738,22 +669,8 @@ mod test{
         let move_message: Vec<String> = vec!["Herramientas".to_string(),"Items".to_string(), "RIGHT".to_string(), "LEFT".to_string()];
         let result_move = list_comm.lmove(&mut node, move_message);
         
-        let mut list= VecDeque::new();
-        let mut list_destination_referencing = &mut list;
-        match node.get_element(&"Items".to_string()){
-            Ok(value) => if let HashData::List(val) = value{
-                list_destination_referencing = val;
-            }
-            Err(_) => (),
-        }
-
-        let mut result_destination: VecDeque<String> = VecDeque::new();
-        result_destination.push_back("destornillador".to_string());
-        result_destination.push_back("espada".to_string());
-        result_destination.push_back("hoz".to_string());
-
-
-        assert_eq!(*list_destination_referencing, result_destination);
+        let compare_list = vec!["destornillador".to_string(), "espada".to_string(), "hoz".to_string()];
+        self::compare_lists(node, "Items".to_string(), compare_list);
         assert_eq!(Ok("$14\r\ndestornillador\r\n".to_string()), result_move);
     
     }
@@ -767,22 +684,8 @@ mod test{
         let move_message: Vec<String> = vec!["Herramientas".to_string(),"Herramientas".to_string(), "RIGHT".to_string(), "LEFT".to_string()];
         let result_move = list_comm.lmove(&mut node, move_message);
         
-        let mut list= VecDeque::new();
-        let mut list_destination_referencing = &mut list;
-        match node.get_element(&"Herramientas".to_string()){
-            Ok(value) => if let HashData::List(val) = value{
-                list_destination_referencing = val;
-            }
-            Err(_) => (),
-        }
-
-        let mut result_destination: VecDeque<String> = VecDeque::new();
-        result_destination.push_back("destornillador".to_string());
-        result_destination.push_back("pala".to_string());
-        result_destination.push_back("martillo".to_string());
-
-
-        assert_eq!(*list_destination_referencing, result_destination);
+        let compare_list = vec!["destornillador".to_string(), "pala".to_string(), "martillo".to_string()];
+        self::compare_lists(node, "Herramientas".to_string(), compare_list);
         assert_eq!(Ok("$14\r\ndestornillador\r\n".to_string()), result_move);
     }
 
@@ -797,4 +700,35 @@ mod test{
         
         assert_eq!(Ok("$-1\r\n".to_string()), result_move);
     }
+
+    #[test]
+    fn test23_linsert_after_a_pivot_in_the_same_list(){
+        let list_comm = ListCommands::new();
+        let mut node = Node::new();
+        let source_list: Vec<String> = vec!["Herramientas".to_string(),"pala".to_string(), "martillo".to_string(), "destornillador".to_string()];
+        let _ = list_comm.rpush(&mut node, source_list);
+
+        let insert_message: Vec<String> = vec!["Herramientas".to_string(),"AFTER".to_string(), "martillo".to_string(), "pinza".to_string()];
+        let insert_result = list_comm.linsert(&mut node, insert_message);
+        
+        let compare_list = vec!["pala".to_string(), "martillo".to_string(),"pinza".to_string(),  "destornillador".to_string()];
+        self::compare_lists(node, "Herramientas".to_string(), compare_list);
+        assert_eq!(Ok(":4\r\n".to_string()), insert_result);
+    }
+
+    #[test]
+    fn test24_linsert_before_a_pivot_in_the_same_list(){
+        let list_comm = ListCommands::new();
+        let mut node = Node::new();
+        let source_list: Vec<String> = vec!["Herramientas".to_string(),"pala".to_string(), "martillo".to_string(), "destornillador".to_string()];
+        let _ = list_comm.rpush(&mut node, source_list);
+
+        let insert_message: Vec<String> = vec!["Herramientas".to_string(),"BEFORE".to_string(), "pala".to_string(), "pinza".to_string()];
+        let insert_result = list_comm.linsert(&mut node, insert_message);
+        
+        let compare_list = vec!["pinza".to_string(), "pala".to_string(), "martillo".to_string(), "destornillador".to_string()];
+        self::compare_lists(node, "Herramientas".to_string(), compare_list);
+        assert_eq!(Ok(":4\r\n".to_string()), insert_result);
+    }
+
 }
