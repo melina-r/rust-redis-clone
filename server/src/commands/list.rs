@@ -1,4 +1,5 @@
 use std::collections::VecDeque;
+use std::num::TryFromIntError;
 use crate::commands::errors::CommandError;
 use crate::node::node::{Node, HashData};
 pub struct ListCommands{}
@@ -93,6 +94,7 @@ impl ListCommands{
             }
         }
     }
+
     //Sets the list element at index to element. 
     //An error is returned for out of range indexes.
     //Returns "OK" if everything goes okay.
@@ -293,6 +295,103 @@ impl ListCommands{
         }
 
         Ok(self.parse_usize_resp(list_len))
+
+    }
+
+    //Returns the element at index index in the list stored at key. The index is zero-based, so 0 means the first element, 
+    //1 the second element and so on. Negative indices can be used to designate elements starting at the tail of the list. 
+    //Here, -1 means the last element, -2 means the penultimate and so forth.
+
+    //When the value at key is not a list, an error is returned.
+
+    pub fn lindex(&self, node: &mut Node, mut elements: Vec<String>) -> Result<String, CommandError>{
+        if elements.len() != 2{
+            return Err(CommandError::InvalidArrayStringSize);
+        }
+        let key = elements.remove(0);
+        let mut index = match elements.remove(0).parse::<i32>(){
+            Ok(val) => val,
+            Err(_) => return Err(CommandError::InvalidType),
+        };        
+
+        match self.search_in_slot(node, &key){
+            Ok(val_list) => 
+                {match index < 0{
+                    true => {let mut position = val_list.len();
+                        while index != 0{
+                            if position == 0{
+                                return Ok("$-1\r\n".to_string());
+                            }
+                            position -= 1;
+                            index += 1;
+                        }
+                        return Ok(self.parse_to_bulk_string_resp(&val_list[position]));
+                    },
+                    false => {let position: usize;
+                        match index.try_into(){
+                            Ok(val) => position = val,
+                            Err(_) => return Ok("$-1\r\n".to_string()),
+                        };
+                        match position >= val_list.len(){
+                            true =>return Ok("$-1\r\n".to_string()),
+                            false => return Ok(self.parse_to_bulk_string_resp(&val_list[position])),
+                        }
+                    },
+                };
+            },
+            Err(comm_err) => match comm_err{
+                CommandError::InvalidType => return Err(CommandError::InvalidType),
+                CommandError::NoValueAssociated => return Err(CommandError::NoValueAssociated),
+                _ => return Err(CommandError::InvalidType),
+            },
+        }
+    }
+
+    fn ltrim(&self, node: &mut Node, mut elements: Vec<String>) -> Result<String, CommandError>{
+        if elements.len() != 3{
+            return Err(CommandError::InvalidArrayStringSize);
+        }
+        let key = elements.remove(0);
+        let mut start_trim = match elements.remove(0).parse::<i32>(){
+            Ok(val) => val,
+            Err(_) => return Err(CommandError::InvalidType),
+        };        
+
+
+        let mut end_trim = match elements.remove(0).parse::<i32>(){
+            Ok(val) => val,
+            Err(_) => return Err(CommandError::InvalidType),
+        };  
+
+        let list_len: i32 = match self.search_in_slot(node, &key){
+            Ok(val_list) => match val_list.len().try_into(){
+                Ok(val) => val,
+                Err(_) => return Err(CommandError::InvalidType),},         
+            Err(comm_err) => match comm_err{
+                CommandError::InvalidType => return Err(CommandError::InvalidType),
+                CommandError::NoValueAssociated => return Err(CommandError::NoValueAssociated),
+                _ => return Err(CommandError::InvalidType),
+            },
+        };
+
+        match start_trim < 0{
+            true => start_trim = list_len + start_trim,
+            false => (),
+        };
+
+        match end_trim < 0{
+            true => end_trim = list_len + end_trim,
+            false => {if end_trim >= list_len{
+                end_trim = list_len - 1;
+            }},
+        };
+
+        if (start_trim > end_trim) || (start_trim < 0 && end_trim < 0) || (start_trim > (list_len - 1)) {
+            node.remove_element(&key);
+        } 
+
+        Ok("".to_string())
+
 
     }
 
@@ -729,6 +828,58 @@ mod test{
         let compare_list = vec!["pinza".to_string(), "pala".to_string(), "martillo".to_string(), "destornillador".to_string()];
         self::compare_lists(node, "Herramientas".to_string(), compare_list);
         assert_eq!(Ok(":4\r\n".to_string()), insert_result);
+    }
+
+    #[test]
+    fn test25_lindex_with_positive_index(){
+        let list_comm = ListCommands::new();
+        let mut node = Node::new();
+        let source_list: Vec<String> = vec!["Herramientas".to_string(),"llave_allen".to_string(), "pala".to_string(), "martillo".to_string(), "destornillador".to_string()];
+        let _ = list_comm.rpush(&mut node, source_list);
+
+        let index_message: Vec<String> = vec!["Herramientas".to_string(),"2".to_string()];
+        let index_result = list_comm.lindex(&mut node, index_message);
+        
+        assert_eq!(Ok("$8\r\nmartillo\r\n".to_string()), index_result);
+    }
+
+    #[test]
+    fn test26_lindex_with_negative_index(){
+        let list_comm = ListCommands::new();
+        let mut node = Node::new();
+        let source_list: Vec<String> = vec!["Herramientas".to_string(),"llave_allen".to_string(), "pala".to_string(), "martillo".to_string(), "destornillador".to_string()];
+        let _ = list_comm.rpush(&mut node, source_list);
+
+        let index_message: Vec<String> = vec!["Herramientas".to_string(),"-4".to_string()];
+        let index_result = list_comm.lindex(&mut node, index_message);
+        
+        assert_eq!(Ok("$11\r\nllave_allen\r\n".to_string()), index_result);
+    }
+
+    #[test]
+    fn test27_lindex_with_positive_out_of_bounds_index(){
+        let list_comm = ListCommands::new();
+        let mut node = Node::new();
+        let source_list: Vec<String> = vec!["Herramientas".to_string(),"llave_allen".to_string(), "pala".to_string(), "martillo".to_string(), "destornillador".to_string()];
+        let _ = list_comm.rpush(&mut node, source_list);
+
+        let index_message: Vec<String> = vec!["Herramientas".to_string(),"4".to_string()];
+        let index_result = list_comm.lindex(&mut node, index_message);
+        
+        assert_eq!(Ok("$-1\r\n".to_string()), index_result);
+    }
+
+    #[test]
+    fn test28_lindex_with_negative_out_of_bounds_index(){
+        let list_comm = ListCommands::new();
+        let mut node = Node::new();
+        let source_list: Vec<String> = vec!["Herramientas".to_string(),"llave_allen".to_string(), "pala".to_string(), "martillo".to_string(), "destornillador".to_string()];
+        let _ = list_comm.rpush(&mut node, source_list);
+
+        let index_message: Vec<String> = vec!["Herramientas".to_string(),"-5".to_string()];
+        let index_result = list_comm.lindex(&mut node, index_message);
+        
+        assert_eq!(Ok("$-1\r\n".to_string()), index_result);
     }
 
 }
