@@ -1,4 +1,4 @@
-use std::str;
+//use std::str;
 use crate::errors::ParserError;
 
 pub struct Parser {
@@ -20,7 +20,7 @@ impl Parser {
         match *input.get(0).ok_or(ParserError::Incomplete)? {
             b'*' => self.parse_array(&input[1..]),
             b'$' => self.parse_bulk(&input[1..]).map(|(s, _bytes_used)| (vec![s], _bytes_used)),
-            ch   => return Err(ParserError::InvalidCommand),
+            _   => return Err(ParserError::InvalidCommand),
         }
 
         
@@ -32,7 +32,8 @@ impl Parser {
         input: &[u8]
     ) -> Result<(String, usize), ParserError> {
         //usize es la cantidad de bytes o caracteres del input que se consumieron
-
+        let db_to_bulk_str = String::from_utf8_lossy(&input).into_owned();
+        print!("input que llega a parse bulk: {}", db_to_bulk_str);
 
         //buscamos el CLRF que cierra la longitud del bulk string
         let (len, len_bytes_used) = self.find_length(input)?;
@@ -57,7 +58,6 @@ impl Parser {
         &mut self,
         input: &[u8]
     ) -> Result<(Vec<String>, usize), ParserError> {
-
         let (len, len_bytes_used) = self.find_length(input)?;
         let mut data = Vec::with_capacity(len);
         let mut cant_used = len_bytes_used;
