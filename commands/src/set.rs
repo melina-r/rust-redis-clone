@@ -20,11 +20,11 @@ mod set {
     use server::node::node::{HashData, Node};
 
     /// args: [key, member, [members...]]
-    pub fn sadd(node: &mut Node, args: Vec<String>) -> Result<(), ()>{
+    pub fn sadd(node: &mut Node, mut args: Vec<String>) -> Result<(), ()>{
         let mut new_set = HashSet::new();
         let mut set = &mut new_set; 
         let mut exists = true;
-        let key = args[0].to_string();
+        let key = args.remove(0);
         println!("vamos a obtener el set...");
         match node.get_element(&key){
             Ok(value) => match value{
@@ -34,11 +34,10 @@ mod set {
                                         },
             Err(_) => exists = false,                       
         }
-        
-        let elements = args.iter().next();
+
         println!("vamos a agregar elementos...");
-        while let Some(elem) = elements {
-            set.insert(elem.to_string());
+        while !args.is_empty() {
+            set.insert(args.remove(0));
         }
 
         if !exists {
