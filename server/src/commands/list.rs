@@ -1,14 +1,17 @@
 use std::collections::VecDeque;
-use std::num::TryFromIntError;
 use crate::commands::errors::CommandError;
 use crate::node::node::{Node, HashData};
 pub struct ListCommands{}
+//Implemented commands: LPUSH RPUSH LPOP RPOP LSET LINDEX LINSERT LTRIM LLEN LMOVE LREM LRANGE
 
 impl ListCommands{
+    //ListCommands constructor
     pub fn new() -> ListCommands{
         ListCommands{}
     }
 
+    //It searchs in the node for a key value, and if key exists and it's value has type HashData::List it returns the value inside
+    //HashData::List wrapped in a Result.
     pub fn search_in_slot<'a>(&self, node: &'a mut Node, key: &String) -> Result<&'a mut VecDeque<String>, CommandError>{
         match node.get_element(key){
             Ok(value) => match value{
@@ -226,7 +229,7 @@ impl ListCommands{
     //Atomically returns and removes the first/last element (head/tail depending on the wherefrom argument) of the list stored at source, 
     //and pushes the element at the first/last element (head/tail depending on the whereto argument) of the list stored at destination.
     //Return a bulk string with the poped element or nil if the list is empty.
-    fn lmove(&self, node: &mut Node, mut elements: Vec<String>) -> Result<String, CommandError>{
+    pub fn lmove(&self, node: &mut Node, mut elements: Vec<String>) -> Result<String, CommandError>{
         if elements.len() != 4{
             return Err(CommandError::InvalidArrayStringSize);
         }
@@ -347,7 +350,10 @@ impl ListCommands{
         }
     }
 
-    fn ltrim(&self, node: &mut Node, mut elements: Vec<String>) -> Result<String, CommandError>{
+    //Trim an existing list so that it will contain only the specified range of elements specified. 
+    //Both start and stop are zero-based indexes, where 0 is the first element of the list (the head), 1 the next element and so on.
+    //For example: LTRIM foobar 0 2 will modify the list stored at foobar so that only the first three elements of the list will remain.
+    pub fn ltrim(&self, node: &mut Node, mut elements: Vec<String>) -> Result<String, CommandError>{
         if elements.len() != 3{
             return Err(CommandError::InvalidArrayStringSize);
         }
@@ -363,19 +369,16 @@ impl ListCommands{
             Err(_) => return Err(CommandError::InvalidType),
         };  
 
-        let list_len: i32 = match self.search_in_slot(node, &key){
-            Ok(val_list) => match val_list.len().try_into(){
+        let list_len: i32 = match self.search_in_slot(node, &key)?.len().try_into(){
                 Ok(val) => val,
-                Err(_) => return Err(CommandError::InvalidType),},         
-            Err(comm_err) => match comm_err{
-                CommandError::InvalidType => return Err(CommandError::InvalidType),
-                CommandError::NoValueAssociated => return Err(CommandError::NoValueAssociated),
-                _ => return Err(CommandError::InvalidType),
-            },
+                Err(_) => return Err(CommandError::InvalidType),
         };
 
         match start_trim < 0{
-            true => start_trim = list_len + start_trim,
+            true => {start_trim = list_len + start_trim;
+            if start_trim < 0{
+                start_trim = 0;
+            }},
             false => (),
         };
 
@@ -388,12 +391,142 @@ impl ListCommands{
 
         if (start_trim > end_trim) || (start_trim < 0 && end_trim < 0) || (start_trim > (list_len - 1)) {
             node.remove_element(&key);
-        } 
-
-        Ok("".to_string())
-
-
+        } else {
+            let list = self.search_in_slot(node, &key)?;
+            while end_trim != (list_len-1){
+                list.pop_back();
+                end_trim += 1;
+            }
+            while start_trim != 0{
+                list.pop_front();
+                start_trim -= 1;
+            }
+        }
+        return Ok("+OK\r\n".to_string());
     }
+
+    //Removes the first count occurrences of elements equal to element from the list stored at key. The count argument influences the operation in the following ways:
+
+    //count > 0: Remove elements equal to element moving from head to tail.
+    //count < 0: Remove elements equal to element moving from tail to head.
+    //count = 0: Remove all elements equal to element.
+
+    //Note that non-existing keys are treated like empty lists, so when key does not exist, the command will always return 0.
+    pub fn lrem(&self, node: &mut Node, mut elements: Vec<String>) -> Result<String, CommandError>{
+        if elements.len() != 3{
+            return Err(CommandError::InvalidArrayStringSize);
+        }
+        let key = elements.remove(0);
+        let count = match elements.remove(0).parse::<i32>(){
+            Ok(val) => val,
+            Err(_) => return Err(CommandError::InvalidType),
+        };  
+        let value = elements.remove(0);
+
+        let list = match self.search_in_slot(node, &key){
+            Ok(val_list) => val_list,
+            Err(_) => return Ok(":0\r\n".to_string()),
+        };
+
+        let mut times_remove: usize = match count.abs().try_into(){
+            Ok(val) => val,
+            Err(_) => return Ok(":0\r\n".to_string()),
+        };
+
+        let mut position = 0;
+        if count == 0{
+            while position < list.len(){
+                if list[position] == value{
+                    list.remove(position);
+                }else{
+                    position += 1;
+                }
+            }
+        }else{
+            match count > 0{
+
+                true => {while times_remove != 0 && position < list.len(){
+                    if list[position] == value{
+                        list.remove(position);
+                        times_remove -= 1;
+                    }else{
+                        position += 1;
+                    }
+                }},
+                false => {position = list.len() - 1;
+                    while times_remove != 0 && position != 0{
+                    if list[position] == value{
+                        list.remove(position);
+                        times_remove -= 1;
+                        position -= 1
+                    }else{
+                        position -= 1;
+                    }
+                }},
+            }
+        }
+
+        Ok(self.parse_usize_resp(list.len()))
+        
+    }
+
+    //Returns the specified elements of the list stored at key. The offsets start and stop are zero-based indexes, 
+    //with 0 being the first element of the list (the head of the list), 1 being the next element and so on.
+
+    //These offsets can also be negative numbers indicating offsets starting at the end of the list. 
+    //For example, -1 is the last element of the list, -2 the penultimate, and so on.
+
+    pub fn lrange(&self, node: &mut Node, mut elements: Vec<String>) -> Result<String, CommandError>{
+        if elements.len() != 3{
+            return Err(CommandError::InvalidArrayStringSize);
+        }
+        let key = elements.remove(0);
+        let mut start_trim = match elements.remove(0).parse::<i32>(){
+            Ok(val) => val,
+            Err(_) => return Err(CommandError::InvalidType),
+        };        
+
+
+        let mut end_trim = match elements.remove(0).parse::<i32>(){
+            Ok(val) => val,
+            Err(_) => return Err(CommandError::InvalidType),
+        };  
+
+        let list_len: i32 = match self.search_in_slot(node, &key)?.len().try_into(){
+                Ok(val) => val,
+                Err(_) => return Err(CommandError::InvalidType),
+        };
+
+        match start_trim < 0{
+            true => {start_trim = list_len + start_trim;
+            if start_trim < 0{
+                start_trim = 0;
+            }},
+            false => (),
+        };
+
+        match end_trim < 0{
+            true => end_trim = list_len + end_trim,
+            false => {if end_trim >= list_len{
+                end_trim = list_len - 1;
+            }},
+        };
+
+        if (start_trim > end_trim) || (start_trim < 0 && end_trim < 0) || (start_trim > (list_len - 1)) {
+            return Ok("*0\r\n".to_string());
+        } else {
+            let mut values: VecDeque<String> = VecDeque::new();
+            let list = self.search_in_slot(node, &key)?;
+
+            while start_trim <= end_trim{
+                values.push_back(String::from(list[start_trim.try_into().unwrap_or(0)].to_string()));
+                start_trim += 1;
+            }
+            let len_array = values.len();
+            return Ok(self.parse_array_resp(values, len_array));
+        }
+    }
+
 
     fn parse_bulk_string_to_string(&self, bulk_string: &String) -> Result<String, String>{
         let nil_value = String::from("$-1\r\n");
@@ -881,5 +1014,148 @@ mod test{
         
         assert_eq!(Ok("$-1\r\n".to_string()), index_result);
     }
+
+    #[test]
+    fn test29_ltrim_with_positive_start_and_end(){
+        let list_comm = ListCommands::new();
+        let mut node = Node::new();
+        let source_list: Vec<String> = vec!["Herramientas".to_string(),"llave_allen".to_string(), "pala".to_string(), "martillo".to_string(), "destornillador".to_string()];
+        let _ = list_comm.rpush(&mut node, source_list);
+
+        let trim_message: Vec<String> = vec!["Herramientas".to_string(),"2".to_string(), "3".to_string()];
+        let trim_result = list_comm.ltrim(&mut node, trim_message);
+        
+        let compare_list = vec!["martillo".to_string(), "destornillador".to_string()];
+        self::compare_lists(node, "Herramientas".to_string(), compare_list);
+        assert_eq!(Ok("+OK\r\n".to_string()), trim_result);
+    }
+
+    #[test]
+    fn test30_ltrim_with_negative_start_and_end(){
+        let list_comm = ListCommands::new();
+        let mut node = Node::new();
+        let source_list: Vec<String> = vec!["Herramientas".to_string(),"llave_allen".to_string(), "pala".to_string(), "martillo".to_string(), "destornillador".to_string()];
+        let _ = list_comm.rpush(&mut node, source_list);
+
+        let trim_message: Vec<String> = vec!["Herramientas".to_string(),"-4".to_string(), "-3".to_string()];
+        let trim_result = list_comm.ltrim(&mut node, trim_message);
+        
+        let compare_list = vec!["llave_allen".to_string(), "pala".to_string()];
+        self::compare_lists(node, "Herramientas".to_string(), compare_list);
+        assert_eq!(Ok("+OK\r\n".to_string()), trim_result);
+    }
+
+    #[test]
+    fn test31_ltrim_removes_key_if_start_greater_than_end(){
+        let list_comm = ListCommands::new();
+        let mut node = Node::new();
+        let source_list: Vec<String> = vec!["Herramientas".to_string(),"llave_allen".to_string(), "pala".to_string(), "martillo".to_string(), "destornillador".to_string()];
+        let _ = list_comm.rpush(&mut node, source_list);
+
+        let trim_message: Vec<String> = vec!["Herramientas".to_string(),"1".to_string(), "0".to_string()];
+        let trim_result = list_comm.ltrim(&mut node, trim_message);
+        
+        assert_eq!(node.get_element(&"Herramientas".to_string()), Err(()));
+        assert_eq!(Ok("+OK\r\n".to_string()), trim_result);
+    }
+
+    #[test]
+    fn test32_ltrim_removes_key_if_start_greater_than_list_len(){
+        let list_comm = ListCommands::new();
+        let mut node = Node::new();
+        let source_list: Vec<String> = vec!["Herramientas".to_string(),"llave_allen".to_string(), "pala".to_string(), "martillo".to_string(), "destornillador".to_string()];
+        let _ = list_comm.rpush(&mut node, source_list);
+
+        let trim_message: Vec<String> = vec!["Herramientas".to_string(),"6".to_string(), "8".to_string()];
+        let trim_result = list_comm.ltrim(&mut node, trim_message);
+        
+        assert_eq!(node.get_element(&"Herramientas".to_string()), Err(()));
+        assert_eq!(Ok("+OK\r\n".to_string()), trim_result);
+    }
+
+    #[test]
+    fn test33_lrem_with_positive_count(){
+        let list_comm = ListCommands::new();
+        let mut node = Node::new();
+        let source_list: Vec<String> = vec!["Herramientas".to_string(),"pala".to_string(), "pala".to_string(), "martillo".to_string(), "destornillador".to_string(), "pala".to_string()];
+        let _ = list_comm.rpush(&mut node, source_list);
+
+        let rem_message: Vec<String> = vec!["Herramientas".to_string(),"2".to_string(), "pala".to_string()];
+        let rem_result = list_comm.lrem(&mut node, rem_message);
+        
+        let compare_list = vec!["martillo".to_string(),"destornillador".to_string(), "pala".to_string()];
+        self::compare_lists(node, "Herramientas".to_string(), compare_list);
+        assert_eq!(Ok(":3\r\n".to_string()), rem_result);
+    }
+
+    #[test]
+    fn test34_lrem_with_negative_count(){
+        let list_comm = ListCommands::new();
+        let mut node = Node::new();
+        let source_list: Vec<String> = vec!["Herramientas".to_string(),"pala".to_string(), "pala".to_string(), "martillo".to_string(), "destornillador".to_string(), "pala".to_string()];
+        let _ = list_comm.rpush(&mut node, source_list);
+
+        let rem_message: Vec<String> = vec!["Herramientas".to_string(),"-2".to_string(), "pala".to_string()];
+        let rem_result = list_comm.lrem(&mut node, rem_message);
+        
+        let compare_list = vec!["pala".to_string(),"martillo".to_string(),"destornillador".to_string()];
+        self::compare_lists(node, "Herramientas".to_string(), compare_list);
+        assert_eq!(Ok(":3\r\n".to_string()), rem_result);
+    }
+
+    #[test]
+    fn test35_lrem_remove_all(){
+        let list_comm = ListCommands::new();
+        let mut node = Node::new();
+        let source_list: Vec<String> = vec!["Herramientas".to_string(),"pala".to_string(), "pala".to_string(), "martillo".to_string(), "destornillador".to_string(), "pala".to_string()];
+        let _ = list_comm.rpush(&mut node, source_list);
+
+        let rem_message: Vec<String> = vec!["Herramientas".to_string(),"0".to_string(), "pala".to_string()];
+        let rem_result = list_comm.lrem(&mut node, rem_message);
+        
+        let compare_list = vec!["martillo".to_string(),"destornillador".to_string()];
+        self::compare_lists(node, "Herramientas".to_string(), compare_list);
+        assert_eq!(Ok(":2\r\n".to_string()), rem_result);
+    }
+
+    #[test]
+    fn test36_lrange_with_positive_start_and_end(){
+        let list_comm = ListCommands::new();
+        let mut node = Node::new();
+        let source_list: Vec<String> = vec!["Herramientas".to_string(),"llave_allen".to_string(), "pala".to_string(), "martillo".to_string(), "destornillador".to_string(), "llave_allen".to_string(), "pala".to_string()];
+        let _ = list_comm.rpush(&mut node, source_list);
+
+        let range_message: Vec<String> = vec!["Herramientas".to_string(),"-4".to_string(), "-1".to_string()];
+        let range_result = list_comm.lrange(&mut node, range_message);
+        
+        assert_eq!(Ok("*4\r\n$8\r\nmartillo\r\n$14\r\ndestornillador\r\n$11\r\nllave_allen\r\n$4\r\npala\r\n".to_string()), range_result);
+    }
+
+    #[test]
+    fn test37_lrange_with_negative_start_and_end(){
+        let list_comm = ListCommands::new();
+        let mut node = Node::new();
+        let source_list: Vec<String> = vec!["Herramientas".to_string(),"llave_allen".to_string(), "pala".to_string(), "martillo".to_string(), "destornillador".to_string(), "llave_allen".to_string(), "pala".to_string()];
+        let _ = list_comm.rpush(&mut node, source_list);
+
+        let range_message: Vec<String> = vec!["Herramientas".to_string(),"-4".to_string(), "-1".to_string()];
+        let range_result = list_comm.lrange(&mut node, range_message);
+        
+        assert_eq!(Ok("*4\r\n$8\r\nmartillo\r\n$14\r\ndestornillador\r\n$11\r\nllave_allen\r\n$4\r\npala\r\n".to_string()), range_result);
+    }
+
+    #[test]
+    fn test38_lrange_with_complete_range(){
+        let list_comm = ListCommands::new();
+        let mut node = Node::new();
+        let source_list: Vec<String> = vec!["Herramientas".to_string(),"llave_allen".to_string(), "pala".to_string(), "martillo".to_string(), "destornillador".to_string(), "llave_allen".to_string(), "pala".to_string()];
+        let _ = list_comm.rpush(&mut node, source_list);
+
+        let range_message: Vec<String> = vec!["Herramientas".to_string(),"0".to_string(), "-1".to_string()];
+        let range_result = list_comm.lrange(&mut node, range_message);
+        
+        assert_eq!(Ok("*6\r\n$11\r\nllave_allen\r\n$4\r\npala\r\n$8\r\nmartillo\r\n$14\r\ndestornillador\r\n$11\r\nllave_allen\r\n$4\r\npala\r\n".to_string()), range_result);
+    }
+
 
 }
