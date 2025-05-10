@@ -31,8 +31,4 @@ impl Serializer {
         }
         buf
     }
-
-    pub fn serialize_integer(&self, i: i64) -> String {
-        format!(":{}\r\n", i)
-    }
 }

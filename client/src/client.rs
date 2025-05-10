@@ -86,17 +86,19 @@ impl Client {
         return match result {
             RespValue::Integer(n)        => format!("(integer) {}\r\n", n),
             RespValue::SimpleString(s)   => format!("{}\r\n", s),
-            RespValue::Error(msg)        => format!("-{}\r\n", msg),
+            RespValue::Error(msg)        => format!("(error) {}\r\n", msg),
             RespValue::BulkString(Some(s)) => format!("\"{}\"\r\n", s),
             RespValue::BulkString(None)    => "(nil)\r\n".to_string(),
             RespValue::Array(Some(items)) => self.format_array(items),
-            RespValue::Array(None)         => "(null array)\r\n".to_string(),
+            RespValue::Array(None)         => "(nil)\r\n".to_string(),
         };
     }
 
     fn format_array(&mut self, array: Vec<RespValue>) -> String{
         
-        let mut formatted = String::new();
+        let mut formatted = "".to_string();
+
+        
 
         for (index, item) in array.into_iter().enumerate() {
             let formatted_item = format!("{}) {}", index + 1, self.format_resp_value(item));
