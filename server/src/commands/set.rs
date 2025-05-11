@@ -51,6 +51,9 @@ pub mod set {
 
     //An error is returned when the value stored at key is not a set.
     pub fn sadd(node: &mut Node, mut args: Vec<String>) -> Result<Vec<u8>, CommandError>{
+        if args.len() == 0{
+            return Err(CommandError::InvalidArrayStringSize);
+        }
         let mut new_set = HashSet::new();
         let mut set = &mut new_set; 
         let mut exists = true;
