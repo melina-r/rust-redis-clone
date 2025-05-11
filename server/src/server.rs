@@ -6,6 +6,8 @@ use protocol::resp_value::RespValue;
 use protocol::serializer::Serializer;
 use crate::node::node::Node;
 use crate::commands::list::ListCommands;
+use crate::commands::set::set::*;
+use crate::commands::errors::CommandError;
 use std::sync::{Arc, Mutex};
 
 const SERVER_ADDR: &str = "127.0.0.1:7882";
@@ -79,18 +81,19 @@ impl Server {
                                             return;
                                         }
                                     }
-                                    let msg = data.join(" ");
-                                    println!("Mensaje recibido: {}", msg);
-                                    bytes_read = br; 
-                                    
-                                    //let response = serializer.serialize_simple_string("OK"); //TODO: aca la respuesta depende del comando al que se llamo
-            
-                                    
-                                    if let Ok(mut node) = node.lock() {
-                                        let response = Server::match_command(&mut *node, data);
-                                        send_response(&mut stream, response);
-                                        bytes_read = read_from_stream(&mut stream, &mut buffer);
-                                    }
+                                }
+                                let msg = data.join(" ");
+                                println!("Mensaje recibido: {}", msg);
+                                bytes_read = br; 
+                                
+                                //let response = serializer.serialize_simple_string("OK"); //TODO: aca la respuesta depende del comando al que se llamo
+        
+                                
+                                if let Ok(mut node) = node.lock() {
+                                    let response = Server::match_command(&mut *node, data);
+                                    //println!("{}", String::from_utf8_lossy(&response));
+                                    send_response(&mut stream, response);
+                                    bytes_read = read_from_stream(&mut stream, &mut buffer);
                                 }
                             },
                             _ => {
@@ -125,6 +128,10 @@ impl Server {
             "lpush" | "rpush" | "lpop" | "rpop" | "lset" | "lindex" | "linsert" | "ltrim" | "llen" | "lmove" | "lrem" | "lrange" => {
                 println!("List Command: {}", command);
                 return Server::list_match_command(node, command.as_str(), msg);
+            }
+            "sadd" | "scard" | "sdiff" | "sinter" | "sismember" | "smembers" | "smove" | "spop" | "srem" | "sunion" => {
+                println!("Set Command: {}", command);
+                return Server::set_match_command(node, command.as_str(), msg);
             }
             _ => {
                 return serializer.serialize_error(CommandError::InvalidCommand.to_string().as_str());
@@ -183,6 +190,61 @@ impl Server {
             "lrange" => {
                 println!("Lrange Command!");
                 list_commands.lrange(node, args)
+            },
+            _ => {
+                Err(CommandError::InvalidCommand)
+            }
+        };
+
+        match response {
+            Ok(resp_response) => resp_response,
+            Err(e) => serializer.serialize_error(e.to_string().as_str())
+        }
+
+    }
+
+    fn set_match_command(node: &mut Node, command: &str, args: Vec<String>) -> Vec<u8> {
+        let serializer = Serializer::new();
+        let response = match command {
+            "sadd" => {
+                println!("Sadd Command!");
+                sadd(node, args)
+            },
+            "sinter" => {
+                println!("Sinter Command!");
+                sinter(node, args)
+            },
+            "smembers" => {
+                println!("Smembers Command!");
+                smember(node, args)
+            },
+            "scard" => {
+                println!("Scard Command!");
+                scard(node, args)
+            },
+            "sunion" => {
+                println!("Sunion Command!");
+                sunion(node, args)
+            },
+            "sdiff" => {
+                println!("Sdiff Command!");
+                sdiff(node, args)
+            },
+            "sismember" => {
+                println!("Sismember Command!");
+                sismember(node, args)
+            },
+            "smove" => {
+                println!("Smove Command!");
+                smove(node, args)
+            },
+            "srem" => {
+                println!("Srem Command!");
+                srem(node, args)
+            },
+            "spop" => {
+                println!("Spop Command!");
+                spop(node, args)
             },
             _ => {
                 Err(CommandError::InvalidCommand)

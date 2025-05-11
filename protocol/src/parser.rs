@@ -166,14 +166,19 @@ impl Parser {
             Ok(s)  => s,
             Err(_) => return Err(ParserError::BadLength),
         };
-
+        
         //la parsea a usize, que tiraria error si el valor es por ejemplo un string
+        
+        let cant_used = i + 2; //por los bytes del \r y el \n
+        if len_str == "-1" {
+            return Ok((usize::MAX, cant_used));
+        }
+
         let len = match len_str.parse::<usize>() {
             Ok(n)  => n,
             Err(_) => return Err(ParserError::BadLength),
         };
 
-        let cant_used = i + 2; //por los bytes del \r y el \n
 
         Ok((len, cant_used))
     }
