@@ -4,11 +4,15 @@ use std::{
 use protocol::parser::Parser;
 use protocol::resp_value::RespValue;
 use protocol::serializer::Serializer;
+use crate::node::node::Node;
+use crate::commands::list::ListCommands;
+use std::sync::{Arc, Mutex};
 
 const SERVER_ADDR: &str = "127.0.0.1:7882";
 
 pub struct Server {
     listener: TcpListener,
+    node: Arc<Mutex<Node>>,
 }
 
 impl Server {
@@ -24,7 +28,10 @@ impl Server {
             }
         };
 
-        Some(Server{ listener })
+        Some(Server{ 
+            listener, 
+            node: Arc::new(Mutex::new(Node::new())),
+        })
     }
 
     fn conect_client(&self, stream: TcpStream) {
@@ -47,18 +54,17 @@ impl Server {
     }
 
     fn handle_connection(&self, mut stream: TcpStream) {
+        let node = Arc::clone(&self.node); // Clonar la referencia compartida
         let client_thread = thread::spawn(move || {
             let mut parser = Parser::new();
-            let mut serializer: Serializer = Serializer::new();
+            let serializer: Serializer = Serializer::new();
             let mut buffer = [0; 1024];
             let mut bytes_read = read_from_stream(&mut stream, &mut buffer);
             while bytes_read != 0 {
-                let msg_parsed;// = convert_to_string(&buffer, bytes_read);
-                //let msg_parsed = parser.parse(&buffer);
-
                 match parser.parse(&buffer) {
                     Ok((parse_result, br)) => {
-                        msg_parsed = parse_result;
+
+                       let msg_parsed = parse_result;
 
                         match msg_parsed {
                             RespValue::Array(Some(items)) => {
@@ -81,6 +87,10 @@ impl Server {
             
                                     send_response(&mut stream, response);
                                     bytes_read = read_from_stream(&mut stream, &mut buffer);
+                                  
+                                  if let Ok(mut node) = node.lock() {
+                                      Server::match_command(&mut *node, &msg);
+                                  }
                                 }
                             },
                             _ => {
@@ -89,25 +99,94 @@ impl Server {
                                 return;
                             }
                         }
-
                     },
                     Err(err) => {
                         let err_msg = err.to_string();
                         let resp_bytes = serializer.serialize_error(&err_msg);
                         send_response(&mut stream, resp_bytes);
-                        bytes_read = read_from_stream(&mut stream, &mut buffer)
+                        bytes_read = read_from_stream(&mut stream, &mut buffer);
                     }
                 }
-
-        
             }
-        
+    
             let _ = stream.shutdown(Shutdown::Both);
         });
-
+    
         let _ = client_thread.join();
     }
 
+    fn match_command(node: &mut Node, msg: &String) {
+        let command = msg;
+        match command.as_str() {
+            "ping"=> {
+                println!("Pong!");
+            },
+            "lpush" | "rpush" | "lpop" | "rpop" | "lset" | "lindex" | "linsert" | "ltrim" | "llen" | "lmove" | "lrem" | "lrange" => {
+                println!("List Command: {}", command);
+                Server::list_match_command(node, command);
+            }
+            _ => {
+                println!("Comando no encontrado.");
+            },
+        }
+    }
+
+    fn list_match_command(node: &mut Node, command: &str) {
+        let list_commands = ListCommands::new();
+        match command {
+            "lpush" => {
+                println!("Lpush Command!");
+                let _ = list_commands.lpush(node, Vec::new());
+            },
+            "rpush" => {
+                println!("Rpush Command!");
+                let _ = list_commands.rpush(node, Vec::new());
+            },
+            "lpop" => {
+                println!("Lpop Command!");
+                let _ = list_commands.lpop(node, Vec::new());
+            },
+            "rpop" => {
+                println!("Rpop Command!");
+                let _ = list_commands.rpop(node, Vec::new());
+            },
+            "lset" => {
+                println!("Lset Command!");
+                let _ = list_commands.lset(node, Vec::new());
+            },
+            "lindex" => {
+                println!("Lindex Command!");
+                let _ = list_commands.lindex(node, Vec::new());
+            },
+            "linsert" => {
+                println!("Linsert Command!");
+                let _ = list_commands.linsert(node, Vec::new());
+            },
+            "ltrim" => {
+                println!("Ltrim Command!");
+                let _ = list_commands.ltrim(node, Vec::new());
+            },
+            "llen" => {
+                println!("Llen Command!");
+                let _ = list_commands.llen(node, Vec::new());
+            },
+            "lmove" => {
+                println!("Lmove Command!");
+                let _ = list_commands.lmove(node, Vec::new());
+            },
+            "lrem" => {
+                println!("Lrem Command!");
+                let _ = list_commands.lrem(node, Vec::new());
+            },
+            "lrange" => {
+                println!("Lrange Command!");
+                let _ = list_commands.lrange(node, Vec::new());
+            },
+            _ => {
+                println!("Comando no encontrado.");
+            },
+        }
+    }
 }
 
 
@@ -142,5 +221,4 @@ fn send_response(stream: &mut TcpStream, response: Vec<u8>) {
 fn convert_to_string(buffer: &[u8; 1024], size: usize) -> String {
     String::from_utf8_lossy(&buffer[..size]).to_string()
 }
-
 
