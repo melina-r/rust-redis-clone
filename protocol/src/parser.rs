@@ -106,7 +106,7 @@ impl Parser {
             Err(_) => return Err(ParserError::BadLength),
         };
 
-        let mut cant_used = i + 2; //por los bytes del \r y el \n
+        let cant_used = i + 2; //por los bytes del \r y el \n
 
         Ok((len, cant_used))
     }

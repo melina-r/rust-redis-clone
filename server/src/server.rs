@@ -3,11 +3,13 @@ use std::{
 };
 use protocol::parser::Parser;
 use protocol::serializer::Serializer;
+use crate::node::node::Node;
 
 const SERVER_ADDR: &str = "127.0.0.1:7882";
 
 pub struct Server {
     listener: TcpListener,
+    node: Node,
 }
 
 impl Server {
@@ -23,7 +25,7 @@ impl Server {
             }
         };
 
-        Some(Server{ listener })
+        Some(Server{ listener, node: Node::new() })
     }
 
     fn conect_client(&self, stream: TcpStream) {
@@ -48,7 +50,7 @@ impl Server {
     fn handle_connection(&self, mut stream: TcpStream) {
         let client_thread = thread::spawn(move || {
             let mut parser = Parser::new();
-            let mut serializer: Serializer = Serializer::new();
+            let serializer: Serializer = Serializer::new();
             let mut buffer = [0; 1024];
             let mut bytes_read = read_from_stream(&mut stream, &mut buffer);
             while bytes_read != 0 {
