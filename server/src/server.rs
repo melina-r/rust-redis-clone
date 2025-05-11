@@ -6,6 +6,8 @@ use protocol::resp_value::RespValue;
 use protocol::serializer::Serializer;
 use crate::node::node::Node;
 use crate::commands::list::ListCommands;
+use crate::commands::set::set::*;
+use crate::commands::errors::CommandError;
 use std::sync::{Arc, Mutex};
 
 const SERVER_ADDR: &str = "127.0.0.1:7882";
@@ -79,18 +81,19 @@ impl Server {
                                             return;
                                         }
                                     }
-                                    let msg = data.join(" ");
-                                    println!("Mensaje recibido: {}", msg);
-                                    bytes_read = br; 
-                                    
-                                    let response = serializer.serialize_simple_string("OK"); //TODO: aca la respuesta depende del comando al que se llamo
-            
+                                }
+                                let msg = data.join(" ");
+                                println!("Mensaje recibido: {}", msg);
+                                bytes_read = br; 
+                                
+                                //let response = serializer.serialize_simple_string("OK"); //TODO: aca la respuesta depende del comando al que se llamo
+        
+                                
+                                if let Ok(mut node) = node.lock() {
+                                    let response = Server::match_command(&mut *node, data);
+                                    //println!("{}", String::from_utf8_lossy(&response));
                                     send_response(&mut stream, response);
                                     bytes_read = read_from_stream(&mut stream, &mut buffer);
-                                  
-                                  if let Ok(mut node) = node.lock() {
-                                      Server::match_command(&mut *node, &msg);
-                                  }
                                 }
                             },
                             _ => {
@@ -115,77 +118,144 @@ impl Server {
         let _ = client_thread.join();
     }
 
-    fn match_command(node: &mut Node, msg: &String) {
-        let command = msg;
+    fn match_command(node: &mut Node, mut msg: Vec<String>) -> Vec<u8> {
+        let serializer = Serializer::new();
+        let command = msg.remove(0);
         match command.as_str() {
             "ping"=> {
-                println!("Pong!");
+                return serializer.serialize_simple_string("Pong!");
             },
             "lpush" | "rpush" | "lpop" | "rpop" | "lset" | "lindex" | "linsert" | "ltrim" | "llen" | "lmove" | "lrem" | "lrange" => {
                 println!("List Command: {}", command);
-                Server::list_match_command(node, command);
+                return Server::list_match_command(node, command.as_str(), msg);
+            }
+            "sadd" | "scard" | "sdiff" | "sinter" | "sismember" | "smembers" | "smove" | "spop" | "srem" | "sunion" => {
+                println!("Set Command: {}", command);
+                return Server::set_match_command(node, command.as_str(), msg);
             }
             _ => {
-                println!("Comando no encontrado.");
+                return serializer.serialize_error(CommandError::InvalidCommand.to_string().as_str());
             },
         }
     }
 
-    fn list_match_command(node: &mut Node, command: &str) {
+    fn list_match_command(node: &mut Node, command: &str, args: Vec<String>) -> Vec<u8> {
         let list_commands = ListCommands::new();
-        match command {
+        let serializer = Serializer::new();
+        let response = match command {
             "lpush" => {
                 println!("Lpush Command!");
-                let _ = list_commands.lpush(node, Vec::new());
+                list_commands.lpush(node, args)
             },
             "rpush" => {
                 println!("Rpush Command!");
-                let _ = list_commands.rpush(node, Vec::new());
+                list_commands.rpush(node, args)
             },
             "lpop" => {
                 println!("Lpop Command!");
-                let _ = list_commands.lpop(node, Vec::new());
+                list_commands.lpop(node, args)
             },
             "rpop" => {
                 println!("Rpop Command!");
-                let _ = list_commands.rpop(node, Vec::new());
+                list_commands.rpop(node, args)
             },
             "lset" => {
                 println!("Lset Command!");
-                let _ = list_commands.lset(node, Vec::new());
+                list_commands.lset(node, args)
             },
             "lindex" => {
                 println!("Lindex Command!");
-                let _ = list_commands.lindex(node, Vec::new());
+                list_commands.lindex(node, args)
             },
             "linsert" => {
                 println!("Linsert Command!");
-                let _ = list_commands.linsert(node, Vec::new());
+                list_commands.linsert(node, args)
             },
             "ltrim" => {
                 println!("Ltrim Command!");
-                let _ = list_commands.ltrim(node, Vec::new());
+                list_commands.ltrim(node, args)
             },
             "llen" => {
                 println!("Llen Command!");
-                let _ = list_commands.llen(node, Vec::new());
+                list_commands.llen(node, args)
             },
             "lmove" => {
                 println!("Lmove Command!");
-                let _ = list_commands.lmove(node, Vec::new());
+                list_commands.lmove(node, args)
             },
             "lrem" => {
                 println!("Lrem Command!");
-                let _ = list_commands.lrem(node, Vec::new());
+                list_commands.lrem(node, args)
             },
             "lrange" => {
                 println!("Lrange Command!");
-                let _ = list_commands.lrange(node, Vec::new());
+                list_commands.lrange(node, args)
             },
             _ => {
-                println!("Comando no encontrado.");
-            },
+                Err(CommandError::InvalidCommand)
+            }
+        };
+
+        match response {
+            Ok(resp_response) => resp_response,
+            Err(e) => serializer.serialize_error(e.to_string().as_str())
         }
+
+    }
+
+    fn set_match_command(node: &mut Node, command: &str, args: Vec<String>) -> Vec<u8> {
+        let serializer = Serializer::new();
+        let response = match command {
+            "sadd" => {
+                println!("Sadd Command!");
+                sadd(node, args)
+            },
+            "sinter" => {
+                println!("Sinter Command!");
+                sinter(node, args)
+            },
+            "smembers" => {
+                println!("Smembers Command!");
+                smember(node, args)
+            },
+            "scard" => {
+                println!("Scard Command!");
+                scard(node, args)
+            },
+            "sunion" => {
+                println!("Sunion Command!");
+                sunion(node, args)
+            },
+            "sdiff" => {
+                println!("Sdiff Command!");
+                sdiff(node, args)
+            },
+            "sismember" => {
+                println!("Sismember Command!");
+                sismember(node, args)
+            },
+            "smove" => {
+                println!("Smove Command!");
+                smove(node, args)
+            },
+            "srem" => {
+                println!("Srem Command!");
+                srem(node, args)
+            },
+            "spop" => {
+                println!("Spop Command!");
+                spop(node, args)
+            },
+            _ => {
+                Err(CommandError::InvalidCommand)
+            }
+        };
+
+        match response {
+            Ok(resp_response) => resp_response,
+            Err(e) => serializer.serialize_error(e.to_string().as_str())
+        }
+
     }
 }
 

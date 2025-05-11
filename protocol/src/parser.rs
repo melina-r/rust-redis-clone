@@ -23,6 +23,7 @@ impl Parser {
             b'$' => self.parse_bulk(&input[1..]),//.map(|(s, _bytes_used)| (vec![s], _bytes_used)),
             b':' => self.parse_integer(&input[1..]),
             b'+' => self.parse_simple_string(&input[1..]),
+            b'-' => self.parse_simple_error(&input[1..]),
             _   => return Err(ParserError::InvalidCommand),
         }?;
 
@@ -128,9 +129,19 @@ impl Parser {
         &mut self,
         input: &[u8]
     ) -> Result<(RespValue, usize), ParserError> {
-        return self.parse_simple_string(input)
-    }
+        let mut i = 0;
+        while i + 1 < input.len() && !(input[i] == b'\r' && input[i + 1] == b'\n') { 
+            i += 1; 
+        }
 
+        if i + 1 >= input.len() { return Err(ParserError::Incomplete); }
+
+        let string = std::str::from_utf8(&input[..i])
+            .map_err(|_| ParserError::BadLength)?
+            .to_owned();
+
+        Ok((RespValue::Error(string), i + 2))
+    }       
     fn parse_integer(
         &mut self,
         input: &[u8]
@@ -166,14 +177,19 @@ impl Parser {
             Ok(s)  => s,
             Err(_) => return Err(ParserError::BadLength),
         };
-
+        
         //la parsea a usize, que tiraria error si el valor es por ejemplo un string
+        
+        let cant_used = i + 2; //por los bytes del \r y el \n
+        if len_str == "-1" {
+            return Ok((usize::MAX, cant_used));
+        }
+
         let len = match len_str.parse::<usize>() {
             Ok(n)  => n,
             Err(_) => return Err(ParserError::BadLength),
         };
 
-        let cant_used = i + 2; //por los bytes del \r y el \n
 
         Ok((len, cant_used))
     }

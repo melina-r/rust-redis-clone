@@ -1,4 +1,4 @@
-use std::fmt;
+use std::{fmt, process::Command};
 
 #[derive(Debug, PartialEq)]
 
@@ -8,6 +8,7 @@ pub enum CommandError {
     NoValueAssociated,
     InvalidArrayStringSize,
     InvalidArrayStringValue,
+    InvalidCommand,
 }
 
 impl fmt::Display for CommandError {
@@ -18,6 +19,7 @@ impl fmt::Display for CommandError {
             CommandError::InvalidArrayStringSize => "ArrayStringSize Invalid",
             CommandError::InvalidArrayStringValue  => "ArrayStringValue Invalid",
             CommandError::ListOutOfBounds => "Index Out Of Bounds", 
+            CommandError::InvalidCommand => "Invalid Command",
 
         }; 
         write!(f, "{}", message)
