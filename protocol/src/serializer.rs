@@ -44,5 +44,11 @@ impl Serializer {
         }
         buf
     }
+    
+    pub fn serialize_null_bulk_string_value(&self) -> Vec<u8> {
+        let mut buf = Vec::new();
+        buf.extend_from_slice(b"$-1\r\n");
+        buf
+    }
 }
 

@@ -15,7 +15,7 @@ SUNION          key         [key ...]                    OK
 */  
 
 mod set {
-    use std::{collections::{HashSet, VecDeque}, slice::SliceIndex};
+    use std::collections::HashSet;
 
     use protocol::serializer::Serializer;
 
@@ -111,6 +111,7 @@ mod set {
         Ok(serializer.serialize_bulk_strings_array_with_references(&members))
     }
 
+    //Returns the set cardinality (number of elements) of the set stored at key.
     pub fn scard(node: &Node, args: Vec<String>) -> Result< Vec<u8> , CommandError >{
         if args.len() != 1{
             return Err(CommandError::InvalidArrayStringSize);
@@ -123,7 +124,7 @@ mod set {
             Err(_) => return Ok(serializer.serialize_integer_from_usize(&0)),
         };
     }
-
+    //Returns the members of the set resulting from the union of all the given sets.
     pub fn sunion(node: &mut Node, args: Vec<String>) -> Result<Vec<u8>, CommandError> {
         if args.len() == 0{
             return Err(CommandError::InvalidArrayStringSize);
@@ -201,6 +202,8 @@ mod set {
         }
     }
 
+    //Move member from the set at source to the set at destination. 
+    //This operation is atomic. In every given moment the element will appear to be a member of source or destination for other clients.
     pub fn smove(node: &mut Node, mut args: Vec<String>) -> Result<Vec<u8>, CommandError> {
         if args.len() != 3{
             return Err(CommandError::InvalidArrayStringSize);
@@ -223,6 +226,8 @@ mod set {
         Ok(serializer.serialize_integer_from_usize(&1))
     }
 
+    //Remove the specified members from the set stored at key. Specified members that are not a member of this set are ignored. 
+    //If key does not exist, it is treated as an empty set and this command returns 0.
     pub fn srem(node: &mut Node, mut args: Vec<String>) -> Result<Vec<u8>, CommandError> {
         if args.len() < 2{
             return Err(CommandError::InvalidArrayStringSize);
@@ -248,6 +253,9 @@ mod set {
         Ok(serializer.serialize_integer_from_usize(&counter))
     }
 
+    //Removes and returns one or more random members from the set value store at key.
+    //By default, the command pops a single member from the set. 
+    //When provided with the optional count argument, the reply will consist of up to count members, depending on the set's cardinality.
     pub fn spop(node: &mut Node, mut args: Vec<String>) -> Result<Vec<u8>, CommandError>{
         if args.len() == 0 || args.len() > 2{
             return Err(CommandError::InvalidArrayStringSize);
@@ -260,7 +268,7 @@ mod set {
         let serializer = Serializer::new();
         let set = match search_in_slot(node, &key){
                 Ok(set) => set,
-                Err(_) => return Ok(serializer.serialize_integer_from_usize(&0)),
+                Err(_) => return Ok(serializer.serialize_null_bulk_string_value()),
         };
         let mut values_poped: Vec<String> = Vec::new();
         let mut set_iterator = set.iter();
@@ -279,7 +287,7 @@ mod set {
         match counter.0{
             true => Ok(serializer.serialize_bulk_strings_array(&values_poped)),
             false => match values_poped.is_empty(){
-                true => Ok(serializer.serialize_integer_from_usize(&0)),
+                true => Ok(serializer.serialize_null_bulk_string_value()),
                 false => Ok(serializer.serialize_bulk_string(&values_poped[0]))
             }       
         }
@@ -289,7 +297,7 @@ mod set {
 
 #[cfg(test)]
 mod test {
-    use std::collections::{HashSet, VecDeque};
+    use std::collections::HashSet;
 
     use crate::{commands::errors::CommandError, node::node::{HashData, Node}};
 
@@ -1174,4 +1182,16 @@ mod test {
 
         Ok(())
     }
+
+    #[test]
+    fn test_29_spop_without_existing_key_returns_null() -> Result< () , CommandError>{
+        let mut node = Node::new();
+        let args = vec!["books".to_string()];
+        let result = spop(&mut node, args)?; 
+        let result_as_string = String::from_utf8_lossy(&result);
+
+        assert_eq!("$-1\r\n", result_as_string);
+        Ok(())
+    }
+    
 }
