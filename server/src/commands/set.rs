@@ -1,21 +1,21 @@
 /*
 Comandos Sets:
-SADD            key         member          [member ...]
-SCARD           key
-SDIFF           key         [key ...]
-SINTER          key         [key ...]
+SADD            key         member          [member ...] OK
+SCARD           key                                      OK
+SDIFF           key         [key ...]                    OK
+SINTER          key         [key ...]                    OK
 SINTERCARD      numkeys     key             [key ...]       [LIMIT limit]
-SISMEMBER       key         member
-SMEMBERS        key
-SMOVE           source      destination     member
-SPOP            key         [count]
-SREM            key         member          [member ...]
+SISMEMBER       key         member                       OK
+SMEMBERS        key                                      OK
+SMOVE           source      destination     member       OK     
+SPOP            key         [count]                      OK
+SREM            key         member          [member ...] OK
 SSCAN           key         cursor          [MATCH pattern] [COUNT count]
-SUNION          key         [key ...]
-*/
+SUNION          key         [key ...]                    OK
+*/  
 
 mod set {
-    use std::collections::{HashSet, VecDeque};
+    use std::{collections::{HashSet, VecDeque}, slice::SliceIndex};
 
     use protocol::serializer::Serializer;
 
@@ -83,28 +83,16 @@ mod set {
         if args.len() == 0{
             return Err(CommandError::InvalidArrayStringSize);
         }
-        let set1 = match search_in_slot_non_mutable(node, &args[0]){
-            Ok(value) => value,
-            Err(_) => &HashSet::new(),
+        let mut intersection: Vec<&String> = match search_in_slot_non_mutable(node, &args[0]){
+            Ok(set) => set.iter().collect(),
+            Err(_) => Vec::new(),
         };
-        let mut intersection: Vec<&String> = set1.iter().collect();
-        
-
         let mut iterator: usize = 1;
         while iterator < args.len() && !intersection.is_empty(){
-            let another_set = match search_in_slot_non_mutable(node, &args[iterator]){
-                Ok(value) => value,
-                Err(_) => &HashSet::new(),
+            match search_in_slot_non_mutable(node, &args[iterator]){
+                Ok(another_set) => intersection.retain(|&a| another_set.contains(a)),
+                Err(_) => intersection.clear(),
             };            
-            let mut vec_iter = 0;
-            while vec_iter < intersection.len(){
-                if !another_set.contains(intersection[vec_iter]){
-                    intersection.remove(vec_iter);
-                }
-                else{
-                    vec_iter += 1;
-                }
-            }
             iterator += 1;
         }
         let serializer = Serializer::new();
@@ -134,6 +122,167 @@ mod set {
             Ok(val) => return Ok(serializer.serialize_integer_from_usize(&val.len())),
             Err(_) => return Ok(serializer.serialize_integer_from_usize(&0)),
         };
+    }
+
+    pub fn sunion(node: &mut Node, args: Vec<String>) -> Result<Vec<u8>, CommandError> {
+        if args.len() == 0{
+            return Err(CommandError::InvalidArrayStringSize);
+        }
+        let set1 = match search_in_slot_non_mutable(node, &args[0]){
+            Ok(value) => value,
+            Err(_) => &HashSet::new(),
+        };
+        let mut union: Vec<&String> = set1.iter().collect();
+        
+
+        let mut iterator: usize = 1;
+        while iterator < args.len() && !union.is_empty(){
+            match search_in_slot_non_mutable(node, &args[iterator]){
+                Ok(set) => {
+                    for element in set{
+                        if !union.contains(&element){
+                            union.push(element);
+                        }
+                    }
+                }
+                Err(_) => (),
+            };            
+            iterator += 1;
+        }
+        let serializer = Serializer::new();
+        Ok(serializer.serialize_bulk_strings_array_with_references(&union))
+    }
+
+    //Returns the members of the set resulting from the intersection of all the given sets.
+    //Keys that do not exist are considered to be empty sets.
+    pub fn sdiff(node: &mut Node, args: Vec<String>) -> Result<Vec<u8>, CommandError>{
+        if args.len() == 0{
+            return Err(CommandError::InvalidArrayStringSize);
+        }
+        let set1 = match search_in_slot_non_mutable(node, &args[0]){
+            Ok(value) => value,
+            Err(_) => &HashSet::new(),
+        };
+        let mut diff: Vec<&String> = set1.iter().collect();
+        
+
+        let mut iterator: usize = 1;
+        while iterator < args.len() && !diff.is_empty(){
+            let another_set = match search_in_slot_non_mutable(node, &args[iterator]){
+                Ok(value) => value,
+                Err(_) => &HashSet::new(),
+            };            
+            let mut vec_iter = 0;
+            while vec_iter < diff.len(){
+                if another_set.contains(diff[vec_iter]){
+                    diff.remove(vec_iter);
+                }
+                else{
+                    vec_iter += 1;
+                }
+            }
+            iterator += 1;
+        }
+        let serializer = Serializer::new();
+        Ok(serializer.serialize_bulk_strings_array_with_references(&diff))
+    }
+    
+
+    //Returns if member is a member of the set stored at key.
+    pub fn sismember(node: &Node, args: Vec<String>) -> Result<Vec<u8>, CommandError>{
+        if args.len() != 2{
+            return Err(CommandError::InvalidArrayStringSize);
+        }
+        let set1 = search_in_slot_non_mutable(node, &args[0])?;
+        let serializer = Serializer::new();
+        match set1.contains(&args[1]){
+            true => Ok(serializer.serialize_integer_from_usize(&1)),
+            false => Ok(serializer.serialize_integer_from_usize(&0)),
+        }
+    }
+
+    pub fn smove(node: &mut Node, mut args: Vec<String>) -> Result<Vec<u8>, CommandError> {
+        if args.len() != 3{
+            return Err(CommandError::InvalidArrayStringSize);
+        }
+        let source = args.remove(0);
+        let dest = args.remove(0);
+        let value = args.remove(0);
+        let serializer = Serializer::new();
+        match search_in_slot(node, &source){ 
+            Ok(set) => match set.remove(&value){
+                true => (),
+                false => return Ok(serializer.serialize_integer_from_usize(&0)),
+            },
+            Err(_) => return Ok(serializer.serialize_integer_from_usize(&0)),
+        };
+
+        let args_for_move = vec![dest, value];
+        let _ = sadd(node, args_for_move);
+
+        Ok(serializer.serialize_integer_from_usize(&1))
+    }
+
+    pub fn srem(node: &mut Node, mut args: Vec<String>) -> Result<Vec<u8>, CommandError> {
+        if args.len() < 2{
+            return Err(CommandError::InvalidArrayStringSize);
+        }
+        let source = args.remove(0);
+        let serializer = Serializer::new();
+        let set1 = match search_in_slot(node, &source){ 
+            Ok(set) => set,
+            Err(err) => match err{
+                CommandError::InvalidType => return Err(CommandError::InvalidType),
+                _ => return Ok(serializer.serialize_integer_from_usize(&0)),
+            }
+        };
+
+        let mut counter: usize = 0;
+        for value in args{
+            match set1.remove(&value){
+                true => counter += 1,
+                false => (),
+            }
+        }
+
+        Ok(serializer.serialize_integer_from_usize(&counter))
+    }
+
+    pub fn spop(node: &mut Node, mut args: Vec<String>) -> Result<Vec<u8>, CommandError>{
+        if args.len() == 0 || args.len() > 2{
+            return Err(CommandError::InvalidArrayStringSize);
+        }
+        let key = args.remove(0);
+        let mut counter: (bool, usize) = match args.get(0).unwrap_or(&"-1".to_string()).parse::<usize>(){
+                Ok(val) => (true,val),
+                Err(_) => (false,1),
+        };
+        let serializer = Serializer::new();
+        let set = match search_in_slot(node, &key){
+                Ok(set) => set,
+                Err(_) => return Ok(serializer.serialize_integer_from_usize(&0)),
+        };
+        let mut values_poped: Vec<String> = Vec::new();
+        let mut set_iterator = set.iter();
+        while counter.1 > 0{
+            match set_iterator.next(){
+                Some(val) => {
+                    values_poped.push(val.to_string());
+                    counter.1 -= 1;
+                },
+                None => counter.1 = 0,
+            };
+        }
+        for val in &values_poped{
+            set.remove(val);
+        }
+        match counter.0{
+            true => Ok(serializer.serialize_bulk_strings_array(&values_poped)),
+            false => match values_poped.is_empty(){
+                true => Ok(serializer.serialize_integer_from_usize(&0)),
+                false => Ok(serializer.serialize_bulk_string(&values_poped[0]))
+            }       
+        }
     }
 }
 
@@ -439,5 +588,590 @@ mod test {
         assert_eq!(":0\r\n", result);
 
         Ok(())        
+    }
+
+    #[test]
+    fn test10_sunion_with_two_keys() -> Result< (), CommandError>{
+        let mut node = Node::new();
+        let elements_1: Vec<String> = vec![
+            "books_1".to_string(), //key
+            "HarryPotter".to_string(), 
+            "GameOfThrones".to_string(),
+            "Rayuela".to_string(),
+            "ElEternauta".to_string(),
+        ];
+
+        let elements_2: Vec<String> = vec![
+            "books_2".to_string(), //key
+            "JuegosDelHambre".to_string(), 
+            "ElJuegoInfinito".to_string(),
+        ];
+
+        let _= sadd(&mut node, elements_1);
+        let _= sadd(&mut node, elements_2);
+
+
+        let args: Vec<String> = vec!["books_1".to_string(), "books_2".to_string()];
+        let result = sunion(&mut node, args)?;
+
+        let result_as_string = String::from_utf8_lossy(&result);
+
+        assert!(result_as_string.contains("*6\r\n"));
+        assert!(result_as_string.contains("$11\r\nHarryPotter\r\n"));
+        assert!(result_as_string.contains("$13\r\nGameOfThrones\r\n"));
+        assert!(result_as_string.contains("$7\r\nRayuela\r\n"));
+        assert!(result_as_string.contains("$11\r\nElEternauta\r\n"));
+        assert!(result_as_string.contains("$15\r\nJuegosDelHambre\r\n"));
+        assert!(result_as_string.contains("$15\r\nElJuegoInfinito\r\n"));
+        
+        Ok(())
+    }
+
+    #[test]
+    fn test11_sunion_with_two_keys_with_repeated_values() -> Result< (), CommandError>{
+        let mut node = Node::new();
+        let elements_1: Vec<String> = vec![
+            "books_1".to_string(), //key
+            "HarryPotter".to_string(), 
+            "GameOfThrones".to_string(),
+            "Rayuela".to_string(),
+            "ElEternauta".to_string(),
+        ];
+
+        let elements_2: Vec<String> = vec![
+            "books_2".to_string(), //key
+            "JuegosDelHambre".to_string(), 
+            "ElJuegoInfinito".to_string(),
+            "Rayuela".to_string(),
+            "GameOfThrones".to_string(),
+        ];
+
+        let _= sadd(&mut node, elements_1);
+        let _= sadd(&mut node, elements_2);
+
+
+        let args: Vec<String> = vec!["books_1".to_string(), "books_2".to_string()];
+        let result = sunion(&mut node, args)?;
+
+        let result_as_string = String::from_utf8_lossy(&result);
+
+        assert!(result_as_string.contains("*6\r\n"));
+        assert!(result_as_string.contains("$11\r\nHarryPotter\r\n"));
+        assert!(result_as_string.contains("$13\r\nGameOfThrones\r\n"));
+        assert!(result_as_string.contains("$7\r\nRayuela\r\n"));
+        assert!(result_as_string.contains("$11\r\nElEternauta\r\n"));
+        assert!(result_as_string.contains("$15\r\nJuegosDelHambre\r\n"));
+        assert!(result_as_string.contains("$15\r\nElJuegoInfinito\r\n"));
+        
+        Ok(())
+    }
+
+    #[test]
+    fn test12_sunion_with_one_key() -> Result< (), CommandError>{
+        let mut node = Node::new();
+        let elements_1: Vec<String> = vec![
+            "books_1".to_string(), //key
+            "HarryPotter".to_string(), 
+            "GameOfThrones".to_string(),
+        ];
+
+        let _= sadd(&mut node, elements_1);
+
+
+        let args: Vec<String> = vec!["books_1".to_string()];
+        let result = sunion(&mut node, args)?;
+
+        let result_as_string = String::from_utf8_lossy(&result);
+
+        assert!(result_as_string.contains("*2\r\n"));
+        assert!(result_as_string.contains("$11\r\nHarryPotter\r\n"));
+        assert!(result_as_string.contains("$13\r\nGameOfThrones\r\n"));
+                
+        Ok(())
+    }
+
+     #[test]
+    fn test13_sunion_with_three_keys() -> Result< (), CommandError>{
+        let mut node = Node::new();
+        let elements_1: Vec<String> = vec![
+            "books_1".to_string(), //key
+            "HarryPotter".to_string(), 
+            "GameOfThrones".to_string(),
+            "Rayuela".to_string(),
+            "ElEternauta".to_string(),
+        ];
+
+        let elements_2: Vec<String> = vec![
+            "books_2".to_string(), //key
+            "JuegosDelHambre".to_string(), 
+            "ElJuegoInfinito".to_string(),
+            "Rayuela".to_string(),
+            "GameOfThrones".to_string(),
+        ];
+
+        let elements_3: Vec<String> = vec![
+            "books_3".to_string(),
+            "ElJuegoInfinito".to_string(),
+            "ElPsicoanalista".to_string(),
+        ];
+
+        let _= sadd(&mut node, elements_1);
+        let _= sadd(&mut node, elements_2);
+        let _= sadd(&mut node, elements_3);
+
+
+        let args: Vec<String> = vec!["books_1".to_string(), "books_2".to_string(), "books_3".to_string()];
+        let result = sunion(&mut node, args)?;
+
+        let result_as_string = String::from_utf8_lossy(&result);
+
+        assert!(result_as_string.contains("*7\r\n"));
+        assert!(result_as_string.contains("$11\r\nHarryPotter\r\n"));
+        assert!(result_as_string.contains("$13\r\nGameOfThrones\r\n"));
+        assert!(result_as_string.contains("$7\r\nRayuela\r\n"));
+        assert!(result_as_string.contains("$11\r\nElEternauta\r\n"));
+        assert!(result_as_string.contains("$15\r\nJuegosDelHambre\r\n"));
+        assert!(result_as_string.contains("$15\r\nElJuegoInfinito\r\n"));
+        assert!(result_as_string.contains("$15\r\nElPsicoanalista\r\n"));
+        
+        Ok(())
+    }
+
+    #[test]
+    fn test14_sdiff_with_two_keys_with_no_repeated_values() -> Result< (), CommandError>{
+        let mut node = Node::new();
+        let elements_1: Vec<String> = vec![
+            "books_1".to_string(), //key
+            "HarryPotter".to_string(), 
+            "GameOfThrones".to_string(),
+            "Rayuela".to_string(),
+            "ElEternauta".to_string(),
+        ];
+
+        let elements_2: Vec<String> = vec![
+            "books_2".to_string(), //key
+            "JuegosDelHambre".to_string(), 
+            "ElJuegoInfinito".to_string(),
+        ];
+
+        let _= sadd(&mut node, elements_1);
+        let _= sadd(&mut node, elements_2);
+
+
+        let args: Vec<String> = vec!["books_1".to_string(), "books_2".to_string()];
+        let result = sdiff(&mut node, args)?;
+
+        let result_as_string = String::from_utf8_lossy(&result);
+
+        assert!(result_as_string.contains("*4\r\n"));
+        assert!(result_as_string.contains("$11\r\nHarryPotter\r\n"));
+        assert!(result_as_string.contains("$13\r\nGameOfThrones\r\n"));
+        assert!(result_as_string.contains("$7\r\nRayuela\r\n"));
+        assert!(result_as_string.contains("$11\r\nElEternauta\r\n"));
+        
+        Ok(())
+    }
+
+    #[test]
+    fn test15_sdiff_with_two_keys_with_repeated_values() -> Result< (), CommandError>{
+        let mut node = Node::new();
+        let elements_1: Vec<String> = vec![
+            "books_1".to_string(), //key
+            "HarryPotter".to_string(), 
+            "GameOfThrones".to_string(),
+            "Rayuela".to_string(),
+            "ElEternauta".to_string(),
+        ];
+
+        let elements_2: Vec<String> = vec![
+            "books_2".to_string(), //key
+            "JuegosDelHambre".to_string(), 
+            "ElJuegoInfinito".to_string(),
+            "Rayuela".to_string(),
+            "GameOfThrones".to_string(),
+        ];
+
+        let _= sadd(&mut node, elements_1);
+        let _= sadd(&mut node, elements_2);
+
+
+        let args: Vec<String> = vec!["books_1".to_string(), "books_2".to_string()];
+        let result = sdiff(&mut node, args)?;
+
+        let result_as_string = String::from_utf8_lossy(&result);
+
+        assert!(result_as_string.contains("*2\r\n"));
+        assert!(result_as_string.contains("$11\r\nHarryPotter\r\n"));
+        assert!(result_as_string.contains("$11\r\nElEternauta\r\n"));
+        
+        Ok(())
+    }
+
+    #[test]
+    fn test16_sdiff_with_one_key() -> Result< (), CommandError>{
+        let mut node = Node::new();
+        let elements_1: Vec<String> = vec![
+            "books_1".to_string(), //key
+            "HarryPotter".to_string(), 
+            "GameOfThrones".to_string(),
+        ];
+
+        let _= sadd(&mut node, elements_1);
+
+
+        let args: Vec<String> = vec!["books_1".to_string()];
+        let result = sdiff(&mut node, args)?;
+
+        let result_as_string = String::from_utf8_lossy(&result);
+
+        assert!(result_as_string.contains("*2\r\n"));
+        assert!(result_as_string.contains("$11\r\nHarryPotter\r\n"));
+        assert!(result_as_string.contains("$13\r\nGameOfThrones\r\n"));
+                
+        Ok(())
+    }
+
+    #[test]
+    fn test17_sdiff_with_no_repeated_values() -> Result< (), CommandError>{
+        let mut node = Node::new();
+        let elements_1: Vec<String> = vec![
+            "books_1".to_string(), //key
+            "HarryPotter".to_string(), 
+            "GameOfThrones".to_string(),
+            "Rayuela".to_string(),
+            "ElEternauta".to_string(),
+        ];
+
+        let elements_2: Vec<String> = vec![
+            "books_2".to_string(), //key
+            "JuegosDelHambre".to_string(), 
+            "ElJuegoInfinito".to_string(),
+            "GameOfThrones".to_string(),
+        ];
+
+        let elements_3: Vec<String> = vec![
+            "books_3".to_string(), //key
+            "Rayuela".to_string(),
+            "HarryPotter".to_string(), 
+            "GameOfThrones".to_string(),
+        ];
+
+        let _= sadd(&mut node, elements_1);
+        let _= sadd(&mut node, elements_2);
+        let _= sadd(&mut node, elements_3);
+
+
+        let args: Vec<String> = vec!["books_1".to_string(), "books_2".to_string(), "books_3".to_string()];
+        let result = sdiff(&mut node, args)?;
+
+        let result_as_string = String::from_utf8_lossy(&result);
+
+        assert!(result_as_string.contains("*1\r\n"));
+        assert!(result_as_string.contains("$11\r\nElEternauta\r\n"));
+        
+        Ok(())
+    }
+
+    #[test]
+    fn test18_sismember_return_true_integer_1() -> Result< () , CommandError >{
+        let mut node = Node::new();
+        let elements_1: Vec<String> = vec![
+            "books".to_string(), //key
+            "HarryPotter".to_string(), 
+            "GameOfThrones".to_string(),
+            "Rayuela".to_string(),
+            "ElEternauta".to_string(),
+        ];
+
+        let _= sadd(&mut node, elements_1);
+
+        let args: Vec<String> = vec!["books".to_string(), "HarryPotter".to_string()];
+        let result = sismember(&mut node, args)?;
+
+        let result_as_string = String::from_utf8_lossy(&result);
+
+        assert_eq!(result_as_string, ":1\r\n");
+        Ok(())
+    }
+
+    #[test]
+    fn test19_sismember_return_false_integer_0() -> Result< () , CommandError >{
+        let mut node = Node::new();
+        let elements_1: Vec<String> = vec![
+            "books".to_string(), //key
+            "HarryPotter".to_string(), 
+            "GameOfThrones".to_string(),
+            "Rayuela".to_string(),
+            "ElEternauta".to_string(),
+        ];
+
+        let _= sadd(&mut node, elements_1);
+
+        let args: Vec<String> = vec!["books".to_string(), "ElJuegoInfinito".to_string()];
+        let result = sismember(&mut node, args)?;
+
+        let result_as_string = String::from_utf8_lossy(&result);
+
+        assert_eq!(result_as_string, ":0\r\n");
+        Ok(())
+    }
+
+    #[test]
+    fn test20_smove_with_two_existing_keys() -> Result< (), CommandError>{
+        let mut node = Node::new();
+        let elements_1: Vec<String> = vec![
+            "books_1".to_string(), //key
+            "HarryPotter".to_string(), 
+            "GameOfThrones".to_string(),
+        ];
+
+        let elements_2: Vec<String> = vec![
+            "books_2".to_string(), //key
+            "Rayuela".to_string(), 
+            "ElEternauta".to_string(),
+        ];
+
+        let _= sadd(&mut node, elements_1);
+        let _= sadd(&mut node, elements_2);
+
+        let args: Vec<String> = vec!["books_1".to_string(), "books_2".to_string(), "HarryPotter".to_string()];
+        let result = smove(&mut node, args)?;
+        let result_of_move = String::from_utf8_lossy(&result);
+
+        let result = smember(&node, vec!["books_1".to_string()])?;
+        let members_of_source_key = String::from_utf8_lossy(&result);
+        let result = smember(&node, vec!["books_2".to_string()])?;
+        let members_of_dest_key = String::from_utf8_lossy(&result);
+
+
+
+        assert_eq!(":1\r\n", result_of_move);
+        assert!(members_of_source_key.contains("*1\r\n"));
+        assert!(members_of_source_key.contains("$13\r\nGameOfThrones\r\n"));
+        assert!(members_of_dest_key.contains("*3\r\n"));
+        assert!(members_of_dest_key.contains("$11\r\nHarryPotter\r\n"));
+        assert!(members_of_dest_key.contains("$7\r\nRayuela\r\n"));
+        assert!(members_of_dest_key.contains("$11\r\nElEternauta\r\n"));
+                
+        Ok(())
+    }
+
+
+    #[test]
+    fn test21_smove_with_non_existing_key() -> Result< (), CommandError>{
+        let mut node = Node::new();
+        let elements_1: Vec<String> = vec![
+            "books_1".to_string(), //key
+            "HarryPotter".to_string(), 
+            "GameOfThrones".to_string(),
+        ];
+
+        let elements_2: Vec<String> = vec![
+            "books_2".to_string(), //key
+            "Rayuela".to_string(), 
+            "ElEternauta".to_string(),
+        ];
+
+        let _= sadd(&mut node, elements_1);
+        let _= sadd(&mut node, elements_2);
+
+        let args: Vec<String> = vec!["books_4".to_string(), "books_2".to_string(), "HarryPotter".to_string()];
+        let result = smove(&mut node, args)?;
+        let result_of_move = String::from_utf8_lossy(&result);
+
+        assert_eq!(":0\r\n", result_of_move);
+
+        Ok(())
+    }
+
+    #[test]
+    fn test22_smove_with_source_containing_value() -> Result< (), CommandError>{
+        let mut node = Node::new();
+        let elements_1: Vec<String> = vec![
+            "books_1".to_string(), //key
+            "HarryPotter".to_string(), 
+            "GameOfThrones".to_string(),
+        ];
+
+        let elements_2: Vec<String> = vec![
+            "books_2".to_string(), //key
+            "Rayuela".to_string(), 
+            "HarryPotter".to_string(), 
+            "ElEternauta".to_string(),
+        ];
+
+        let _= sadd(&mut node, elements_1);
+        let _= sadd(&mut node, elements_2);
+
+        let args: Vec<String> = vec!["books_1".to_string(), "books_2".to_string(), "HarryPotter".to_string()];
+        let result = smove(&mut node, args)?;
+        let result_of_move = String::from_utf8_lossy(&result);
+
+        let result = smember(&node, vec!["books_1".to_string()])?;
+        let members_of_source_key = String::from_utf8_lossy(&result);
+        let result = smember(&node, vec!["books_2".to_string()])?;
+        let members_of_dest_key = String::from_utf8_lossy(&result);
+
+
+
+        assert_eq!(":1\r\n", result_of_move);
+        assert!(members_of_source_key.contains("*1\r\n"));
+        assert!(members_of_source_key.contains("$13\r\nGameOfThrones\r\n"));
+        assert!(members_of_dest_key.contains("*3\r\n"));
+        assert!(members_of_dest_key.contains("$11\r\nHarryPotter\r\n"));
+        assert!(members_of_dest_key.contains("$7\r\nRayuela\r\n"));
+        assert!(members_of_dest_key.contains("$11\r\nElEternauta\r\n"));
+                
+        Ok(())
+    }
+
+    #[test]
+    fn test23_srem_removes_1_value() -> Result< () , CommandError >{
+        let mut node = Node::new();
+        let elements_1: Vec<String> = vec![
+            "books".to_string(), //key
+            "HarryPotter".to_string(), 
+            "GameOfThrones".to_string(),
+            "Rayuela".to_string(),
+            "ElEternauta".to_string(),
+        ];
+
+        let _= sadd(&mut node, elements_1);
+
+        let args: Vec<String> = vec!["books".to_string(), "Rayuela".to_string()];
+        let result = srem(&mut node, args)?;
+        let result_of_rem = String::from_utf8_lossy(&result);
+
+        let result = smember(&node, vec!["books".to_string()])?;
+        let members_as_string = String::from_utf8_lossy(&result);
+        assert_eq!(result_of_rem, ":1\r\n");
+        assert!(members_as_string.contains("*3\r\n"));
+        assert!(members_as_string.contains("$11\r\nHarryPotter\r\n"));
+        assert!(members_as_string.contains("$13\r\nGameOfThrones\r\n"));
+        assert!(members_as_string.contains("$11\r\nElEternauta\r\n"));
+
+        Ok(())
+    }
+
+    #[test]
+    fn test24_srem_removes_3_values() -> Result< () , CommandError >{
+        let mut node = Node::new();
+        let elements_1: Vec<String> = vec![
+            "books".to_string(), //key
+            "HarryPotter".to_string(), 
+            "GameOfThrones".to_string(),
+            "Rayuela".to_string(),
+            "ElEternauta".to_string(),
+        ];
+
+        let _= sadd(&mut node, elements_1);
+
+        let args: Vec<String> = vec!["books".to_string(), "Rayuela".to_string(), "GameOfThrones".to_string(), "ElEternauta".to_string()];
+        let result = srem(&mut node, args)?;
+        let result_of_rem = String::from_utf8_lossy(&result);
+
+        let result = smember(&node, vec!["books".to_string()])?;
+        let members_as_string = String::from_utf8_lossy(&result);
+        assert_eq!(result_of_rem, ":3\r\n");
+        assert!(members_as_string.contains("*1\r\n"));
+        assert!(members_as_string.contains("$11\r\nHarryPotter\r\n"));
+
+        Ok(())
+    }
+
+    #[test]
+    fn test25_srem_removes_a_non_existent_value() -> Result< () , CommandError >{
+        let mut node = Node::new();
+        let elements_1: Vec<String> = vec![
+            "books".to_string(), //key
+            "HarryPotter".to_string(), 
+            "GameOfThrones".to_string(),
+            "Rayuela".to_string(),
+            "ElEternauta".to_string(),
+        ];
+
+        let _= sadd(&mut node, elements_1);
+
+        let args: Vec<String> = vec!["books".to_string(), "Rayuela".to_string(), "JuegosDelHambre".to_string(), "ElEternauta".to_string()];
+        let result = srem(&mut node, args)?;
+        let result_of_rem = String::from_utf8_lossy(&result);
+
+        let result = smember(&node, vec!["books".to_string()])?;
+        let members_as_string = String::from_utf8_lossy(&result);
+        assert_eq!(result_of_rem, ":2\r\n");
+        assert!(members_as_string.contains("*2\r\n"));
+        assert!(members_as_string.contains("$11\r\nHarryPotter\r\n"));
+        assert!(members_as_string.contains("$13\r\nGameOfThrones\r\n"));
+
+        Ok(())
+    }
+
+    #[test]
+    fn test26_spop_without_count_arg() -> Result< () , CommandError >{
+        let mut node = Node::new();
+        let elements_1: Vec<String> = vec![
+            "books".to_string(), //key
+            "HarryPotter".to_string(), 
+            "GameOfThrones".to_string(),
+            "Rayuela".to_string(),
+            "ElEternauta".to_string(),
+        ];
+
+        let _= sadd(&mut node, elements_1);
+
+        let args: Vec<String> = vec!["books".to_string()];
+        let _ = spop(&mut node, args)?;
+
+        let result = scard(&node, vec!["books".to_string()])?;
+        let new_cardinality_of_set = String::from_utf8_lossy(&result);
+        assert_eq!(new_cardinality_of_set, ":3\r\n");
+
+        Ok(())
+    }
+
+    #[test]
+    fn test27_spop_with_count_arg() -> Result< () , CommandError >{
+        let mut node = Node::new();
+        let elements_1: Vec<String> = vec![
+            "books".to_string(), //key
+            "HarryPotter".to_string(), 
+            "GameOfThrones".to_string(),
+            "Rayuela".to_string(),
+            "ElEternauta".to_string(),
+        ];
+
+        let _= sadd(&mut node, elements_1);
+
+        let args: Vec<String> = vec!["books".to_string(), "2".to_string()];
+        let _ = spop(&mut node, args)?;
+
+        let result = scard(&node, vec!["books".to_string()])?;
+        let new_cardinality_of_set = String::from_utf8_lossy(&result);
+        assert_eq!(new_cardinality_of_set, ":2\r\n");
+
+        Ok(())
+    }
+
+     #[test]
+    fn test28_spop_with_count_zero() -> Result< () , CommandError >{
+        let mut node = Node::new();
+        let elements_1: Vec<String> = vec![
+            "books".to_string(), //key
+            "HarryPotter".to_string(), 
+            "GameOfThrones".to_string(),
+            "Rayuela".to_string(),
+            "ElEternauta".to_string(),
+        ];
+
+        let _= sadd(&mut node, elements_1);
+
+        let args: Vec<String> = vec!["books".to_string(), "0".to_string()];
+        let _ = spop(&mut node, args)?;
+
+        let result = scard(&node, vec!["books".to_string()])?;
+        let new_cardinality_of_set = String::from_utf8_lossy(&result);
+        assert_eq!(new_cardinality_of_set, ":4\r\n");
+
+        Ok(())
     }
 }
