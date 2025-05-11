@@ -94,4 +94,11 @@ mod test{
         
         assert_eq!(node.get_element(&"Key2".to_string()).is_err(), true);
     }
+
+    #[test]
+    fn test05_getkey(){
+        let node = Node::new();
+
+        assert_eq!(node.get_key(&"Key".to_string()), 13885);
+    }
 }
