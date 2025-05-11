@@ -2,6 +2,7 @@ use std::{
     io::{Read, Write}, net::{Shutdown, TcpListener, TcpStream}, thread::{self}
 };
 use protocol::parser::Parser;
+use protocol::resp_value::RespValue;
 use protocol::serializer::Serializer;
 use crate::node::node::Node;
 use crate::commands::list::ListCommands;
@@ -62,17 +63,41 @@ impl Server {
             while bytes_read != 0 {
                 match parser.parse(&buffer) {
                     Ok((parse_result, br)) => {
-                        let msg_parsed = parse_result;
-                        let msg = msg_parsed.join(" ");
-                        println!("Mensaje recibido: {}", msg);
-                        bytes_read = br;
-    
-                        let response = serializer.serialize_simple_string("OK");
-                        send_response(&mut stream, response);
-                        bytes_read = read_from_stream(&mut stream, &mut buffer);
-    
-                        if let Ok(mut node) = node.lock() {
-                            Server::match_command(&mut *node, &msg);
+
+                        msg_parsed = parse_result;
+
+                        match msg_parsed {
+                            RespValue::Array(Some(items)) => {
+                                let mut data = Vec::<String>::with_capacity(items.len());
+                                for v in items {
+                                    match v {
+                                        RespValue::BulkString(Some(s)) => data.push(s),
+                                        _ => {
+                                            // formato inválido
+                                            let e = serializer.serialize_error("El Redis Server debe recibir un array de bulk strings");
+                                            let _ = stream.write_all(&e);
+                                            return;
+                                        }
+                                    }
+                                    let msg = data.join(" ");
+                                    println!("Mensaje recibido: {}", msg);
+                                    bytes_read = br; 
+                                    
+                                    let response = serializer.serialize_simple_string("OK"); //TODO: aca la respuesta depende del comando al que se llamo
+            
+                                    send_response(&mut stream, response);
+                                    bytes_read = read_from_stream(&mut stream, &mut buffer);
+                                  
+                                  if let Ok(mut node) = node.lock() {
+                                      Server::match_command(&mut *node, &msg);
+                                  }
+                                }
+                            },
+                            _ => {
+                                let e = serializer.serialize_error("El Redis Server debe recibir un array de bulk strings");
+                                let _ = stream.write_all(&e);
+                                return;
+                            }
                         }
                     },
                     Err(err) => {

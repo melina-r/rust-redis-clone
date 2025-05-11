@@ -35,6 +35,13 @@ impl Node {
     }
 
     // Remueve un elemento del HashSlots basado en una clave del tipo String
+    pub fn get_element_non_mut(&self, key: &String) -> Result<&HashData, ()> {
+        match self.hashslots.get(key){
+            Some(value) => Ok(value),
+            None => Err(()),
+        }
+    }
+
     pub fn remove_element(&mut self, key: &String) -> Option<HashData>{
         self.hashslots.remove(key)
     }

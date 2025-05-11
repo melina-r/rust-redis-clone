@@ -1,6 +1,6 @@
 use std::{io::{Read, Write}, net::TcpStream};
 
-use protocol::serializer::Serializer;
+use protocol::{resp_value::RespValue, serializer::Serializer, errors::ParserError, parser::Parser};
 
 
 const SERVER_ADDR: &str = "127.0.0.1:7882";
@@ -59,8 +59,20 @@ impl Client {
     pub fn get_response(&mut self) -> String {
         let mut data = [0; 1024]; 
         match self.stream.read(&mut data) {
+
             Ok(value) => {
-                String::from_utf8_lossy(&data[..value]).to_string()
+
+                let mut parser = Parser::new();
+
+                let parsed_response = parser.parse(&data[..value]);
+                
+                let formatted_response =  match parsed_response {
+                    Ok((resp_val, _)) => self.format_resp_value(resp_val),
+                    Err(e) => format!("-ERR {}\r\n", e)
+                };
+
+                return formatted_response
+                //String::from_utf8_lossy(&data[..value]).to_string()
             },
             Err(_) => {
                 println!("Hubo un error al leer del socket.");
@@ -69,5 +81,32 @@ impl Client {
             }
         }
     }
+
+    fn format_resp_value(&mut self, result: RespValue) -> String{
+        return match result {
+            RespValue::Integer(n)        => format!("(integer) {}\r\n", n),
+            RespValue::SimpleString(s)   => format!("{}\r\n", s),
+            RespValue::Error(msg)        => format!("(error) {}\r\n", msg),
+            RespValue::BulkString(Some(s)) => format!("\"{}\"\r\n", s),
+            RespValue::BulkString(None)    => "(nil)\r\n".to_string(),
+            RespValue::Array(Some(items)) => self.format_array(items),
+            RespValue::Array(None)         => "(nil)\r\n".to_string(),
+        };
+    }
+
+    fn format_array(&mut self, array: Vec<RespValue>) -> String{
+        
+        let mut formatted = "".to_string();
+
+        
+
+        for (index, item) in array.into_iter().enumerate() {
+            let formatted_item = format!("{}) {}", index + 1, self.format_resp_value(item));
+            formatted.push_str(&formatted_item);
+        }
+
+        return formatted
+    }
+
 }
 

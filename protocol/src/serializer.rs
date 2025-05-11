@@ -23,6 +23,10 @@ impl Serializer {
         buf
     }
 
+    pub fn serialize_integer_from_usize(&self, data: &usize) -> Vec<u8> {
+        format!(":{}\r\n", data).into_bytes()
+    }
+
     pub fn serialize_bulk_strings_array(&self, elements: &[String]) -> Vec<u8> {
         let mut buf = Vec::new();
         buf.extend_from_slice(format!("*{}\r\n", elements.len()).as_bytes());
@@ -31,4 +35,20 @@ impl Serializer {
         }
         buf
     }
+
+    pub fn serialize_bulk_strings_array_with_references(&self, elements: &[&String]) -> Vec<u8> {
+        let mut buf = Vec::new();
+        buf.extend_from_slice(format!("*{}\r\n", elements.len()).as_bytes());
+        for el in elements {
+            buf.extend_from_slice(&self.serialize_bulk_string(el));
+        }
+        buf
+    }
+    
+    pub fn serialize_null_bulk_string_value(&self) -> Vec<u8> {
+        let mut buf = Vec::new();
+        buf.extend_from_slice(b"$-1\r\n");
+        buf
+    }
 }
+
