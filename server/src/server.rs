@@ -64,7 +64,7 @@ impl Server {
                 match parser.parse(&buffer) {
                     Ok((parse_result, br)) => {
 
-                        msg_parsed = parse_result;
+                       let msg_parsed = parse_result;
 
                         match msg_parsed {
                             RespValue::Array(Some(items)) => {
