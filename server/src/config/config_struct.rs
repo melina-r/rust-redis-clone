@@ -30,11 +30,9 @@ impl Config{
 
     pub fn get_for_server( &mut self, keyword: String) -> Vec<ConfigParameter>{
         let mut values_for_server: Vec<ConfigParameter> = Vec::new();
-        let mut found: bool = false;
         for parameter in &self.configuraciones{
             if parameter[0] == keyword{
                 self.parse_values(&keyword, parameter, &mut values_for_server);
-                found = true;
             }
         }
         values_for_server
@@ -55,17 +53,15 @@ impl Config{
     }
 
     fn set_value(&mut self, array: Vec<String>) -> Result< (), ConfigError>{
-        let mut values_to_change: &Vec<String>;
-        let mut found = false;
+                let mut found = false;
         for parameter in &mut self.configuraciones{
             if array[0] == parameter[0]{
                 found = true;
                 if !array[1].contains('"'){
                     let array_values: Vec<&str> = array[1].split_ascii_whitespace().collect();
-                    values_to_change = parameter;
                     found = true;
                     let mut iterator = 0;
-                    while(iterator < array_values.len()){
+                    while iterator < array_values.len(){
                         match Self::validate_value(&parameter[iterator+1], &array_values[iterator].to_string()){
                             true => parameter[iterator+1] = array_values[iterator].to_string(),
                             false => return Err(ConfigError::MissingValue),
@@ -216,7 +212,7 @@ impl Config{
     }
 
     fn parse_parameters(&self, conf_value: Option<&str>, vector: &mut Vec<String>) -> Result<Vec<ConfigParameter>,ConfigError>{
-        let mut vec: Vec<ConfigParameter> = Vec::new();
+        let vec: Vec<ConfigParameter> = Vec::new();
         if let Some(values) = conf_value{
             match values.contains('"'){
                 true => {let mut string_value = String::from(values);
@@ -241,7 +237,7 @@ impl Config{
 mod tests {
     use std::net::Ipv4Addr;
 
-    use crate::config::{conf_errors::ConfigError, config::{Config, ConfigParameter}};
+    use crate::config::{conf_errors::ConfigError, config_struct::{Config, ConfigParameter}};
     #[test]
     fn test01_instantiate_with_incorrect_path_returns_error(){
         let path = "invalid_path";
@@ -361,9 +357,7 @@ mod tests {
         let mut vec_string: Vec<String> = Vec::new();
         vec_string.push("*".to_string());
 
-        let string_result = config.get_for_client(vec_string).unwrap();
-        let result_as_vec: Vec<&str> = string_result.split('\n').collect();
-        
+        let string_result = config.get_for_client(vec_string).unwrap();        
         assert_eq!("1) \"port_test\"\n2) \"6379\"\n3) \"ip_test\"\n4) \"127.0.0.1\"\n5) \"password_test\"\n6) \"pass_123456\"\n7) \"password_with_quotes_test\"\n8) \"pass 123456\"\n9) \"replicaof\"\n10) \"127.0.0.1 6379\"\n", string_result);
     }
 
