@@ -44,17 +44,44 @@ impl Client {
         //self.stream.write_all(buffer.as_bytes())?;
 
         //TODO: esto separa por espacios, pero habria que ver que hacer en caso de que se tenga que mandar justamente algo con espacios
-        let data: Vec<String> = buffer
-            .split_whitespace()
-            .map(str::to_string)
-            .collect();
-
+        let data: Vec<String> =self.split_buffer(buffer);
         let req_bytes = self.serializer.serialize_bulk_strings_array(&data);
 
         //let to_send = buffer.replace("\\r\\n", "\r\n");
         self.stream.write_all(&req_bytes)?;
         Ok(())
     }
+
+    fn split_buffer(&self, buffer: &str) -> Vec<String>{
+        let args = String::from(buffer);
+        let mut vec_args: Vec<String> = Vec::new();
+        let args_as_chars: Vec<char> = args.chars().collect();
+        let mut reading_quoted_value = false;
+        let mut reading_arg = false;
+        let mut iter = 0;
+        for char in args_as_chars {
+            match !char.is_whitespace() || reading_quoted_value {
+                true => {
+                    if !reading_arg {
+                        reading_arg = true;
+                        let new_word = String::new();
+                        vec_args.push(new_word);
+                        iter += 1;
+                    }
+                    if char == '"' {
+                        reading_quoted_value = !reading_quoted_value;
+                    }else{
+                        vec_args[iter - 1].push(char);
+                    }
+                }
+                false => {
+                    reading_arg = false;
+                }
+            }
+        }
+        vec_args
+    }
+    
 
     pub fn get_response(&mut self) -> String {
         let mut data = [0; 1024]; 
