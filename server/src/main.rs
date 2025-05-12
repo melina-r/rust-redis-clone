@@ -1,7 +1,8 @@
 use server::Server;
 
 mod server;
-
+mod node;
+mod commands;
 
 fn main() {
     let server = match Server::new() {

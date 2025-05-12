@@ -14,7 +14,7 @@ SSCAN           key         cursor          [MATCH pattern] [COUNT count]
 SUNION          key         [key ...]                    OK
 */  
 
-mod set {
+pub mod set {
     use std::collections::HashSet;
 
     use protocol::serializer::Serializer;
@@ -51,6 +51,9 @@ mod set {
 
     //An error is returned when the value stored at key is not a set.
     pub fn sadd(node: &mut Node, mut args: Vec<String>) -> Result<Vec<u8>, CommandError>{
+        if args.len() == 0{
+            return Err(CommandError::InvalidArrayStringSize);
+        }
         let mut new_set = HashSet::new();
         let mut set = &mut new_set; 
         let mut exists = true;
@@ -64,9 +67,12 @@ mod set {
             Err(_) => exists = false,                       
         }
 
-        let elements_len = args.len();
+        let mut elements_len = args.len();
 
         while !args.is_empty() {
+            if set.contains(&args[0]){
+                elements_len -= 1;
+            }
             set.insert(args.remove(0));
         }
 
@@ -191,11 +197,14 @@ mod set {
 
     //Returns if member is a member of the set stored at key.
     pub fn sismember(node: &Node, args: Vec<String>) -> Result<Vec<u8>, CommandError>{
+        let serializer = Serializer::new();
         if args.len() != 2{
             return Err(CommandError::InvalidArrayStringSize);
         }
-        let set1 = search_in_slot_non_mutable(node, &args[0])?;
-        let serializer = Serializer::new();
+        let set1 = match search_in_slot_non_mutable(node, &args[0]){
+            Ok(val) => val,
+            Err(_) => return Ok(serializer.serialize_integer_from_usize(&0)) 
+        };
         match set1.contains(&args[1]){
             true => Ok(serializer.serialize_integer_from_usize(&1)),
             false => Ok(serializer.serialize_integer_from_usize(&0)),
