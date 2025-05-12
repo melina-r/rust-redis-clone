@@ -133,7 +133,7 @@ impl Server {
                 println!("Set Command: {}", command);
                 return Server::set_match_command(node, command.as_str(), msg);
             }
-            "append" | "get" | "getdel" | "getrange" => {
+            "append" | "get" | "getdel" | "getrange" | "getset" | "set" | "strlen" | "mget" | "mset" | "incr" | "decr"=> {
                 println!("String Command: {}", command);
                 return Server::string_match_command(node, command.as_str(), msg);
             }
@@ -281,6 +281,34 @@ impl Server {
                 println!("getrange Command!");
                 getrange(node, args)
             },
+            "getset" => {
+                println!("getset Command!");
+                getset(node, args)
+            },
+            "set" => {
+                println!("set Command!");
+                set(node, args)
+            },
+            "strlen" => {
+                println!("strlen Command!");
+                strlen(node, args)
+            },
+            "mget" => {
+                println!("mget Command!");
+                mget(node, args)
+            },
+            "mset" => {
+                println!("mset Command!");
+                mset(node, args)
+            },
+            "incr" => {
+                println!("incr Command!");
+                incr(node, args)
+            },
+            "decr" => {
+                println!("decr Command!");
+                decr(node, args)
+            },
             _ => {
                 Err(CommandError::InvalidCommand)
             }
@@ -323,7 +351,7 @@ fn send_response(stream: &mut TcpStream, response: Vec<u8>) {
     }
 }
 
-fn convert_to_string(buffer: &[u8; 1024], size: usize) -> String {
+/*fn convert_to_string(buffer: &[u8; 1024], size: usize) -> String {
     String::from_utf8_lossy(&buffer[..size]).to_string()
-}
+}*/
 

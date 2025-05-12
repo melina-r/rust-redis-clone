@@ -1,5 +1,5 @@
 pub mod string {
-    use std::{collections::HashSet, i64, result};
+    use std::i64;
 
     use protocol::serializer::Serializer;
 
@@ -76,7 +76,7 @@ pub mod string {
         let serializer = Serializer::new();
         let value_to_return = match search_in_slot(node, &args[0]){
             Ok(string_val) => serializer.serialize_bulk_string(string_val),
-            Err(e) => return Ok(serializer.serialize_null_bulk_string_value()),
+            Err(_) => return Ok(serializer.serialize_null_bulk_string_value()),
         };
 
         node.remove_element(&args[0]);
@@ -101,7 +101,7 @@ pub mod string {
         let serializer = Serializer::new();
         let string = match search_in_slot(node, &key){
             Ok(string_val) => string_val,
-            Err(e) => return Ok(serializer.serialize_bulk_string("")),
+            Err(_) => return Ok(serializer.serialize_bulk_string("")),
         };
         let string_len: i32 = string.len().try_into().unwrap_or(0);
         
@@ -131,12 +131,141 @@ pub mod string {
             }
         }
     }
+
+    pub fn getset(node: &mut Node, mut args: Vec<String>) -> Result<Vec<u8>, CommandError>{
+        if args.len() != 2{
+            return Err(CommandError::InvalidArrayStringSize);
+        }
+        let (key,value) = (args.remove(0), args.remove(0));
+        let serializer = Serializer::new();
+        let string_deleted = match search_in_slot(node, &key){
+            Ok(string_val) => serializer.serialize_bulk_string(string_val),
+            Err(e) => match e{
+                CommandError::InvalidType => return Err(CommandError::InvalidType),
+                _ => serializer.serialize_null_bulk_string_value(),
+            },    
+        };
+
+        node.update_slot(key, HashData::Text(value));
+
+        Ok(string_deleted)
+    }
+
+    pub fn set(node: &mut Node, mut args: Vec<String>) -> Result<Vec<u8>, CommandError>{
+        if args.len() != 2 {
+            return Err(CommandError::InvalidArrayStringSize);
+        }
+        let (key, value) = (args.remove(0), args.remove(0));
+        let serializer = Serializer::new();
+
+        node.update_slot(key, HashData::Text(value));
+
+        Ok(serializer.serialize_simple_string("OK"))
+    }
+
+    pub fn strlen(node: &Node, mut args: Vec<String>) -> Result<Vec<u8>, CommandError>{
+        if args.len() != 1 {
+            return Err(CommandError::InvalidArrayStringSize);
+        };
+        let serializer = Serializer::new();
+        let key = args.remove(0);
+        match search_in_slot_non_mutable(node, &key){
+            Ok(string_val) => Ok(serializer.serialize_integer_from_usize(&string_val.len())),
+            Err(e) => match e{
+                CommandError::InvalidType => Err(CommandError::InvalidType),
+                _ => Ok(serializer.serialize_integer_from_usize(&0)),
+            },    
+        }
+    }
+
+    pub fn mget(node: &Node, args: Vec<String>) -> Result<Vec<u8>, CommandError>{
+        if args.len() == 0{
+            return Err(CommandError::InvalidArrayStringSize);
+        }
+        let serializer = Serializer::new();
+        let mut vec_strings: Vec<&String> = Vec::new();
+        let nil= String::from_utf8_lossy(&serializer.serialize_null_bulk_string_value()).to_string();
+        for key in args{
+            match search_in_slot_non_mutable(node, &key){
+            Ok(string_val) => vec_strings.push(string_val),
+            Err(_) => vec_strings.push(&nil),
+
+            }
+        }
+        Ok(serializer.serialize_bulk_strings_array_with_references(&vec_strings))
+    }
+
+     pub fn mset(node: &mut Node, mut args: Vec<String>) -> Result<Vec<u8>, CommandError>{
+        if args.len() % 2 != 0{
+            return Err(CommandError::InvalidArrayStringSize);
+        }
+        let serializer = Serializer::new();
+        while !args.is_empty(){
+            let (key,value) = (args.remove(0), args.remove(0));
+                node.update_slot(key, HashData::Text(value));
+            }
+        Ok(serializer.serialize_simple_string("OK"))
+    }
+
+    pub fn decr(node: &mut Node, mut args: Vec<String>) -> Result<Vec<u8>, CommandError>{
+        if args.len() != 1 {
+            return Err(CommandError::InvalidArrayStringSize);
+        }
+        let key = args.remove(0);
+        let serializer = Serializer::new();
+
+        let mut value_as_i64 = match search_in_slot(node, &key){
+            Ok(val) => match val.parse::<i64>(){
+                Ok(int) => int,
+                Err(_) => return Err(CommandError::InvalidArrayStringValue),
+            }
+            Err(e) => match e{
+                CommandError::InvalidType => return Err(CommandError::InvalidType),
+                _ => 0,
+            }
+        };
+
+        value_as_i64 = value_as_i64 - 1;
+        let return_as_int = serializer.serialize_integer_from_i64(&value_as_i64);
+
+        node.update_slot(key, HashData::Text(value_as_i64.to_string()));
+
+        Ok(return_as_int)
+    }
+
+    pub fn incr(node: &mut Node, mut args: Vec<String>) -> Result<Vec<u8>, CommandError>{
+        if args.len() != 1 {
+            return Err(CommandError::InvalidArrayStringSize);
+        }
+        let key = args.remove(0);
+        let serializer = Serializer::new();
+
+        let mut value_as_i64 = match search_in_slot(node, &key){
+            Ok(val) => match val.parse::<i64>(){
+                Ok(int) => int,
+                Err(_) => return Err(CommandError::InvalidArrayStringValue),
+            }
+            Err(e) => match e{
+                CommandError::InvalidType => return Err(CommandError::InvalidType),
+                _ => 0,
+            }
+        };
+
+        value_as_i64 = value_as_i64 + 1;
+        let return_as_int = serializer.serialize_integer_from_i64(&value_as_i64);
+
+        node.update_slot(key, HashData::Text(value_as_i64.to_string()));
+
+        Ok(return_as_int)
+    }
+
+
 }
 
 #[cfg(test)]
 mod test{
-    use std::{collections::VecDeque, vec};
-    use crate::{commands::errors::CommandError, node::node::{HashData, Node}};
+    use std::vec;
+    use crate::{commands::{errors::CommandError, set::set::sadd}, node::node::{HashData, Node}};
 
     use super::string::*;
    
@@ -172,4 +301,463 @@ mod test{
 
         Ok(())
     }
+
+    #[test]
+    fn test03_get_to_an_existing_key() -> Result< (), CommandError>{
+        let mut node = Node::new();
+        let args_1 = vec!["mykey".to_string(), "Hello".to_string()];
+        let _ = append(&mut node, args_1);
+        let result = get(&mut node, vec!["mykey".to_string()])?;
+
+
+        let result_as_string = String::from_utf8_lossy(&result);
+        
+        assert_eq!("$5\r\nHello\r\n", result_as_string);
+
+        Ok(())
+    }
+
+    #[test]
+    fn test04_get_to_a_non_existing_key() -> Result< (), CommandError>{
+        let mut node = Node::new();
+        let result = get(&mut node, vec!["mykey".to_string()])?;
+
+
+        let result_as_string = String::from_utf8_lossy(&result);
+        
+        assert_eq!("$-1\r\n", result_as_string);
+
+        Ok(())
+    }
+
+    #[test]
+    fn test05_get_to_an_invalid_type() -> Result< (), CommandError>{
+        let mut node = Node::new();
+        let _ = sadd(&mut node, vec!["mykey".to_string(), "a".to_string()]);
+
+        let result = get(&mut node, vec!["mykey".to_string()]);
+        assert_eq!(Err(CommandError::InvalidType), result);
+
+        Ok(())
+    }
+
+    #[test]
+    fn test06_getdel_deletes_value_and_returns_its_value() -> Result< (), CommandError>{
+        let mut node = Node::new();
+        let args_1 = vec!["mykey".to_string(), "Hello".to_string()];
+        let _ = append(&mut node, args_1);
+        let result = getdel(&mut node, vec!["mykey".to_string()])?;
+
+
+        let result_as_string = String::from_utf8_lossy(&result);
+        let result = node.get_element(&"mikey".to_string());
+        
+        assert_eq!("$5\r\nHello\r\n", result_as_string);
+        assert_eq!(Err(()), result);
+
+        Ok(())
+    }
+
+   #[test]
+    fn test07_getdel_to_a_non_existing_key_returns_null() -> Result< (), CommandError>{
+        let mut node = Node::new();
+        let result = getdel(&mut node, vec!["mykey".to_string()])?;
+
+
+        let result_as_string = String::from_utf8_lossy(&result);
+        
+        assert_eq!("$-1\r\n", result_as_string);
+
+        Ok(())
+    }
+
+    #[test]
+    fn test08_getdel_to_an_invalid_type_returns_null() -> Result< (), CommandError>{
+        let mut node = Node::new();
+        let _ = sadd(&mut node, vec!["mykey".to_string(), "a".to_string()]);
+
+        let result = getdel(&mut node, vec!["mykey".to_string()])?;
+        let result_as_string = String::from_utf8_lossy(&result);
+        assert_eq!("$-1\r\n", result_as_string);
+
+        Ok(())
+    }
+
+    #[test]
+    fn test09_getrange_with_positive_values() -> Result<(), CommandError>{
+        let mut node = Node::new();
+        let args_1 = vec!["mykey".to_string(), "Hello World".to_string()];
+        let _ = append(&mut node, args_1);
+
+        let result = getrange(&mut node, vec!["mykey".to_string(), "0".to_string(), "4".to_string()])?;
+        let result_as_string = String::from_utf8_lossy(&result);
+        
+        assert_eq!("$5\r\nHello\r\n", result_as_string);
+
+        Ok(())
+    }
+
+    #[test]
+    fn test10_getrange_with_negative_values() -> Result<(), CommandError>{
+        let mut node = Node::new();
+        let args_1 = vec!["mykey".to_string(), "Hello World".to_string()];
+        let _ = append(&mut node, args_1);
+
+        let result = getrange(&mut node, vec!["mykey".to_string(), "-5".to_string(), "-1".to_string()])?;
+        let result_as_string = String::from_utf8_lossy(&result);
+        
+        assert_eq!("$5\r\nWorld\r\n", result_as_string);
+
+        Ok(())
+    }
+
+    #[test]
+    fn test11_getrange_with_invalid_values() -> Result<(), CommandError>{
+        let mut node = Node::new();
+        let args_1 = vec!["mykey".to_string(), "Hello World".to_string()];
+        let _ = append(&mut node, args_1);
+
+        let result = getrange(&mut node, vec!["mykey".to_string(), "-1".to_string(), "-5".to_string()])?;
+        let result_as_string = String::from_utf8_lossy(&result);
+        
+        assert_eq!("$0\r\n\r\n", result_as_string);
+
+        Ok(())
+    }
+
+    #[test]
+    fn test12_getset_to_an_existing_key() -> Result< (), CommandError>{
+        let mut node = Node::new();
+        let args_1 = vec!["mykey".to_string(), "Hello".to_string()];
+        let _ = append(&mut node, args_1);
+        let result = getset(&mut node, vec!["mykey".to_string(), "World".to_string()])?;
+
+
+        let result_as_string = String::from_utf8_lossy(&result);
+        let element = node.get_element_non_mut(&"mykey".to_string()).unwrap();
+        
+        assert_eq!("$5\r\nHello\r\n", result_as_string);
+        assert_eq!(element, &HashData::Text("World".to_string()));
+        Ok(())
+    }
+
+    #[test]
+    fn test13_getset_to_a_non_existing_key() -> Result< (), CommandError>{
+        let mut node = Node::new();
+        let result = getset(&mut node, vec!["mykey".to_string(), "Hi".to_string()])?;
+
+
+        let result_as_string = String::from_utf8_lossy(&result);
+        
+        assert_eq!("$-1\r\n", result_as_string);
+
+        Ok(())
+    }
+
+    #[test]
+    fn test14_get_to_an_invalid_type() -> Result< (), CommandError>{
+        let mut node = Node::new();
+        let _ = sadd(&mut node, vec!["mykey".to_string(), "a".to_string()]);
+
+        let result = getset(&mut node, vec!["mykey".to_string(), "hi".to_string()]);
+        assert_eq!(Err(CommandError::InvalidType), result);
+
+        Ok(())
+    }
+
+    #[test]
+    fn test15_set_to_an_existing_key() -> Result< (), CommandError>{
+        let mut node = Node::new();
+        let args_1 = vec!["mykey".to_string(), "Hello".to_string()];
+        let _ = append(&mut node, args_1);
+        let result = set(&mut node, vec!["mykey".to_string(), "World".to_string()])?;
+
+
+        let result_as_string = String::from_utf8_lossy(&result);
+        let element = node.get_element_non_mut(&"mykey".to_string()).unwrap();
+        
+        assert_eq!("+OK\r\n", result_as_string);
+        assert_eq!(element, &HashData::Text("World".to_string()));
+        Ok(())
+    }
+
+    #[test]
+    fn test16_set_to_a_non_existing_key() -> Result< (), CommandError>{
+        let mut node = Node::new();
+        let result = set(&mut node, vec!["mykey".to_string(), "World".to_string()])?;
+
+
+        let result_as_string = String::from_utf8_lossy(&result);
+        let element = node.get_element_non_mut(&"mykey".to_string()).unwrap();
+
+
+        assert_eq!("+OK\r\n", result_as_string);
+        assert_eq!(element, &HashData::Text("World".to_string()));
+
+        Ok(())
+    }
+
+    #[test]
+    fn test17_set_to_an_invalid_type() -> Result< (), CommandError>{
+        let mut node = Node::new();
+        let _ = sadd(&mut node, vec!["mykey".to_string(), "a".to_string()]);
+
+        let result = set(&mut node, vec!["mykey".to_string(), "World".to_string()])?;
+        let result_as_string = String::from_utf8_lossy(&result);
+        let element = node.get_element_non_mut(&"mykey".to_string()).unwrap();
+
+
+        assert_eq!("+OK\r\n", result_as_string);
+        assert_eq!(element, &HashData::Text("World".to_string()));
+
+        Ok(())
+    }
+
+    #[test]
+    fn test18_strlen_to_an_existing_key() -> Result< (), CommandError>{
+        let mut node = Node::new();
+        let args_1 = vec!["mykey".to_string(), "Hello".to_string()];
+        let _ = append(&mut node, args_1);
+        let result = strlen(&mut node, vec!["mykey".to_string()])?;
+
+
+        let result_as_string = String::from_utf8_lossy(&result);
+        
+        assert_eq!(":5\r\n", result_as_string);
+
+        Ok(())
+    }
+
+    #[test]
+    fn test19_strlen_to_a_non_existing_key() -> Result< (), CommandError>{
+        let mut node = Node::new();
+        let result = strlen(&mut node, vec!["mykey".to_string()])?;
+
+
+        let result_as_string = String::from_utf8_lossy(&result);
+        
+        assert_eq!(":0\r\n", result_as_string);
+
+        Ok(())
+    }
+
+    #[test]
+    fn test20_strlen_to_an_invalid_type() -> Result< (), CommandError>{
+        let mut node = Node::new();
+        let _ = sadd(&mut node, vec!["mykey".to_string(), "a".to_string()]);
+
+        let result = strlen(&mut node, vec!["mykey".to_string()]);
+        assert_eq!(Err(CommandError::InvalidType), result);
+
+        Ok(())
+    }
+
+    #[test]
+    fn test21_mget_with_valid_keys() -> Result< (), CommandError>{
+        let mut node = Node::new();
+        let _ = append(&mut node, vec!["mykey1".to_string(), "a".to_string()]);
+        let _ = append(&mut node, vec!["mykey2".to_string(), "b".to_string()]);
+        let _ = append(&mut node, vec!["mykey3".to_string(), "c".to_string()]);
+
+
+        let result = mget(&mut node, vec!["mykey1".to_string(), "mykey2".to_string(), "mykey3".to_string()])?;
+        let result_as_string = String::from_utf8_lossy(&result);
+        assert_eq!("*3\r\n$1\r\na\r\n$1\r\nb\r\n$1\r\nc\r\n", result_as_string);
+
+        Ok(())
+    }
+
+    #[test]
+    fn test21_mget_with_an_invalid_key() -> Result< (), CommandError>{
+        let mut node = Node::new();
+        let _ = append(&mut node, vec!["mykey1".to_string(), "a".to_string()]);
+        let _ = append(&mut node, vec!["mykey3".to_string(), "c".to_string()]);
+
+
+        let result = mget(&mut node, vec!["mykey1".to_string(), "mykey2".to_string(), "mykey3".to_string()])?;
+        let result_as_string = String::from_utf8_lossy(&result);
+        assert_eq!("*3\r\n$1\r\na\r\n$-1\r\n$1\r\nc\r\n", result_as_string);
+
+        Ok(())
+    }
+
+    #[test]
+    fn test22_mget_with_two_invalid_keys() -> Result< (), CommandError>{
+        let mut node = Node::new();
+        let _ = append(&mut node, vec!["mykey1".to_string(), "a".to_string()]);
+        let _ = sadd(&mut node, vec!["mykey3".to_string(), "c".to_string()]);
+
+
+        let result = mget(&mut node, vec!["mykey1".to_string(), "mykey2".to_string(), "mykey3".to_string()])?;
+        let result_as_string = String::from_utf8_lossy(&result);
+        assert_eq!("*3\r\n$1\r\na\r\n$-1\r\n$-1\r\n", result_as_string);
+
+        Ok(())
+    }
+
+    #[test]
+    fn test23_mset_with_valid_keys() -> Result< (), CommandError>{
+        let mut node = Node::new();
+        let _ = append(&mut node, vec!["mykey1".to_string(), "a".to_string()]);
+        let _ = append(&mut node, vec!["mykey2".to_string(), "b".to_string()]);
+
+
+        let result = mset(&mut node, vec!["mykey1".to_string(), "c".to_string(), "mykey2".to_string(), "d".to_string()])?;
+        let result_as_string = String::from_utf8_lossy(&result);
+        assert_eq!("+OK\r\n", result_as_string);
+
+        let element_1 = node.get_element_non_mut(&"mykey1".to_string()).unwrap();
+        assert_eq!(element_1, &HashData::Text("c".to_string()));
+        let element_2 = node.get_element_non_mut(&"mykey2".to_string()).unwrap();
+        assert_eq!(element_2, &HashData::Text("d".to_string()));
+        assert_eq!("+OK\r\n", result_as_string);
+        Ok(())
+    }
+
+    #[test]
+    fn test24_mget_with_a_non_existent_key() -> Result< (), CommandError>{
+        let mut node = Node::new();
+        let _ = append(&mut node, vec!["mykey1".to_string(), "a".to_string()]);
+
+        let result = mset(&mut node, vec!["mykey1".to_string(), "c".to_string(), "mykey2".to_string(), "d".to_string()])?;
+        let result_as_string = String::from_utf8_lossy(&result);
+        assert_eq!("+OK\r\n", result_as_string);
+
+        let element_1 = node.get_element_non_mut(&"mykey1".to_string()).unwrap();
+        assert_eq!(element_1, &HashData::Text("c".to_string()));
+        let element_2 = node.get_element_non_mut(&"mykey2".to_string()).unwrap();
+        assert_eq!(element_2, &HashData::Text("d".to_string()));
+        assert_eq!("+OK\r\n", result_as_string);
+        Ok(())
+    }
+
+    #[test]
+    fn test25_mget_with_a_invalid_keys() -> Result< (), CommandError>{
+        let mut node = Node::new();
+        let _ = append(&mut node, vec!["mykey1".to_string(), "a".to_string()]);
+        let _ = sadd(&mut node, vec!["mykey2".to_string(), "b".to_string()]);
+
+
+        let result = mset(&mut node, vec!["mykey1".to_string(), "c".to_string(), "mykey2".to_string(), "d".to_string()])?;
+        let result_as_string = String::from_utf8_lossy(&result);
+        assert_eq!("+OK\r\n", result_as_string);
+
+        let element_1 = node.get_element_non_mut(&"mykey1".to_string()).unwrap();
+        assert_eq!(element_1, &HashData::Text("c".to_string()));
+        let element_2 = node.get_element_non_mut(&"mykey2".to_string()).unwrap();
+        assert_eq!(element_2, &HashData::Text("d".to_string()));
+        assert_eq!("+OK\r\n", result_as_string);
+        Ok(())
+    }
+
+    #[test]
+    fn test26_decr_with_a_valid_value() -> Result< (), CommandError> {
+        let mut node = Node::new();
+        let _ = append(&mut node, vec!["mykey".to_string(), "16".to_string()]);
+
+        let result = decr(&mut node, vec!["mykey".to_string()])?;
+        let result_as_string = String::from_utf8_lossy(&result);
+
+
+        let element = node.get_element_non_mut(&"mykey".to_string()).unwrap();
+        assert_eq!(element, &HashData::Text("15".to_string()));
+        assert_eq!(":15\r\n", result_as_string);
+        Ok(())
+    }
+
+    #[test]
+    fn test27_decr_with_a_valid_value_negative() -> Result< (), CommandError> {
+        let mut node = Node::new();
+        let _ = append(&mut node, vec!["mykey".to_string(), "-100".to_string()]);
+
+        let result = decr(&mut node, vec!["mykey".to_string()])?;
+        let result_as_string = String::from_utf8_lossy(&result);
+
+
+        let element = node.get_element_non_mut(&"mykey".to_string()).unwrap();
+        assert_eq!(element, &HashData::Text("-101".to_string()));
+        assert_eq!(":-101\r\n", result_as_string);
+        Ok(())
+    }
+
+    #[test]
+    fn test28_decr_with_a_non_existing_key() -> Result< (), CommandError> {
+        let mut node = Node::new();
+
+        let result = decr(&mut node, vec!["mykey".to_string()])?;
+        let result_as_string = String::from_utf8_lossy(&result);
+
+
+        let element = node.get_element_non_mut(&"mykey".to_string()).unwrap();
+        assert_eq!(element, &HashData::Text("-1".to_string()));
+        assert_eq!(":-1\r\n", result_as_string);
+        Ok(())
+    }
+
+    #[test]
+    fn test29_decr_with_an_invalid_type() -> Result< (), CommandError> {
+        let mut node = Node::new();
+        let _ = sadd(&mut node, vec!["mykey".to_string(), "-100".to_string()]);
+
+        let result = decr(&mut node, vec!["mykey".to_string()]);
+
+        assert_eq!(Err(CommandError::InvalidType), result);
+        Ok(())
+    }
+
+    #[test]
+    fn test30_incr_with_a_valid_value() -> Result< (), CommandError> {
+        let mut node = Node::new();
+        let _ = append(&mut node, vec!["mykey".to_string(), "16".to_string()]);
+
+        let result = incr(&mut node, vec!["mykey".to_string()])?;
+        let result_as_string = String::from_utf8_lossy(&result);
+
+
+        let element = node.get_element_non_mut(&"mykey".to_string()).unwrap();
+        assert_eq!(element, &HashData::Text("17".to_string()));
+        assert_eq!(":17\r\n", result_as_string);
+        Ok(())
+    }
+
+    #[test]
+    fn test31_incr_with_a_valid_value_negative() -> Result< (), CommandError> {
+        let mut node = Node::new();
+        let _ = append(&mut node, vec!["mykey".to_string(), "-100".to_string()]);
+
+        let result = incr(&mut node, vec!["mykey".to_string()])?;
+        let result_as_string = String::from_utf8_lossy(&result);
+
+
+        let element = node.get_element_non_mut(&"mykey".to_string()).unwrap();
+        assert_eq!(element, &HashData::Text("-99".to_string()));
+        assert_eq!(":-99\r\n", result_as_string);
+        Ok(())
+    }
+
+    #[test]
+    fn test32_incr_with_a_non_existing_key() -> Result< (), CommandError> {
+        let mut node = Node::new();
+
+        let result = incr(&mut node, vec!["mykey".to_string()])?;
+        let result_as_string = String::from_utf8_lossy(&result);
+
+
+        let element = node.get_element_non_mut(&"mykey".to_string()).unwrap();
+        assert_eq!(element, &HashData::Text("1".to_string()));
+        assert_eq!(":1\r\n", result_as_string);
+        Ok(())
+    }
+
+    #[test]
+    fn test33_incr_with_an_invalid_type() -> Result< (), CommandError> {
+        let mut node = Node::new();
+        let _ = sadd(&mut node, vec!["mykey".to_string(), "-100".to_string()]);
+
+        let result = incr(&mut node, vec!["mykey".to_string()]);
+
+        assert_eq!(Err(CommandError::InvalidType), result);
+        Ok(())
+    }
+    
 }
