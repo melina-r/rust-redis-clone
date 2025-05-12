@@ -23,7 +23,7 @@ impl Parser {
             b'$' => self.parse_bulk(&input[1..]),//.map(|(s, _bytes_used)| (vec![s], _bytes_used)),
             b':' => self.parse_integer(&input[1..]),
             b'+' => self.parse_simple_string(&input[1..]),
-            b'-' => self.parse_simple_error(&input[1..]),
+            b'-' => self.parse_simple_error(&input[5..]),
             _   => return Err(ParserError::InvalidCommand),
         }?;
 

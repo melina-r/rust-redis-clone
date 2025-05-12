@@ -4,7 +4,7 @@ use std::{
 use protocol::parser::Parser;
 use protocol::resp_value::RespValue;
 use protocol::serializer::Serializer;
-use crate::node::node::Node;
+use crate::{commands::string::string::*, node::node::Node};
 use crate::commands::list::ListCommands;
 use crate::commands::set::set::*;
 use crate::commands::errors::CommandError;
@@ -133,6 +133,10 @@ impl Server {
                 println!("Set Command: {}", command);
                 return Server::set_match_command(node, command.as_str(), msg);
             }
+            "append" | "get" | "getdel" | "getrange" | "getset" | "set" | "strlen" | "mget" | "mset" | "incr" | "decr"=> {
+                println!("String Command: {}", command);
+                return Server::string_match_command(node, command.as_str(), msg);
+            }
             _ => {
                 return serializer.serialize_error(CommandError::InvalidCommand.to_string().as_str());
             },
@@ -257,6 +261,65 @@ impl Server {
         }
 
     }
+
+    fn string_match_command(node: &mut Node, command: &str, args: Vec<String>) -> Vec<u8> {
+        let serializer = Serializer::new();
+        let response = match command {
+            "append" => {
+                println!("append Command!");
+                append(node, args)
+            },
+            "get" => {
+                println!("get Command!");
+                get(node, args)
+            },
+            "getdel" => {
+                println!("getdel Command!");
+                getdel(node, args)
+            },
+            "getrange" => {
+                println!("getrange Command!");
+                getrange(node, args)
+            },
+            "getset" => {
+                println!("getset Command!");
+                getset(node, args)
+            },
+            "set" => {
+                println!("set Command!");
+                set(node, args)
+            },
+            "strlen" => {
+                println!("strlen Command!");
+                strlen(node, args)
+            },
+            "mget" => {
+                println!("mget Command!");
+                mget(node, args)
+            },
+            "mset" => {
+                println!("mset Command!");
+                mset(node, args)
+            },
+            "incr" => {
+                println!("incr Command!");
+                incr(node, args)
+            },
+            "decr" => {
+                println!("decr Command!");
+                decr(node, args)
+            },
+            _ => {
+                Err(CommandError::InvalidCommand)
+            }
+        };
+
+        match response {
+            Ok(resp_response) => resp_response,
+            Err(e) => serializer.serialize_error(e.to_string().as_str())
+        }
+
+    }
 }
 
 
@@ -288,7 +351,7 @@ fn send_response(stream: &mut TcpStream, response: Vec<u8>) {
     }
 }
 
-fn convert_to_string(buffer: &[u8; 1024], size: usize) -> String {
+/*fn convert_to_string(buffer: &[u8; 1024], size: usize) -> String {
     String::from_utf8_lossy(&buffer[..size]).to_string()
-}
+}*/
 
