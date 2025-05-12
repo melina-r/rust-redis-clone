@@ -5,7 +5,7 @@ use protocol::parser::Parser;
 use protocol::resp_value::RespValue;
 use protocol::serializer::Serializer;
 use crate::{commands::string::string::*, node::node::Node};
-use crate::commands::list::ListCommands;
+use crate::commands::list::list::*;
 use crate::commands::set::set::*;
 use crate::commands::errors::CommandError;
 use std::sync::{Arc, Mutex};
@@ -144,56 +144,55 @@ impl Server {
     }
 
     fn list_match_command(node: &mut Node, command: &str, args: Vec<String>) -> Vec<u8> {
-        let list_commands = ListCommands::new();
         let serializer = Serializer::new();
         let response = match command {
             "lpush" => {
                 println!("Lpush Command!");
-                list_commands.lpush(node, args)
+                lpush(node, args)
             },
             "rpush" => {
                 println!("Rpush Command!");
-                list_commands.rpush(node, args)
+                rpush(node, args)
             },
             "lpop" => {
                 println!("Lpop Command!");
-                list_commands.lpop(node, args)
+                lpop(node, args)
             },
             "rpop" => {
                 println!("Rpop Command!");
-                list_commands.rpop(node, args)
+                rpop(node, args)
             },
             "lset" => {
                 println!("Lset Command!");
-                list_commands.lset(node, args)
+                lset(node, args)
             },
             "lindex" => {
                 println!("Lindex Command!");
-                list_commands.lindex(node, args)
+                lindex(node, args)
             },
             "linsert" => {
                 println!("Linsert Command!");
-                list_commands.linsert(node, args)
+                linsert(node, args)
             },
             "ltrim" => {
                 println!("Ltrim Command!");
-                list_commands.ltrim(node, args)
+                ltrim(node, args)
             },
             "llen" => {
                 println!("Llen Command!");
-                list_commands.llen(node, args)
+                llen(node, args)
             },
             "lmove" => {
                 println!("Lmove Command!");
-                list_commands.lmove(node, args)
+                lmove(node, args)
             },
             "lrem" => {
                 println!("Lrem Command!");
-                list_commands.lrem(node, args)
+                lrem(node, args)
             },
             "lrange" => {
                 println!("Lrange Command!");
-                list_commands.lrange(node, args)
+                lrange(node, args)
             },
             _ => {
                 Err(CommandError::InvalidCommand)
