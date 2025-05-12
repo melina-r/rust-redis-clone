@@ -4,7 +4,7 @@ use std::{
 use protocol::parser::Parser;
 use protocol::resp_value::RespValue;
 use protocol::serializer::Serializer;
-use crate::node::node::Node;
+use crate::{commands::string::string::*, node::node::Node};
 use crate::commands::list::ListCommands;
 use crate::commands::set::set::*;
 use crate::commands::errors::CommandError;
@@ -133,6 +133,10 @@ impl Server {
                 println!("Set Command: {}", command);
                 return Server::set_match_command(node, command.as_str(), msg);
             }
+            "append" | "get" | "getdel" | "getrange" => {
+                println!("String Command: {}", command);
+                return Server::string_match_command(node, command.as_str(), msg);
+            }
             _ => {
                 return serializer.serialize_error(CommandError::InvalidCommand.to_string().as_str());
             },
@@ -245,6 +249,37 @@ impl Server {
             "spop" => {
                 println!("Spop Command!");
                 spop(node, args)
+            },
+            _ => {
+                Err(CommandError::InvalidCommand)
+            }
+        };
+
+        match response {
+            Ok(resp_response) => resp_response,
+            Err(e) => serializer.serialize_error(e.to_string().as_str())
+        }
+
+    }
+
+    fn string_match_command(node: &mut Node, command: &str, args: Vec<String>) -> Vec<u8> {
+        let serializer = Serializer::new();
+        let response = match command {
+            "append" => {
+                println!("append Command!");
+                append(node, args)
+            },
+            "get" => {
+                println!("get Command!");
+                get(node, args)
+            },
+            "getdel" => {
+                println!("getdel Command!");
+                getdel(node, args)
+            },
+            "getrange" => {
+                println!("getrange Command!");
+                getrange(node, args)
             },
             _ => {
                 Err(CommandError::InvalidCommand)
