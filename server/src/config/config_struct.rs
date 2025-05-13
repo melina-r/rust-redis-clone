@@ -91,25 +91,25 @@ impl Config{
     }
 
     pub fn get_for_client(&mut self, array: Vec<String>) -> Result<String, ConfigError>{
-        let mut get_values = String::new();
+        let mut get_values: Vec<String> = Vec::new();
         let mut counter: usize = 1;
 
         for order in array{
             if order == "*"{
-                get_values.push_str(&self.get_everything(&mut counter)?);
+                self.get_everything(&mut counter, &mut get_values)?);
             }
             else if order.contains('*') && order.len() > 1{
-                get_values.push_str(&self.get_keywords_with_condition(&order, &mut counter)?);
+                get_values.push_str(&self.get_keywords_with_condition(&order, &mut get_values)?);
             }
             else{
-                get_values.push_str(&self.get_value_and_key(&order, &mut counter)?);
+                get_values.push_str(&self.get_value_and_key(&order, &mut get_values)?);
             }
         }
         Ok(get_values)
         
     }
 
-    fn get_everything(&mut self, counter: &mut usize) -> Result<String, ConfigError>{
+    fn get_everything(&mut self, vec_string: &mut Vec<String>) -> Result<String, ConfigError>{
         let mut string_for_client = String::new();
         for parameter in &self.configuraciones {
             string_for_client.push_str(&self.format_key_and_value(parameter, counter));     
