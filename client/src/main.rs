@@ -8,12 +8,16 @@ fn main() {
         None => return,
     };
 
+
     let mut input = String::new();
-    println!("Escribe un mensaje para enviar al servidor. Escribe 'exit' para salir.");
+    println!("Bienvenido al programa! Ingrese 'comandos' para utilizar la línea de comandos o 'channels' para gestionar canales.");
 
     while input.trim() != "exit" {
         input.clear();
-        io::stdin().read_line(&mut input).unwrap();
+        match io::stdin().read_line(&mut input) {
+            Ok(value) => value,
+            Err(_) => return
+        };
 
         let trimmed = input.trim();
         if trimmed == "exit" {

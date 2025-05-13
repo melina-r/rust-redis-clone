@@ -1,9 +1,12 @@
+use core::str;
 use std::{
-    io::{Read, Write}, net::{Shutdown, TcpListener, TcpStream}, thread::{self}
+    io::{Read, Write}, net::{Shutdown, TcpListener, TcpStream}, sync::MutexGuard, thread::{self}, time::{SystemTime, UNIX_EPOCH}
 };
+use channels::channel_controller::ChannelController;
 use protocol::parser::Parser;
 use protocol::resp_value::RespValue;
 use protocol::serializer::Serializer;
+use server::commands::channels::channel::{publish_message, subscribe, unsubscribe};
 use crate::{commands::string::string::*, node::node::Node};
 use crate::commands::list::list::*;
 use crate::commands::set::set::*;
@@ -15,6 +18,7 @@ const SERVER_ADDR: &str = "127.0.0.1:7882";
 pub struct Server {
     listener: TcpListener,
     node: Arc<Mutex<Node>>,
+    channel_controller: Arc<Mutex<ChannelController>>,
 }
 
 impl Server {
@@ -30,9 +34,12 @@ impl Server {
             }
         };
 
+        let channel_controller = Arc::new(Mutex::new(ChannelController::new()));
+
         Some(Server{ 
             listener, 
             node: Arc::new(Mutex::new(Node::new())),
+            channel_controller
         })
     }
 
@@ -55,67 +62,149 @@ impl Server {
         }
     }
 
-    fn handle_connection(&self, mut stream: TcpStream) {
-        let node = Arc::clone(&self.node); // Clonar la referencia compartida
-        let client_thread = thread::spawn(move || {
-            let mut parser = Parser::new();
-            let serializer: Serializer = Serializer::new();
-            let mut buffer = [0; 1024];
-            let mut bytes_read = read_from_stream(&mut stream, &mut buffer);
-            while bytes_read != 0 {
-                match parser.parse(&buffer) {
-                    Ok((parse_result, br)) => {
-
-                       let msg_parsed = parse_result;
-
-                        match msg_parsed {
-                            RespValue::Array(Some(items)) => {
-                                let mut data = Vec::<String>::with_capacity(items.len());
-                                for v in items {
-                                    match v {
-                                        RespValue::BulkString(Some(s)) => data.push(s),
-                                        _ => {
-                                            // formato inválido
-                                            let e = serializer.serialize_error("El Redis Server debe recibir un array de bulk strings");
-                                            let _ = stream.write_all(&e);
-                                            return;
-                                        }
-                                    }
-                                }
-                                let msg = data.join(" ");
-                                println!("Mensaje recibido: {}", msg);
-                                bytes_read = br; 
-                                
-                                //let response = serializer.serialize_simple_string("OK"); //TODO: aca la respuesta depende del comando al que se llamo
-        
-                                
-                                if let Ok(mut node) = node.lock() {
-                                    let response = Server::match_command(&mut *node, data);
-                                    //println!("{}", String::from_utf8_lossy(&response));
-                                    send_response(&mut stream, response);
-                                    bytes_read = read_from_stream(&mut stream, &mut buffer);
-                                }
-                            },
-                            _ => {
-                                let e = serializer.serialize_error("El Redis Server debe recibir un array de bulk strings");
-                                let _ = stream.write_all(&e);
-                                return;
-                            }
-                        }
-                    },
-                    Err(err) => {
-                        let err_msg = err.to_string();
-                        let resp_bytes = serializer.serialize_error(&err_msg);
-                        send_response(&mut stream, resp_bytes);
-                        bytes_read = read_from_stream(&mut stream, &mut buffer);
-                    }
+    fn get_data_from_message(items: Vec<RespValue>, stream: &mut TcpStream) -> Option<Vec<String>> {
+        let serializer: Serializer = Serializer::new();
+        let mut data = Vec::<String>::with_capacity(items.len());
+        for v in items {
+            match v {
+                RespValue::BulkString(Some(s)) => data.push(s),
+                _ => {
+                    // formato inválido
+                    let e = serializer.serialize_error("El Redis Server debe recibir un array de bulk strings");
+                    let _ = stream.write_all(&e);
+                    return None;
                 }
             }
+        }
+        let msg = data.join(" ");
+        Some(data)
+    }
+
+    fn handle_parser(buffer: &[u8;1024], stream: &mut TcpStream) -> Option<Vec<String>> {
+        let mut parser = Parser::new();
+        let serializer: Serializer = Serializer::new();
+        match parser.parse(buffer) {
+            Ok((parse_result, _)) => {
+                let msg_parsed = parse_result;
+
+                match msg_parsed {
+                    RespValue::Array(Some(items)) => {
+                        let data = Server::get_data_from_message(items, stream)?;
+                        return Some(data);
+                    },
+                    _ => {
+                        let e = serializer.serialize_error("El Redis Server debe recibir un array de bulk strings");
+                        let _ = stream.write_all(&e);
+                        return None;
+                    }
+                }
+            },
+            Err(err) => {
+                let err_msg = err.to_string();
+                let resp_bytes = serializer.serialize_error(&err_msg);
+                send_response(stream, resp_bytes);
+            }
+        }
+
+        None
+    }
+
+    fn handle_commands(stream: &mut TcpStream, node: Arc<Mutex<Node>>) {
+        let mut buffer = [0; 1024];
+        let mut bytes_read = read_from_stream(stream, &mut buffer);
+        while bytes_read != 0 {
+            let data = match Server::handle_parser(&buffer, stream) {
+                Some(value) => value,
+                None => return,
+            };
+            println!("comando recibido: {}", data[0]);
+            if let Ok(mut node) = node.lock() {
+                let response = Server::match_command(&mut *node, data);
+                //println!("{}", String::from_utf8_lossy(&response));
+                send_response(stream, response);
+                bytes_read = read_from_stream(stream, &mut buffer);
+            }
+        }
+    }
+
+    fn handle_channels(stream: &mut TcpStream, controller: Arc<Mutex<ChannelController>>, id: &String) {
+        let mut buffer = [0; 1024];
+        let mut bytes_read = read_from_stream(stream, &mut buffer);
+
+        while bytes_read != 0 {
+            let data = match Server::handle_parser(&buffer, stream) {
+                Some(value) => value,
+                None => return,
+            };
+
+            println!("comando recibido: {}", data[0]);
+            if let Ok(ctrl) = controller.lock() {
+                let response = Server::match_channel_command(data, ctrl, stream, id);
+                //println!("{}", String::from_utf8_lossy(&response));
+
+                if let Some(msg) = response {
+                    send_response(stream, msg);
+                }
+                
+                bytes_read = read_from_stream(stream, &mut buffer);
+            }
+        }
+    }
+
+    fn generate_id() -> String {
+        let timestamp = SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .unwrap()
+            .as_nanos();
+        format!("{}", timestamp)
+    }
+
+    fn handle_connection(&self, mut stream: TcpStream) {
+        let node = Arc::clone(&self.node); // Clonar la referencia compartida
+        let controller = self.channel_controller.clone();
+        let id = Server::generate_id();
+
+        println!("A punto de lanzar el thread del cliente: {}", id);
+        thread::spawn(move || {
+            let mut buffer = [0; 1024];
+            let bytes_read = read_from_stream(&stream, &mut buffer);
+            if bytes_read == 0 {
+                return;
+            }
+
+            match Server::handle_parser(&buffer, &mut stream) {
+                Some(data) => {
+                    let comm = match data.first() {
+                        Some(value) => value,
+                        None => return,
+                    };
+                    let serializer: Serializer = Serializer::new();
+                    match comm.as_str() {
+                        "channels" => {
+                            let msg: &str = "Interfaz de documentos. Ingrese su comando: ";
+                            let response = serializer.serialize_simple_string(msg);
+                            send_response(&mut stream, response);
+                            Server::handle_channels(&mut stream, controller, &id)
+                        },
+                        "comandos" => {
+                            let msg: &str = "Interfaz de comando. Ingrese su comando: ";
+                            let response = serializer.serialize_simple_string(msg);
+                            send_response(&mut stream, response);
+                            Server::handle_commands(&mut stream, node)
+                        },
+                        _ => {
+                            let error: &str = "No ingresó ningún comando válido. Adios!";
+                            let response = serializer.serialize_simple_string(error);
+                            send_response(&mut stream, response);
+                        }
+                    }
+                },
+                None => return
+            };
     
             let _ = stream.shutdown(Shutdown::Both);
+            println!("Desconectamos al cliente: {}", id);
         });
-    
-        let _ = client_thread.join();
     }
 
     fn match_command(node: &mut Node, mut msg: Vec<String>) -> Vec<u8> {
@@ -123,7 +212,7 @@ impl Server {
         let command = msg.remove(0);
         match command.as_str() {
             "ping"=> {
-                return serializer.serialize_simple_string("Pong!");
+                serializer.serialize_simple_string("Pong!")
             },
             "lpush" | "rpush" | "lpop" | "rpop" | "lset" | "lindex" | "linsert" | "ltrim" | "llen" | "lmove" | "lrem" | "lrange" => {
                 println!("List Command: {}", command);
@@ -318,6 +407,38 @@ impl Server {
             Err(e) => serializer.serialize_error(e.to_string().as_str())
         }
 
+    }
+
+    fn match_channel_command(mut msg: Vec<String>, controller: MutexGuard<'_, ChannelController>, stream: &mut TcpStream, id: &String) -> Option<Vec<u8>> {
+        let serializer = Serializer::new();
+        let command = msg.remove(0);
+        println!("Channel Command: {}", command);
+        match command.as_str() {
+            "ping"=> {
+                Some(serializer.serialize_simple_string("Pong!"))
+            },
+            "subscribe" => {
+                if subscribe(msg, controller, stream, id).is_err() {
+                    return Some(serializer.serialize_error(CommandError::InvalidCommand.to_string().as_str()))
+                };
+                return None
+            }
+            "unsubscribe" => {
+                if unsubscribe(msg, controller, id).is_err() {
+                    return Some(serializer.serialize_error(CommandError::InvalidCommand.to_string().as_str()))
+                };
+                return None
+            }
+            "publish"=> {
+                if publish_message(msg, controller).is_err() {
+                    return Some(serializer.serialize_error(CommandError::InvalidCommand.to_string().as_str()))
+                };
+                return None
+            }
+            _ => {
+                return Some(serializer.serialize_error(CommandError::InvalidCommand.to_string().as_str()));
+            },
+        }
     }
 }
 
