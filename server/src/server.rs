@@ -122,8 +122,9 @@ impl Server {
                 let response = Server::match_command(&mut *node, data);
                 //println!("{}", String::from_utf8_lossy(&response));
                 send_response(stream, response);
-                bytes_read = read_from_stream(stream, &mut buffer);
+                
             }
+            bytes_read = read_from_stream(stream, &mut buffer);
         }
     }
 
@@ -145,9 +146,8 @@ impl Server {
                 if let Some(msg) = response {
                     send_response(stream, msg);
                 }
-                
-                bytes_read = read_from_stream(stream, &mut buffer);
             }
+            bytes_read = read_from_stream(stream, &mut buffer);
         }
     }
 
@@ -421,22 +421,22 @@ impl Server {
                 if subscribe(msg, controller, stream, id).is_err() {
                     return Some(serializer.serialize_error(CommandError::InvalidCommand.to_string().as_str()))
                 };
-                return None
+                None
             }
             "unsubscribe" => {
                 if unsubscribe(msg, controller, id).is_err() {
                     return Some(serializer.serialize_error(CommandError::InvalidCommand.to_string().as_str()))
                 };
-                return None
+                None
             }
             "publish"=> {
                 if publish_message(msg, controller).is_err() {
                     return Some(serializer.serialize_error(CommandError::InvalidCommand.to_string().as_str()))
                 };
-                return None
+                None
             }
             _ => {
-                return Some(serializer.serialize_error(CommandError::InvalidCommand.to_string().as_str()));
+                Some(serializer.serialize_error(CommandError::InvalidCommand.to_string().as_str()))
             },
         }
     }

@@ -13,8 +13,9 @@ impl ChannelController {
         ChannelController { channels }
     }
 
-    fn create_channel(&mut self, name: &String, subscriber: TcpStream, sub_id: &String) -> Result<(), ChannelError>{
-        let channel = Channel::new(name, sub_id, subscriber);
+    fn create_channel(&mut self, name: &String, subscriber: TcpStream, sub_id: &String, subscriptions: i16) -> Result<(), ChannelError>{
+        let mut channel = Channel::new(name);
+        channel.add_subscriber(sub_id, subscriber, subscriptions);
         self.channels.insert(name.to_string(), channel);
         Ok(())
     }
@@ -35,7 +36,7 @@ impl ChannelController {
                 };
                 Ok(())
             },
-            None => self.create_channel(channel, subscriber, sub_id)
+            None => self.create_channel(channel, subscriber, sub_id, subscriptions)
         }
     }
 
