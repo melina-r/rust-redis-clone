@@ -17,6 +17,14 @@ impl Channel {
         Channel { name: name.to_string(), subscribers }
     }
 
+    /// Publica un mensaje en cada uno de los canales de los subscriptores.
+    /// El mensaje se envía en un array con el siguiente formato:
+    /// 
+    /// 1) message          // string literal "message"
+    /// 2) channel          // nombre del canal 
+    /// 3) message_content  // contenido del mensaje a enviar
+    /// 
+    /// En caso de que el canal no exista el mensaje se descarta.
     pub fn publish_message(&self, message: String) -> Result<(), std::io::Error> {
         let serializer = Serializer::new();
         for mut stream in self.subscribers.values() {
@@ -32,6 +40,14 @@ impl Channel {
         Ok(())
     }
 
+    /// Elimina al cliente de la lista de subscriptores del canal especificado y le envía un mensaje
+    /// de éxito con el formato:
+    /// ```
+    /// 1) unsubscribe      // string literal "unsubscribe"
+    /// 2) channel          // nombre del canal 
+    /// 3) sub_count        // cantidad de subscripciones total del cliente
+    /// ```
+    /// En caso de que el canal no exista retorna `ChannelError::SubscriptionNotFound`.
     pub fn remove_subscriber(&mut self, id: &String, subscriptions_count: i16) -> Result<(), std::io::Error>{
         let mut stream = match self.subscribers.remove(id) {
             Some(tcp) => tcp,
@@ -52,6 +68,14 @@ impl Channel {
         Ok(())
     }
 
+    /// Agrega al cliente a la lista de subscriptores del canal especificado y le envía un mensaje
+    /// de éxito con el formato:
+    /// 
+    /// 1) subscribe        // string literal "subscribe"
+    /// 2) channel          // nombre del canal 
+    /// 3) sub_count        // cantidad de subscripciones total del cliente
+    /// 
+    /// En caso de que el canal no exista se crea.
     pub fn add_subscriber(&mut self, id: &String, stream: TcpStream, subscriptions_count: i16) -> Result<(), std::io::Error> {
         self.subscribers.insert(id.to_string(), stream);
 

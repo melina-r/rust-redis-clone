@@ -28,14 +28,6 @@ impl ChannelController {
         Ok(())
     }
 
-    /// Envía un mensaje recibido por parámetro a todos los subscriptores del canal especificado.
-    /// El mensaje se envía en un array con el siguiente formato:
-    /// ```
-    /// 1) message          // string literal "message"
-    /// 2) channel          // nombre del canal 
-    /// 3) message_content  // contenido del mensaje a enviar
-    /// ```
-    /// En caso de que el canal no exista el mensaje se descarta.
     pub fn publish_message(&self, channel: &String, message: String) -> Result<(), std::io::Error>{
         if let Some(chn) = self.channels.get(channel) {
             chn.publish_message(message)?
@@ -44,14 +36,6 @@ impl ChannelController {
         Ok(())
     }
 
-    /// Agrega al cliente a la lista de subscriptores del canal especificado y le envía un mensaje
-    /// de éxito con el formato:
-    /// ```
-    /// 1) subscribe        // string literal "subscribe"
-    /// 2) channel          // nombre del canal 
-    /// 3) sub_count        // cantidad de subscripciones total del cliente
-    /// ```
-    /// En caso de que el canal no exista se crea.
     pub fn subscribe_client(&mut self, channel: &String, subscriber: TcpStream, sub_id: &String, subscriptions: i16) -> Result<(), ChannelError> {
         match self.channels.get_mut(channel) {
             Some(chn) => {
@@ -64,14 +48,6 @@ impl ChannelController {
         }
     }
 
-        /// Agrega al cliente a la lista de subscriptores del canal especificado y le envía un mensaje
-    /// de éxito con el formato:
-    /// ```
-    /// 1) unsubscribe      // string literal "unsubscribe"
-    /// 2) channel          // nombre del canal 
-    /// 3) sub_count        // cantidad de subscripciones total del cliente
-    /// ```
-    /// En caso de que el canal no exista retorna `ChannelError::InvalidChannel`.
     pub fn unsubscribe_client(&mut self, channel: &String, client_id: &String, subscriptions: i16) -> Result<(), ChannelError> {
         match self.channels.get_mut(channel) {
             Some(chn) => {
