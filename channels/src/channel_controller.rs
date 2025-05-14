@@ -15,7 +15,9 @@ impl ChannelController {
 
     fn create_channel(&mut self, name: &String, subscriber: TcpStream, sub_id: &String, subscriptions: i16) -> Result<(), ChannelError>{
         let mut channel = Channel::new(name);
-        channel.add_subscriber(sub_id, subscriber, subscriptions);
+        if channel.add_subscriber(sub_id, subscriber, subscriptions).is_err() {
+            println!("error al agregar el subscriptor.")
+        };
         self.channels.insert(name.to_string(), channel);
         Ok(())
     }

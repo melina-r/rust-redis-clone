@@ -1,6 +1,6 @@
-use std::{io::{BufRead, BufReader, Read, Write}, net::TcpStream, thread};
+use std::{io::{Read, Write}, net::TcpStream, thread};
 
-use protocol::{resp_value::RespValue, serializer::Serializer, errors::ParserError, parser::Parser};
+use protocol::{resp_value::RespValue, serializer::Serializer, parser::Parser};
 
 
 const SERVER_ADDR: &str = "127.0.0.1:7882";
@@ -93,12 +93,12 @@ impl Client {
 
                 let parsed_response = parser.parse(&data[..value]);
                 
-                let formatted_response =  match parsed_response {
+                
+
+                match parsed_response {
                     Ok((resp_val, _)) => Client::format_resp_value(resp_val),
                     Err(e) => format!("-ERR {}\r\n", e)
-                };
-
-                return formatted_response
+                }
                 //String::from_utf8_lossy(&data[..value]).to_string()
             },
             Err(_) => {
@@ -110,7 +110,7 @@ impl Client {
     }
 
     fn format_resp_value(result: RespValue) -> String{
-        return match result {
+        match result {
             RespValue::Integer(n)        => format!("(integer) {}\r\n", n),
             RespValue::SimpleString(s)   => format!("{}\r\n", s),
             RespValue::Error(msg)        => format!("(error) {}\r\n", msg),
@@ -118,7 +118,7 @@ impl Client {
             RespValue::BulkString(None)    => "(nil)\r\n".to_string(),
             RespValue::Array(Some(items)) => Client::format_array(items),
             RespValue::Array(None)         => "(nil)\r\n".to_string(),
-        };
+        }
     }
 
     fn format_array(array: Vec<RespValue>) -> String{        
@@ -128,7 +128,7 @@ impl Client {
             formatted.push_str(&formatted_item);
         }
 
-        return formatted
+        formatted
     }
 
 

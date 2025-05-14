@@ -76,7 +76,6 @@ impl Server {
                 }
             }
         }
-        let msg = data.join(" ");
         Some(data)
     }
 
@@ -119,7 +118,7 @@ impl Server {
             };
             println!("comando recibido: {}", data[0]);
             if let Ok(mut node) = node.lock() {
-                let response = Server::match_command(&mut *node, data);
+                let response = Server::match_command(&mut node, data);
                 //println!("{}", String::from_utf8_lossy(&response));
                 send_response(stream, response);
                 
@@ -138,7 +137,6 @@ impl Server {
                 None => return,
             };
 
-            println!("comando recibido: {}", data[0]);
             if let Ok(ctrl) = controller.lock() {
                 let response = Server::match_channel_command(data, ctrl, stream, id);
                 //println!("{}", String::from_utf8_lossy(&response));
@@ -216,18 +214,18 @@ impl Server {
             },
             "lpush" | "rpush" | "lpop" | "rpop" | "lset" | "lindex" | "linsert" | "ltrim" | "llen" | "lmove" | "lrem" | "lrange" => {
                 println!("List Command: {}", command);
-                return Server::list_match_command(node, command.as_str(), msg);
+                Server::list_match_command(node, command.as_str(), msg)
             }
             "sadd" | "scard" | "sdiff" | "sinter" | "sismember" | "smembers" | "smove" | "spop" | "srem" | "sunion" => {
                 println!("Set Command: {}", command);
-                return Server::set_match_command(node, command.as_str(), msg);
+                Server::set_match_command(node, command.as_str(), msg)
             }
             "append" | "get" | "getdel" | "getrange" | "getset" | "set" | "strlen" | "mget" | "mset" | "incr" | "decr"=> {
                 println!("String Command: {}", command);
-                return Server::string_match_command(node, command.as_str(), msg);
+                Server::string_match_command(node, command.as_str(), msg)
             }
             _ => {
-                return serializer.serialize_error(CommandError::InvalidCommand.to_string().as_str());
+                serializer.serialize_error(CommandError::InvalidCommand.to_string().as_str())
             },
         }
     }
@@ -419,21 +417,18 @@ impl Server {
             },
             "subscribe" => {
                 if subscribe(msg, controller, stream, id).is_err() {
-                    println!("hubo un error en el match");
                     return Some(serializer.serialize_error(CommandError::InvalidCommand.to_string().as_str()))
                 };
                 None
             }
             "unsubscribe" => {
                 if unsubscribe(msg, controller, id).is_err() {
-                    println!("hubo un error en el match");
                     return Some(serializer.serialize_error(CommandError::InvalidCommand.to_string().as_str()))
                 };
                 None
             }
             "publish"=> {
                 if publish_message(msg, controller).is_err() {
-                    println!("hubo un error en el match");
                     return Some(serializer.serialize_error(CommandError::InvalidCommand.to_string().as_str()))
                 };
                 None

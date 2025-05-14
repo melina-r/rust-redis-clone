@@ -19,16 +19,14 @@ impl Channel {
 
     pub fn publish_message(&self, message: String) -> Result<(), std::io::Error> {
         let serializer = Serializer::new();
-        for (id, mut stream) in &self.subscribers {
+        for mut stream in self.subscribers.values() {
             let reply: [&String; 3] = [&"message".to_string(), &self.name, &message];
             let msg = serializer.serialize_bulk_strings_array_with_references(&reply);
 
-            println!("Enviando respuesta al cliente {}...", id);
             stream.write_all(&msg)?;
             if stream.flush().is_err() {
                 println!("Error al enviar la respuesta.")
             }
-            println!("respuestas enviadas.");
         }
 
         Ok(())
@@ -46,18 +44,15 @@ impl Channel {
         let reply: [&String; 3] = [&"unsubscribe".to_string(), &self.name, &subs.to_string()];
         let msg = serializer.serialize_bulk_strings_array_with_references(&reply);
         
-        println!("Enviando respuesta al cliente {}...", id);
         stream.write_all(&msg)?;
         if stream.flush().is_err() {
             println!("Error al enviar la respuesta.")
         }
-        println!("respuestas enviadas.");
 
         Ok(())
     }
 
     pub fn add_subscriber(&mut self, id: &String, stream: TcpStream, subscriptions_count: i16) -> Result<(), std::io::Error> {
-        println!("entramos a channel.add_subscriber");
         self.subscribers.insert(id.to_string(), stream);
 
         let serializer = Serializer::new();
@@ -70,13 +65,11 @@ impl Channel {
             Some(val) => val,
             None => return Err(ChannelError::InvalidChannel.into())
         };
-        println!("Enviando respuesta al cliente {}...", id);
         tcp.write_all(&msg)?;
         
         if tcp.flush().is_err() {
             println!("Error al enviar la respuesta.")
         }
-        println!("respuestas enviadas.");
 
         Ok(())
     }
