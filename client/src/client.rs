@@ -1,6 +1,6 @@
-use std::{io::{Read, Write}, net::TcpStream};
+use std::{io::{Read, Write}, net::TcpStream, thread};
 
-use protocol::{resp_value::RespValue, serializer::Serializer, errors::ParserError, parser::Parser};
+use protocol::{resp_value::RespValue, serializer::Serializer, parser::Parser};
 
 
 const SERVER_ADDR: &str = "127.0.0.1:7882";
@@ -42,7 +42,7 @@ impl Client {
 
     pub fn send_message(&mut self, buffer: &str) -> Result<(), std::io::Error> {
         //self.stream.write_all(buffer.as_bytes())?;
-
+        println!("enviando comando al servidor...");
         //TODO: esto separa por espacios, pero habria que ver que hacer en caso de que se tenga que mandar justamente algo con espacios
         let data: Vec<String> =self.split_buffer(buffer);
         let req_bytes = self.serializer.serialize_bulk_strings_array(&data);
@@ -83,9 +83,9 @@ impl Client {
     }
     
 
-    pub fn get_response(&mut self) -> String {
+    pub fn get_response(stream: &mut TcpStream) -> String {
         let mut data = [0; 1024]; 
-        match self.stream.read(&mut data) {
+        match stream.read(&mut data) {
 
             Ok(value) => {
 
@@ -93,47 +93,58 @@ impl Client {
 
                 let parsed_response = parser.parse(&data[..value]);
                 
-                let formatted_response =  match parsed_response {
-                    Ok((resp_val, _)) => self.format_resp_value(resp_val),
-                    Err(e) => format!("-ERR {}\r\n", e)
-                };
+                
 
-                return formatted_response
+                match parsed_response {
+                    Ok((resp_val, _)) => Client::format_resp_value(resp_val),
+                    Err(e) => format!("-ERR {}\r\n", e)
+                }
                 //String::from_utf8_lossy(&data[..value]).to_string()
             },
             Err(_) => {
                 println!("Hubo un error al leer del socket.");
-                let _ = self.stream.shutdown(std::net::Shutdown::Both);
+                let _ = stream.shutdown(std::net::Shutdown::Both);
                 String::new()
             }
         }
     }
 
-    fn format_resp_value(&mut self, result: RespValue) -> String{
-        return match result {
+    fn format_resp_value(result: RespValue) -> String{
+        match result {
             RespValue::Integer(n)        => format!("(integer) {}\r\n", n),
             RespValue::SimpleString(s)   => format!("{}\r\n", s),
             RespValue::Error(msg)        => format!("(error) {}\r\n", msg),
             RespValue::BulkString(Some(s)) => format!("\"{}\"\r\n", s),
             RespValue::BulkString(None)    => "(nil)\r\n".to_string(),
-            RespValue::Array(Some(items)) => self.format_array(items),
+            RespValue::Array(Some(items)) => Client::format_array(items),
             RespValue::Array(None)         => "(nil)\r\n".to_string(),
-        };
+        }
     }
 
-    fn format_array(&mut self, array: Vec<RespValue>) -> String{
-        
+    fn format_array(array: Vec<RespValue>) -> String{        
         let mut formatted = "".to_string();
-
-        
-
         for (index, item) in array.into_iter().enumerate() {
-            let formatted_item = format!("{}) {}", index + 1, self.format_resp_value(item));
+            let formatted_item = format!("{}) {}", index + 1, Client::format_resp_value(item));
             formatted.push_str(&formatted_item);
         }
 
-        return formatted
+        formatted
     }
 
+
+    pub fn read_responses(&self) {
+        let mut stream = match self.stream.try_clone() {
+            Ok(tcp) => tcp,
+            Err(_) => return,
+        };
+
+        thread::spawn(move || {
+            let mut response = Client::get_response(&mut stream);
+            while !response.is_empty() {
+                println!("{}", response);
+                response = Client::get_response(&mut stream);
+            }
+        });
+    }
 }
 
