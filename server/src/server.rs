@@ -419,18 +419,21 @@ impl Server {
             },
             "subscribe" => {
                 if subscribe(msg, controller, stream, id).is_err() {
+                    println!("hubo un error en el match");
                     return Some(serializer.serialize_error(CommandError::InvalidCommand.to_string().as_str()))
                 };
                 None
             }
             "unsubscribe" => {
                 if unsubscribe(msg, controller, id).is_err() {
+                    println!("hubo un error en el match");
                     return Some(serializer.serialize_error(CommandError::InvalidCommand.to_string().as_str()))
                 };
                 None
             }
             "publish"=> {
                 if publish_message(msg, controller).is_err() {
+                    println!("hubo un error en el match");
                     return Some(serializer.serialize_error(CommandError::InvalidCommand.to_string().as_str()))
                 };
                 None

@@ -19,16 +19,12 @@ impl Channel {
 
     pub fn publish_message(&self, message: String) -> Result<(), std::io::Error> {
         let serializer = Serializer::new();
-        for mut stream in self.subscribers.values() {
-            let type_msg = serializer.serialize_simple_string("message");
-            let channel = serializer.serialize_simple_string(&self.name);
-            let msg = serializer.serialize_simple_string(&message);
+        for (id, mut stream) in &self.subscribers {
+            let reply: [&String; 3] = [&"message".to_string(), &self.name, &message];
+            let msg = serializer.serialize_bulk_strings_array_with_references(&reply);
 
-            println!("Enviando respuesta al cliente...");
-            stream.write_all(&type_msg)?;
-            stream.write_all(&channel)?;
+            println!("Enviando respuesta al cliente {}...", id);
             stream.write_all(&msg)?;
-            stream.write_all(b"\n")?;
             if stream.flush().is_err() {
                 println!("Error al enviar la respuesta.")
             }
@@ -45,15 +41,13 @@ impl Channel {
         };
 
         let serializer = Serializer::new();
-        let type_msg = serializer.serialize_simple_string("unsubscribe");
-        let channel = serializer.serialize_simple_string(&self.name);
-        let count = serializer.serialize_integer_from_i16(&(&subscriptions_count - 1));
+        // esto se deberia enviar como int pero no sé como se hace
+        let subs = subscriptions_count - 1;
+        let reply: [&String; 3] = [&"unsubscribe".to_string(), &self.name, &subs.to_string()];
+        let msg = serializer.serialize_bulk_strings_array_with_references(&reply);
         
         println!("Enviando respuesta al cliente {}...", id);
-        stream.write_all(&type_msg)?;
-        stream.write_all(&channel)?;
-        stream.write_all(&count)?;
-        stream.write_all(b"\n")?;
+        stream.write_all(&msg)?;
         if stream.flush().is_err() {
             println!("Error al enviar la respuesta.")
         }
@@ -67,19 +61,17 @@ impl Channel {
         self.subscribers.insert(id.to_string(), stream);
 
         let serializer = Serializer::new();
-        let type_msg = serializer.serialize_simple_string("subscribe");
-        let channel = serializer.serialize_simple_string(&self.name);
-        let count = serializer.serialize_integer_from_i16(&(&subscriptions_count - 1));
+        // esto se deberia enviar como int pero no sé como se hace
+        let subs = subscriptions_count - 1;
+        let reply: [&String; 3] = [&"subscribe".to_string(), &self.name, &subs.to_string()];
+        let msg = serializer.serialize_bulk_strings_array_with_references(&reply);
 
         let tcp = match self.subscribers.get_mut(id) {
             Some(val) => val,
             None => return Err(ChannelError::InvalidChannel.into())
         };
         println!("Enviando respuesta al cliente {}...", id);
-        tcp.write_all(&type_msg)?;
-        tcp.write_all(&channel)?;
-        tcp.write_all(&count)?;
-        tcp.write_all(b"\n")?;
+        tcp.write_all(&msg)?;
         
         if tcp.flush().is_err() {
             println!("Error al enviar la respuesta.")

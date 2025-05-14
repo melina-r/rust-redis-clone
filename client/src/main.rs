@@ -12,8 +12,11 @@ fn main() {
     let mut input = String::new();
     println!("Bienvenido al programa! Ingrese 'comandos' para utilizar la línea de comandos o 'channels' para gestionar canales.");
 
+    client.read_responses();
+
     while input.trim() != "exit" {
         input.clear();
+        println!("pidiendole ingreso al usuario...");
         match io::stdin().read_line(&mut input) {
             Ok(value) => value,
             Err(_) => return
@@ -29,12 +32,6 @@ fn main() {
             println!("Error al enviar mensaje.");
             break;
         }
-
-        let response = client.get_response();
-        if response.is_empty() {
-            break;
-        }
-        println!("{}", response);
     }
 
     client.end_conection();

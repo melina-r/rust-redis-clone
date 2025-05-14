@@ -13,6 +13,7 @@ pub mod channel {
         let message = data[1..].join(" ");
         if controller.publish_message(channel, message).is_err() {
             //no sé que debería devolver.
+            println!("hubo un error al enviar mensaje");
             return Err(CommandError::InvalidCommand);
         };
         Ok(())
@@ -30,6 +31,7 @@ pub mod channel {
         };
         if controller.subscribe_client(channel, tcp, id, subscriptions_count).is_err() {
             //no sé que debería devolver.
+            println!("hubo un error al subscribir al cliente: {}", id);
             return Err(CommandError::InvalidCommand);
         };
         Ok(())
@@ -44,6 +46,7 @@ pub mod channel {
 
         if controller.unsubscribe_client(channel, id, subscriptions_count).is_err() {
             //no sé que debería devolver.
+            println!("hubo un error al desubscribir al cliente: {}", id);
             return Err(CommandError::InvalidCommand);
         };
         Ok(())
