@@ -1,15 +1,10 @@
-use std::collections::{HashMap, HashSet, VecDeque};
+use std::collections::HashMap;
 
 use super::hash_encoding::hash_encoding;
-
+use writer::writer::*;
+use hashdata::HashData;
 
 #[derive(Debug, PartialEq)]
-pub enum HashData {
-    Text(String),
-    List(VecDeque<String>),
-    Set(HashSet<String>)
-}
-
 pub struct Node {
     hashslots: HashMap<String, HashData>,
 }
@@ -55,13 +50,35 @@ impl Node {
     pub fn hashlots_size(&self) -> usize {
         self.hashslots.len()
     }
+
+    /// Guarda en un archivo toda la informacion de los Hashlots
+    pub fn save_to_file(&self) {
+        match write_node_hashmap_to_file(&self.hashslots) {
+            Ok(_) => {
+                println!("Data saved to file successfully");
+            },
+            Err(_) => {
+                println!("Error writing to file");
+            }
+        }
+    }
+
+    /// Carga desde un archivo la informacion de los Hashlots
+    pub fn load_from_file(&mut self) {
+        match read_from_file_to_node_hashmap() {
+            Ok(data) => {
+                self.hashslots = data;
+            },
+            Err(_) => {
+                println!("Error reading from file");
+            }
+        }
+    }
 }
 
 #[cfg(test)]
 mod test{
     use crate::node::node::{HashData, Node};
-    // use std::collections::{HashMap, HashSet, VecDeque};
-    // use super::hash_encoding::hash_encoding;
 
     #[test]
     fn test01_agregar_valor_al_hashmap(){
@@ -107,5 +124,22 @@ mod test{
         let node = Node::new();
 
         assert_eq!(node.get_key(&"Key".to_string()), 13885);
+    }
+
+    #[test]
+    fn test06_leer_archivo(){
+        let mut node1 = Node::new();
+        let element = HashData::Text("Value".to_string());
+        node1.update_slot("Key".to_string(), element);
+
+        let mut node2 = Node::new();
+        let element = HashData::Text("Value".to_string());
+        node2.update_slot("Key".to_string(), element);
+
+        node1.save_to_file();
+
+        node1.load_from_file();
+        
+        assert_eq!(node1, node2);
     }
 }

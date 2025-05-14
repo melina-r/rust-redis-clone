@@ -6,7 +6,8 @@ pub mod list{
     use protocol::serializer::Serializer;
 
     use crate::commands::errors::CommandError;
-    use crate::node::node::{Node, HashData};
+    use crate::node::node::Node;
+    use hashdata::HashData;
 
     //It searchs in the node for a key value, and if key exists and it's value has type HashData::List it returns the value inside
     //HashData::List wrapped in a Result.
@@ -540,7 +541,8 @@ pub mod list{
 #[cfg(test)]
 mod test{
     use std::{collections::VecDeque, vec};
-    use crate::{commands::errors::CommandError, node::node::{HashData, Node}, commands::list::list::*};
+    use crate::{commands::errors::CommandError, node::node::Node, commands::list::list::*};
+    use hashdata::HashData;
 
     fn compare_lists(mut node: Node, key: String, elements: Vec<String>){
 

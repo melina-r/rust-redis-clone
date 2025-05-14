@@ -3,7 +3,8 @@ pub mod string {
 
     use protocol::serializer::Serializer;
 
-    use crate::{commands::errors::CommandError, node::node::{HashData, Node}};
+    use crate::{commands::errors::CommandError, node::node::Node};
+    use hashdata::HashData;
     
     
      //It searchs in the node for a key value, and if key exists and it's value has type HashData::List it returns the value inside
@@ -265,7 +266,8 @@ pub mod string {
 #[cfg(test)]
 mod test{
     use std::vec;
-    use crate::{commands::{errors::CommandError, set::set::sadd}, node::node::{HashData, Node}};
+    use crate::{commands::{errors::CommandError, set::set::sadd}, node::node::Node};
+    use hashdata::HashData;
 
     use super::string::*;
    

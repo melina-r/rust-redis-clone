@@ -1,0 +1,5 @@
+{
+  "clave3": {"type": "Set", "value": ["elemento1", "elemento2"]},
+  "clave1": {"type": "Text", "value": "valor1"},
+  "clave2": {"type": "List", "value": ["item1", "item2"]}
+}
