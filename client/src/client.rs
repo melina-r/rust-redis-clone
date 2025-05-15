@@ -89,8 +89,14 @@ impl Client {
 
             Ok(value) => {
 
+                if (value == 0){
+                    return "".to_string();
+                }
+
                 let mut parser = Parser::new();
 
+                println!("read() devolvió value = {}", value);
+                println!("Pre-parse: {:?}", String::from_utf8_lossy(&data[..value]));
                 let parsed_response = parser.parse(&data[..value]);
                 
                 
