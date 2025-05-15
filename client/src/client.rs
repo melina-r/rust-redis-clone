@@ -1,4 +1,4 @@
-use std::{io::{Read, Write}, net::TcpStream, thread};
+use std::{io::{Read, Write}, net::{Shutdown, TcpStream}, thread};
 
 use protocol::{resp_value::RespValue, serializer::Serializer, parser::Parser};
 
@@ -89,8 +89,8 @@ impl Client {
 
             Ok(value) => {
 
-                if (value == 0){
-                    return "".to_string();
+                if value == 0 {
+                    return String::new();
                 }
 
                 let mut parser = Parser::new();
@@ -99,8 +99,6 @@ impl Client {
                 println!("Pre-parse: {:?}", String::from_utf8_lossy(&data[..value]));
                 let parsed_response = parser.parse(&data[..value]);
                 
-                
-
                 match parsed_response {
                     Ok((resp_val, _)) => Client::format_resp_value(resp_val),
                     Err(e) => format!("-ERR {}\r\n", e)
@@ -109,7 +107,6 @@ impl Client {
             },
             Err(_) => {
                 println!("Hubo un error al leer del socket.");
-                let _ = stream.shutdown(std::net::Shutdown::Both);
                 String::new()
             }
         }
@@ -150,6 +147,7 @@ impl Client {
                 println!("{}", response);
                 response = Client::get_response(&mut stream);
             }
+            let _ = stream.shutdown(Shutdown::Both);
         });
     }
 }
