@@ -41,7 +41,7 @@ impl Node {
     }
 
     /// Transforma en valor de una clave del tipo String a un valor codificado del tipo u16
-    pub fn get_key(&self, key: &String) -> u16 {
+    pub fn get_key(&self, key: &str) -> u16 {
         hash_encoding::hash_slot(key)
     }
 
