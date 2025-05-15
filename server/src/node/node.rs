@@ -1,5 +1,4 @@
 use std::collections::HashMap;
-
 use super::hash_encoding::hash_encoding;
 use writer::writer::*;
 use hashdata::HashData;
