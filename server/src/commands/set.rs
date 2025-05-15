@@ -19,7 +19,8 @@ pub mod set {
 
     use protocol::serializer::Serializer;
 
-    use crate::{commands::errors::CommandError, node::node::{HashData, Node}};
+    use crate::{commands::errors::CommandError, node::node::Node};
+    use hashdata::HashData;
     
     
      //It searchs in the node for a key value, and if key exists and it's value has type HashData::List it returns the value inside
@@ -308,7 +309,8 @@ pub mod set {
 mod test {
     use std::collections::HashSet;
 
-    use crate::{commands::errors::CommandError, node::node::{HashData, Node}};
+    use crate::{commands::errors::CommandError, node::node::Node};
+    use hashdata::HashData;
 
     use super::set::*;
 
