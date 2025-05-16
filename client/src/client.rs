@@ -7,7 +7,7 @@ const SERVER_ADDR: &str = "127.0.0.1:7882";
 
 
 pub struct Client {
-    stream: TcpStream,
+    pub stream: TcpStream,
     serializer: Serializer
 }
 

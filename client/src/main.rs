@@ -1,6 +1,5 @@
-mod client;
 use std::io::{self};
-use client::Client;
+use client::client::Client;
 
 fn main() {
     let mut client = match Client::new() {
