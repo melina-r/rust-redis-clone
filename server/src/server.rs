@@ -14,9 +14,11 @@ use crate::commands::errors::CommandError;
 use std::sync::{Arc, Mutex};
 
 const SERVER_ADDR: &str = "127.0.0.1:7882";
+const SERVER_CLUSTER_ADDR: &str = "127.0.0.1:17882";
 
 pub struct Server {
     listener: TcpListener,
+    cluster_listener: TcpListener,
     node: Arc<Mutex<Node>>,
     channel_controller: Arc<Mutex<ChannelController>>,
 }
@@ -34,10 +36,22 @@ impl Server {
             }
         };
 
+        let cluster_listener = match TcpListener::bind(SERVER_CLUSTER_ADDR) {
+            Ok(listener) => {
+                println!("Server conectado a puerto cluster. Esperando conexiones de otros nodos...");
+                listener
+            },
+            Err(_) => {
+                println!("Hubo un error al levantar el servidor.");
+                return None;
+            }
+        };
+
         let channel_controller = Arc::new(Mutex::new(ChannelController::new()));
 
         Some(Server{ 
-            listener, 
+            listener,
+            cluster_listener,
             node: Arc::new(Mutex::new(Node::new())),
             channel_controller
         })
@@ -155,6 +169,26 @@ impl Server {
             .unwrap()
             .as_nanos();
         format!("{}", timestamp)
+    }
+
+    fn handle_node_connection(&self, mut stream: TcpStream){
+        thread::spawn(move || {
+            let mut buffer = [0; 1024];
+        })
+    }
+
+    pub fn accept_nodes(&self){
+        for stream in self.cluster_listener.incoming() {
+            match stream {
+                Ok(val) => {
+                    self.handle_node_connection(val);
+                },
+                Err(_) => {
+                    println!("Hubo un error al aceptar la conexión.");
+                    return;
+                } 
+            };
+        }
     }
 
     fn handle_connection(&self, mut stream: TcpStream) {
