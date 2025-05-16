@@ -2,7 +2,7 @@
 use std::{net::Shutdown, sync::{Arc, Mutex}, thread};
 
 use client::client::Client;
-use eframe::egui;
+use eframe::egui::{self, Widget};
 
 fn main() {
     let native_options = eframe::NativeOptions::default();
@@ -82,10 +82,17 @@ impl eframe::App for EguiClient {
            ui.heading("Command Test with Server");
             ui.vertical(|ui| {
                 ui.label("Message for the server: ");
-                ui.text_edit_singleline(&mut self.message);
-                if ui.button("Send Message").clicked() {
-                    self.send_message();
-                }
+                egui::ScrollArea::vertical()
+                .max_height(150.)
+                .stick_to_bottom(true)
+                .enable_scrolling(true)
+                .show(ui, |ui| {
+                    egui::TextEdit::multiline(&mut self.message)
+                    .clip_text(true)
+                    .desired_width(ui.available_width())
+                    .desired_rows(10)
+                    .ui(ui)
+                });
             });
             ui.vertical(|ui| {
                 let response_text = match self.server_response.lock() {
