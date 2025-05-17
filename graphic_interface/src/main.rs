@@ -1,8 +1,14 @@
 
 use std::{net::Shutdown, sync::{Arc, Mutex}, thread};
 
+mod egui_client_document;
+mod egui_client_commands;
+
 use client::client::Client;
 use eframe::egui::{self, Widget};
+use egui_client_document::EguiClientDocument;
+use egui_client_commands::EguiClientCommand;
+
 
 fn main() {
     let native_options = eframe::NativeOptions::default();
@@ -17,14 +23,17 @@ fn main() {
         native_options.clone(), 
     Box::new(|_| Ok(boxed)));
     
-    let mut client_egui = EguiClient::new();
-    client_egui.first_message(value);
-
-    let _ =eframe::run_native(
-        " Do what you have to", 
-        native_options.clone(), 
-    Box::new(|cc| Ok(Box::new(client_egui))));
-
+    match value.as_str(){
+        "comandos" => {let _ = eframe::run_native(
+                        " Do what you have to", 
+                        native_options.clone(), 
+                        Box::new(|cc| Ok(Box::new(EguiClientCommand::new()))));},   
+        "channels" => {let _ = eframe::run_native(
+                        " Do what you have to", 
+                        native_options.clone(), 
+                        Box::new(|cc| Ok(Box::new(EguiClientDocument::new()))));},   
+        _ => (),
+    }
 }
 
 struct EguiChoose <'a>{
