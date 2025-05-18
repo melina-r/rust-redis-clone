@@ -5,6 +5,7 @@ mod egui_client_document;
 mod egui_client_commands;
 
 use client::client::Client;
+use protocol::resp_value::RespValue;
 use eframe::egui::{self, Widget};
 use egui_client_document::EguiClientDocument;
 use egui_client_commands::EguiClientCommand;
