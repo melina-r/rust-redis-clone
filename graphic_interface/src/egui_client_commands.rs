@@ -1,41 +1,58 @@
-
 use std::{net::Shutdown, sync::{Arc, Mutex}, thread};
 use client::client::Client;
-use eframe::egui::{self, Widget};
+use eframe::egui::{self, FontId, Widget};
 
 pub struct EguiClientCommand{
     client: Client,
     message: String,
     server_response: Arc<Mutex<String>>,
+    responses: String,
+    received_response: bool,
 }
 
 impl eframe::App for EguiClientCommand {
-   fn update(&mut self, ctx: &egui::Context, frame: &mut eframe::Frame) {
+   fn update(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
        egui::CentralPanel::default().show(ctx, |ui| {
-           ui.heading("Command Test with Server");
-            ui.vertical(|ui| {
-                ui.label("Message for the server: ");
-                egui::ScrollArea::vertical()
-                .max_height(150.)
+           ui.heading("Enter commands for the server (press enter to send):");
+           ui.vertical(|ui|{
+                if !self.received_response {
+                    match self.server_response.lock() {
+                            Ok(guard) => {self.responses.push_str(&guard);
+                                                                self.received_response = true;},
+                            Err(_) => (),
+                    };
+                }
+                let response = ui.add(egui::TextEdit::singleline(&mut self.message).font(FontId::new(18., egui::FontFamily::Proportional)));
+                if response.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter)) {
+                    self.responses.push('\n');
+                    self.responses.push_str(&self.message);
+                    self.responses.push('\n');
+                    self.received_response = false;
+                    self.send_message();
+                    self.message.clear();
+                }
+               ui.add_space(15.);
+            egui::ScrollArea::vertical()
+                .max_height(ui.available_height())
+                .max_width(ui.available_width())
                 .stick_to_bottom(true)
                 .enable_scrolling(true)
                 .show(ui, |ui| {
-                    egui::TextEdit::multiline(&mut self.message)
-                    .clip_text(true)
+                    egui::TextEdit::multiline(&mut self.responses).font(FontId::new(20., egui::FontFamily::Proportional))
                     .desired_width(ui.available_width())
                     .desired_rows(10)
+                    .interactive(false)
                     .ui(ui)
                 });
-            });
-            ui.vertical(|ui| {
-                let response_text = match self.server_response.lock() {
-                    Ok(guard) => guard.clone(),
-                    Err(_) => "Error reading response".to_string(),
-                };                
-                ui.label(response_text);            
-            });
+           });
        });
    }
+}
+
+impl Default for EguiClientCommand {
+    fn default() -> Self {
+        Self::new()
+    }
 }
 
 impl EguiClientCommand{
@@ -45,9 +62,11 @@ impl EguiClientCommand{
             client: Client::new().unwrap(),
             message: String::new(),
             server_response: response_to_print,
+            responses: String::new(),
+            received_response: false,
         };
-        let _ = ec.client.send_message(&"comandos".to_string());
         ec.read_responses_for_gui();
+        let _ = ec.client.send_message(&"comandos");  
         ec
     }
 
