@@ -288,8 +288,7 @@ mod tests {
         let path = "src/config/redis_test.config";
         let mut config = Config::build_config(path).unwrap();
 
-        let mut vec_string: Vec<String> = Vec::new();
-        vec_string.push("port_test".to_string());
+        let vec_string = vec!["port_test".to_string()];
 
         let result = config.get_for_client(vec_string).unwrap();
 
@@ -301,8 +300,7 @@ mod tests {
         let path = "src/config/redis_test.config";
         let mut config = Config::build_config(path).unwrap();
 
-        let mut vec_string: Vec<String> = Vec::new();
-        vec_string.push("ip_test".to_string());
+        let vec_string = vec!["ip_test".to_string()];
 
         let result = config.get_for_client(vec_string).unwrap();
 
@@ -314,8 +312,7 @@ mod tests {
         let path = "src/config/redis_test.config";
         let mut config = Config::build_config(path).unwrap();
 
-        let mut vec_string: Vec<String> = Vec::new();
-        vec_string.push("password_test".to_string());
+        let vec_string = vec!["password_test".to_string()];
 
         let result = config.get_for_client(vec_string).unwrap();
 
@@ -327,8 +324,7 @@ mod tests {
         let path = "src/config/redis_test.config";
         let mut config = Config::build_config(path).unwrap();
 
-        let mut vec_string: Vec<String> = Vec::new();
-        vec_string.push("replicaof".to_string());
+        let vec_string = vec!["replicaof".to_string()];
 
         let result = config.get_for_client(vec_string).unwrap();
 
@@ -340,8 +336,7 @@ mod tests {
         let path = "src/config/redis_test.config";
         let mut config = Config::build_config(path).unwrap();
 
-        let mut vec_string: Vec<String> = Vec::new();
-        vec_string.push("invalid_key".to_string());
+        let vec_string = vec!["invalid_key".to_string()];
 
         let result = config.get_for_client(vec_string);
 
@@ -352,8 +347,7 @@ mod tests {
     fn test_08_client_get_multiple_keywords_with_matching_pattern() {
         let path = "src/config/redis_test.config";
         let mut config = Config::build_config(path).unwrap();
-        let mut vec_string: Vec<String> = Vec::new();
-        vec_string.push("password_*".to_string());
+        let vec_string = vec!["password_*".to_string()];
 
         let string_result = config.get_for_client(vec_string).unwrap();
 
@@ -368,9 +362,7 @@ mod tests {
         let path = "src/config/redis_test.config";
         let mut config = Config::build_config(path).unwrap();
 
-        let mut vec_string: Vec<String> = Vec::new();
-        vec_string.push("password_*".to_string());
-        vec_string.push("port_test".to_string());
+        let vec_string = vec!["password_*".to_string(), "port_test".to_string()];
 
         let string_result = config.get_for_client(vec_string).unwrap();
 
@@ -385,8 +377,7 @@ mod tests {
         let path = "src/config/redis_test.config";
         let mut config = Config::build_config(path).unwrap();
 
-        let mut vec_string: Vec<String> = Vec::new();
-        vec_string.push("*".to_string());
+        let vec_string = vec!["*".to_string()];
 
         let string_result = config.get_for_client(vec_string).unwrap();
         assert_eq!(
@@ -446,11 +437,8 @@ mod tests {
         let path = "src/config/redis_test.config";
         let mut config = Config::build_config(path).unwrap();
 
-        let mut changes_vec: Vec<String> = Vec::new();
-        changes_vec.push("port_test".to_string());
-        changes_vec.push("6987".to_string());
-        let mut vec_get: Vec<String> = Vec::new();
-        vec_get.push("port_test".to_string());
+        let changes_vec = vec!["port_test".to_string(), "6987".to_string()];
+        let vec_get = vec!["port_test".to_string()];
 
         let _ = config.set_value(changes_vec);
         let result = config.get_for_client(vec_get).unwrap();
@@ -463,11 +451,8 @@ mod tests {
         let path = "src/config/redis_test.config";
         let mut config = Config::build_config(path).unwrap();
 
-        let mut changes_vec: Vec<String> = Vec::new();
-        changes_vec.push("ip_test".to_string());
-        changes_vec.push("128.9.6.7".to_string());
-        let mut vec_get: Vec<String> = Vec::new();
-        vec_get.push("ip_test".to_string());
+        let changes_vec = vec!["ip_test".to_string(), "128.9.6.7".to_string()];
+        let vec_get = vec!["ip_test".to_string()];
 
         let _ = config.set_value(changes_vec);
         let result = config.get_for_client(vec_get).unwrap();
@@ -480,11 +465,11 @@ mod tests {
         let path = "src/config/redis_test.config";
         let mut config = Config::build_config(path).unwrap();
 
-        let mut changes_vec: Vec<String> = Vec::new();
-        changes_vec.push("password_test".to_string());
-        changes_vec.push("new_password_123465".to_string());
-        let mut vec_get: Vec<String> = Vec::new();
-        vec_get.push("password_test".to_string());
+        let changes_vec = vec![
+            "password_test".to_string(),
+            "new_password_123465".to_string(),
+        ];
+        let vec_get = vec!["password_test".to_string()];
 
         let _ = config.set_value(changes_vec);
         let result = config.get_for_client(vec_get).unwrap();
@@ -500,11 +485,9 @@ mod tests {
         let path = "src/config/redis_test.config";
         let mut config = Config::build_config(path).unwrap();
 
-        let mut changes_vec: Vec<String> = Vec::new();
-        changes_vec.push("replicaof".to_string());
-        changes_vec.push("128.9.8.7 6997".to_string());
-        let mut vec_get: Vec<String> = Vec::new();
-        vec_get.push("replicaof".to_string());
+        let changes_vec = vec!["replicaof".to_string(), "128.9.8.7 6997".to_string()];
+
+        let vec_get = vec!["replicaof".to_string()];
 
         let _ = config.set_value(changes_vec);
         let result = config.get_for_client(vec_get).unwrap();
@@ -517,9 +500,7 @@ mod tests {
         let path = "src/config/redis_test.config";
         let mut config = Config::build_config(path).unwrap();
 
-        let mut changes_vec: Vec<String> = Vec::new();
-        changes_vec.push("non_existing".to_string());
-        changes_vec.push("128.9.8.7 6997".to_string());
+        let changes_vec = vec!["non_existing".to_string(), "128.9.8.7 6997".to_string()];
 
         let result = config.set_value(changes_vec);
 
@@ -531,9 +512,7 @@ mod tests {
         let path = "src/config/redis_test.config";
         let mut config = Config::build_config(path).unwrap();
 
-        let mut changes_vec: Vec<String> = Vec::new();
-        changes_vec.push("ip_test".to_string());
-        changes_vec.push("6997".to_string());
+        let changes_vec = vec!["ip_test".to_string(), "6997".to_string()];
 
         let result = config.set_value(changes_vec);
 

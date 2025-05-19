@@ -563,13 +563,8 @@ mod test {
     fn compare_lists(mut node: Node, key: String, elements: Vec<String>) {
         let mut list = VecDeque::new();
         let mut list_referencing = &mut list;
-        match node.get_element(&key) {
-            Some(value) => {
-                if let HashData::List(val) = value {
-                    list_referencing = val;
-                }
-            }
-            None => (),
+        if let Some(HashData::List(val)) = node.get_element(&key) {
+            list_referencing = val;
         }
 
         let mut result: VecDeque<String> = VecDeque::new();

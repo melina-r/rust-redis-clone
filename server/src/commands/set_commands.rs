@@ -569,7 +569,7 @@ mod test {
         let _ = sadd(&mut node, elements_1);
 
         let args: Vec<String> = vec!["books".to_string()];
-        let result = smember(&mut node, args)?;
+        let result = smember(&node, args)?;
 
         let result_as_string = String::from_utf8_lossy(&result);
 
@@ -910,7 +910,7 @@ mod test {
         let _ = sadd(&mut node, elements_1);
 
         let args: Vec<String> = vec!["books".to_string(), "HarryPotter".to_string()];
-        let result = sismember(&mut node, args)?;
+        let result = sismember(&node, args)?;
 
         let result_as_string = String::from_utf8_lossy(&result);
 
@@ -932,7 +932,7 @@ mod test {
         let _ = sadd(&mut node, elements_1);
 
         let args: Vec<String> = vec!["books".to_string(), "ElJuegoInfinito".to_string()];
-        let result = sismember(&mut node, args)?;
+        let result = sismember(&node, args)?;
 
         let result_as_string = String::from_utf8_lossy(&result);
 

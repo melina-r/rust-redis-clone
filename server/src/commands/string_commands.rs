@@ -522,7 +522,7 @@ mod test {
         let mut node = Node::new();
         let args_1 = vec!["mykey".to_string(), "Hello".to_string()];
         let _ = append(&mut node, args_1);
-        let result = strlen(&mut node, vec!["mykey".to_string()])?;
+        let result = strlen(&node, vec!["mykey".to_string()])?;
 
         let result_as_string = String::from_utf8_lossy(&result);
 
@@ -533,8 +533,8 @@ mod test {
 
     #[test]
     fn test19_strlen_to_a_non_existing_key() -> Result<(), CommandError> {
-        let mut node = Node::new();
-        let result = strlen(&mut node, vec!["mykey".to_string()])?;
+        let node = Node::new();
+        let result = strlen(&node, vec!["mykey".to_string()])?;
 
         let result_as_string = String::from_utf8_lossy(&result);
 
@@ -548,7 +548,7 @@ mod test {
         let mut node = Node::new();
         let _ = sadd(&mut node, vec!["mykey".to_string(), "a".to_string()]);
 
-        let result = strlen(&mut node, vec!["mykey".to_string()]);
+        let result = strlen(&node, vec!["mykey".to_string()]);
         assert_eq!(Err(CommandError::InvalidType), result);
 
         Ok(())
@@ -562,7 +562,7 @@ mod test {
         let _ = append(&mut node, vec!["mykey3".to_string(), "c".to_string()]);
 
         let result = mget(
-            &mut node,
+            &node,
             vec![
                 "mykey1".to_string(),
                 "mykey2".to_string(),
@@ -582,7 +582,7 @@ mod test {
         let _ = append(&mut node, vec!["mykey3".to_string(), "c".to_string()]);
 
         let result = mget(
-            &mut node,
+            &node,
             vec![
                 "mykey1".to_string(),
                 "mykey2".to_string(),
@@ -602,7 +602,7 @@ mod test {
         let _ = sadd(&mut node, vec!["mykey3".to_string(), "c".to_string()]);
 
         let result = mget(
-            &mut node,
+            &node,
             vec![
                 "mykey1".to_string(),
                 "mykey2".to_string(),

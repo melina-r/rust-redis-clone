@@ -121,14 +121,14 @@ mod test {
         let element = HashData::Text("Value".to_string());
         node.update_slot("Key".to_string(), element);
 
-        assert_eq!(node.get_element(&"Key2".to_string()).is_none(), true);
+        assert!(node.get_element(&"Key2".to_string()).is_none());
     }
 
     #[test]
     fn test05_getkey() {
         let node = Node::new();
 
-        assert_eq!(node.get_key(&"Key".to_string()), 13885);
+        assert_eq!(node.get_key("Key"), 13885);
     }
 
     #[test]
