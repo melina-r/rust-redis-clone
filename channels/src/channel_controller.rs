@@ -8,11 +8,17 @@ pub struct ChannelController {
 }
 
 impl ChannelController {
+    /// Crea una nueva instancia del ChannelController que permite gestionar los canales, agregar y eliminar
+    /// subscriptores. Igual que enviar mensajes a traves de los mismos.
     pub fn new() -> ChannelController {
         let channels = HashMap::new(); 
         ChannelController { channels }
     }
 
+    /// Crea un canal con el `name` como identificador. Un canal sólo existe mientras tenga algún subscriptor,
+    /// por lo tanto para crearlo necesitamos recibir por parámetro los datos del cliente que desea 
+    /// subscribirse al canal. La cantidad de subscripciones se pide para poder enviarle al usuario un 
+    /// mensaje de respuesta según el formato de Redis.
     fn create_channel(&mut self, name: &String, subscriber: TcpStream, sub_id: &String, subscriptions: i16) -> Result<(), ChannelError>{
         let mut channel = Channel::new(name);
         if channel.add_subscriber(sub_id, subscriber, subscriptions).is_err() {
@@ -57,6 +63,7 @@ impl ChannelController {
         }
     }
 
+    /// Devuelve la cantidad de subscripciones de un cliente en particular.
     pub fn get_subscriptions_count(&self, sub_id: &String) -> i16 {
         let mut total = 0;
         for chn in self.channels.values() {
