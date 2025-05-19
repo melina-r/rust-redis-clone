@@ -31,7 +31,7 @@ impl Node {
         self.hashslots.get_mut(key)
     }
 
-    // Remueve un elemento del HashSlots basado en una clave del tipo String
+    /// Remueve un elemento del HashSlots basado en una clave del tipo String
     pub fn get_element_non_mut(&self, key: &String) -> Option<&HashData> {
         self.hashslots.get(key)
     }

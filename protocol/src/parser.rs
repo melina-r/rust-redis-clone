@@ -26,7 +26,7 @@ impl Parser {
 
         let (data, cant_used) = match *input.first().ok_or(ParserError::Incomplete)? {
             b'*' => self.parse_array(&input[1..]),
-            b'$' => self.parse_bulk(&input[1..]),//.map(|(s, _bytes_used)| (vec![s], _bytes_used)),
+            b'$' => self.parse_bulk(&input[1..]),
             b':' => self.parse_integer(&input[1..]),
             b'+' => self.parse_simple_string(&input[1..]),
             b'-' => self.parse_simple_error(&input[5..]),
@@ -43,8 +43,6 @@ impl Parser {
     ) -> Result<(RespValue, usize), ParserError> {
         //usize es la cantidad de bytes o caracteres del input que se consumieron
         let _db_to_bulk_str = String::from_utf8_lossy(input).into_owned();
-        //print!("input que llega a parse bulk: {}", db_to_bulk_str);
-
         
         //buscamos el CLRF que cierra la longitud del bulk string
         let (len, len_bytes_used) = self.find_length(input)?;
@@ -69,12 +67,6 @@ impl Parser {
         Ok((RespValue::BulkString(Some(data)), cant_used))
             
     }
-
-    /* fn parse_int(
-
-    ) -> Result<(Vec<String>, usize), ParserError> {
-
-    }, */
 
     fn parse_array(
         &mut self,

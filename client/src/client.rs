@@ -46,13 +46,10 @@ impl Client {
     }
 
     pub fn send_message(&mut self, buffer: &str) -> Result<(), std::io::Error> {
-        //self.stream.write_all(buffer.as_bytes())?;
         println!("enviando comando al servidor...");
-        //TODO: esto separa por espacios, pero habria que ver que hacer en caso de que se tenga que mandar justamente algo con espacios
         let data: Vec<String> =self.split_buffer(buffer);
         let req_bytes = self.serializer.serialize_bulk_strings_array(&data);
 
-        //let to_send = buffer.replace("\\r\\n", "\r\n");
         self.stream.write_all(&req_bytes)?;
         Ok(())
     }
@@ -108,7 +105,6 @@ impl Client {
                     Ok((resp_val, _)) => Client::format_resp_value(resp_val),
                     Err(e) => format!("-ERR {}\r\n", e)
                 }
-                //String::from_utf8_lossy(&data[..value]).to_string()
             },
             Err(_) => {
                 println!("Hubo un error al leer del socket.");

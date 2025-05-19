@@ -26,25 +26,6 @@ impl EguiClientDocument {
         ec.read_responses_for_gui();
         ec
     }
-
-    /* fn read_responses_for_gui(&self) {
-        let stream_result = self.client.stream.try_clone();
-        let response_shared = Arc::clone(&self.server_response);
-
-        if let Ok(mut stream) = stream_result {
-            thread::spawn(move || {
-                let mut response = Client::get_response(&mut stream);
-                while !response.is_empty() {
-                    if let Ok(mut guard) = response_shared.lock() {
-                        guard.clear();
-                        guard.push_str(&response);
-                    }
-                    response = Client::get_response(&mut stream);
-                }
-                let _ = stream.shutdown(Shutdown::Both);
-            });
-        }
-    } */
 }
 
 impl Default for EguiClientDocument {
@@ -104,20 +85,12 @@ impl eframe::App for EguiClientDocument {
                             *ignore = false;
                         } else {
                             //si ignore_clone es false, significa que el estado cambio porque fue una escritura del usuario
-                            self.send_message(); // ← ahora sí funciona
+                            self.send_message(); 
                             println!("MESSAGE: {}", self.message);
                         }
                     }
                     
                 });
-            });
-            ui.vertical(|_ui| {
-                /* let response_text = match self.server_response.lock() {
-                    Ok(guard) => guard.clone(),
-                    Err(_) => "Error reading response".to_string(),
-                    };                
-                ui.label(response_text.clone());     
-                self.message = response_text;        */
             });
        });
    }
@@ -126,14 +99,12 @@ impl eframe::App for EguiClientDocument {
 
 
 impl EguiClientDocument{
-    fn first_message(&mut self/* , message: String */){
-        /* let trimmed = message.trim(); */
+    fn first_message(&mut self){
         println!("subscribe document");
         let _ = self.client.send_message("subscribe document");
     }
 
     fn send_message(&mut self){
-        //let trimmed = self.message.trim();
         println!("publish document \"{}\"", self.message);
         let _ = self.client.send_message(&format!("publish document \"{}\"", self.message));
     }
@@ -145,7 +116,6 @@ impl EguiClientDocument{
 
         if let Ok(mut stream) = stream_result {
             thread::spawn(move || {
-                //let mut response = Client::get_response_resp_value(&mut stream);
                 loop {
                     match Client::get_response_resp_value(&mut stream) {
                         Ok(Some(resp_value)) => {
@@ -162,13 +132,6 @@ impl EguiClientDocument{
                                             if let Ok(mut guard) = response_shared.lock() {
                                                 guard.clear();
                                                 guard.push_str(msg);
-                                                /* if *guard == *msg {
-                                                    // No hace falta actualizar, pero sí ignorar el siguiente update
-                                                    if let Ok(mut flag) = ignore_next_update_shared.lock() {
-                                                        *flag = true;
-                                                    }
-                                                } else {
-                                                } */
                                             }
                                         }
                                         _ => {
@@ -181,18 +144,13 @@ impl EguiClientDocument{
                                     eprintln!("[ERROR] RespValue no es un array válido de pubsub: {:?}", resp_value);
                                 }
                             }
-
-                            /* if let Ok(mut guard) = response_shared.lock() {
-                                guard.clear();
-                                guard.push_str(&format!("{:?}", resp_value)); 
-                            } */
                         }
                         Ok(None) => {
                             println!("[INFO] Socket cerrado por el servidor.");
                             break;
                         }
                         Err(_e) => {
-                            eprintln!("[ERROR]" /* {:?}", e */);
+                            eprintln!("[ERROR]");
                         }
                     }
                 }
@@ -200,23 +158,5 @@ impl EguiClientDocument{
             });
         }
     }
-/*     pub fn read_responses_for_gui(&self) {
-        let stream_result = self.client.stream.try_clone();
-        let response_shared = Arc::clone(&self.server_response);
-
-        if let Ok(mut stream) = stream_result {
-            thread::spawn(move || {
-                let mut response = Client::get_response(&mut stream);
-                while !response.is_empty() {
-                    if let Ok(mut guard) = response_shared.lock() {
-                        guard.clear();
-                        guard.push_str(&response);
-                    }
-                    response = Client::get_response(&mut stream);
-                }
-                let _ = stream.shutdown(Shutdown::Both);
-            });
-        }
-    } */
 }
 

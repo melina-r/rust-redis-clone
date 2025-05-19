@@ -1,12 +1,6 @@
 use std::{fs::File, io::{BufRead, BufReader}, net::Ipv4Addr};
 use crate::config::conf_errors::ConfigError;
 
-
-/*
-ToDo:
-Implementar CONFIG REWRITE de ser necesario
-*/
-
 #[derive(Debug, PartialEq)]
 pub struct Config{
     configuraciones: Vec<Vec<String>>,

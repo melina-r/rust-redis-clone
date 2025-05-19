@@ -55,7 +55,6 @@ impl Channel {
         };
 
         let serializer = Serializer::new();
-        // esto se deberia enviar como int pero no sé como se hace
         let subs = subscriptions_count - 1;
         let reply: [&String; 3] = [&"unsubscribe".to_string(), &self.name, &subs.to_string()];
         let msg = serializer.serialize_bulk_strings_array_with_references(&reply);
@@ -80,7 +79,6 @@ impl Channel {
         self.subscribers.insert(id.to_string(), stream);
 
         let serializer = Serializer::new();
-        // esto se deberia enviar como int pero no sé como se hace
         let subs = subscriptions_count + 1;
         let reply: [&String; 3] = [&"subscribe".to_string(), &self.name, &subs.to_string()];
         let msg = serializer.serialize_bulk_strings_array_with_references(&reply);

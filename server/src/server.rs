@@ -119,7 +119,6 @@ impl Server {
             println!("comando recibido: {}", data[0]);
             if let Ok(mut node) = node.lock() {
                 let response = Server::match_command(&mut node, data);
-                //println!("{}", String::from_utf8_lossy(&response));
                 send_response(stream, response);
                 
             }
@@ -139,7 +138,6 @@ impl Server {
 
             if let Ok(ctrl) = controller.lock() {
                 let response = Server::match_channel_command(data, ctrl, stream, id);
-                //println!("{}", String::from_utf8_lossy(&response));
 
                 if let Some(msg) = response {
                     send_response(stream, msg);
@@ -441,7 +439,6 @@ impl Server {
 }
 
 
-// ESTOS MÉTODOS DESPUÉS SE REEMPLAZAN CON EL USO DEL PARSER
 fn read_from_stream(mut stream: &TcpStream, buffer: &mut [u8; 1024]) -> usize {
     match stream.read(buffer) {
 
@@ -454,11 +451,6 @@ fn read_from_stream(mut stream: &TcpStream, buffer: &mut [u8; 1024]) -> usize {
 }
 
 fn send_response(stream: &mut TcpStream, response: Vec<u8>) {
-    /* let mut response = "Mensaje recibido!";
-    if msg == "ping" {
-        response = "pong!";
-    } */
-
     if stream.write_all(&response/* .as_bytes() */).is_err() {
         println!("Error al enviar la respuesta.");
         return;
@@ -468,8 +460,3 @@ fn send_response(stream: &mut TcpStream, response: Vec<u8>) {
         println!("Error al enviar la respuesta.")
     }
 }
-
-/*fn convert_to_string(buffer: &[u8; 1024], size: usize) -> String {
-    String::from_utf8_lossy(&buffer[..size]).to_string()
-}*/
-
