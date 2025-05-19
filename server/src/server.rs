@@ -1,17 +1,21 @@
-use core::str;
-use std::{
-    io::{Read, Write}, net::{Shutdown, TcpListener, TcpStream}, sync::MutexGuard, thread::{self}, time::{SystemTime, UNIX_EPOCH}
-};
+use crate::commands::errors::CommandError;
+use crate::commands::list_commands::list::*;
+use crate::commands::set_commands::set::*;
+use crate::{commands::string_commands::string::*, node::redis_node::Node};
 use channels::channel_controller::ChannelController;
+use core::str;
 use protocol::parser::Parser;
 use protocol::resp_value::RespValue;
 use protocol::serializer::Serializer;
 use server::commands::channels::channel::{publish_message, subscribe, unsubscribe};
-use crate::{commands::string_commands::string::*, node::redis_node::Node};
-use crate::commands::list_commands::list::*;
-use crate::commands::set_commands::set::*;
-use crate::commands::errors::CommandError;
 use std::sync::{Arc, Mutex};
+use std::{
+    io::{Read, Write},
+    net::{Shutdown, TcpListener, TcpStream},
+    sync::MutexGuard,
+    thread::{self},
+    time::{SystemTime, UNIX_EPOCH},
+};
 
 const SERVER_ADDR: &str = "127.0.0.1:7882";
 
@@ -27,7 +31,7 @@ impl Server {
             Ok(listener) => {
                 println!("Server conectado. Esperando conexiones...");
                 listener
-            },
+            }
             Err(_) => {
                 println!("Hubo un error al levantar el servidor.");
                 return None;
@@ -36,10 +40,10 @@ impl Server {
 
         let channel_controller = Arc::new(Mutex::new(ChannelController::new()));
 
-        Some(Server{ 
-            listener, 
+        Some(Server {
+            listener,
             node: Arc::new(Mutex::new(Node::new())),
-            channel_controller
+            channel_controller,
         })
     }
 
@@ -53,11 +57,11 @@ impl Server {
             match stream {
                 Ok(val) => {
                     self.conect_client(val);
-                },
+                }
                 Err(_) => {
                     println!("Hubo un error al aceptar la conexión.");
                     return;
-                } 
+                }
             };
         }
     }
@@ -70,7 +74,8 @@ impl Server {
                 RespValue::BulkString(Some(s)) => data.push(s),
                 _ => {
                     // formato inválido
-                    let e = serializer.serialize_error("El Redis Server debe recibir un array de bulk strings");
+                    let e = serializer
+                        .serialize_error("El Redis Server debe recibir un array de bulk strings");
                     let _ = stream.write_all(&e);
                     return None;
                 }
@@ -79,7 +84,7 @@ impl Server {
         Some(data)
     }
 
-    fn handle_parser(buffer: &[u8;1024], stream: &mut TcpStream) -> Option<Vec<String>> {
+    fn handle_parser(buffer: &[u8; 1024], stream: &mut TcpStream) -> Option<Vec<String>> {
         let mut parser = Parser::new();
         let serializer: Serializer = Serializer::new();
         match parser.parse(buffer) {
@@ -90,14 +95,16 @@ impl Server {
                     RespValue::Array(Some(items)) => {
                         let data = Server::get_data_from_message(items, stream)?;
                         return Some(data);
-                    },
+                    }
                     _ => {
-                        let e = serializer.serialize_error("El Redis Server debe recibir un array de bulk strings");
+                        let e = serializer.serialize_error(
+                            "El Redis Server debe recibir un array de bulk strings",
+                        );
                         let _ = stream.write_all(&e);
                         return None;
                     }
                 }
-            },
+            }
             Err(err) => {
                 let err_msg = err.to_string();
                 let resp_bytes = serializer.serialize_error(&err_msg);
@@ -120,13 +127,16 @@ impl Server {
             if let Ok(mut node) = node.lock() {
                 let response = Server::match_command(&mut node, data);
                 send_response(stream, response);
-                
             }
             bytes_read = read_from_stream(stream, &mut buffer);
         }
     }
 
-    fn handle_channels(stream: &mut TcpStream, controller: Arc<Mutex<ChannelController>>, id: &String) {
+    fn handle_channels(
+        stream: &mut TcpStream,
+        controller: Arc<Mutex<ChannelController>>,
+        id: &String,
+    ) {
         let mut buffer = [0; 1024];
         let mut bytes_read = read_from_stream(stream, &mut buffer);
 
@@ -181,23 +191,23 @@ impl Server {
                             let response = serializer.serialize_simple_string(msg);
                             send_response(&mut stream, response);
                             Server::handle_channels(&mut stream, controller, &id)
-                        },
+                        }
                         "comandos" => {
                             let msg: &str = "Interfaz de comando. Ingrese su comando: ";
                             let response = serializer.serialize_simple_string(msg);
                             send_response(&mut stream, response);
                             Server::handle_commands(&mut stream, node)
-                        },
+                        }
                         _ => {
                             let error: &str = "No ingresó ningún comando válido. Adios!";
                             let response = serializer.serialize_simple_string(error);
                             send_response(&mut stream, response);
                         }
                     }
-                },
-                None => return
+                }
+                None => return,
             };
-    
+
             let _ = stream.shutdown(Shutdown::Both);
             println!("Desconectamos al cliente: {}", id);
         });
@@ -207,24 +217,23 @@ impl Server {
         let serializer = Serializer::new();
         let command = msg.remove(0).to_ascii_lowercase();
         match command.as_str() {
-            "ping"=> {
-                serializer.serialize_simple_string("Pong!")
-            },
-            "lpush" | "rpush" | "lpop" | "rpop" | "lset" | "lindex" | "linsert" | "ltrim" | "llen" | "lmove" | "lrem" | "lrange" => {
+            "ping" => serializer.serialize_simple_string("Pong!"),
+            "lpush" | "rpush" | "lpop" | "rpop" | "lset" | "lindex" | "linsert" | "ltrim"
+            | "llen" | "lmove" | "lrem" | "lrange" => {
                 println!("List Command: {}", command);
                 Server::list_match_command(node, command.as_str(), msg)
             }
-            "sadd" | "scard" | "sdiff" | "sinter" | "sismember" | "smembers" | "smove" | "spop" | "srem" | "sunion" => {
+            "sadd" | "scard" | "sdiff" | "sinter" | "sismember" | "smembers" | "smove" | "spop"
+            | "srem" | "sunion" => {
                 println!("Set Command: {}", command);
                 Server::set_match_command(node, command.as_str(), msg)
             }
-            "append" | "get" | "getdel" | "getrange" | "getset" | "set" | "strlen" | "mget" | "mset" | "incr" | "decr"=> {
+            "append" | "get" | "getdel" | "getrange" | "getset" | "set" | "strlen" | "mget"
+            | "mset" | "incr" | "decr" => {
                 println!("String Command: {}", command);
                 Server::string_match_command(node, command.as_str(), msg)
             }
-            _ => {
-                serializer.serialize_error(CommandError::InvalidCommand.to_string().as_str())
-            },
+            _ => serializer.serialize_error(CommandError::InvalidCommand.to_string().as_str()),
         }
     }
 
@@ -234,61 +243,58 @@ impl Server {
             "lpush" => {
                 println!("Lpush Command!");
                 lpush(node, args)
-            },
+            }
             "rpush" => {
                 println!("Rpush Command!");
                 rpush(node, args)
-            },
+            }
             "lpop" => {
                 println!("Lpop Command!");
                 lpop(node, args)
-            },
+            }
             "rpop" => {
                 println!("Rpop Command!");
                 rpop(node, args)
-            },
+            }
             "lset" => {
                 println!("Lset Command!");
                 lset(node, args)
-            },
+            }
             "lindex" => {
                 println!("Lindex Command!");
                 lindex(node, args)
-            },
+            }
             "linsert" => {
                 println!("Linsert Command!");
                 linsert(node, args)
-            },
+            }
             "ltrim" => {
                 println!("Ltrim Command!");
                 ltrim(node, args)
-            },
+            }
             "llen" => {
                 println!("Llen Command!");
                 llen(node, args)
-            },
+            }
             "lmove" => {
                 println!("Lmove Command!");
                 lmove(node, args)
-            },
+            }
             "lrem" => {
                 println!("Lrem Command!");
                 lrem(node, args)
-            },
+            }
             "lrange" => {
                 println!("Lrange Command!");
                 lrange(node, args)
-            },
-            _ => {
-                Err(CommandError::InvalidCommand)
             }
+            _ => Err(CommandError::InvalidCommand),
         };
 
         match response {
             Ok(resp_response) => resp_response,
-            Err(e) => serializer.serialize_error(e.to_string().as_str())
+            Err(e) => serializer.serialize_error(e.to_string().as_str()),
         }
-
     }
 
     fn set_match_command(node: &mut Node, command: &str, args: Vec<String>) -> Vec<u8> {
@@ -297,53 +303,50 @@ impl Server {
             "sadd" => {
                 println!("Sadd Command!");
                 sadd(node, args)
-            },
+            }
             "sinter" => {
                 println!("Sinter Command!");
                 sinter(node, args)
-            },
+            }
             "smembers" => {
                 println!("Smembers Command!");
                 smember(node, args)
-            },
+            }
             "scard" => {
                 println!("Scard Command!");
                 scard(node, args)
-            },
+            }
             "sunion" => {
                 println!("Sunion Command!");
                 sunion(node, args)
-            },
+            }
             "sdiff" => {
                 println!("Sdiff Command!");
                 sdiff(node, args)
-            },
+            }
             "sismember" => {
                 println!("Sismember Command!");
                 sismember(node, args)
-            },
+            }
             "smove" => {
                 println!("Smove Command!");
                 smove(node, args)
-            },
+            }
             "srem" => {
                 println!("Srem Command!");
                 srem(node, args)
-            },
+            }
             "spop" => {
                 println!("Spop Command!");
                 spop(node, args)
-            },
-            _ => {
-                Err(CommandError::InvalidCommand)
             }
+            _ => Err(CommandError::InvalidCommand),
         };
 
         match response {
             Ok(resp_response) => resp_response,
-            Err(e) => serializer.serialize_error(e.to_string().as_str())
+            Err(e) => serializer.serialize_error(e.to_string().as_str()),
         }
-
     }
 
     fn string_match_command(node: &mut Node, command: &str, args: Vec<String>) -> Vec<u8> {
@@ -352,97 +355,104 @@ impl Server {
             "append" => {
                 println!("append Command!");
                 append(node, args)
-            },
+            }
             "get" => {
                 println!("get Command!");
                 get(node, args)
-            },
+            }
             "getdel" => {
                 println!("getdel Command!");
                 getdel(node, args)
-            },
+            }
             "getrange" => {
                 println!("getrange Command!");
                 getrange(node, args)
-            },
+            }
             "getset" => {
                 println!("getset Command!");
                 getset(node, args)
-            },
+            }
             "set" => {
                 println!("set Command!");
                 set(node, args)
-            },
+            }
             "strlen" => {
                 println!("strlen Command!");
                 strlen(node, args)
-            },
+            }
             "mget" => {
                 println!("mget Command!");
                 mget(node, args)
-            },
+            }
             "mset" => {
                 println!("mset Command!");
                 mset(node, args)
-            },
+            }
             "incr" => {
                 println!("incr Command!");
                 incr(node, args)
-            },
+            }
             "decr" => {
                 println!("decr Command!");
                 decr(node, args)
-            },
-            _ => {
-                Err(CommandError::InvalidCommand)
             }
+            _ => Err(CommandError::InvalidCommand),
         };
 
         match response {
             Ok(resp_response) => resp_response,
-            Err(e) => serializer.serialize_error(e.to_string().as_str())
+            Err(e) => serializer.serialize_error(e.to_string().as_str()),
         }
-
     }
 
-    fn match_channel_command(mut msg: Vec<String>, controller: MutexGuard<'_, ChannelController>, stream: &mut TcpStream, id: &String) -> Option<Vec<u8>> {
+    fn match_channel_command(
+        mut msg: Vec<String>,
+        controller: MutexGuard<'_, ChannelController>,
+        stream: &mut TcpStream,
+        id: &String,
+    ) -> Option<Vec<u8>> {
         let serializer = Serializer::new();
         let command = msg.remove(0);
         println!("Channel Command: {}", command);
         match command.as_str() {
-            "ping"=> {
-                Some(serializer.serialize_simple_string("Pong!"))
-            },
+            "ping" => Some(serializer.serialize_simple_string("Pong!")),
             "subscribe" => {
                 if subscribe(msg, controller, stream, id).is_err() {
-                    return Some(serializer.serialize_error(CommandError::InvalidCommand.to_string().as_str()))
+                    return Some(
+                        serializer
+                            .serialize_error(CommandError::InvalidCommand.to_string().as_str()),
+                    );
                 };
                 None
             }
             "unsubscribe" => {
                 if unsubscribe(msg, controller, id).is_err() {
-                    return Some(serializer.serialize_error(CommandError::InvalidCommand.to_string().as_str()))
+                    return Some(
+                        serializer
+                            .serialize_error(CommandError::InvalidCommand.to_string().as_str()),
+                    );
                 };
                 None
             }
-            "publish"=> {
+            "publish" => {
                 if publish_message(msg, controller).is_err() {
-                    return Some(serializer.serialize_error(CommandError::InvalidCommand.to_string().as_str()))
+                    return Some(
+                        serializer
+                            .serialize_error(CommandError::InvalidCommand.to_string().as_str()),
+                    );
                 };
                 None
             }
             _ => {
                 Some(serializer.serialize_error(CommandError::InvalidCommand.to_string().as_str()))
-            },
+            }
         }
     }
 }
 
-
 fn read_from_stream(mut stream: &TcpStream, buffer: &mut [u8; 1024]) -> usize {
     match stream.read(buffer) {
-
-        Ok(value) => {value},
+        Ok(value) => value,
         Err(_) => {
             println!("Hubo un error al leer del socket.");
             usize::MIN
@@ -451,7 +461,7 @@ fn read_from_stream(mut stream: &TcpStream, buffer: &mut [u8; 1024]) -> usize {
 }
 
 fn send_response(stream: &mut TcpStream, response: Vec<u8>) {
-    if stream.write_all(&response/* .as_bytes() */).is_err() {
+    if stream.write_all(&response /* .as_bytes() */).is_err() {
         println!("Error al enviar la respuesta.");
         return;
     }

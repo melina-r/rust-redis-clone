@@ -8,8 +8,8 @@ pub enum ParserError {
     InvalidType,
 }
 
-impl fmt::Display for ParserError { 
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { 
+impl fmt::Display for ParserError {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         let message = match self {
             ParserError::Incomplete => "Incomplete",
             ParserError::BadLength => "Bad Length",
@@ -19,4 +19,3 @@ impl fmt::Display for ParserError {
         write!(f, "{}", message)
     }
 }
-

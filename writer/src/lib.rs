@@ -1,8 +1,8 @@
-pub mod writer{
+pub mod writer {
+    use hashdata::HashData;
+    use std::collections::{HashMap, HashSet, VecDeque};
     use std::fs::{File, OpenOptions};
     use std::io::{self, Read, Write};
-    use std::collections::{HashMap, HashSet, VecDeque};
-    use hashdata::HashData;
 
     const FILE_PATH: &str = "node.json";
 
@@ -10,7 +10,11 @@ pub mod writer{
     /// Si el archivo no existe, lo crea.
     pub fn write_node_hashmap_to_file(data: &HashMap<String, HashData>) -> io::Result<()> {
         let json = serialize_to_json(data);
-        let mut file = OpenOptions::new().write(true).create(true).truncate(true).open(FILE_PATH)?;
+        let mut file = OpenOptions::new()
+            .write(true)
+            .create(true)
+            .truncate(true)
+            .open(FILE_PATH)?;
         file.write_all(json.as_bytes())?;
         Ok(())
     }
@@ -22,11 +26,13 @@ pub mod writer{
             let value_str = match value {
                 HashData::Text(s) => format!("{{\"type\": \"Text\", \"value\": \"{}\"}}", s),
                 HashData::List(list) => {
-                    let items: Vec<String> = list.iter().map(|item| format!("\"{}\"", item)).collect();
+                    let items: Vec<String> =
+                        list.iter().map(|item| format!("\"{}\"", item)).collect();
                     format!("{{\"type\": \"List\", \"value\": [{}]}}", items.join(", "))
                 }
                 HashData::Set(set) => {
-                    let items: Vec<String> = set.iter().map(|item| format!("\"{}\"", item)).collect();
+                    let items: Vec<String> =
+                        set.iter().map(|item| format!("\"{}\"", item)).collect();
                     format!("{{\"type\": \"Set\", \"value\": [{}]}}", items.join(", "))
                 }
             };
@@ -60,7 +66,9 @@ pub mod writer{
         for entry in cleaned.split("},") {
             let entry = if entry.ends_with('}') {
                 entry.to_string()
-            } else { format!("{}}}", entry) };
+            } else {
+                format!("{}}}", entry)
+            };
 
             let parts: Vec<&str> = entry.splitn(2, ":{").collect();
             if parts.len() != 2 {
@@ -98,7 +106,8 @@ pub mod writer{
                 let items = if inner.is_empty() {
                     VecDeque::new()
                 } else {
-                    inner.split(',')
+                    inner
+                        .split(',')
                         .map(|s| s.trim_matches('"').to_string())
                         .collect::<VecDeque<_>>()
                 };
@@ -109,7 +118,8 @@ pub mod writer{
                 let items = if inner.is_empty() {
                     HashSet::new()
                 } else {
-                    inner.split(',')
+                    inner
+                        .split(',')
                         .map(|s| s.trim_matches('"').to_string())
                         .collect::<HashSet<_>>()
                 };
@@ -118,28 +128,26 @@ pub mod writer{
             _ => Err(format!("Tipo desconocido: {}", tipo)),
         }
     }
-
-    // /// Lee la primera linea del archivo `config.txt` para obtener la ruta del archivo de destino.
-    // fn get_file_path_from_config() {
-
-    // }
 }
 
 #[cfg(test)]
-mod test{
+mod test {
     use crate::writer::*;
-    use std::collections::{HashMap, HashSet, VecDeque};
     use hashdata::HashData;
+    use std::collections::{HashMap, HashSet, VecDeque};
 
     #[test]
     fn test_write_and_read_json() {
-       let mut data: HashMap<String, HashData> = HashMap::new();
+        let mut data: HashMap<String, HashData> = HashMap::new();
 
         data.insert("clave1".to_string(), HashData::Text("valor1".to_string()));
 
         data.insert(
             "clave2".to_string(),
-            HashData::List(VecDeque::from(vec!["item1".to_string(), "item2".to_string()])),
+            HashData::List(VecDeque::from(vec![
+                "item1".to_string(),
+                "item2".to_string(),
+            ])),
         );
 
         let mut set = HashSet::new();

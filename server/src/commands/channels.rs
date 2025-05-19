@@ -5,7 +5,10 @@ pub mod channel {
 
     use crate::commands::errors::CommandError;
 
-    pub fn publish_message(data: Vec<String>, controller: MutexGuard<'_, ChannelController>) -> Result<(), CommandError> {
+    pub fn publish_message(
+        data: Vec<String>,
+        controller: MutexGuard<'_, ChannelController>,
+    ) -> Result<(), CommandError> {
         if data.len() < 2 {
             return Err(CommandError::InvalidArrayStringSize);
         }
@@ -18,7 +21,12 @@ pub mod channel {
         Ok(())
     }
 
-    pub fn subscribe(data: Vec<String>, mut controller: MutexGuard<'_, ChannelController>, stream: &mut TcpStream, id: &String) -> Result<(), CommandError>{
+    pub fn subscribe(
+        data: Vec<String>,
+        mut controller: MutexGuard<'_, ChannelController>,
+        stream: &mut TcpStream,
+        id: &String,
+    ) -> Result<(), CommandError> {
         if data.is_empty() {
             return Err(CommandError::InvalidArrayStringSize);
         }
@@ -26,27 +34,36 @@ pub mod channel {
         let subscriptions_count = controller.get_subscriptions_count(id);
         let tcp = match stream.try_clone() {
             Ok(value) => value,
-            Err(_) => return Err(CommandError::NoValueAssociated) 
+            Err(_) => return Err(CommandError::NoValueAssociated),
         };
-        if controller.subscribe_client(channel, tcp, id, subscriptions_count).is_err() {
+        if controller
+            .subscribe_client(channel, tcp, id, subscriptions_count)
+            .is_err()
+        {
             println!("hubo un error al subscribir al cliente: {}", id);
             return Err(CommandError::InvalidCommand);
         };
         Ok(())
     }
 
-    pub fn unsubscribe(data: Vec<String>, mut controller: MutexGuard<'_, ChannelController>, id: &String) -> Result<(), CommandError>{
+    pub fn unsubscribe(
+        data: Vec<String>,
+        mut controller: MutexGuard<'_, ChannelController>,
+        id: &String,
+    ) -> Result<(), CommandError> {
         if data.is_empty() {
             return Err(CommandError::InvalidArrayStringSize);
         }
         let channel = &data[0];
         let subscriptions_count = controller.get_subscriptions_count(id);
 
-        if controller.unsubscribe_client(channel, id, subscriptions_count).is_err() {
+        if controller
+            .unsubscribe_client(channel, id, subscriptions_count)
+            .is_err()
+        {
             println!("hubo un error al desubscribir al cliente: {}", id);
             return Err(CommandError::InvalidCommand);
         };
         Ok(())
     }
-
 }
