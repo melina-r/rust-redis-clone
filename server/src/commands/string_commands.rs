@@ -1,9 +1,7 @@
 pub mod string {
-    use std::i64;
-
     use protocol::serializer::Serializer;
 
-    use crate::{commands::errors::CommandError, node::node::Node};
+    use crate::{commands::errors::CommandError, node::redis_node::Node};
     use hashdata::HashData;
     
     
@@ -11,23 +9,23 @@ pub mod string {
     //HashData::List wrapped in a Result.
     fn search_in_slot<'a>(node: &'a mut Node, key: &String) -> Result<&'a mut String, CommandError>{
         match node.get_element(key){
-            Ok(value) => match value{
-                                            HashData::Set(_) => return Err(CommandError::InvalidType),
-                                            HashData::List(_) => return Err(CommandError::InvalidType),
-                                            HashData::Text(string_val) => return Ok(string_val),
+            Some(value) => match value{
+                                            HashData::Set(_) => Err(CommandError::InvalidType),
+                                            HashData::List(_) => Err(CommandError::InvalidType),
+                                            HashData::Text(string_val) => Ok(string_val),
                                         },
-            Err(_) => Err(CommandError::NoValueAssociated),                       
+            None => Err(CommandError::NoValueAssociated),                       
         }
     }
 
     fn search_in_slot_non_mutable<'a>(node: &'a Node, key: &String) -> Result<&'a String, CommandError>{
        match node.get_element_non_mut(key){
-            Ok(value) => match value{
-                                            HashData::Set(_) => return Err(CommandError::InvalidType),
-                                            HashData::List(_) => return Err(CommandError::InvalidType),
-                                            HashData::Text(string_val) => return Ok(string_val),
+            Some(value) => match value{
+                                            HashData::Set(_) => Err(CommandError::InvalidType),
+                                            HashData::List(_) => Err(CommandError::InvalidType),
+                                            HashData::Text(string_val) => Ok(string_val),
                                         },
-            Err(_) => Err(CommandError::NoValueAssociated),                       
+            None => Err(CommandError::NoValueAssociated),                       
         }
     }
 
@@ -53,7 +51,7 @@ pub mod string {
             node.update_slot(key, HashData::Text(new_string));
         }
         let serializer = Serializer::new();
-        return Ok(serializer.serialize_integer_from_usize(&string_len))
+        Ok(serializer.serialize_integer_from_usize(&string_len))
     }
 
     pub fn get(node: &mut Node, args: Vec<String>) -> Result<Vec<u8>, CommandError>{
@@ -64,8 +62,8 @@ pub mod string {
         match search_in_slot(node, &args[0]){
             Ok(string_val) => Ok(serializer.serialize_bulk_string(string_val)),
             Err(e) => match e{
-                CommandError::InvalidType => return Err(CommandError::InvalidType),
-                _ => return Ok(serializer.serialize_null_bulk_string_value()),
+                CommandError::InvalidType => Err(CommandError::InvalidType),
+                _ => Ok(serializer.serialize_null_bulk_string_value()),
             },    
         }
     }
@@ -106,28 +104,25 @@ pub mod string {
         };
         let string_len: i32 = string.len().try_into().unwrap_or(0);
         
-        match start < 0{
-            true => {start = string_len + start;
-            if start < 0{
-                start = 0;
-            }},
-            false => (),
-        };
+        if start < 0 { start += string_len;
+        if start < 0{
+            start = 0;
+        }};
 
         match end < 0{
-            true => end = string_len + end,
+            true => end += string_len,
             false => {if end >= string_len{
                 end = string_len - 1;
             }},
         };
         let serializer = Serializer::new();
         if (start > end) || (start < 0 && end < 0) || (start > (string_len - 1)) {
-            return Ok(serializer.serialize_bulk_string(""));
+            Ok(serializer.serialize_bulk_string(""))
         } else {
             let start = <i32 as TryInto<usize>>::try_into(start).unwrap_or(0);
             let end = <i32 as TryInto<usize>>::try_into(end).unwrap_or(0);
             match string.get(start..(end+1)){
-                Some(val) => return Ok(serializer.serialize_bulk_string(val)),
+                Some(val) => Ok(serializer.serialize_bulk_string(val)),
                 None => Ok(serializer.serialize_bulk_string("")),
             }
         }
@@ -180,7 +175,7 @@ pub mod string {
     }
 
     pub fn mget(node: &Node, args: Vec<String>) -> Result<Vec<u8>, CommandError>{
-        if args.len() == 0{
+        if args.is_empty(){
             return Err(CommandError::InvalidArrayStringSize);
         }
         let serializer = Serializer::new();
@@ -226,7 +221,7 @@ pub mod string {
             }
         };
 
-        value_as_i64 = value_as_i64 - 1;
+        value_as_i64 -= 1;
         let return_as_int = serializer.serialize_integer_from_i64(&value_as_i64);
 
         node.update_slot(key, HashData::Text(value_as_i64.to_string()));
@@ -252,7 +247,7 @@ pub mod string {
             }
         };
 
-        value_as_i64 = value_as_i64 + 1;
+        value_as_i64 += 1;
         let return_as_int = serializer.serialize_integer_from_i64(&value_as_i64);
 
         node.update_slot(key, HashData::Text(value_as_i64.to_string()));
@@ -266,7 +261,7 @@ pub mod string {
 #[cfg(test)]
 mod test{
     use std::vec;
-    use crate::{commands::{errors::CommandError, set::set::sadd}, node::node::Node};
+    use crate::{commands::{errors::CommandError, set_commands::set::sadd}, node::redis_node::Node};
     use hashdata::HashData;
 
     use super::string::*;
@@ -355,7 +350,7 @@ mod test{
         let result = node.get_element(&"mikey".to_string());
         
         assert_eq!("$5\r\nHello\r\n", result_as_string);
-        assert_eq!(Err(()), result);
+        assert_eq!(None, result);
 
         Ok(())
     }

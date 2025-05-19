@@ -6,6 +6,12 @@ pub struct Parser {
 
 }
 
+impl Default for Parser{
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
 
 impl Parser {
     pub fn new() -> Parser {
@@ -18,7 +24,7 @@ impl Parser {
         input: &[u8]
     ) -> Result<(RespValue, usize), ParserError> {
 
-        let (data, cant_used) = match *input.get(0).ok_or(ParserError::Incomplete)? {
+        let (data, cant_used) = match *input.first().ok_or(ParserError::Incomplete)? {
             b'*' => self.parse_array(&input[1..]),
             b'$' => self.parse_bulk(&input[1..]),//.map(|(s, _bytes_used)| (vec![s], _bytes_used)),
             b':' => self.parse_integer(&input[1..]),
@@ -36,7 +42,7 @@ impl Parser {
         input: &[u8]
     ) -> Result<(RespValue, usize), ParserError> {
         //usize es la cantidad de bytes o caracteres del input que se consumieron
-        let db_to_bulk_str = String::from_utf8_lossy(&input).into_owned();
+        let _db_to_bulk_str = String::from_utf8_lossy(input).into_owned();
         //print!("input que llega a parse bulk: {}", db_to_bulk_str);
 
         

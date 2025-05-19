@@ -6,19 +6,19 @@ pub mod list{
     use protocol::serializer::Serializer;
 
     use crate::commands::errors::CommandError;
-    use crate::node::node::Node;
+    use crate::node::redis_node::Node;
     use hashdata::HashData;
 
     //It searchs in the node for a key value, and if key exists and it's value has type HashData::List it returns the value inside
     //HashData::List wrapped in a Result.
     pub fn search_in_slot<'a>(node: &'a mut Node, key: &String) -> Result<&'a mut VecDeque<String>, CommandError>{
         match node.get_element(key){
-            Ok(value) => match value{
-                                            HashData::List(list_val) => return Ok(list_val),
-                                            HashData::Set(_) => return Err(CommandError::InvalidType),
-                                            HashData::Text(_) => return Err(CommandError::InvalidType),
+            Some(value) => match value{
+                                            HashData::List(list_val) => Ok(list_val),
+                                            HashData::Set(_) => Err(CommandError::InvalidType),
+                                            HashData::Text(_) => Err(CommandError::InvalidType),
                                         },
-            Err(_) => Err(CommandError::NoValueAssociated),                       
+            None => Err(CommandError::NoValueAssociated),                       
         }
     }
 
@@ -93,7 +93,7 @@ pub mod list{
         match search_in_slot(node, &key){
             Ok(val_list) => Ok(serializer.serialize_integer_from_usize(&val_list.len())),
             Err(comm_err) => match comm_err{
-                CommandError::InvalidType => return Err(CommandError::InvalidType),
+                CommandError::InvalidType => Err(CommandError::InvalidType),
                 CommandError::NoValueAssociated => Ok(serializer.serialize_integer_from_usize(&0)),
                 _ => Err(CommandError::InvalidType),
             }
@@ -127,9 +127,8 @@ pub mod list{
                         }
                         val_list[position] = value;
                     },
-                    false => {let position: usize;
-                        match index.try_into(){
-                            Ok(val) => position = val,
+                    false => {let position: usize = match index.try_into(){
+                            Ok(val) => val,
                             Err(_) => return Err(CommandError::ListOutOfBounds),
                         };
                         match position >= val_list.len(){
@@ -153,7 +152,7 @@ pub mod list{
     //By default, the command pops a single element from the beginning of the list. When provided with the optional count argument, 
     //the reply will consist of up to count elements, depending on the list's length.
     pub fn lpop(node: &mut Node, mut elements: Vec<String>) -> Result<Vec<u8>, CommandError>{
-        if elements.len() == 0{
+        if elements.is_empty(){
             return Err(CommandError::InvalidArrayStringSize);
         }
         let key = elements.remove(0);
@@ -194,7 +193,7 @@ pub mod list{
     //By default, the command pops a single element from the beginning of the list. When provided with the optional count argument, 
     //the reply will consist of up to count elements, depending on the list's length.
     pub fn rpop(node: &mut Node, mut elements: Vec<String>) -> Result<Vec<u8>, CommandError>{
-        if elements.len() == 0{
+        if elements.is_empty(){
             return Err(CommandError::InvalidArrayStringSize);
         }
         let key = elements.remove(0);
@@ -244,8 +243,7 @@ pub mod list{
         let position_source = elements.remove(0);
         let position_destination = elements.remove(0);
         
-        let mut vec_string: Vec<String> = Vec::new();
-        vec_string.push(source_list);
+        let vec_string: Vec<String> = vec![source_list];
 
         let result = match position_source.as_str() {
             "RIGHT" => rpop(node, vec_string),
@@ -253,15 +251,14 @@ pub mod list{
             &_ => return Err(CommandError::InvalidArrayStringValue),
         };
 
-        let mut poped_value = result?;
+        let poped_value = result?;
         let serializer = Serializer::new();
-        let value_string = match parse_bulk_string_to_string(& mut poped_value){
+        let value_string = match parse_bulk_string_to_string(&poped_value){
             Ok(val) => val,
             Err(_) => return Ok(serializer.serialize_null_bulk_string_value()),
         };
 
-        let mut vec_string: Vec<String> = Vec::new();
-        vec_string.push(destination_list);
+        let mut vec_string: Vec<String> = vec![destination_list];
         vec_string.push(value_string);
 
         let _ = match position_destination.as_str() {
@@ -324,20 +321,20 @@ pub mod list{
             Ok(val_list) => 
                 {let mut position: i32 = val_list.len().try_into().unwrap_or(0);
                     match index < 0{
-                        true => position = position + index,
+                        true => position += index,
                         false => position = index,
                 };
                 match <i32 as TryInto<usize>>::try_into(position){
                     Ok(val) => match val >= val_list.len(){
-                                    true =>return Ok(serializer.serialize_null_bulk_string_value()),
-                                    false => return Ok(serializer.serialize_bulk_string(&val_list[val])),
+                                    true => Ok(serializer.serialize_null_bulk_string_value()),
+                                    false => Ok(serializer.serialize_bulk_string(&val_list[val])),
                                 },
-                    Err(_) => return Ok(serializer.serialize_null_bulk_string_value()),
-                };
+                    Err(_) => Ok(serializer.serialize_null_bulk_string_value()),
+                }
             },
             Err(comm_err) => match comm_err{
-                CommandError::NoValueAssociated => return Err(CommandError::NoValueAssociated),
-                _ => return Err(CommandError::InvalidType),
+                CommandError::NoValueAssociated => Err(CommandError::NoValueAssociated),
+                _ => Err(CommandError::InvalidType),
             },
         }
     }
@@ -366,16 +363,13 @@ pub mod list{
                 Err(_) => return Err(CommandError::InvalidType),
         };
 
-        match start_trim < 0{
-            true => {start_trim = list_len + start_trim;
-            if start_trim < 0{
-                start_trim = 0;
-            }},
-            false => (),
-        };
+        if start_trim <0 { start_trim += list_len;
+        if start_trim < 0{
+            start_trim = 0;
+        }};
 
         match end_trim < 0{
-            true => end_trim = list_len + end_trim,
+            true => end_trim += list_len,
             false => {if end_trim >= list_len{
                 end_trim = list_len - 1;
             }},
@@ -395,7 +389,7 @@ pub mod list{
             }
         }
         let serializer = Serializer::new();
-        return Ok(serializer.serialize_simple_string("OK"));
+        Ok(serializer.serialize_simple_string("OK"))
     }
 
     //Removes the first count occurrences of elements equal to element from the list stored at key. The count argument influences the operation in the following ways:
@@ -490,23 +484,20 @@ pub mod list{
                 Err(_) => return Err(CommandError::InvalidType),
         };
 
-        match start_trim < 0{
-            true => {start_trim = list_len + start_trim;
-            if start_trim < 0{
-                start_trim = 0;
-            }},
-            false => (),
-        };
+        if start_trim <0{ start_trim += list_len;
+        if start_trim < 0{
+            start_trim = 0;
+        }};
 
         match end_trim < 0{
-            true => end_trim = list_len + end_trim,
+            true => end_trim += list_len,
             false => {if end_trim >= list_len{
                 end_trim = list_len - 1;
             }},
         };
         let serializer = Serializer::new();
         if (start_trim > end_trim) || (start_trim < 0 && end_trim < 0) || (start_trim > (list_len - 1)) {
-            return Ok(serializer.serialize_bulk_strings_array(&vec![]));
+            Ok(serializer.serialize_bulk_strings_array(&[]))
         } else {
             let mut values: Vec<&String> = Vec::new();
             let list = search_in_slot(node, &key)?;
@@ -515,7 +506,7 @@ pub mod list{
                 values.push(&list[start_trim.try_into().unwrap_or(0)]);
                 start_trim += 1;
             }
-            return Ok(serializer.serialize_bulk_strings_array_with_references(&values));
+            Ok(serializer.serialize_bulk_strings_array_with_references(&values))
         }
     }
 
@@ -525,7 +516,7 @@ pub mod list{
         let mut string = String::from_utf8_lossy(bulk_string).to_string();
 
         if string == nil_value{
-            return Err(nil_value)
+            Err(nil_value)
         }else{
             let mut offset = string.find('\n').unwrap_or(string.len());
             string.replace_range(..(offset+1), "");
@@ -541,7 +532,7 @@ pub mod list{
 #[cfg(test)]
 mod test{
     use std::{collections::VecDeque, vec};
-    use crate::{commands::errors::CommandError, node::node::Node, commands::list::list::*};
+    use crate::{commands::errors::CommandError, node::redis_node::Node, commands::list_commands::list::*};
     use hashdata::HashData;
 
     fn compare_lists(mut node: Node, key: String, elements: Vec<String>){
@@ -549,10 +540,10 @@ mod test{
         let mut list = VecDeque::new();
         let mut list_referencing = &mut list;
         match node.get_element(&key){
-            Ok(value) => if let HashData::List(val) = value{
+            Some(value) => if let HashData::List(val) = value{
                 list_referencing = val;
             }
-            Err(_) => (),
+            None => (),
         }
 
         let mut result: VecDeque<String> = VecDeque::new();
@@ -567,7 +558,7 @@ mod test{
         let mut node = Node::new();
         let elements: Vec<String> = vec!["Herramientas".to_string(),"pala".to_string(), "martillo".to_string(), "destornillador".to_string()];
         
-        assert_eq!(Err(()), node.get_element(&"Herramientas".to_string()));
+        assert_eq!(None, node.get_element(&"Herramientas".to_string()));
 
         let _ = rpush(&mut node, elements);
 
@@ -581,7 +572,7 @@ mod test{
         let mut node = Node::new();
         let elements: Vec<String> = vec!["Herramientas".to_string(),"pala".to_string(), "martillo".to_string(), "destornillador".to_string()];
         
-        assert_eq!(Err(()), node.get_element(&"Herramientas".to_string()));
+        assert_eq!(None, node.get_element(&"Herramientas".to_string()));
 
         let _ = rpush(&mut node, elements);
         
@@ -598,7 +589,7 @@ mod test{
         let mut node = Node::new();
         let elements: Vec<String> = vec!["Herramientas".to_string(),"pala".to_string(), "martillo".to_string(), "destornillador".to_string()];
         
-        assert_eq!(Err(()), node.get_element(&"Herramientas".to_string()));
+        assert_eq!(None, node.get_element(&"Herramientas".to_string()));
 
         let _ = lpush(&mut node, elements);
         
@@ -612,7 +603,7 @@ mod test{
         let mut node = Node::new();
         let elements: Vec<String> = vec!["Herramientas".to_string(),"pala".to_string(), "martillo".to_string(), "destornillador".to_string()];
         
-        assert_eq!(Err(()), node.get_element(&"Herramientas".to_string()));
+        assert_eq!(None, node.get_element(&"Herramientas".to_string()));
 
         let _ = lpush(&mut node, elements);
         
@@ -1036,7 +1027,7 @@ mod test{
         let trim_result = String::from_utf8_lossy(&trim_result);
 
         
-        assert_eq!(node.get_element(&"Herramientas".to_string()), Err(()));
+        assert_eq!(node.get_element(&"Herramientas".to_string()), None);
         assert_eq!("+OK\r\n".to_string(), trim_result);
         Ok(())
     }
@@ -1052,7 +1043,7 @@ mod test{
         let trim_result = String::from_utf8_lossy(&trim_result);
 
         
-        assert_eq!(node.get_element(&"Herramientas".to_string()), Err(()));
+        assert_eq!(node.get_element(&"Herramientas".to_string()), None);
         assert_eq!("+OK\r\n".to_string(), trim_result);
         Ok(())
     }

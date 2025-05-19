@@ -52,8 +52,8 @@ impl Config{
         }
     }
 
-    fn set_value(&mut self, array: Vec<String>) -> Result< (), ConfigError>{
-                let mut found = false;
+    pub fn set_value(&mut self, array: Vec<String>) -> Result< (), ConfigError>{
+        let mut found = false;
         for parameter in &mut self.configuraciones{
             if array[0] == parameter[0]{
                 found = true;
@@ -62,7 +62,7 @@ impl Config{
                     found = true;
                     let mut iterator = 0;
                     while iterator < array_values.len(){
-                        match Self::validate_value(&parameter[iterator+1], &array_values[iterator].to_string()){
+                        match Self::validate_value(&parameter[iterator+1], array_values[iterator]){
                             true => parameter[iterator+1] = array_values[iterator].to_string(),
                             false => return Err(ConfigError::MissingValue),
                         };
@@ -82,7 +82,7 @@ impl Config{
         }        
     }
 
-    fn validate_value(param_value: &String, client_value: &String) -> bool{
+    fn validate_value(param_value: &str, client_value: &str) -> bool{
         let is_string = param_value.parse::<usize>().is_err() && client_value.parse::<usize>().is_err() &&
         param_value.parse::<Ipv4Addr>().is_err() && client_value.parse::<Ipv4Addr>().is_err();
         let is_usize = param_value.parse::<usize>().is_ok() && client_value.parse::<usize>().is_ok();
@@ -117,7 +117,7 @@ impl Config{
         Ok(string_for_client)
     }
 
-    fn get_keywords_with_condition(&mut self, order: &String, counter: &mut usize) -> Result<String, ConfigError>{
+    fn get_keywords_with_condition(&mut self, order: &str, counter: &mut usize) -> Result<String, ConfigError>{
         let mut value_for_client = String::new();
         let mut keyword_looked_for;
         let orders: Vec<&str> = order.split_terminator('*').collect();
@@ -177,10 +177,7 @@ impl Config{
 
     fn cargar_configuracion(&mut self, config_path: &str) -> Result<(), ConfigError>{
         let read_result = self.read_config(config_path);
-        let buffer = match read_result{
-            Ok(buffer) => buffer,
-            Err(error) => return Err(error),
-        };
+        let buffer = read_result?;
         for line in buffer.lines().map_while(Result::ok){
             match line.find(' '){
                 Some(value) => self.parse_conf(line.get(0..(value)), line.get((value+1)..))?,

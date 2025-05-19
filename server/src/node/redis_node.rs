@@ -1,5 +1,5 @@
 use std::collections::HashMap;
-use super::hash_encoding::hash_encoding;
+use super::hash_encoding::redis_hash_encoding;
 use writer::writer::*;
 use hashdata::HashData;
 
@@ -7,6 +7,12 @@ use hashdata::HashData;
 pub struct Node {
     hashslots: HashMap<String, HashData>,
 }
+
+impl Default for Node {
+        fn default() -> Self{
+            Self::new()
+        }
+    }
 
 impl Node {
     pub fn new() -> Node {
@@ -21,19 +27,13 @@ impl Node {
     }
 
     /// Obtener de HashSlots un valor basado en una clave del tipo String
-    pub fn get_element(&mut self, key: &String) -> Result<&mut HashData, ()> {
-        match self.hashslots.get_mut(key){
-            Some(value) => Ok(value),
-            None => Err(()),
-        }
+    pub fn get_element(&mut self, key: &String) -> Option<&mut HashData> {
+        self.hashslots.get_mut(key)
     }
 
     // Remueve un elemento del HashSlots basado en una clave del tipo String
-    pub fn get_element_non_mut(&self, key: &String) -> Result<&HashData, ()> {
-        match self.hashslots.get(key){
-            Some(value) => Ok(value),
-            None => Err(()),
-        }
+    pub fn get_element_non_mut(&self, key: &String) -> Option<&HashData> {
+        self.hashslots.get(key)
     }
 
     pub fn remove_element(&mut self, key: &String) -> Option<HashData>{
@@ -42,7 +42,7 @@ impl Node {
 
     /// Transforma en valor de una clave del tipo String a un valor codificado del tipo u16
     pub fn get_key(&self, key: &str) -> u16 {
-        hash_encoding::hash_slot(key)
+        redis_hash_encoding::hash_slot(key)
     }
 
     /// Devuelve el tamaño del HashSlots en usize
@@ -77,7 +77,7 @@ impl Node {
 
 #[cfg(test)]
 mod test{
-    use crate::node::node::{HashData, Node};
+    use crate::node::redis_node::{HashData, Node};
 
     #[test]
     fn test01_agregar_valor_al_hashmap(){
@@ -115,7 +115,7 @@ mod test{
         let element = HashData::Text("Value".to_string());
         node.update_slot("Key".to_string(), element);
         
-        assert_eq!(node.get_element(&"Key2".to_string()).is_err(), true);
+        assert_eq!(node.get_element(&"Key2".to_string()).is_none(), true);
     }
 
     #[test]
