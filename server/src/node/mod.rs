@@ -1,2 +1,2 @@
 pub mod hash_encoding;
-pub mod node;
+pub mod redis_node;

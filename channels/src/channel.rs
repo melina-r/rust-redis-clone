@@ -42,11 +42,11 @@ impl Channel {
 
     /// Elimina al cliente de la lista de subscriptores del canal especificado y le envía un mensaje
     /// de éxito con el formato:
-    /// ```
+    /// 
     /// 1) unsubscribe      // string literal "unsubscribe"
     /// 2) channel          // nombre del canal 
     /// 3) sub_count        // cantidad de subscripciones total del cliente
-    /// ```
+    /// 
     /// En caso de que el canal no exista retorna `ChannelError::SubscriptionNotFound`.
     pub fn remove_subscriber(&mut self, id: &String, subscriptions_count: i16) -> Result<(), std::io::Error>{
         let mut stream = match self.subscribers.remove(id) {

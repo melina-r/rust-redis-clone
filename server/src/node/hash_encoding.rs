@@ -1,5 +1,5 @@
 
-pub mod hash_encoding {
+pub mod redis_hash_encoding {
     const SLOTS_CANT: u16 = 16384; 
 
 

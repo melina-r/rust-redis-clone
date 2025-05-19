@@ -19,7 +19,7 @@ pub mod set {
 
     use protocol::serializer::Serializer;
 
-    use crate::{commands::errors::CommandError, node::node::Node};
+    use crate::{commands::errors::CommandError, node::redis_node::Node};
     use hashdata::HashData;
     
     
@@ -27,23 +27,23 @@ pub mod set {
     //HashData::List wrapped in a Result.
     fn search_in_slot<'a>(node: &'a mut Node, key: &String) -> Result<&'a mut HashSet<String>, CommandError>{
         match node.get_element(key){
-            Ok(value) => match value{
-                                            HashData::Set(set_val) => return Ok(set_val),
-                                            HashData::List(_) => return Err(CommandError::InvalidType),
-                                            HashData::Text(_) => return Err(CommandError::InvalidType),
+            Some(value) => match value{
+                                            HashData::Set(set_val) => Ok(set_val),
+                                            HashData::List(_) => Err(CommandError::InvalidType),
+                                            HashData::Text(_) => Err(CommandError::InvalidType),
                                         },
-            Err(_) => Err(CommandError::NoValueAssociated),                       
+            None => Err(CommandError::NoValueAssociated),                       
         }
     }
 
     fn search_in_slot_non_mutable<'a>(node: &'a Node, key: &String) -> Result<&'a HashSet<String>, CommandError>{
         match node.get_element_non_mut(key){
-            Ok(value) => match value{
-                                            HashData::Set(set_val) => return Ok(set_val),
-                                            HashData::List(_) => return Err(CommandError::InvalidType),
-                                            HashData::Text(_) => return Err(CommandError::InvalidType),
+            Some(value) => match value{
+                                            HashData::Set(set_val) => Ok(set_val),
+                                            HashData::List(_) => Err(CommandError::InvalidType),
+                                            HashData::Text(_) => Err(CommandError::InvalidType),
                                         },
-            Err(_) => Err(CommandError::NoValueAssociated),                       
+            None => Err(CommandError::NoValueAssociated),                       
         }
     }
 
@@ -52,7 +52,7 @@ pub mod set {
 
     //An error is returned when the value stored at key is not a set.
     pub fn sadd(node: &mut Node, mut args: Vec<String>) -> Result<Vec<u8>, CommandError>{
-        if args.len() == 0{
+        if args.is_empty(){
             return Err(CommandError::InvalidArrayStringSize);
         }
         let mut new_set = HashSet::new();
@@ -60,12 +60,12 @@ pub mod set {
         let mut exists = true;
         let key = args.remove(0);
         match node.get_element(&key){
-            Ok(value) => match value{
+            Some(value) => match value{
                                             HashData::Set(set_val) => set = set_val,
                                             HashData::List(_) => return Err(CommandError::InvalidType),
                                             HashData::Text(_) => return Err(CommandError::InvalidType),
                                         },
-            Err(_) => exists = false,                       
+            None => exists = false,                       
         }
 
         let mut elements_len = args.len();
@@ -87,7 +87,7 @@ pub mod set {
     //Returns the members of the set resulting from the intersection of all the given sets.
     //Keys that do not exist are considered to be empty sets.
     pub fn sinter(node: &mut Node, args: Vec<String>) -> Result<Vec<u8>, CommandError>{
-        if args.len() == 0{
+        if args.is_empty(){
             return Err(CommandError::InvalidArrayStringSize);
         }
         let mut intersection: Vec<&String> = match search_in_slot_non_mutable(node, &args[0]){
@@ -127,13 +127,13 @@ pub mod set {
         let serializer = Serializer::new();
 
         match search_in_slot_non_mutable(node, &args[0]){
-            Ok(val) => return Ok(serializer.serialize_integer_from_usize(&val.len())),
-            Err(_) => return Ok(serializer.serialize_integer_from_usize(&0)),
-        };
+            Ok(val) => Ok(serializer.serialize_integer_from_usize(&val.len())),
+            Err(_) => Ok(serializer.serialize_integer_from_usize(&0)),
+        }
     }
     //Returns the members of the set resulting from the union of all the given sets.
     pub fn sunion(node: &mut Node, args: Vec<String>) -> Result<Vec<u8>, CommandError> {
-        if args.len() == 0{
+        if args.is_empty(){
             return Err(CommandError::InvalidArrayStringSize);
         }
         let set1 = match search_in_slot_non_mutable(node, &args[0]){
@@ -145,16 +145,13 @@ pub mod set {
 
         let mut iterator: usize = 1;
         while iterator < args.len() && !union.is_empty(){
-            match search_in_slot_non_mutable(node, &args[iterator]){
-                Ok(set) => {
-                    for element in set{
-                        if !union.contains(&element){
-                            union.push(element);
-                        }
+            if let Ok(set) = search_in_slot_non_mutable(node, &args[iterator]){
+                for element in set{
+                    if !union.contains(&element){
+                        union.push(element);
                     }
                 }
-                Err(_) => (),
-            };            
+            };   
             iterator += 1;
         }
         let serializer = Serializer::new();
@@ -164,7 +161,7 @@ pub mod set {
     //Returns the members of the set resulting from the intersection of all the given sets.
     //Keys that do not exist are considered to be empty sets.
     pub fn sdiff(node: &mut Node, args: Vec<String>) -> Result<Vec<u8>, CommandError>{
-        if args.len() == 0{
+        if args.is_empty(){
             return Err(CommandError::InvalidArrayStringSize);
         }
         let set1 = match search_in_slot_non_mutable(node, &args[0]){
@@ -254,10 +251,7 @@ pub mod set {
 
         let mut counter: usize = 0;
         for value in args{
-            match set1.remove(&value){
-                true => counter += 1,
-                false => (),
-            }
+            if set1.remove(&value){ counter += 1 };
         }
 
         Ok(serializer.serialize_integer_from_usize(&counter))
@@ -267,11 +261,11 @@ pub mod set {
     //By default, the command pops a single member from the set. 
     //When provided with the optional count argument, the reply will consist of up to count members, depending on the set's cardinality.
     pub fn spop(node: &mut Node, mut args: Vec<String>) -> Result<Vec<u8>, CommandError>{
-        if args.len() == 0 || args.len() > 2{
+        if args.is_empty() || args.len() > 2{
             return Err(CommandError::InvalidArrayStringSize);
         }
         let key = args.remove(0);
-        let mut counter: (bool, usize) = match args.get(0).unwrap_or(&"-1".to_string()).parse::<usize>(){
+        let mut counter: (bool, usize) = match args.first().unwrap_or(&"-1".to_string()).parse::<usize>(){
                 Ok(val) => (true,val),
                 Err(_) => (false,1),
         };
@@ -309,7 +303,7 @@ pub mod set {
 mod test {
     use std::collections::HashSet;
 
-    use crate::{commands::errors::CommandError, node::node::Node};
+    use crate::{commands::errors::CommandError, node::redis_node::Node};
     use hashdata::HashData;
 
     use super::set::*;
@@ -332,7 +326,7 @@ mod test {
         assert_eq!(":2\r\n", result);
         assert_eq!(
             node.get_element(&"herramientas".to_string()), 
-            Ok(&mut HashData::Set(expected_set))
+            Some(&mut HashData::Set(expected_set))
         );
 
     Ok(())        
@@ -365,7 +359,7 @@ mod test {
         assert_eq!(":1\r\n", result);
         assert_eq!(
             node.get_element(&"herramientas".to_string()), 
-            Ok(&mut HashData::Set(expected_set))
+            Some(&mut HashData::Set(expected_set))
         );
 
     Ok(())        

@@ -7,9 +7,9 @@ use protocol::parser::Parser;
 use protocol::resp_value::RespValue;
 use protocol::serializer::Serializer;
 use server::commands::channels::channel::{publish_message, subscribe, unsubscribe};
-use crate::{commands::string::string::*, node::node::Node};
-use crate::commands::list::list::*;
-use crate::commands::set::set::*;
+use crate::{commands::string_commands::string::*, node::redis_node::Node};
+use crate::commands::list_commands::list::*;
+use crate::commands::set_commands::set::*;
 use crate::commands::errors::CommandError;
 use std::sync::{Arc, Mutex};
 
