@@ -1,14 +1,19 @@
 use std::{io::{Read, Write}, net::{Shutdown, TcpStream}, thread};
 
-use protocol::{resp_value::RespValue, serializer::Serializer, parser::Parser};
+use protocol::{errors::ParserError, parser::Parser, resp_value::RespValue, serializer::Serializer};
 
 
 const SERVER_ADDR: &str = "127.0.0.1:7882";
 
 
 pub struct Client {
-    stream: TcpStream,
+    pub stream: TcpStream,
     serializer: Serializer
+}
+
+pub enum ClientError {
+    SocketReadError,
+    ParserError(ParserError)
 }
 
 impl Client {
@@ -108,6 +113,34 @@ impl Client {
             Err(_) => {
                 println!("Hubo un error al leer del socket.");
                 String::new()
+            }
+        }
+    }
+
+    pub fn get_response_resp_value(stream: &mut TcpStream) -> Result<Option<RespValue>, ClientError> {
+        let mut data = [0; 1024]; 
+        match stream.read(&mut data) {
+
+            Ok(value) => {
+
+                if value == 0 {
+                    return Ok(None);
+                }
+
+                let mut parser = Parser::new();
+
+                println!("read() devolvió value = {}", value);
+                println!("Pre-parse: {:?}", String::from_utf8_lossy(&data[..value]));
+                let parsed_response = parser.parse(&data[..value]);
+                
+                match parsed_response {
+                    Ok((resp_val, _)) => Ok(Some(resp_val)),
+                    Err(e) => Err(ClientError::ParserError(e))
+                }
+            },
+            Err(_) => {
+                println!("Hubo un error al leer del socket.");
+                Err(ClientError::SocketReadError)
             }
         }
     }

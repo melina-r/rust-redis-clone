@@ -207,7 +207,7 @@ impl Server {
 
     fn match_command(node: &mut Node, mut msg: Vec<String>) -> Vec<u8> {
         let serializer = Serializer::new();
-        let command = msg.remove(0);
+        let command = msg.remove(0).to_ascii_lowercase();
         match command.as_str() {
             "ping"=> {
                 serializer.serialize_simple_string("Pong!")
