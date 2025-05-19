@@ -16,11 +16,11 @@ fn main() {
     
     match value.as_str(){
         "comandos" => {let _ = eframe::run_native(
-                        " Do what you have to", 
+                        "COMMAND VIEW", 
                         native_options.clone(), 
                         Box::new(|_cc| Ok(Box::new(EguiClientCommand::new()))));},   
         "channels" => {let _ = eframe::run_native(
-                        " Do what you have to", 
+                        "DOCUMENT VIEW", 
                         native_options.clone(), 
                         Box::new(|_cc| Ok(Box::new(EguiClientDocument::new()))));},   
         _ => (),
