@@ -1,7 +1,7 @@
 use std::{net::Shutdown, sync::{Arc, Mutex}, thread};
 use client::client::Client;
 use protocol::{resp_value::RespValue};
-use eframe::egui::{self, Widget};
+use eframe::egui::{self, FontId, Widget};
 
 pub struct EguiClientDocument{
     client: Client,
@@ -21,7 +21,7 @@ impl EguiClientDocument {
             server_response: response_to_print,
             ignore_next_update: Arc::new(Mutex::new(false))
         };
-        let _ = ec.client.send_message(&"channels".to_string());
+        let _ = ec.client.send_message("channels");
         ec.first_message();
         ec.read_responses_for_gui();
         ec
@@ -47,10 +47,14 @@ impl EguiClientDocument {
     } */
 }
 
-
+impl Default for EguiClientDocument {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 
 impl eframe::App for EguiClientDocument {
-   fn update(&mut self, ctx: &egui::Context, frame: &mut eframe::Frame) {
+   fn update(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
 
         /* 
         uso server_response como una especie de estado actual del documento 
@@ -74,16 +78,16 @@ impl eframe::App for EguiClientDocument {
 
 
        egui::CentralPanel::default().show(ctx, |ui| {
-           ui.heading("Command Test with Server");
-            ui.vertical(|ui| {
-                ui.label("Message for the server: ");
+                ui.vertical_centered(|ui| {
+                ui.heading("Document view, changes will impact on all clients suscribed to document");
+
                 egui::ScrollArea::vertical()
-                .max_height(150.)
+                .max_height(ui.available_height())
+                .max_width(ui.available_width())
                 .stick_to_bottom(true)
                 .enable_scrolling(true)
                 .show(ui, |ui| {
-                    let text_edit = egui::TextEdit::multiline(&mut self.message)
-                    .clip_text(true)
+                    let text_edit = egui::TextEdit::multiline(&mut self.message).font(FontId::new(20., egui::FontFamily::Proportional))
                     .desired_width(ui.available_width())
                     .desired_rows(10)
                     .ui(ui);
@@ -94,7 +98,7 @@ impl eframe::App for EguiClientDocument {
                             println!("Nuevo message: {}", self.message.clone());
                             *guard = self.message.clone();
                         }
-                        let ignore_clone = self.ignore_next_update.lock().unwrap().clone();
+                        let ignore_clone = *self.ignore_next_update.lock().unwrap();
                         if ignore_clone {
                             let mut ignore = self.ignore_next_update.lock().unwrap();
                             *ignore = false;
@@ -107,7 +111,7 @@ impl eframe::App for EguiClientDocument {
                     
                 });
             });
-            ui.vertical(|ui| {
+            ui.vertical(|_ui| {
                 /* let response_text = match self.server_response.lock() {
                     Ok(guard) => guard.clone(),
                     Err(_) => "Error reading response".to_string(),
@@ -137,7 +141,7 @@ impl EguiClientDocument{
     pub fn read_responses_for_gui(&self) {
         let stream_result = self.client.stream.try_clone();
         let response_shared = Arc::clone(&self.server_response);
-        let ignore_next_update_shared = Arc::clone(&self.ignore_next_update);
+        let _ignore_next_update_shared = Arc::clone(&self.ignore_next_update);
 
         if let Ok(mut stream) = stream_result {
             thread::spawn(move || {
@@ -157,7 +161,7 @@ impl EguiClientDocument{
             
                                             if let Ok(mut guard) = response_shared.lock() {
                                                 guard.clear();
-                                                guard.push_str(&msg);
+                                                guard.push_str(msg);
                                                 /* if *guard == *msg {
                                                     // No hace falta actualizar, pero sí ignorar el siguiente update
                                                     if let Ok(mut flag) = ignore_next_update_shared.lock() {
@@ -180,14 +184,14 @@ impl EguiClientDocument{
 
                             /* if let Ok(mut guard) = response_shared.lock() {
                                 guard.clear();
-                                guard.push_str(&format!("{:?}", resp_value)); // o según tu lógica
+                                guard.push_str(&format!("{:?}", resp_value)); 
                             } */
                         }
                         Ok(None) => {
                             println!("[INFO] Socket cerrado por el servidor.");
                             break;
                         }
-                        Err(e) => {
+                        Err(_e) => {
                             eprintln!("[ERROR]" /* {:?}", e */);
                         }
                     }

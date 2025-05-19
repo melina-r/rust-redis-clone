@@ -6,15 +6,13 @@ use graphic_interface::egui_client_commands::EguiClientCommand;
 fn main() {
     let native_options = eframe::NativeOptions::default();
     let mut value = String::new();
-    let boxed_value = Box::new(&mut value);
     
-    let choose_egui = EguiChoose::new(boxed_value);
-    let boxed = Box::new(choose_egui);
+    let choose_egui = EguiChoose::new(&mut value);
     
     let _ =eframe::run_native(
         " Choose Commands or Pub/Sub", 
         native_options.clone(), 
-    Box::new(|_| Ok(boxed)));
+    Box::new(|_| Ok(Box::new(choose_egui))));
     
     match value.as_str(){
         "comandos" => {let _ = eframe::run_native(
@@ -30,11 +28,11 @@ fn main() {
 }
 
 struct EguiChoose <'a>{
-    value: Box<&'a mut String>,
+    value: &'a mut String,
 }  
 
 impl <'a> EguiChoose <'a>{
-    fn new(value: Box<&'a mut String>) -> Self {
+    fn new(value: &'a mut String) -> Self {
         Self{
             value
         }
@@ -58,9 +56,7 @@ impl eframe::App for EguiChoose <'_> {
 
             ui.heading("Choose if you want to interact with commands or with Pub/Sub");
 
-            let button_size = egui::vec2(200.0, 100.0); // ancho x alto
-
-            // Espacio entre botones
+            let button_size = egui::vec2(200.0, 100.0); 
             ui.add_space(20.0);
 
             if ui.add_sized(button_size, egui::Button::new("Commands")).clicked() {

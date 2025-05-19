@@ -16,10 +16,9 @@ impl eframe::App for EguiClientCommand {
            ui.heading("Enter commands for the server (press enter to send):");
            ui.vertical(|ui|{
                 if !self.received_response {
-                    match self.server_response.lock() {
-                            Ok(guard) => {self.responses.push_str(&guard);
-                                                                self.received_response = true;},
-                            Err(_) => (),
+                    if let Ok(guard) = self.server_response.lock() {
+                        self.responses.push_str(&guard);
+                        self.received_response = true;
                     };
                 }
                 let response = ui.add(egui::TextEdit::singleline(&mut self.message).font(FontId::new(18., egui::FontFamily::Proportional)));
@@ -66,7 +65,7 @@ impl EguiClientCommand{
             received_response: false,
         };
         ec.read_responses_for_gui();
-        let _ = ec.client.send_message(&"comandos");  
+        let _ = ec.client.send_message("comandos");  
         ec
     }
 
