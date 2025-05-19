@@ -1,7 +1,7 @@
-use std::collections::HashMap;
 use super::hash_encoding::redis_hash_encoding;
-use writer::writer::*;
 use hashdata::HashData;
+use std::collections::HashMap;
+use writer::writer::*;
 
 #[derive(Debug, PartialEq)]
 pub struct Node {
@@ -9,10 +9,10 @@ pub struct Node {
 }
 
 impl Default for Node {
-        fn default() -> Self{
-            Self::new()
-        }
+    fn default() -> Self {
+        Self::new()
     }
+}
 
 impl Node {
     pub fn new() -> Node {
@@ -23,7 +23,7 @@ impl Node {
     /// Agrega en el hashMap 'HashSlots' una nueva clave del tipo String, con un nuevo valor del tipo HashData
     /// Puede ser un String, un Set o una Lista
     pub fn update_slot(&mut self, key: String, value: HashData) {
-        self.hashslots.insert(key,value); 
+        self.hashslots.insert(key, value);
     }
 
     /// Obtener de HashSlots un valor basado en una clave del tipo String
@@ -31,12 +31,12 @@ impl Node {
         self.hashslots.get_mut(key)
     }
 
-    // Remueve un elemento del HashSlots basado en una clave del tipo String
+    /// Remueve un elemento del HashSlots basado en una clave del tipo String
     pub fn get_element_non_mut(&self, key: &String) -> Option<&HashData> {
         self.hashslots.get(key)
     }
 
-    pub fn remove_element(&mut self, key: &String) -> Option<HashData>{
+    pub fn remove_element(&mut self, key: &String) -> Option<HashData> {
         self.hashslots.remove(key)
     }
 
@@ -55,7 +55,7 @@ impl Node {
         match write_node_hashmap_to_file(&self.hashslots) {
             Ok(_) => {
                 println!("Data saved to file successfully");
-            },
+            }
             Err(_) => {
                 println!("Error writing to file");
             }
@@ -67,7 +67,7 @@ impl Node {
         match read_from_file_to_node_hashmap() {
             Ok(data) => {
                 self.hashslots = data;
-            },
+            }
             Err(_) => {
                 println!("Error reading from file");
             }
@@ -76,57 +76,63 @@ impl Node {
 }
 
 #[cfg(test)]
-mod test{
+mod test {
     use crate::node::redis_node::{HashData, Node};
 
     #[test]
-    fn test01_agregar_valor_al_hashmap(){
+    fn test01_agregar_valor_al_hashmap() {
         let mut node = Node::new();
         let element = HashData::Text("Value".to_string());
         node.update_slot("Key".to_string(), element);
-        
+
         assert!(node.hashlots_size() == 1);
     }
 
     #[test]
-    fn test02_remover_valor_del_hashmap(){
+    fn test02_remover_valor_del_hashmap() {
         let mut node = Node::new();
         let element = HashData::Text("Value".to_string());
-        
+
         node.update_slot("Key".to_string(), element);
         node.remove_element(&"key".to_string());
-        
-        assert_eq!(node.remove_element(&"Key".to_string()).unwrap(), HashData::Text("Value".to_string()));
+
+        assert_eq!(
+            node.remove_element(&"Key".to_string()).unwrap(),
+            HashData::Text("Value".to_string())
+        );
         assert!(node.hashlots_size() == 0);
     }
 
     #[test]
-    fn test03_obtener_valor_del_hashmap(){
+    fn test03_obtener_valor_del_hashmap() {
         let mut node = Node::new();
         let element = HashData::Text("Value".to_string());
         node.update_slot("Key".to_string(), element);
-        
-        assert_eq!(node.get_element(&"Key".to_string()).unwrap(), &HashData::Text("Value".to_string()));
+
+        assert_eq!(
+            node.get_element(&"Key".to_string()).unwrap(),
+            &HashData::Text("Value".to_string())
+        );
     }
 
     #[test]
-    fn test04_obtener_valor_no_existente_del_hashmap(){
+    fn test04_obtener_valor_no_existente_del_hashmap() {
         let mut node = Node::new();
         let element = HashData::Text("Value".to_string());
         node.update_slot("Key".to_string(), element);
-        
-        assert_eq!(node.get_element(&"Key2".to_string()).is_none(), true);
+
+        assert!(node.get_element(&"Key2".to_string()).is_none());
     }
 
     #[test]
-    fn test05_getkey(){
+    fn test05_getkey() {
         let node = Node::new();
 
-        assert_eq!(node.get_key(&"Key".to_string()), 13885);
+        assert_eq!(node.get_key("Key"), 13885);
     }
 
     #[test]
-    fn test06_leer_archivo(){
+    fn test06_leer_archivo() {
         let mut node1 = Node::new();
         let element = HashData::Text("Value".to_string());
         node1.update_slot("Key".to_string(), element);
@@ -138,7 +144,7 @@ mod test{
         node1.save_to_file();
 
         node1.load_from_file();
-        
+
         assert_eq!(node1, node2);
     }
 }

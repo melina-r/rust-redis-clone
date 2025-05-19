@@ -1,16 +1,14 @@
 use server::Server;
 
-mod server;
-mod node;
 mod commands;
-// use writer::writer::*;
+mod node;
+mod server;
 
 fn main() {
     let server = match Server::new() {
         Some(svr) => svr,
-        None => return
+        None => return,
     };
-    
+
     server.accept_clients();
 }
-
