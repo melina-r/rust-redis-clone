@@ -126,6 +126,7 @@ impl Server {
             println!("comando recibido: {}", data[0]);
             if let Ok(mut node) = node.lock() {
                 let response = Server::match_command(&mut node, data);
+                node.save_to_file();
                 send_response(stream, response);
             }
             bytes_read = read_from_stream(stream, &mut buffer);

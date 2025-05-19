@@ -54,7 +54,7 @@ impl Node {
     pub fn save_to_file(&self) {
         match write_node_hashmap_to_file(&self.hashslots) {
             Ok(_) => {
-                println!("Data saved to file successfully");
+                // println!("Data saved to file successfully");
             }
             Err(_) => {
                 println!("Error writing to file");
