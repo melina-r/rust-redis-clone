@@ -8,3 +8,4 @@ writer = { path = "../writer" }
 protocol = { path = "../protocol" }
 hashdata = { path = "../hashdata"}
 channels = { path = "../channels" }
+chrono = "0.4.41"
