@@ -1,15 +1,14 @@
 use server::Server;
 
-mod server;
-mod node;
 mod commands;
+mod node;
+mod server;
 
 fn main() {
     let server = match Server::new() {
         Some(svr) => svr,
-        None => return
+        None => return,
     };
-    
+
     server.accept_clients();
 }
-

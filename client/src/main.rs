@@ -1,6 +1,5 @@
-mod client;
+use client::client::Client;
 use std::io::{self};
-use client::Client;
 
 fn main() {
     let mut client = match Client::new() {
@@ -9,11 +8,19 @@ fn main() {
     };
 
     let mut input = String::new();
-    println!("Escribe un mensaje para enviar al servidor. Escribe 'exit' para salir.");
+    println!(
+        "Bienvenido al programa! Ingrese 'comandos' para utilizar la línea de comandos o 'channels' para gestionar canales."
+    );
+
+    client.read_responses();
 
     while input.trim() != "exit" {
         input.clear();
-        io::stdin().read_line(&mut input).unwrap();
+        println!("pidiendole ingreso al usuario...");
+        match io::stdin().read_line(&mut input) {
+            Ok(value) => value,
+            Err(_) => return,
+        };
 
         let trimmed = input.trim();
         if trimmed == "exit" {
@@ -25,12 +32,6 @@ fn main() {
             println!("Error al enviar mensaje.");
             break;
         }
-
-        let response = client.get_response();
-        if response.is_empty() {
-            break;
-        }
-        println!("{}", response);
     }
 
     client.end_conection();
