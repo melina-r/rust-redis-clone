@@ -1,3 +1,4 @@
+#[allow(dead_code)]
 pub mod channel {
     use std::{net::TcpStream, sync::MutexGuard};
 

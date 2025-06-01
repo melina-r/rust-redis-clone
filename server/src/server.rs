@@ -3,7 +3,7 @@ use crate::commands::list_commands::list::*;
 use crate::commands::set_commands::set::*;
 use crate::{commands::string_commands::string::*, node::redis_node::Node};
 use channels::channel_controller::ChannelController;
-use server::logs::logger::{self, Logger};
+use server::logs::logger::Logger;
 use core::str;
 use std::sync::mpsc::Sender;
 use protocol::parser::Parser;
@@ -30,22 +30,16 @@ pub struct Server {
 
 impl Server {
     pub fn new() -> Option<Server> {
-        let logger = Logger::new("logs.txt")?;
+        let logger = Logger::new("server/src/logs.txt")?;
         let log_channel = logger.get_log_channel();
 
         let listener = match TcpListener::bind(SERVER_ADDR) {
             Ok(listener) => {
-                //println!("Server conectado. Esperando conexiones...");
-                if log_channel.send(b"[LOG] Server conectado. Esperando conexiones...".to_vec()).is_err() {
-                    println!("Server conectado. Esperando conexiones..."); // TODO: manejar el error del logger
-                };
+                Server::log_message(&log_channel, "[LOG] Server conectado. Esperando conexiones...");
                 listener
             }
             Err(_) => {
-                //println!("Hubo un error al levantar el servidor.");
-                if log_channel.send(b"[LOG] Hubo un error al levantar el servidor.".to_vec()).is_err() {
-                    println!("Hubo un error al levantar el servidor."); // TODO: manejar el error del logger
-                };
+                Server::log_message(&log_channel, "[ERR] Hubo un error al levantar el servidor.");
                 return None;
             }
         };
@@ -61,14 +55,13 @@ impl Server {
     }
 
     fn log_message(logger: &Sender<Vec<u8>>, message: &str) {
-        if logger.send(message.as_bytes().to_vec()).is_err() {
-            println!("{}", message); // TODO: manejar el error del logger
+        if let Err(err) = logger.send(message.as_bytes().to_vec()) {
+            println!("ERROR ENVIANDO AL LOG: {}", err); // TODO: manejar el error del logger
         };
     }
 
     fn conect_client(&self, stream: TcpStream) {
-        //println!("Conexión establecida!");
-        Server::log_message(&self.log_channel, "Conexion establecida!");
+        Server::log_message(&self.log_channel, "[LOG] Conexion establecida!");
         let logger = self.log_channel.clone();
         self.handle_connection(stream, logger);
     }
@@ -80,8 +73,7 @@ impl Server {
                     self.conect_client(val);
                 }
                 Err(_) => {
-                    //println!("Hubo un error al aceptar la conexión.");
-                    Server::log_message(&self.log_channel, "Hubo un error al aceptar la conexion.");
+                    Server::log_message(&self.log_channel, "[ERR] Hubo un error al aceptar la conexion.");
                     return;
                 }
             };
@@ -146,9 +138,8 @@ impl Server {
                 None => return,
             };
 
-            //println!();
             let log = format!("[LOG] comando recibido: {}", data[0]);
-            Server::log_message(&log_channel, &log);
+            Server::log_message(log_channel, &log);
 
             if let Ok(mut node) = node.lock() {
                 let response = Server::match_command(&mut node, data, logger);
@@ -198,8 +189,7 @@ impl Server {
         let controller = self.channel_controller.clone();
         let id = Server::generate_id();
 
-        //println!("A punto de lanzar el thread del cliente: {}", id);
-        let log = format!("A punto de lanzar el thread del cliente: {}", id);
+        let log = format!("[LOG] A punto de lanzar el thread del cliente: {}", id);
         Server::log_message(&self.log_channel, &log);
 
         thread::spawn(move || {
@@ -241,7 +231,6 @@ impl Server {
 
             let _ = stream.shutdown(Shutdown::Both);
 
-            //println!("Desconectamos al cliente: {}", id);
             let log = format!("Desconectamos al cliente: {}", id);
             Server::log_message(&logger, &log);
         });
@@ -254,21 +243,18 @@ impl Server {
             "ping" => serializer.serialize_simple_string("Pong!"),
             "lpush" | "rpush" | "lpop" | "rpop" | "lset" | "lindex" | "linsert" | "ltrim"
             | "llen" | "lmove" | "lrem" | "lrange" => {
-                //println!("List Command: {}", command);
                 let log = format!("[LOG] List Command: {}", command);
                 Server::log_message(logger, &log);
                 Server::list_match_command(node, command.as_str(), msg, logger)
             }
             "sadd" | "scard" | "sdiff" | "sinter" | "sismember" | "smembers" | "smove" | "spop"
             | "srem" | "sunion" => {
-                //println!()
                 let log = format!("[LOG] Set Command: {}", command);
                 Server::log_message(logger, &log);
                 Server::set_match_command(node, command.as_str(), msg, logger)
             }
             "append" | "get" | "getdel" | "getrange" | "getset" | "set" | "strlen" | "mget"
             | "mset" | "incr" | "decr" => {
-                //println!("String Command: {}", command);
                 let log = format!("[LOG] String Command: {}", command);
                 Server::log_message(logger, &log);
                 Server::string_match_command(node, command.as_str(), msg, logger)
@@ -281,73 +267,61 @@ impl Server {
         let serializer = Serializer::new();
         let response = match command {
             "lpush" => {
-                //println!("Lpush Command!");
                 let log = format!("[LOG] Lpush Command: {}", command);
                 Server::log_message(logger, &log);
                 lpush(node, args)
             }
             "rpush" => {
-                //println!("Rpush Command!");
                 let log = format!("[LOG] Rpush Command: {}", command);
                 Server::log_message(logger, &log);
                 rpush(node, args)
             }
             "lpop" => {
-                //println!("Lpop Command!");
                 let log = format!("[LOG] Lpop Command: {}", command);
                 Server::log_message(logger, &log);
                 lpop(node, args)
             }
             "rpop" => {
-                //println!("Rpop Command!");
                 let log = format!("[LOG] Rpop Command: {}", command);
                 Server::log_message(logger, &log);
                 rpop(node, args)
             }
             "lset" => {
-                //println!("Lset Command!");
                 let log = format!("[LOG] Lset Command: {}", command);
                 Server::log_message(logger, &log);
                 lset(node, args)
             }
             "lindex" => {
-                //println!("Lindex Command!");
                 let log = format!("[LOG] Lindex Command: {}", command);
                 Server::log_message(logger, &log);
                 lindex(node, args)
             }
             "linsert" => {
-                //println!("Linsert Command!");
                 let log = format!("[LOG] Linsert Command: {}", command);
                 Server::log_message(logger, &log);
                 linsert(node, args)
             }
             "ltrim" => {
-                //println!("Ltrim Command!");
                 let log = format!("[LOG] Ltrim Command: {}", command);
                 Server::log_message(logger, &log);
                 ltrim(node, args)
             }
             "llen" => {
-                //println!("Llen Command!");
                 let log = format!("[LOG] Llen Command: {}", command);
                 Server::log_message(logger, &log);
                 llen(node, args)
             }
             "lmove" => {
-                //println!("Lmove Command!");
                 let log = format!("[LOG] Lmove Command: {}", command);
                 Server::log_message(logger, &log);
                 lmove(node, args)
             }
             "lrem" => {
-                //println!("Lrem Command!");
                 let log = format!("[LOG] Lrem Command: {}", command);
                 Server::log_message(logger, &log);
                 lrem(node, args)
             }
             "lrange" => {
-                //println!("Lrange Command!");
                 let log = format!("[LOG] Lrange Command: {}", command);
                 Server::log_message(logger, &log);
                 lrange(node, args)
@@ -365,61 +339,51 @@ impl Server {
         let serializer = Serializer::new();
         let response = match command {
             "sadd" => {
-                //println!("Sadd Command!");
                 let log = format!("[LOG] Sadd Command: {}", command);
                 Server::log_message(logger, &log);
                 sadd(node, args)
             }
             "sinter" => {
-                //println!("Sinter Command!");
                 let log = format!("[LOG] Sinter Command: {}", command);
                 Server::log_message(logger, &log);
                 sinter(node, args)
             }
             "smembers" => {
-                //println!("Smembers Command!");
                 let log = format!("[LOG] Smembers Command: {}", command);
                 Server::log_message(logger, &log);
                 smember(node, args)
             }
             "scard" => {
-                //println!("Scard Command!");
                 let log = format!("[LOG] Scard Command: {}", command);
                 Server::log_message(logger, &log);
                 scard(node, args)
             }
             "sunion" => {
-                //println!("Sunion Command!");
                 let log = format!("[LOG] Sunion Command: {}", command);
                 Server::log_message(logger, &log);
                 sunion(node, args)
             }
             "sdiff" => {
-                //println!("Sdiff Command!");
                 let log = format!("[LOG] Sdiff Command: {}", command);
                 Server::log_message(logger, &log);
                 sdiff(node, args)
             }
             "sismember" => {
-                //println!("Sismember Command!");
                 let log = format!("[LOG] Sismember Command: {}", command);
                 Server::log_message(logger, &log);
                 sismember(node, args)
             }
             "smove" => {
-                //println!("Smove Command!");
                 let log = format!("[LOG] Smove Command: {}", command);
                 Server::log_message(logger, &log);
                 smove(node, args)
             }
             "srem" => {
-                //println!("Srem Command!");
                 let log = format!("[LOG] Srem Command: {}", command);
                 Server::log_message(logger, &log);
                 srem(node, args)
             }
             "spop" => {
-                //println!("Spop Command!");
                 let log = format!("[LOG] Spop Command: {}", command);
                 Server::log_message(logger, &log);
                 spop(node, args)
@@ -437,67 +401,56 @@ impl Server {
         let serializer = Serializer::new();
         let response = match command {
             "append" => {
-                //println!("append Command!");
                 let log = format!("[LOG] append Command: {}", command);
                 Server::log_message(logger, &log);
                 append(node, args)
             }
             "get" => {
-               // println!("get Command!");
                 let log = format!("[LOG] get Command: {}", command);
                 Server::log_message(logger, &log);
                 get(node, args)
             }
             "getdel" => {
-                //println!("getdel Command!");
                 let log = format!("[LOG] getdel Command: {}", command);
                 Server::log_message(logger, &log);
                 getdel(node, args)
             }
             "getrange" => {
-                //println!("getrange Command!");
                 let log = format!("[LOG] getrange Command: {}", command);
                 Server::log_message(logger, &log);
                 getrange(node, args)
             }
             "getset" => {
-                //println!("getset Command!");
                 let log = format!("[LOG] getset Command: {}", command);
                 Server::log_message(logger, &log);
                 getset(node, args)
             }
             "set" => {
-               // println!("set Command!");
                 let log = format!("[LOG] set Command: {}", command);
                 Server::log_message(logger, &log);
                 set(node, args)
             }
             "strlen" => {
-                //println!("strlen Command!");
                 let log = format!("[LOG] strlen Command: {}", command);
                 Server::log_message(logger, &log);
                 strlen(node, args)
             }
             "mget" => {
-                //println!("mget Command!");
                 let log = format!("[LOG] mget Command: {}", command);
                 Server::log_message(logger, &log);
                 mget(node, args)
             }
             "mset" => {
-                //println!("mset Command!");
                 let log = format!("[LOG] mset Command: {}", command);
                 Server::log_message(logger, &log);
                 mset(node, args)
             }
             "incr" => {
-                //println!("incr Command!");
                 let log = format!("[LOG] incr Command: {}", command);
                 Server::log_message(logger, &log);
                 incr(node, args)
             }
             "decr" => {
-                //println!("decr Command!");
                 let log = format!("[LOG] decr Command: {}", command);
                 Server::log_message(logger, &log);
                 decr(node, args)
@@ -520,7 +473,6 @@ impl Server {
     ) -> Option<Vec<u8>> {
         let serializer = Serializer::new();
         let command = msg.remove(0);
-        //println!("Channel Command: {}", command);
         let log = format!("[LOG] Channel Command: {}", command);
         Server::log_message(logger, &log);
         match command.as_str() {
@@ -563,7 +515,6 @@ fn read_from_stream(mut stream: &TcpStream, buffer: &mut [u8; 1024], logger: &Se
     match stream.read(buffer) {
         Ok(value) => value,
         Err(_) => {
-            //println!("Hubo un error al leer del socket.");
             Server::log_message(logger, "[ERR] Hubo un error al leer del socket.");
             usize::MIN
         }
@@ -572,13 +523,11 @@ fn read_from_stream(mut stream: &TcpStream, buffer: &mut [u8; 1024], logger: &Se
 
 fn send_response(stream: &mut TcpStream, response: Vec<u8>, logger: &Sender<Vec<u8>>) {
     if stream.write_all(&response /* .as_bytes() */).is_err() {
-        //println!("Error al enviar la respuesta.");
         Server::log_message(logger, "[ERR] Error al enviar la respuesta.");
         return;
     }
 
     if stream.flush().is_err() {
-        //println!("Error al enviar la respuesta.")
         Server::log_message(logger, "[ERR] Error al enviar la respuesta.");
     }
 }
