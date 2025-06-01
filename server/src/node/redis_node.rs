@@ -14,6 +14,7 @@ impl Default for Node {
     }
 }
 
+#[allow(dead_code)]
 impl Node {
     pub fn new() -> Node {
         let hashslots: HashMap<String, HashData> = HashMap::new();
