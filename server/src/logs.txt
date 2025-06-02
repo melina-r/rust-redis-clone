@@ -39,3 +39,23 @@ Desconectamos al cliente: 1748639398968151939
 2014-07-08 09:10:11.012 UTC [LOG] Set Command: sinter
 2014-07-08 09:10:11.012 UTC [LOG] Sinter Command: sinter
 2014-07-08 09:10:11.012 UTC Desconectamos al cliente: 1748640617276150173
+2014-07-08 09:10:11.012 UTC [LOG] Server conectado. Esperando conexiones...
+2014-07-08 09:10:11.012 UTC [LOG] Server conectado. Esperando conexiones...
+2014-07-08 09:10:11.012 UTC [LOG] Server conectado. Esperando conexiones...
+2014-07-08 09:10:11.012 UTC [LOG] Server conectado. Esperando conexiones...
+2014-07-08 09:10:11.012 UTC [LOG] Server conectado. Esperando conexiones...
+2014-07-08 09:10:11.012 UTC [LOG] Server conectado. Esperando conexiones...
+2014-07-08 09:10:11.012 UTC [ERR] Hubo un error al levantar el servidor.
+2014-07-08 09:10:11.012 UTC [LOG] Server conectado. Esperando conexiones...
+2014-07-08 09:10:11.012 UTC [LOG] Conexion establecida!
+2014-07-08 09:10:11.012 UTC [LOG] A punto de lanzar el thread del cliente: 1748881238735132719
+2014-07-08 09:10:11.012 UTC [LOG] comando recibido: smembers
+2014-07-08 09:10:11.012 UTC [LOG] Set Command: smembers
+2014-07-08 09:10:11.012 UTC [LOG] Smembers Command: smembers
+2014-07-08 09:10:11.012 UTC [LOG] comando recibido: sadd
+2014-07-08 09:10:11.012 UTC [LOG] Set Command: sadd
+2014-07-08 09:10:11.012 UTC [LOG] Sadd Command: sadd
+2014-07-08 09:10:11.012 UTC [LOG] comando recibido: smembers
+2014-07-08 09:10:11.012 UTC [LOG] Set Command: smembers
+2014-07-08 09:10:11.012 UTC [LOG] Smembers Command: smembers
+2014-07-08 09:10:11.012 UTC Desconectamos al cliente: 1748881238735132719

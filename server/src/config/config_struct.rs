@@ -28,7 +28,7 @@ impl Config {
         Ok(config)
     }
 
-    pub fn get_for_server(&mut self, keyword: String) -> Vec<ConfigParameter> {
+    pub fn get_for_server(&self, keyword: String) -> Vec<ConfigParameter> {
         let mut values_for_server: Vec<ConfigParameter> = Vec::new();
         for parameter in &self.configuraciones {
             if parameter[0] == keyword {
@@ -380,7 +380,7 @@ mod tests {
     #[test]
     fn test_11_server_get_usize() {
         let path = "src/config/redis_test.config";
-        let mut config = Config::build_config(path).unwrap();
+        let config = Config::build_config(path).unwrap();
 
         let vec_config = config.get_for_server("port_test".to_string());
 
@@ -390,7 +390,7 @@ mod tests {
     #[test]
     fn test_12_server_get_string() {
         let path = "src/config/redis_test.config";
-        let mut config = Config::build_config(path).unwrap();
+        let config = Config::build_config(path).unwrap();
 
         let vec_config = config.get_for_server("password_test".to_string());
 
@@ -403,7 +403,7 @@ mod tests {
     #[test]
     fn test_13_server_get_ip() {
         let path = "src/config/redis_test.config";
-        let mut config = Config::build_config(path).unwrap();
+        let config = Config::build_config(path).unwrap();
 
         let vec_config = config.get_for_server("ip_test".to_string());
         let localhost = Ipv4Addr::new(127, 0, 0, 1);
@@ -414,7 +414,7 @@ mod tests {
     #[test]
     fn test_14_server_get_with_multiple_values() {
         let path = "src/config/redis_test.config";
-        let mut config = Config::build_config(path).unwrap();
+        let config = Config::build_config(path).unwrap();
 
         let vec_config = config.get_for_server("replicaof".to_string());
         let localhost = Ipv4Addr::new(127, 0, 0, 1);
