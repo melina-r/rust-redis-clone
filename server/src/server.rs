@@ -3,8 +3,10 @@ use crate::commands::list_commands::list::*;
 use crate::commands::set_commands::set::*;
 use crate::{commands::string_commands::string::*, node::redis_node::Node};
 use channels::channel_controller::ChannelController;
+use server::config::config_struct::{Config, ConfigParameter};
 use server::logs::logger::Logger;
 use core::str;
+use std::net::Ipv4Addr;
 use std::sync::mpsc::Sender;
 use protocol::parser::Parser;
 use protocol::resp_value::RespValue;
@@ -19,21 +21,29 @@ use std::{
     time::{SystemTime, UNIX_EPOCH},
 };
 
-const SERVER_ADDR: &str = "127.0.0.1:7882";
+//const SERVER_ADDR: &str = "127.0.0.1:6379";
 
 pub struct Server {
     listener: TcpListener,
     node: Arc<Mutex<Node>>,
     channel_controller: Arc<Mutex<ChannelController>>,
-    log_channel: Sender<Vec<u8>>
+    log_channel: Sender<Vec<u8>>,
+    config: Config
 }
 
 impl Server {
-    pub fn new() -> Option<Server> {
-        let logger = Logger::new("server/src/logs.txt")?;
+    pub fn new(conf_path: &String) -> Option<Server> {
+        let logger = Logger::new("src/logs.txt")?;
         let log_channel = logger.get_log_channel();
+        let config = match Config::build_config(conf_path.as_str()){
+            Ok(config) => config,
+            Err(_) => {Server::log_message(&log_channel, "[ERR] Hubo un error al ingresar archivo config.");
+                return None;},
+        };
+        let ip = Server::read_ip_value(config.get_for_server("ip".to_string()))?;
+        let port = Server::read_usize_value(config.get_for_server("port".to_string()))?;
 
-        let listener = match TcpListener::bind(SERVER_ADDR) {
+        let listener = match TcpListener::bind((ip, port)) {
             Ok(listener) => {
                 Server::log_message(&log_channel, "[LOG] Server conectado. Esperando conexiones...");
                 listener
@@ -50,8 +60,25 @@ impl Server {
             listener,
             node: Arc::new(Mutex::new(Node::new())),
             channel_controller,
-            log_channel
+            log_channel,
+            config
         })
+    }
+
+    fn read_ip_value(mut values: Vec<ConfigParameter>) -> Option<Ipv4Addr>{
+        let value = values.remove(0);
+        if let ConfigParameter::ParamIpv4(val) = value{
+            return Some(val);
+        }
+        None
+    }
+
+    fn read_usize_value(mut values: Vec<ConfigParameter>) -> Option<u16>{
+        let value = values.remove(0);
+        if let ConfigParameter::ParamUsize(val) = value{
+            return Some(val as u16);
+        }
+        None
     }
 
     fn log_message(logger: &Sender<Vec<u8>>, message: &str) {

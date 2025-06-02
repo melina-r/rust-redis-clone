@@ -1,3 +1,5 @@
+use protocol::serializer::Serializer;
+
 use crate::config::conf_errors::ConfigError;
 use std::{
     fs::File,
@@ -26,7 +28,7 @@ impl Config {
         Ok(config)
     }
 
-    pub fn get_for_server(&mut self, keyword: String) -> Vec<ConfigParameter> {
+    pub fn get_for_server(&self, keyword: String) -> Vec<ConfigParameter> {
         let mut values_for_server: Vec<ConfigParameter> = Vec::new();
         for parameter in &self.configuraciones {
             if parameter[0] == keyword {
@@ -100,36 +102,38 @@ impl Config {
         is_string || is_usize || is_ipv4
     }
 
-    pub fn get_for_client(&mut self, array: Vec<String>) -> Result<String, ConfigError> {
-        let mut get_values = String::new();
-        let mut counter: usize = 1;
+    pub fn get_for_client(&mut self, keys: Vec<String>) -> Result<Vec<u8>, ConfigError>{
+        let mut get_values: Vec<String> = Vec::new();
+        let serializer = Serializer::new();
 
-        for order in array {
-            if order == "*" {
-                get_values.push_str(&self.get_everything(&mut counter)?);
-            } else if order.contains('*') && order.len() > 1 {
-                get_values.push_str(&self.get_keywords_with_condition(&order, &mut counter)?);
-            } else {
-                get_values.push_str(&self.get_value_and_key(&order, &mut counter)?);
+        for key in keys{
+            if key == "*"{
+                self.get_everything(&mut get_values);
+                break;
+            }
+            else if key.contains('*') && key.len() > 1{
+                self.get_keywords_with_condition(&key, &mut get_values)?;
+            }
+            else{
+                self.get_value_and_key(&key, &mut get_values)?;
             }
         }
-        Ok(get_values)
+        Ok(serializer.serialize_bulk_strings_array(&get_values))
     }
 
-    fn get_everything(&mut self, counter: &mut usize) -> Result<String, ConfigError> {
-        let mut string_for_client = String::new();
+    fn get_everything(&mut self, vec_string: &mut Vec<String>){
         for parameter in &self.configuraciones {
-            string_for_client.push_str(&self.format_key_and_value(parameter, counter));
+            for val in parameter{
+                vec_string.push(val.to_string());
+            }
         }
-        Ok(string_for_client)
     }
 
     fn get_keywords_with_condition(
         &mut self,
         order: &str,
-        counter: &mut usize,
-    ) -> Result<String, ConfigError> {
-        let mut value_for_client = String::new();
+        vec_string: &mut Vec<String>
+    ) -> Result<(), ConfigError> {
         let mut keyword_looked_for;
         let orders: Vec<&str> = order.split_terminator('*').collect();
         let iterator = &orders;
@@ -141,11 +145,13 @@ impl Config {
                 }
             }
             if keyword_looked_for {
-                value_for_client.push_str(&self.format_key_and_value(parameter, counter))
+                for val in parameter{
+                    vec_string.push(val.to_string());
+                }
             }
         }
-        match !value_for_client.is_empty() {
-            true => Ok(value_for_client),
+        match !vec_string.is_empty() {
+            true => Ok(()),
             false => Err(ConfigError::InvalidKeyword),
         }
     }
@@ -153,41 +159,17 @@ impl Config {
     fn get_value_and_key(
         &mut self,
         order: &String,
-        counter: &mut usize,
-    ) -> Result<String, ConfigError> {
-        let mut value_for_client = String::new();
-        let mut found: bool = false;
+        vec_string: &mut Vec<String>
+    ) -> Result<(), ConfigError> {
         for parameter in &self.configuraciones {
             if &parameter[0] == order {
-                value_for_client.push_str(&self.format_key_and_value(parameter, counter));
-                found = true;
+                for val in parameter{
+                    vec_string.push(val.to_string());
+                }
+                return Ok(())
             }
         }
-        match found {
-            true => Ok(value_for_client),
-            false => Err(ConfigError::InvalidKeyword),
-        }
-    }
-
-    fn format_key_and_value(&self, parameter: &Vec<String>, counter: &mut usize) -> String {
-        let mut formatted_string = String::new();
-        formatted_string.push_str(&counter.to_string());
-        formatted_string.push_str(") \"");
-        *counter += 1;
-        formatted_string.push_str(&parameter[0]);
-        formatted_string.push_str("\"\n");
-        formatted_string.push_str(&counter.to_string());
-        formatted_string.push_str(") \"");
-        for val in parameter {
-            if !formatted_string.contains(val) {
-                formatted_string.push_str(val);
-                formatted_string.push(' ');
-            }
-        }
-        formatted_string.pop();
-        formatted_string.push_str("\"\n");
-        *counter += 1;
-        formatted_string
+        Err(ConfigError::InvalidKeyword)
     }
 
     fn cargar_configuracion(&mut self, config_path: &str) -> Result<(), ConfigError> {
@@ -291,8 +273,8 @@ mod tests {
         let vec_string = vec!["port_test".to_string()];
 
         let result = config.get_for_client(vec_string).unwrap();
-
-        assert_eq!("1) \"port_test\"\n2) \"6379\"\n", &result);
+        let result_as_string = String::from_utf8_lossy(&result);
+        assert_eq!("*2\r\n$9\r\nport_test\r\n$4\r\n6379\r\n", &result_as_string);
     }
 
     #[test]
@@ -303,8 +285,9 @@ mod tests {
         let vec_string = vec!["ip_test".to_string()];
 
         let result = config.get_for_client(vec_string).unwrap();
+        let result_as_string = String::from_utf8_lossy(&result);
 
-        assert_eq!("1) \"ip_test\"\n2) \"127.0.0.1\"\n", &result);
+        assert_eq!("*2\r\n$7\r\nip_test\r\n$9\r\n127.0.0.1\r\n", &result_as_string);
     }
 
     #[test]
@@ -315,8 +298,10 @@ mod tests {
         let vec_string = vec!["password_test".to_string()];
 
         let result = config.get_for_client(vec_string).unwrap();
+                let result_as_string = String::from_utf8_lossy(&result);
 
-        assert_eq!("1) \"password_test\"\n2) \"pass_123456\"\n", &result);
+
+        assert_eq!("*2\r\n$13\r\npassword_test\r\n$11\r\npass_123456\r\n", &result_as_string);
     }
 
     #[test]
@@ -327,8 +312,10 @@ mod tests {
         let vec_string = vec!["replicaof".to_string()];
 
         let result = config.get_for_client(vec_string).unwrap();
+                let result_as_string = String::from_utf8_lossy(&result);
 
-        assert_eq!("1) \"replicaof\"\n2) \"127.0.0.1 6379\"\n", &result);
+
+        assert_eq!("*3\r\n$9\r\nreplicaof\r\n$9\r\n127.0.0.1\r\n$4\r\n6379\r\n", &result_as_string);
     }
 
     #[test]
@@ -349,11 +336,12 @@ mod tests {
         let mut config = Config::build_config(path).unwrap();
         let vec_string = vec!["password_*".to_string()];
 
-        let string_result = config.get_for_client(vec_string).unwrap();
+        let result = config.get_for_client(vec_string).unwrap();
+        let result_as_string = String::from_utf8_lossy(&result);
 
         assert_eq!(
-            "1) \"password_test\"\n2) \"pass_123456\"\n3) \"password_with_quotes_test\"\n4) \"pass 123456\"\n",
-            string_result
+            "*4\r\n$13\r\npassword_test\r\n$11\r\npass_123456\r\n$25\r\npassword_with_quotes_test\r\n$11\r\npass 123456\r\n",
+            &result_as_string
         );
     }
 
@@ -364,11 +352,12 @@ mod tests {
 
         let vec_string = vec!["password_*".to_string(), "port_test".to_string()];
 
-        let string_result = config.get_for_client(vec_string).unwrap();
+        let result = config.get_for_client(vec_string).unwrap();
+        let result_as_string = String::from_utf8_lossy(&result);
 
         assert_eq!(
-            "1) \"password_test\"\n2) \"pass_123456\"\n3) \"password_with_quotes_test\"\n4) \"pass 123456\"\n5) \"port_test\"\n6) \"6379\"\n",
-            string_result
+            "*6\r\n$13\r\npassword_test\r\n$11\r\npass_123456\r\n$25\r\npassword_with_quotes_test\r\n$11\r\npass 123456\r\n$9\r\nport_test\r\n$4\r\n6379\r\n",
+            &result_as_string
         );
     }
 
@@ -379,17 +368,19 @@ mod tests {
 
         let vec_string = vec!["*".to_string()];
 
-        let string_result = config.get_for_client(vec_string).unwrap();
+        let result = config.get_for_client(vec_string).unwrap();
+        let result_as_string = String::from_utf8_lossy(&result);
+
         assert_eq!(
-            "1) \"port_test\"\n2) \"6379\"\n3) \"ip_test\"\n4) \"127.0.0.1\"\n5) \"password_test\"\n6) \"pass_123456\"\n7) \"password_with_quotes_test\"\n8) \"pass 123456\"\n9) \"replicaof\"\n10) \"127.0.0.1 6379\"\n",
-            string_result
+            "*11\r\n$9\r\nport_test\r\n$4\r\n6379\r\n$7\r\nip_test\r\n$9\r\n127.0.0.1\r\n$13\r\npassword_test\r\n$11\r\npass_123456\r\n$25\r\npassword_with_quotes_test\r\n$11\r\npass 123456\r\n$9\r\nreplicaof\r\n$9\r\n127.0.0.1\r\n$4\r\n6379\r\n",
+            &result_as_string
         );
     }
 
     #[test]
     fn test_11_server_get_usize() {
         let path = "src/config/redis_test.config";
-        let mut config = Config::build_config(path).unwrap();
+        let config = Config::build_config(path).unwrap();
 
         let vec_config = config.get_for_server("port_test".to_string());
 
@@ -399,7 +390,7 @@ mod tests {
     #[test]
     fn test_12_server_get_string() {
         let path = "src/config/redis_test.config";
-        let mut config = Config::build_config(path).unwrap();
+        let config = Config::build_config(path).unwrap();
 
         let vec_config = config.get_for_server("password_test".to_string());
 
@@ -412,7 +403,7 @@ mod tests {
     #[test]
     fn test_13_server_get_ip() {
         let path = "src/config/redis_test.config";
-        let mut config = Config::build_config(path).unwrap();
+        let config = Config::build_config(path).unwrap();
 
         let vec_config = config.get_for_server("ip_test".to_string());
         let localhost = Ipv4Addr::new(127, 0, 0, 1);
@@ -423,7 +414,7 @@ mod tests {
     #[test]
     fn test_14_server_get_with_multiple_values() {
         let path = "src/config/redis_test.config";
-        let mut config = Config::build_config(path).unwrap();
+        let config = Config::build_config(path).unwrap();
 
         let vec_config = config.get_for_server("replicaof".to_string());
         let localhost = Ipv4Addr::new(127, 0, 0, 1);
@@ -442,8 +433,9 @@ mod tests {
 
         let _ = config.set_value(changes_vec);
         let result = config.get_for_client(vec_get).unwrap();
+        let result_as_string = String::from_utf8_lossy(&result); 
 
-        assert_eq!("1) \"port_test\"\n2) \"6987\"\n", &result);
+        assert_eq!("*2\r\n$9\r\nport_test\r\n$4\r\n6987\r\n", &result_as_string);
     }
 
     #[test]
@@ -456,8 +448,9 @@ mod tests {
 
         let _ = config.set_value(changes_vec);
         let result = config.get_for_client(vec_get).unwrap();
+        let result_as_string = String::from_utf8_lossy(&result);
 
-        assert_eq!("1) \"ip_test\"\n2) \"128.9.6.7\"\n", &result);
+        assert_eq!("*2\r\n$7\r\nip_test\r\n$9\r\n128.9.6.7\r\n", &result_as_string);
     }
 
     #[test]
@@ -473,10 +466,11 @@ mod tests {
 
         let _ = config.set_value(changes_vec);
         let result = config.get_for_client(vec_get).unwrap();
+        let result_as_string = String::from_utf8_lossy(&result);
 
         assert_eq!(
-            "1) \"password_test\"\n2) \"new_password_123465\"\n",
-            &result
+            "*2\r\n$13\r\npassword_test\r\n$19\r\nnew_password_123465\r\n",
+            &result_as_string
         );
     }
 
@@ -491,8 +485,9 @@ mod tests {
 
         let _ = config.set_value(changes_vec);
         let result = config.get_for_client(vec_get).unwrap();
+        let result_as_string = String::from_utf8_lossy(&result);
 
-        assert_eq!("1) \"replicaof\"\n2) \"128.9.8.7 6997\"\n", &result);
+        assert_eq!("*3\r\n$9\r\nreplicaof\r\n$9\r\n128.9.8.7\r\n$4\r\n6997\r\n", &result_as_string);
     }
 
     #[test]

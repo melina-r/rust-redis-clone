@@ -8,7 +8,7 @@ use protocol::{
     errors::ParserError, parser::Parser, resp_value::RespValue, serializer::Serializer,
 };
 
-const SERVER_ADDR: &str = "127.0.0.1:7882";
+const SERVER_ADDR: &str = "127.0.0.1:6379";
 
 pub struct Client {
     pub stream: TcpStream,
@@ -32,7 +32,7 @@ impl Client {
 
         let serializer = Serializer::new();
 
-        println!("Successfully connected to server in port 7881");
+        println!("Successfully connected to server in port 6379");
         Some(Client { stream, serializer })
     }
 
