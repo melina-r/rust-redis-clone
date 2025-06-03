@@ -1,6 +1,7 @@
 use crate::commands::errors::CommandError;
 use crate::commands::list_commands::list::*;
 use crate::commands::set_commands::set::*;
+use crate::commands::cluster_commands::cluster::*;
 use crate::{commands::string_commands::string::*, node::redis_node::Node};
 use channels::channel_controller::ChannelController;
 use server::config::config_struct::{Config, ConfigParameter};
@@ -56,9 +57,21 @@ impl Server {
 
         let channel_controller = Arc::new(Mutex::new(ChannelController::new()));
 
+        let node = match Node::new(
+                Server::read_usize_value(config.get_for_server("node_port".to_string()))?,
+                Server::read_ip_value(config.get_for_server("node_ip".to_string()))?,
+                Server::read_usize_value(config.get_for_server("node_starting_hashlot".to_string()))?,
+                Server::read_usize_value(config.get_for_server("node_finishing_hashlot".to_string()))?){
+            Some(node) => Arc::new(Mutex::new(node)),
+            None => {
+                Server::log_message(&log_channel, "[ERR] Hubo un error al crear el nodo.");
+                return None;
+            }
+        };
+
         Some(Server {
             listener,
-            node: Arc::new(Mutex::new(Node::new())),
+            node,
             channel_controller,
             log_channel,
             config
@@ -268,6 +281,14 @@ impl Server {
         let command = msg.remove(0).to_ascii_lowercase();
         match command.as_str() {
             "ping" => serializer.serialize_simple_string("Pong!"),
+            "meet" => {
+                let log = format!("[LOG] Meet Command: {}", command);
+                Server::log_message(logger, &log);
+                match meet(node, msg) {
+                    Ok(response) => response,
+                    Err(e) => serializer.serialize_error(e.to_string().as_str()),
+                }
+            }
             "lpush" | "rpush" | "lpop" | "rpop" | "lset" | "lindex" | "linsert" | "ltrim"
             | "llen" | "lmove" | "lrem" | "lrange" => {
                 let log = format!("[LOG] List Command: {}", command);
