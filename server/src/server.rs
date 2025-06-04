@@ -306,6 +306,14 @@ impl Server {
                     Ok(response) => response,
                     Err(e) => serializer.serialize_error(e.to_string().as_str()),
                 }
+            },
+            "neighbors" => {
+                let log = format!("[LOG] Neighbors Command: {}", command);
+                Server::log_message(logger, &log);
+                match neighbors(node, msg) {
+                    Ok(response) => response,
+                    Err(e) => serializer.serialize_error(e.to_string().as_str()),
+                }
             }
             "lpush" | "rpush" | "lpop" | "rpop" | "lset" | "lindex" | "linsert" | "ltrim"
             | "llen" | "lmove" | "lrem" | "lrange" => {

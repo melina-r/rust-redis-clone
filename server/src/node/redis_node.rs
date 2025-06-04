@@ -33,6 +33,13 @@ impl NeighborNode {
     pub fn new(socket: TcpStream, assigned_haslots: (u16, u16)) -> NeighborNode {
         NeighborNode { socket, assigned_haslots }
     }
+
+    pub fn get_addr(&self) -> String {
+        match self.socket.peer_addr() {
+            Ok(addr) => format!("{}:{}", addr.ip(), addr.port()),
+            Err(_) => String::new()
+        }
+    }
 }
 
 // impl Default for Node {
