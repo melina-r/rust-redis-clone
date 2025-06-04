@@ -25,5 +25,16 @@ pub mod cluster{
         Ok(serializer.serialize_simple_string("OK"))
     }
 
+    pub fn neighbors(node: &mut Node, mut elements: Vec<String>) -> Result<Vec<u8>, CommandError> {
+        match node.get_neighbors_reference().lock() {
+            Ok(vec) => {
+                let ids: Vec<String> = vec.iter().map(|neighbor| neighbor.get_addr()).collect();
+                let serializer = Serializer::new();
+                Ok(serializer.serialize_bulk_strings_array(&ids))
+            },
+            Err(_) => Err(CommandError::NoValueAssociated)
+        }
+    }
+
 
 }

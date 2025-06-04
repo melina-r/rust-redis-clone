@@ -65,7 +65,9 @@ impl Server {
                 Server::read_usize_value(config.get_for_server("node_port".to_string()))?,
                 Server::read_ip_value(config.get_for_server("node_ip".to_string()))?,
                 Server::read_usize_value(config.get_for_server("node_starting_hashlot".to_string()))?,
-                Server::read_usize_value(config.get_for_server("node_finishing_hashlot".to_string()))?){
+                Server::read_usize_value(config.get_for_server("node_finishing_hashlot".to_string()))?,
+                log_channel.clone()
+            ){
             Some(node) => {
                 let log = format!("[LOG] Se inició el nodo con ID: {}", node.get_id());
                 Server::log_message(&log_channel, &log);
@@ -301,6 +303,14 @@ impl Server {
                 let log = format!("[LOG] Meet Command: {}", command);
                 Server::log_message(logger, &log);
                 match meet(node, msg) {
+                    Ok(response) => response,
+                    Err(e) => serializer.serialize_error(e.to_string().as_str()),
+                }
+            },
+            "neighbors" => {
+                let log = format!("[LOG] Neighbors Command: {}", command);
+                Server::log_message(logger, &log);
+                match neighbors(node, msg) {
                     Ok(response) => response,
                     Err(e) => serializer.serialize_error(e.to_string().as_str()),
                 }
