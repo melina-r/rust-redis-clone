@@ -1,1 +1,17 @@
 04/06/2025 - 13:05:46 [LOG] Server conectado. Esperando conexiones...
+04/06/2025 - 13:55:12 [LOG] Server conectado. Esperando conexiones...
+04/06/2025 - 13:55:12 [LOG] Se inició el nodo con ID: 2174781826
+04/06/2025 - 13:55:19 [LOG] Conexion establecida!
+04/06/2025 - 13:55:19 [LOG] A punto de lanzar el thread del cliente: 1749056119236512245
+04/06/2025 - 13:55:35 [LOG] comando recibido: sadd
+04/06/2025 - 13:55:35 [LOG] Set Command: sadd
+04/06/2025 - 13:55:35 [LOG] Sadd Command: sadd
+04/06/2025 - 13:56:03 [LOG] comando recibido: sadd
+04/06/2025 - 13:56:03 [LOG] Set Command: sadd
+04/06/2025 - 13:56:03 [LOG] Sadd Command: sadd
+04/06/2025 - 13:56:08 [LOG] comando recibido: smembers
+04/06/2025 - 13:56:08 [LOG] Set Command: smembers
+04/06/2025 - 13:56:08 [LOG] Smembers Command: smembers
+04/06/2025 - 13:58:01 [LOG] comando recibido: meet
+04/06/2025 - 13:58:01 [LOG] Meet Command: meet
+04/06/2025 - 13:58:45 Desconectamos al cliente: 1749056119236512245

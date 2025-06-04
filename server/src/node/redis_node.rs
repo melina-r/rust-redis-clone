@@ -1,9 +1,11 @@
 use super::hash_encoding::redis_hash_encoding;
 use hashdata::HashData;
-use std::{collections::HashMap, net::Ipv4Addr};
+use std::{collections::HashMap, net::Ipv4Addr, sync::{mpsc::Sender, Arc, Mutex}, thread};
 use writer::writer::*;
 use uuid::Uuid;
 use std::net::{TcpListener, TcpStream};
+
+type KnownNodesReference = Arc<Mutex<Vec<NeighborNode>>>;
 
 // #[derive(Debug, PartialEq)]
 pub struct Node {
@@ -17,8 +19,9 @@ pub struct Node {
     last_pong: String,
     config_epoch: String,
     link_state: bool,
-    known_nodes: Vec<NeighborNode>, 
-    assigned_haslots: (u16, u16)
+    known_nodes: KnownNodesReference, 
+    assigned_haslots: (u16, u16),
+    logger: Sender<Vec<u8>>
 }   
 
 pub struct NeighborNode{
@@ -41,7 +44,7 @@ impl NeighborNode {
 #[allow(dead_code)]
 impl Node {
 
-    pub fn new(port: u16, ip: Ipv4Addr ,starting_hashlot: u16, finishing_hashlot: u16) -> Option<Node> {
+    pub fn new(port: u16, ip: Ipv4Addr ,starting_hashlot: u16, finishing_hashlot: u16, logger: Sender<Vec<u8>>) -> Option<Node> {
         let hashslots: HashMap<String, HashData> = HashMap::new();
         let mut node = Node { hashslots,
             id: Uuid::new_v4().as_u128() as u32,
@@ -53,30 +56,58 @@ impl Node {
             last_pong: String::new(),
             config_epoch: String::new(),
             link_state: false, 
-            known_nodes: Vec::new(),
+            known_nodes: Arc::new(Mutex::new(Vec::new())),
             assigned_haslots: (starting_hashlot, finishing_hashlot),
+            logger
         };
-        Self::connect_nodes(&mut node, ip, port).unwrap();
+        Self::connect_nodes(&mut node, ip, port);
         Some(node)
     }
 
-    pub fn connect_nodes(node: &mut Node, ip: Ipv4Addr, port: u16) -> Result<TcpListener, String> {
+    fn get_logger(&mut self) -> &Sender<Vec<u8>> {
+        &self.logger
+    }
+
+    fn log_message(logger: &Sender<Vec<u8>>, message: &str) {
+        if let Err(err) = logger.send(message.as_bytes().to_vec()) {
+            println!("ERROR ENVIANDO AL LOG: {}", err); // TODO: manejar el error del logger
+        };
+    }
+
+    pub fn get_neighbors_reference(&mut self) -> KnownNodesReference {
+        self.known_nodes.clone()
+    }
+
+    pub fn connect_nodes(node: &mut Node, ip: Ipv4Addr, port: u16) {
+        let logger = node.get_logger().clone();
         let listener =  match TcpListener::bind((ip, port)) {
             Ok(stream) => stream,
-            Err(e) => return Err(format!("Failed to connect to {}:{}. Error: {}", ip, port, e)),
+            Err(err) => {
+                let log = format!("[ERR] Error al abrir el stream de escucha para las conexiones al nodo: {}", err);
+                Node::log_message(&logger, &log);
+                return
+            },
         };
 
-        for stream in listener.incoming() {
-            match stream {
-                Ok(val) => {
-                    let neighbor_node = NeighborNode::new(val, (0, 0)); // Asignar un rango de hashslots por defecto
-                    node.add_neighbor(neighbor_node);
+        let neighbors = node.get_neighbors_reference();
+        thread::spawn(move || {
+            for stream in listener.incoming() {
+                match stream {
+                    Ok(val) => {
+                        let neighbor_node = NeighborNode::new(val, (0, 0)); // Asignar un rango de hashslots por defecto
+                        match neighbors.lock() {
+                            Ok(mut vec) => vec.push(neighbor_node),
+                            Err(_) => break
+                        }
+                    }
+                    Err(err) => {
+                        let log = format!("[ERR] Error al aceptar conexión al nodo: {}", err);
+                        Node::log_message(&logger, &log);
+                        break
+                    },
                 }
-                Err(e) => return Err(format!("Failed to connect to {}:{}. Error: {}", ip, port, e)),
             }
-        }
-        Ok(listener)
-
+        });
     }
 
     pub fn get_id(&self) -> u32 {
@@ -139,7 +170,9 @@ impl Node {
 
     /// Agrega un Nodo conocido al listado de Nodos Vecinos
     pub fn add_neighbor(&mut self, neighbor: NeighborNode) {
-        self.known_nodes.push(neighbor);
+        if let Ok(mut vec) = self.known_nodes.lock() {
+            vec.push(neighbor)
+        }
     }
 }
 
