@@ -2,7 +2,7 @@ use std::fs::{File, OpenOptions};
 use std::io::{BufWriter, Write};
 use std::sync::mpsc::{channel, Receiver, Sender};
 
-use chrono::prelude::NaiveDate;
+use chrono::{FixedOffset, Utc};
 
 pub struct Logger {
     tx_channel: Sender<Vec<u8>>
@@ -37,9 +37,8 @@ impl Logger {
 
     fn format_log(msg: &mut Vec<u8>) -> Option<Vec<u8>> {
         let mut log: Vec<u8> = Vec::new();
-        let time = NaiveDate::from_ymd_opt(2014, 7, 8)?
-            .and_hms_milli_opt(9, 10, 11, 12)?
-            .and_utc();
+        let timezone = FixedOffset::west_opt(3 * 3600).unwrap();
+        let time = Utc::now().with_timezone(&timezone).format("%d/%m/%Y - %H:%M:%S");
 
         log.extend_from_slice(time.to_string().as_bytes());
         log.push(b' ');

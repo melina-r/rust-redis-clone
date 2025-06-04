@@ -34,15 +34,19 @@ pub struct Server {
 
 impl Server {
     pub fn new(conf_path: &String) -> Option<Server> {
-        let logger = Logger::new("src/logs.txt")?;
-        let log_channel = logger.get_log_channel();
         let config = match Config::build_config(conf_path.as_str()){
             Ok(config) => config,
-            Err(_) => {Server::log_message(&log_channel, "[ERR] Hubo un error al ingresar archivo config.");
-                return None;},
+            Err(_) => {
+                println!("[ERR] Hubo un error al ingresar archivo config.");
+                return None;
+            },
         };
         let ip = Server::read_ip_value(config.get_for_server("ip".to_string()))?;
         let port = Server::read_usize_value(config.get_for_server("port".to_string()))?;
+        let log_file = Server::read_string_value(config.get_for_server("log_file".to_string()))?;
+        
+        let logger = Logger::new(&log_file)?;
+        let log_channel = logger.get_log_channel();
 
         let listener = match TcpListener::bind((ip, port)) {
             Ok(listener) => {
@@ -62,7 +66,11 @@ impl Server {
                 Server::read_ip_value(config.get_for_server("node_ip".to_string()))?,
                 Server::read_usize_value(config.get_for_server("node_starting_hashlot".to_string()))?,
                 Server::read_usize_value(config.get_for_server("node_finishing_hashlot".to_string()))?){
-            Some(node) => Arc::new(Mutex::new(node)),
+            Some(node) => {
+                let log = format!("[LOG] Se inició el nodo con ID: {}", node.get_id());
+                Server::log_message(&log_channel, &log);
+                Arc::new(Mutex::new(node))
+            },
             None => {
                 Server::log_message(&log_channel, "[ERR] Hubo un error al crear el nodo.");
                 return None;
@@ -90,6 +98,14 @@ impl Server {
         let value = values.remove(0);
         if let ConfigParameter::ParamUsize(val) = value{
             return Some(val as u16);
+        }
+        None
+    }
+
+    fn read_string_value(mut values: Vec<ConfigParameter>) -> Option<String>{
+        let value = values.remove(0);
+        if let ConfigParameter::ParamString(val) = value{
+            return Some(val as String);
         }
         None
     }

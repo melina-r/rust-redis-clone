@@ -79,6 +79,10 @@ impl Node {
 
     }
 
+    pub fn get_id(&self) -> u32 {
+        self.id
+    }
+
     /// Agrega en el hashMap 'HashSlots' una nueva clave del tipo String, con un nuevo valor del tipo HashData
     /// Puede ser un String, un Set o una Lista
     pub fn update_slot(&mut self, key: String, value: HashData) {
