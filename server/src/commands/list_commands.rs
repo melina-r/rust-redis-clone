@@ -558,7 +558,12 @@ mod test {
         commands::errors::CommandError, commands::list_commands::list::*, node::redis_node::Node,
     };
     use hashdata::HashData;
-    use std::{collections::VecDeque, vec};
+    use std::{collections::VecDeque, net::Ipv4Addr, sync::mpsc::channel, vec};
+
+    fn mock_node_new() -> Node{
+        let (mock_sender,_) = channel();
+        Node::new(6379, Ipv4Addr::new(127,0,0,1),0,16000, mock_sender).unwrap()
+    }
 
     fn compare_lists(mut node: Node, key: String, elements: Vec<String>) {
         let mut list = VecDeque::new();
@@ -576,7 +581,7 @@ mod test {
     }
     #[test]
     fn test01_rpush_creates_new_list_and_push() {
-        let mut node = Node::new();
+        let mut node = mock_node_new();
         let elements: Vec<String> = vec![
             "Herramientas".to_string(),
             "pala".to_string(),
@@ -598,7 +603,7 @@ mod test {
 
     #[test]
     fn test02_rpush_used_twice_times() {
-        let mut node = Node::new();
+        let mut node = mock_node_new();
         let elements: Vec<String> = vec![
             "Herramientas".to_string(),
             "pala".to_string(),
@@ -629,7 +634,7 @@ mod test {
 
     #[test]
     fn test03_lpush_creates_new_list_and_push() {
-        let mut node = Node::new();
+        let mut node = mock_node_new();
         let elements: Vec<String> = vec![
             "Herramientas".to_string(),
             "pala".to_string(),
@@ -651,7 +656,7 @@ mod test {
 
     #[test]
     fn test04_lpush_used_twice_times() {
-        let mut node = Node::new();
+        let mut node = mock_node_new();
         let elements: Vec<String> = vec![
             "Herramientas".to_string(),
             "pala".to_string(),
@@ -682,7 +687,7 @@ mod test {
 
     #[test]
     fn test05_llen_non_existing_key_returns_0() -> Result<(), CommandError> {
-        let mut node = Node::new();
+        let mut node = mock_node_new();
         let key_searched = vec!["Herramientas".to_string()];
 
         let result = llen(&mut node, key_searched)?;
@@ -695,7 +700,7 @@ mod test {
 
     #[test]
     fn test06_llen_returns_list_size() -> Result<(), CommandError> {
-        let mut node = Node::new();
+        let mut node = mock_node_new();
         let key_and_elements: Vec<String> = vec![
             "Herramientas".to_string(),
             "pala".to_string(),
@@ -715,7 +720,7 @@ mod test {
 
     #[test]
     fn test07_lset_with_positive_index() {
-        let mut node = Node::new();
+        let mut node = mock_node_new();
         let elements: Vec<String> = vec![
             "Herramientas".to_string(),
             "pala".to_string(),
@@ -741,7 +746,7 @@ mod test {
 
     #[test]
     fn test08_lset_with_negative_index() {
-        let mut node = Node::new();
+        let mut node = mock_node_new();
         let elements: Vec<String> = vec![
             "Herramientas".to_string(),
             "pala".to_string(),
@@ -767,7 +772,7 @@ mod test {
 
     #[test]
     fn test09_lset_with_positive_index_throw_out_of_bounds() {
-        let mut node = Node::new();
+        let mut node = mock_node_new();
         let elements: Vec<String> = vec![
             "Herramientas".to_string(),
             "pala".to_string(),
@@ -788,7 +793,7 @@ mod test {
 
     #[test]
     fn test10_lset_with_negative_index_throw_out_of_bounds() {
-        let mut node = Node::new();
+        let mut node = mock_node_new();
         let elements: Vec<String> = vec![
             "Herramientas".to_string(),
             "pala".to_string(),
@@ -809,7 +814,7 @@ mod test {
 
     #[test]
     fn test11_lpop_without_count_returns_bulk_string() -> Result<(), CommandError> {
-        let mut node = Node::new();
+        let mut node = mock_node_new();
         let elements: Vec<String> = vec![
             "Herramientas".to_string(),
             "pala".to_string(),
@@ -829,7 +834,7 @@ mod test {
 
     #[test]
     fn test12_lpop_count_2_elements_returns_bulk_string() -> Result<(), CommandError> {
-        let mut node = Node::new();
+        let mut node = mock_node_new();
         let elements: Vec<String> = vec![
             "Herramientas".to_string(),
             "pala".to_string(),
@@ -850,7 +855,7 @@ mod test {
 
     #[test]
     fn test13_lpop_returns_nil_bulk_if_key_invalid() -> Result<(), CommandError> {
-        let mut node = Node::new();
+        let mut node = mock_node_new();
 
         let pop_message: Vec<String> = vec!["Herramientas".to_string(), "2".to_string()];
 
@@ -864,7 +869,7 @@ mod test {
 
     #[test]
     fn test14_rpop_without_count_returns_bulk_string() -> Result<(), CommandError> {
-        let mut node = Node::new();
+        let mut node = mock_node_new();
         let elements: Vec<String> = vec![
             "Herramientas".to_string(),
             "pala".to_string(),
@@ -885,7 +890,7 @@ mod test {
 
     #[test]
     fn test15_rpop_count_2_elements_returns_bulk_string() -> Result<(), CommandError> {
-        let mut node = Node::new();
+        let mut node = mock_node_new();
         let elements: Vec<String> = vec![
             "Herramientas".to_string(),
             "pala".to_string(),
@@ -909,7 +914,7 @@ mod test {
 
     #[test]
     fn test16_rpop_returns_nil_bulk_if_key_invalid() -> Result<(), CommandError> {
-        let mut node = Node::new();
+                let mut node = mock_node_new();
 
         let pop_message: Vec<String> = vec!["Herramientas".to_string(), "2".to_string()];
 
@@ -922,7 +927,7 @@ mod test {
 
     #[test]
     fn test17_lmove_pops_correctly_right() -> Result<(), CommandError> {
-        let mut node = Node::new();
+                let mut node = mock_node_new();
         let source_list: Vec<String> = vec![
             "Herramientas".to_string(),
             "pala".to_string(),
@@ -951,7 +956,7 @@ mod test {
 
     #[test]
     fn test18_lmove_pops_correctly_left() -> Result<(), CommandError> {
-        let mut node = Node::new();
+                let mut node = mock_node_new();
         let source_list: Vec<String> = vec![
             "Herramientas".to_string(),
             "pala".to_string(),
@@ -981,7 +986,7 @@ mod test {
 
     #[test]
     fn test19_lmove_pushes_correctly_right() -> Result<(), CommandError> {
-        let mut node = Node::new();
+                let mut node = mock_node_new();
         let source_list: Vec<String> = vec![
             "Herramientas".to_string(),
             "pala".to_string(),
@@ -1011,7 +1016,7 @@ mod test {
 
     #[test]
     fn test20_lmove_pushes_correctly_left() -> Result<(), CommandError> {
-        let mut node = Node::new();
+                let mut node = mock_node_new();
         let source_list: Vec<String> = vec![
             "Herramientas".to_string(),
             "pala".to_string(),
@@ -1044,7 +1049,7 @@ mod test {
     }
     #[test]
     fn test21_lmove_used_in_the_same_list() -> Result<(), CommandError> {
-        let mut node = Node::new();
+                let mut node = mock_node_new();
         let source_list: Vec<String> = vec![
             "Herramientas".to_string(),
             "pala".to_string(),
@@ -1075,7 +1080,7 @@ mod test {
 
     #[test]
     fn test22_lmove_returns_nil_on_non_existing_source() -> Result<(), CommandError> {
-        let mut node = Node::new();
+                let mut node = mock_node_new();
 
         let move_message: Vec<String> = vec![
             "Herramientas".to_string(),
@@ -1092,7 +1097,7 @@ mod test {
 
     #[test]
     fn test23_linsert_after_a_pivot() -> Result<(), CommandError> {
-        let mut node = Node::new();
+                let mut node = mock_node_new();
         let source_list: Vec<String> = vec![
             "Herramientas".to_string(),
             "pala".to_string(),
@@ -1124,7 +1129,7 @@ mod test {
 
     #[test]
     fn test24_linsert_before_a_pivot() -> Result<(), CommandError> {
-        let mut node = Node::new();
+                let mut node = mock_node_new();
         let source_list: Vec<String> = vec![
             "Herramientas".to_string(),
             "pala".to_string(),
@@ -1155,7 +1160,7 @@ mod test {
 
     #[test]
     fn test25_lindex_with_positive_index() -> Result<(), CommandError> {
-        let mut node = Node::new();
+                let mut node = mock_node_new();
         let source_list: Vec<String> = vec![
             "Herramientas".to_string(),
             "llave_allen".to_string(),
@@ -1175,7 +1180,7 @@ mod test {
 
     #[test]
     fn test26_lindex_with_negative_index() -> Result<(), CommandError> {
-        let mut node = Node::new();
+                let mut node = mock_node_new();
         let source_list: Vec<String> = vec![
             "Herramientas".to_string(),
             "llave_allen".to_string(),
@@ -1195,7 +1200,7 @@ mod test {
 
     #[test]
     fn test27_lindex_with_positive_out_of_bounds_index() -> Result<(), CommandError> {
-        let mut node = Node::new();
+                let mut node = mock_node_new();
         let source_list: Vec<String> = vec![
             "Herramientas".to_string(),
             "llave_allen".to_string(),
@@ -1215,7 +1220,7 @@ mod test {
 
     #[test]
     fn test28_lindex_with_negative_out_of_bounds_index() -> Result<(), CommandError> {
-        let mut node = Node::new();
+                let mut node = mock_node_new();
         let source_list: Vec<String> = vec![
             "Herramientas".to_string(),
             "llave_allen".to_string(),
@@ -1235,7 +1240,7 @@ mod test {
 
     #[test]
     fn test29_ltrim_with_positive_start_and_end() -> Result<(), CommandError> {
-        let mut node = Node::new();
+                let mut node = mock_node_new();
         let source_list: Vec<String> = vec![
             "Herramientas".to_string(),
             "llave_allen".to_string(),
@@ -1258,7 +1263,7 @@ mod test {
 
     #[test]
     fn test30_ltrim_with_negative_start_and_end() -> Result<(), CommandError> {
-        let mut node = Node::new();
+                let mut node = mock_node_new();
         let source_list: Vec<String> = vec![
             "Herramientas".to_string(),
             "llave_allen".to_string(),
@@ -1284,7 +1289,7 @@ mod test {
 
     #[test]
     fn test31_ltrim_removes_key_if_start_greater_than_end() -> Result<(), CommandError> {
-        let mut node = Node::new();
+                let mut node = mock_node_new();
         let source_list: Vec<String> = vec![
             "Herramientas".to_string(),
             "llave_allen".to_string(),
@@ -1306,7 +1311,7 @@ mod test {
 
     #[test]
     fn test32_ltrim_removes_key_if_start_greater_than_list_len() -> Result<(), CommandError> {
-        let mut node = Node::new();
+                let mut node = mock_node_new();
         let source_list: Vec<String> = vec![
             "Herramientas".to_string(),
             "llave_allen".to_string(),
@@ -1328,7 +1333,7 @@ mod test {
 
     #[test]
     fn test33_lrem_with_positive_count() -> Result<(), CommandError> {
-        let mut node = Node::new();
+                let mut node = mock_node_new();
         let source_list: Vec<String> = vec![
             "Herramientas".to_string(),
             "pala".to_string(),
@@ -1359,7 +1364,7 @@ mod test {
 
     #[test]
     fn test34_lrem_with_negative_count() -> Result<(), CommandError> {
-        let mut node = Node::new();
+                let mut node = mock_node_new();
         let source_list: Vec<String> = vec![
             "Herramientas".to_string(),
             "pala".to_string(),
@@ -1390,7 +1395,7 @@ mod test {
 
     #[test]
     fn test35_lrem_remove_all() -> Result<(), CommandError> {
-        let mut node = Node::new();
+                let mut node = mock_node_new();
         let source_list: Vec<String> = vec![
             "Herramientas".to_string(),
             "pala".to_string(),
@@ -1417,7 +1422,7 @@ mod test {
 
     #[test]
     fn test36_lrange_with_positive_start_and_end() -> Result<(), CommandError> {
-        let mut node = Node::new();
+                let mut node = mock_node_new();
         let source_list: Vec<String> = vec![
             "Herramientas".to_string(),
             "llave_allen".to_string(),
@@ -1447,7 +1452,7 @@ mod test {
 
     #[test]
     fn test37_lrange_with_negative_start_and_end() -> Result<(), CommandError> {
-        let mut node = Node::new();
+                let mut node = mock_node_new();
         let source_list: Vec<String> = vec![
             "Herramientas".to_string(),
             "llave_allen".to_string(),
@@ -1477,7 +1482,7 @@ mod test {
 
     #[test]
     fn test38_lrange_with_complete_range() -> Result<(), CommandError> {
-        let mut node = Node::new();
+                let mut node = mock_node_new();
         let source_list: Vec<String> = vec![
             "Herramientas".to_string(),
             "llave_allen".to_string(),

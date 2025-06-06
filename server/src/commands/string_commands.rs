@@ -272,13 +272,18 @@ mod test {
         node::redis_node::Node,
     };
     use hashdata::HashData;
-    use std::vec;
+    use std::{net::Ipv4Addr, sync::mpsc::channel, vec};
 
     use super::string::*;
 
+    fn mock_node_new() -> Node{
+        let (mock_sender,_) = channel();
+        Node::new(6379, Ipv4Addr::new(127,0,0,1),0,16000, mock_sender).unwrap()
+    }
+
     #[test]
     fn test01_appends_create_new_hashdata() -> Result<(), CommandError> {
-        let mut node = Node::new();
+        let mut node = mock_node_new();
         let args = vec!["mykey".to_string(), "Hello".to_string()];
 
         let result = append(&mut node, args)?;
@@ -292,7 +297,7 @@ mod test {
 
     #[test]
     fn test02_appends_to_an_existing_key() -> Result<(), CommandError> {
-        let mut node = Node::new();
+        let mut node = mock_node_new();
         let args_1 = vec!["mykey".to_string(), "Hello".to_string()];
         let _ = append(&mut node, args_1);
         let args_2 = vec!["mykey".to_string(), " World".to_string()];
@@ -309,7 +314,7 @@ mod test {
 
     #[test]
     fn test03_get_to_an_existing_key() -> Result<(), CommandError> {
-        let mut node = Node::new();
+        let mut node = mock_node_new();
         let args_1 = vec!["mykey".to_string(), "Hello".to_string()];
         let _ = append(&mut node, args_1);
         let result = get(&mut node, vec!["mykey".to_string()])?;
@@ -323,7 +328,7 @@ mod test {
 
     #[test]
     fn test04_get_to_a_non_existing_key() -> Result<(), CommandError> {
-        let mut node = Node::new();
+        let mut node = mock_node_new();
         let result = get(&mut node, vec!["mykey".to_string()])?;
 
         let result_as_string = String::from_utf8_lossy(&result);
@@ -335,7 +340,7 @@ mod test {
 
     #[test]
     fn test05_get_to_an_invalid_type() -> Result<(), CommandError> {
-        let mut node = Node::new();
+        let mut node = mock_node_new();
         let _ = sadd(&mut node, vec!["mykey".to_string(), "a".to_string()]);
 
         let result = get(&mut node, vec!["mykey".to_string()]);
@@ -346,7 +351,7 @@ mod test {
 
     #[test]
     fn test06_getdel_deletes_value_and_returns_its_value() -> Result<(), CommandError> {
-        let mut node = Node::new();
+        let mut node = mock_node_new();
         let args_1 = vec!["mykey".to_string(), "Hello".to_string()];
         let _ = append(&mut node, args_1);
         let result = getdel(&mut node, vec!["mykey".to_string()])?;
@@ -362,7 +367,7 @@ mod test {
 
     #[test]
     fn test07_getdel_to_a_non_existing_key_returns_null() -> Result<(), CommandError> {
-        let mut node = Node::new();
+        let mut node = mock_node_new();
         let result = getdel(&mut node, vec!["mykey".to_string()])?;
 
         let result_as_string = String::from_utf8_lossy(&result);
@@ -374,7 +379,7 @@ mod test {
 
     #[test]
     fn test08_getdel_to_an_invalid_type_returns_null() -> Result<(), CommandError> {
-        let mut node = Node::new();
+        let mut node = mock_node_new();
         let _ = sadd(&mut node, vec!["mykey".to_string(), "a".to_string()]);
 
         let result = getdel(&mut node, vec!["mykey".to_string()])?;
@@ -386,7 +391,7 @@ mod test {
 
     #[test]
     fn test09_getrange_with_positive_values() -> Result<(), CommandError> {
-        let mut node = Node::new();
+        let mut node = mock_node_new();
         let args_1 = vec!["mykey".to_string(), "Hello World".to_string()];
         let _ = append(&mut node, args_1);
 
@@ -403,7 +408,7 @@ mod test {
 
     #[test]
     fn test10_getrange_with_negative_values() -> Result<(), CommandError> {
-        let mut node = Node::new();
+        let mut node = mock_node_new();
         let args_1 = vec!["mykey".to_string(), "Hello World".to_string()];
         let _ = append(&mut node, args_1);
 
@@ -420,7 +425,7 @@ mod test {
 
     #[test]
     fn test11_getrange_with_invalid_values() -> Result<(), CommandError> {
-        let mut node = Node::new();
+        let mut node = mock_node_new();
         let args_1 = vec!["mykey".to_string(), "Hello World".to_string()];
         let _ = append(&mut node, args_1);
 
@@ -437,7 +442,7 @@ mod test {
 
     #[test]
     fn test12_getset_to_an_existing_key() -> Result<(), CommandError> {
-        let mut node = Node::new();
+        let mut node = mock_node_new();
         let args_1 = vec!["mykey".to_string(), "Hello".to_string()];
         let _ = append(&mut node, args_1);
         let result = getset(&mut node, vec!["mykey".to_string(), "World".to_string()])?;
@@ -452,7 +457,7 @@ mod test {
 
     #[test]
     fn test13_getset_to_a_non_existing_key() -> Result<(), CommandError> {
-        let mut node = Node::new();
+        let mut node = mock_node_new();
         let result = getset(&mut node, vec!["mykey".to_string(), "Hi".to_string()])?;
 
         let result_as_string = String::from_utf8_lossy(&result);
@@ -464,7 +469,7 @@ mod test {
 
     #[test]
     fn test14_get_to_an_invalid_type() -> Result<(), CommandError> {
-        let mut node = Node::new();
+        let mut node = mock_node_new();
         let _ = sadd(&mut node, vec!["mykey".to_string(), "a".to_string()]);
 
         let result = getset(&mut node, vec!["mykey".to_string(), "hi".to_string()]);
@@ -475,7 +480,7 @@ mod test {
 
     #[test]
     fn test15_set_to_an_existing_key() -> Result<(), CommandError> {
-        let mut node = Node::new();
+        let mut node = mock_node_new();
         let args_1 = vec!["mykey".to_string(), "Hello".to_string()];
         let _ = append(&mut node, args_1);
         let result = set(&mut node, vec!["mykey".to_string(), "World".to_string()])?;
@@ -490,7 +495,7 @@ mod test {
 
     #[test]
     fn test16_set_to_a_non_existing_key() -> Result<(), CommandError> {
-        let mut node = Node::new();
+        let mut node = mock_node_new();
         let result = set(&mut node, vec!["mykey".to_string(), "World".to_string()])?;
 
         let result_as_string = String::from_utf8_lossy(&result);
@@ -504,7 +509,7 @@ mod test {
 
     #[test]
     fn test17_set_to_an_invalid_type() -> Result<(), CommandError> {
-        let mut node = Node::new();
+        let mut node = mock_node_new();
         let _ = sadd(&mut node, vec!["mykey".to_string(), "a".to_string()]);
 
         let result = set(&mut node, vec!["mykey".to_string(), "World".to_string()])?;
@@ -519,7 +524,7 @@ mod test {
 
     #[test]
     fn test18_strlen_to_an_existing_key() -> Result<(), CommandError> {
-        let mut node = Node::new();
+        let mut node = mock_node_new();
         let args_1 = vec!["mykey".to_string(), "Hello".to_string()];
         let _ = append(&mut node, args_1);
         let result = strlen(&node, vec!["mykey".to_string()])?;
@@ -533,7 +538,7 @@ mod test {
 
     #[test]
     fn test19_strlen_to_a_non_existing_key() -> Result<(), CommandError> {
-        let node = Node::new();
+        let node = mock_node_new();
         let result = strlen(&node, vec!["mykey".to_string()])?;
 
         let result_as_string = String::from_utf8_lossy(&result);
@@ -545,7 +550,7 @@ mod test {
 
     #[test]
     fn test20_strlen_to_an_invalid_type() -> Result<(), CommandError> {
-        let mut node = Node::new();
+        let mut node = mock_node_new();
         let _ = sadd(&mut node, vec!["mykey".to_string(), "a".to_string()]);
 
         let result = strlen(&node, vec!["mykey".to_string()]);
@@ -556,7 +561,7 @@ mod test {
 
     #[test]
     fn test21_mget_with_valid_keys() -> Result<(), CommandError> {
-        let mut node = Node::new();
+        let mut node = mock_node_new();
         let _ = append(&mut node, vec!["mykey1".to_string(), "a".to_string()]);
         let _ = append(&mut node, vec!["mykey2".to_string(), "b".to_string()]);
         let _ = append(&mut node, vec!["mykey3".to_string(), "c".to_string()]);
@@ -577,7 +582,7 @@ mod test {
 
     #[test]
     fn test21_mget_with_an_invalid_key() -> Result<(), CommandError> {
-        let mut node = Node::new();
+        let mut node = mock_node_new();
         let _ = append(&mut node, vec!["mykey1".to_string(), "a".to_string()]);
         let _ = append(&mut node, vec!["mykey3".to_string(), "c".to_string()]);
 
@@ -597,7 +602,7 @@ mod test {
 
     #[test]
     fn test22_mget_with_two_invalid_keys() -> Result<(), CommandError> {
-        let mut node = Node::new();
+        let mut node = mock_node_new();
         let _ = append(&mut node, vec!["mykey1".to_string(), "a".to_string()]);
         let _ = sadd(&mut node, vec!["mykey3".to_string(), "c".to_string()]);
 
@@ -617,7 +622,7 @@ mod test {
 
     #[test]
     fn test23_mset_with_valid_keys() -> Result<(), CommandError> {
-        let mut node = Node::new();
+        let mut node = mock_node_new();
         let _ = append(&mut node, vec!["mykey1".to_string(), "a".to_string()]);
         let _ = append(&mut node, vec!["mykey2".to_string(), "b".to_string()]);
 
@@ -643,7 +648,7 @@ mod test {
 
     #[test]
     fn test24_mget_with_a_non_existent_key() -> Result<(), CommandError> {
-        let mut node = Node::new();
+        let mut node = mock_node_new();
         let _ = append(&mut node, vec!["mykey1".to_string(), "a".to_string()]);
 
         let result = mset(
@@ -668,7 +673,7 @@ mod test {
 
     #[test]
     fn test25_mget_with_a_invalid_keys() -> Result<(), CommandError> {
-        let mut node = Node::new();
+        let mut node = mock_node_new();
         let _ = append(&mut node, vec!["mykey1".to_string(), "a".to_string()]);
         let _ = sadd(&mut node, vec!["mykey2".to_string(), "b".to_string()]);
 
@@ -694,7 +699,7 @@ mod test {
 
     #[test]
     fn test26_decr_with_a_valid_value() -> Result<(), CommandError> {
-        let mut node = Node::new();
+        let mut node = mock_node_new();
         let _ = append(&mut node, vec!["mykey".to_string(), "16".to_string()]);
 
         let result = decr(&mut node, vec!["mykey".to_string()])?;
@@ -708,7 +713,7 @@ mod test {
 
     #[test]
     fn test27_decr_with_a_valid_value_negative() -> Result<(), CommandError> {
-        let mut node = Node::new();
+        let mut node = mock_node_new();
         let _ = append(&mut node, vec!["mykey".to_string(), "-100".to_string()]);
 
         let result = decr(&mut node, vec!["mykey".to_string()])?;
@@ -722,7 +727,7 @@ mod test {
 
     #[test]
     fn test28_decr_with_a_non_existing_key() -> Result<(), CommandError> {
-        let mut node = Node::new();
+        let mut node = mock_node_new();
 
         let result = decr(&mut node, vec!["mykey".to_string()])?;
         let result_as_string = String::from_utf8_lossy(&result);
@@ -735,7 +740,7 @@ mod test {
 
     #[test]
     fn test29_decr_with_an_invalid_type() -> Result<(), CommandError> {
-        let mut node = Node::new();
+        let mut node = mock_node_new();
         let _ = sadd(&mut node, vec!["mykey".to_string(), "-100".to_string()]);
 
         let result = decr(&mut node, vec!["mykey".to_string()]);
@@ -746,7 +751,7 @@ mod test {
 
     #[test]
     fn test30_incr_with_a_valid_value() -> Result<(), CommandError> {
-        let mut node = Node::new();
+        let mut node = mock_node_new();
         let _ = append(&mut node, vec!["mykey".to_string(), "16".to_string()]);
 
         let result = incr(&mut node, vec!["mykey".to_string()])?;
@@ -760,7 +765,7 @@ mod test {
 
     #[test]
     fn test31_incr_with_a_valid_value_negative() -> Result<(), CommandError> {
-        let mut node = Node::new();
+        let mut node = mock_node_new();
         let _ = append(&mut node, vec!["mykey".to_string(), "-100".to_string()]);
 
         let result = incr(&mut node, vec!["mykey".to_string()])?;
@@ -774,7 +779,7 @@ mod test {
 
     #[test]
     fn test32_incr_with_a_non_existing_key() -> Result<(), CommandError> {
-        let mut node = Node::new();
+        let mut node = mock_node_new();
 
         let result = incr(&mut node, vec!["mykey".to_string()])?;
         let result_as_string = String::from_utf8_lossy(&result);
@@ -787,7 +792,7 @@ mod test {
 
     #[test]
     fn test33_incr_with_an_invalid_type() -> Result<(), CommandError> {
-        let mut node = Node::new();
+        let mut node = mock_node_new();
         let _ = sadd(&mut node, vec!["mykey".to_string(), "-100".to_string()]);
 
         let result = incr(&mut node, vec!["mykey".to_string()]);

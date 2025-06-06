@@ -304,16 +304,21 @@ pub mod set {
 
 #[cfg(test)]
 mod test {
-    use std::collections::HashSet;
+    use std::{collections::HashSet, net::Ipv4Addr, sync::mpsc::channel};
 
     use crate::{commands::errors::CommandError, node::redis_node::Node};
     use hashdata::HashData;
 
     use super::set::*;
 
+    fn mock_node_new() -> Node{
+        let (mock_sender,_) = channel();
+        Node::new(6379, Ipv4Addr::new(127,0,0,1),0,16000, mock_sender).unwrap()
+    }
+
     #[test]
     fn test01_add_elements_inexistent_key() -> Result<(), CommandError> {
-        let mut node = Node::new();
+        let mut node = mock_node_new();
         let elements: Vec<String> = vec![
             "herramientas".to_string(), //key
             "pala".to_string(),
@@ -336,7 +341,7 @@ mod test {
 
     #[test]
     fn test02_add_elements_existent_key() -> Result<(), CommandError> {
-        let mut node = Node::new();
+        let mut node = mock_node_new();
         let elements: Vec<String> = vec![
             "herramientas".to_string(), //key
             "pala".to_string(),
@@ -369,7 +374,7 @@ mod test {
 
     #[test]
     fn test03_sinter_with_one_sets() -> Result<(), CommandError> {
-        let mut node = Node::new();
+        let mut node = mock_node_new();
         let elements_1: Vec<String> = vec![
             "herramientas_1".to_string(), //key
             "pala".to_string(),
@@ -396,7 +401,7 @@ mod test {
 
     #[test]
     fn test04_sinter_with_two_sets() -> Result<(), CommandError> {
-        let mut node = Node::new();
+        let mut node = mock_node_new();
         let elements_1: Vec<String> = vec![
             "herramientas_1".to_string(), //key
             "pala".to_string(),
@@ -431,7 +436,7 @@ mod test {
 
     #[test]
     fn test05_sinter_with_three_sets() -> Result<(), CommandError> {
-        let mut node = Node::new();
+        let mut node = mock_node_new();
         let elements_1: Vec<String> = vec![
             "herramientas_1".to_string(), //key
             "pala".to_string(),
@@ -477,7 +482,7 @@ mod test {
 
     #[test]
     fn test06_sinter_with_not_matching_values() -> Result<(), CommandError> {
-        let mut node = Node::new();
+        let mut node = mock_node_new();
         let elements_1: Vec<String> = vec![
             "herramientas_1".to_string(), //key
             "pala".to_string(),
@@ -521,7 +526,7 @@ mod test {
 
     #[test]
     fn test07_sinter_with_an_inexistent_key() -> Result<(), CommandError> {
-        let mut node = Node::new();
+        let mut node = mock_node_new();
         let elements_1: Vec<String> = vec![
             "herramientas_1".to_string(), //key
             "pala".to_string(),
@@ -557,7 +562,7 @@ mod test {
 
     #[test]
     fn test08_smembers() -> Result<(), CommandError> {
-        let mut node = Node::new();
+        let mut node = mock_node_new();
         let elements_1: Vec<String> = vec![
             "books".to_string(), //key
             "HarryPotter".to_string(),
@@ -584,7 +589,7 @@ mod test {
 
     #[test]
     fn test09_scard_with_existent_key() -> Result<(), CommandError> {
-        let mut node = Node::new();
+        let mut node = mock_node_new();
         let elements: Vec<String> = vec![
             "herramientas".to_string(), //key
             "pala".to_string(),
@@ -604,7 +609,7 @@ mod test {
 
     #[test]
     fn test09_scard_with_inexistent_key() -> Result<(), CommandError> {
-        let node = Node::new();
+        let node = mock_node_new();
 
         let result = scard(&node, vec!["herramientas".to_string()])?;
         let result = String::from_utf8_lossy(&result);
@@ -616,7 +621,7 @@ mod test {
 
     #[test]
     fn test10_sunion_with_two_keys() -> Result<(), CommandError> {
-        let mut node = Node::new();
+        let mut node = mock_node_new();
         let elements_1: Vec<String> = vec![
             "books_1".to_string(), //key
             "HarryPotter".to_string(),
@@ -652,7 +657,7 @@ mod test {
 
     #[test]
     fn test11_sunion_with_two_keys_with_repeated_values() -> Result<(), CommandError> {
-        let mut node = Node::new();
+        let mut node = mock_node_new();
         let elements_1: Vec<String> = vec![
             "books_1".to_string(), //key
             "HarryPotter".to_string(),
@@ -690,7 +695,7 @@ mod test {
 
     #[test]
     fn test12_sunion_with_one_key() -> Result<(), CommandError> {
-        let mut node = Node::new();
+        let mut node = mock_node_new();
         let elements_1: Vec<String> = vec![
             "books_1".to_string(), //key
             "HarryPotter".to_string(),
@@ -713,7 +718,7 @@ mod test {
 
     #[test]
     fn test13_sunion_with_three_keys() -> Result<(), CommandError> {
-        let mut node = Node::new();
+        let mut node = mock_node_new();
         let elements_1: Vec<String> = vec![
             "books_1".to_string(), //key
             "HarryPotter".to_string(),
@@ -763,7 +768,7 @@ mod test {
 
     #[test]
     fn test14_sdiff_with_two_keys_with_no_repeated_values() -> Result<(), CommandError> {
-        let mut node = Node::new();
+        let mut node = mock_node_new();
         let elements_1: Vec<String> = vec![
             "books_1".to_string(), //key
             "HarryPotter".to_string(),
@@ -797,7 +802,7 @@ mod test {
 
     #[test]
     fn test15_sdiff_with_two_keys_with_repeated_values() -> Result<(), CommandError> {
-        let mut node = Node::new();
+        let mut node = mock_node_new();
         let elements_1: Vec<String> = vec![
             "books_1".to_string(), //key
             "HarryPotter".to_string(),
@@ -831,7 +836,7 @@ mod test {
 
     #[test]
     fn test16_sdiff_with_one_key() -> Result<(), CommandError> {
-        let mut node = Node::new();
+        let mut node = mock_node_new();
         let elements_1: Vec<String> = vec![
             "books_1".to_string(), //key
             "HarryPotter".to_string(),
@@ -854,7 +859,7 @@ mod test {
 
     #[test]
     fn test17_sdiff_with_no_repeated_values() -> Result<(), CommandError> {
-        let mut node = Node::new();
+        let mut node = mock_node_new();
         let elements_1: Vec<String> = vec![
             "books_1".to_string(), //key
             "HarryPotter".to_string(),
@@ -898,7 +903,7 @@ mod test {
 
     #[test]
     fn test18_sismember_return_true_integer_1() -> Result<(), CommandError> {
-        let mut node = Node::new();
+        let mut node = mock_node_new();
         let elements_1: Vec<String> = vec![
             "books".to_string(), //key
             "HarryPotter".to_string(),
@@ -920,7 +925,7 @@ mod test {
 
     #[test]
     fn test19_sismember_return_false_integer_0() -> Result<(), CommandError> {
-        let mut node = Node::new();
+        let mut node = mock_node_new();
         let elements_1: Vec<String> = vec![
             "books".to_string(), //key
             "HarryPotter".to_string(),
@@ -942,7 +947,7 @@ mod test {
 
     #[test]
     fn test20_smove_with_two_existing_keys() -> Result<(), CommandError> {
-        let mut node = Node::new();
+        let mut node = mock_node_new();
         let elements_1: Vec<String> = vec![
             "books_1".to_string(), //key
             "HarryPotter".to_string(),
@@ -984,7 +989,7 @@ mod test {
 
     #[test]
     fn test21_smove_with_non_existing_key() -> Result<(), CommandError> {
-        let mut node = Node::new();
+        let mut node = mock_node_new();
         let elements_1: Vec<String> = vec![
             "books_1".to_string(), //key
             "HarryPotter".to_string(),
@@ -1015,7 +1020,7 @@ mod test {
 
     #[test]
     fn test22_smove_with_source_containing_value() -> Result<(), CommandError> {
-        let mut node = Node::new();
+        let mut node = mock_node_new();
         let elements_1: Vec<String> = vec![
             "books_1".to_string(), //key
             "HarryPotter".to_string(),
@@ -1058,7 +1063,7 @@ mod test {
 
     #[test]
     fn test23_srem_removes_1_value() -> Result<(), CommandError> {
-        let mut node = Node::new();
+        let mut node = mock_node_new();
         let elements_1: Vec<String> = vec![
             "books".to_string(), //key
             "HarryPotter".to_string(),
@@ -1086,7 +1091,7 @@ mod test {
 
     #[test]
     fn test24_srem_removes_3_values() -> Result<(), CommandError> {
-        let mut node = Node::new();
+        let mut node = mock_node_new();
         let elements_1: Vec<String> = vec![
             "books".to_string(), //key
             "HarryPotter".to_string(),
@@ -1117,7 +1122,7 @@ mod test {
 
     #[test]
     fn test25_srem_removes_a_non_existent_value() -> Result<(), CommandError> {
-        let mut node = Node::new();
+        let mut node = mock_node_new();
         let elements_1: Vec<String> = vec![
             "books".to_string(), //key
             "HarryPotter".to_string(),
@@ -1149,7 +1154,7 @@ mod test {
 
     #[test]
     fn test26_spop_without_count_arg() -> Result<(), CommandError> {
-        let mut node = Node::new();
+        let mut node = mock_node_new();
         let elements_1: Vec<String> = vec![
             "books".to_string(), //key
             "HarryPotter".to_string(),
@@ -1172,7 +1177,7 @@ mod test {
 
     #[test]
     fn test27_spop_with_count_arg() -> Result<(), CommandError> {
-        let mut node = Node::new();
+        let mut node = mock_node_new();
         let elements_1: Vec<String> = vec![
             "books".to_string(), //key
             "HarryPotter".to_string(),
@@ -1195,7 +1200,7 @@ mod test {
 
     #[test]
     fn test28_spop_with_count_zero() -> Result<(), CommandError> {
-        let mut node = Node::new();
+        let mut node = mock_node_new();
         let elements_1: Vec<String> = vec![
             "books".to_string(), //key
             "HarryPotter".to_string(),
@@ -1218,7 +1223,7 @@ mod test {
 
     #[test]
     fn test_29_spop_without_existing_key_returns_null() -> Result<(), CommandError> {
-        let mut node = Node::new();
+        let mut node = mock_node_new();
         let args = vec!["books".to_string()];
         let result = spop(&mut node, args)?;
         let result_as_string = String::from_utf8_lossy(&result);
