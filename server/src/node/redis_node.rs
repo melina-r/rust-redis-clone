@@ -5,12 +5,13 @@ use cluster_protocol::node_header::NodeHeader;
 use cluster_protocol::message_data::MessageData;
 use cluster_protocol::gossip_entry::GossipEntry;
 use hashdata::HashData;
-use std::{collections::HashMap, io::Read, net::Ipv4Addr, sync::{mpsc::Sender, Arc, Mutex}, thread};
+use std::{collections::HashMap, io::Read, net::Ipv4Addr, sync::{mpsc::{channel, Sender}, Arc, Mutex}, thread};
 use writer::writer::*;
 use uuid::Uuid;
 use std::net::{TcpListener, TcpStream};
 
 type KnownNodesReference = Arc<Mutex<Vec<NeighborNode>>>;
+type ReplicationStreamsReference = Arc<Mutex<Vec<Sender<u8>>>>;
 
 // #[derive(Debug, PartialEq)]
 pub struct Node {
@@ -26,7 +27,8 @@ pub struct Node {
     link_state: bool,
     known_nodes: KnownNodesReference, 
     assigned_haslots: (u16, u16),
-    logger: Sender<Vec<u8>>
+    logger: Sender<Vec<u8>>,
+    replication_streams: ReplicationStreamsReference,
 }   
 
 pub struct NeighborNode{
@@ -74,7 +76,8 @@ impl Node {
             link_state: false, 
             known_nodes: Arc::new(Mutex::new(Vec::new())),
             assigned_haslots: (starting_hashlot, finishing_hashlot),
-            logger
+            logger,
+            replication_streams: Arc::new(Mutex::new(Vec::new()))
         };
         Self::connect_nodes(&mut node, ip, port);
         Some(node)
@@ -92,6 +95,10 @@ impl Node {
 
     pub fn get_neighbors_reference(&mut self) -> KnownNodesReference {
         self.known_nodes.clone()
+    }
+
+    pub fn get_replication_streams_reference(&mut self) -> ReplicationStreamsReference {
+        self.replication_streams.clone()
     }
 
     pub fn connect_nodes(node: &mut Node, ip: Ipv4Addr, port: u16) {

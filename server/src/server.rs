@@ -4,11 +4,11 @@ use crate::commands::set_commands::set::*;
 use crate::commands::cluster_commands::cluster::*;
 use crate::{commands::string_commands::string::*, node::redis_node::Node};
 use channels::channel_controller::ChannelController;
+use std::sync::mpsc::{channel, Receiver, Sender};
 use server::config::config_struct::{Config, ConfigParameter};
 use server::logs::logger::Logger;
 use core::str;
 use std::net::Ipv4Addr;
-use std::sync::mpsc::Sender;
 use protocol::parser::Parser;
 use protocol::resp_value::RespValue;
 use protocol::serializer::Serializer;
@@ -33,7 +33,7 @@ pub struct Server {
 }
 
 impl Server {
-    pub fn new(conf_path: &String) -> Option<Server> {
+    pub fn new(conf_path: &String, replication: Option<&str>) -> Option<Server> {
         let config = match Config::build_config(conf_path.as_str()){
             Ok(config) => config,
             Err(_) => {
