@@ -8,6 +8,7 @@ writer = { path = "../writer" }
 protocol = { path = "../protocol" }
 hashdata = { path = "../hashdata"}
 channels = { path = "../channels" }
+cluster_protocol = { path = "../cluster_protocol" }
 chrono = "0.4.41"
 
 [dependencies.uuid]
