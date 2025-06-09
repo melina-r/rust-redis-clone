@@ -1,3 +1,5 @@
+use crate::commands::cluster_commands::cluster;
+
 use super::hash_encoding::redis_hash_encoding;
 use chrono::Utc;
 use cluster_protocol::message::Message;
@@ -5,7 +7,7 @@ use cluster_protocol::node_header::NodeHeader;
 use cluster_protocol::message_data::MessageData;
 use cluster_protocol::gossip_entry::GossipEntry;
 use hashdata::HashData;
-use std::{collections::HashMap, io::Read, net::Ipv4Addr, sync::{mpsc::{channel, Sender}, Arc, Mutex}, thread};
+use std::{collections::HashMap, io::{Read, Write}, net::Ipv4Addr, sync::{mpsc::{channel, Sender}, Arc, Mutex, MutexGuard}, thread};
 use writer::writer::*;
 use uuid::Uuid;
 use std::net::{TcpListener, TcpStream};
@@ -16,21 +18,30 @@ type ReplicationStreamsReference = Arc<Mutex<Vec<Sender<u8>>>>;
 // #[derive(Debug, PartialEq)]
 pub struct Node {
     hashslots: HashMap<String, HashData>,
-    id: Uuid,
-    port: u16,
-    ip: Ipv4Addr,
-    master_id: Option<Uuid>,
-    master_port: Option<u16>,
-    last_ping: u64,//String,
-    last_pong: u64,//String,
-    config_epoch: u64,//String,
-    link_state: bool,
-    known_nodes: KnownNodesReference, 
-    assigned_haslots: (u16, u16),
     logger: Sender<Vec<u8>>,
-    replication_streams: ReplicationStreamsReference,
+    cluster_info: Arc<Mutex<ClusterInfo>>,
 }   
 
+pub struct ClusterInfo {
+    node_id: Uuid,
+    ip: Ipv4Addr,
+    port: u16,
+    config_epoch: u64,
+    assigned_hashslots: (u16, u16),
+    master_id: Option<Uuid>,
+    master_port: Option<u16>,
+    known_nodes: KnownNodesReference, 
+    last_ping: u64,//String,
+    last_pong: u64,//String,
+    link_state: bool,
+}
+
+impl ClusterInfo {
+    pub fn new(node_id: Uuid, ip: Ipv4Addr, port: u16, config_epoch: u64, assigned_hashslots: (u16, u16), master_id: Option<Uuid>, master_port: Option<u16>, known_nodes: KnownNodesReference, last_ping: u64, last_pong: u64, link_state: bool) -> Self {
+        ClusterInfo { node_id, ip, port, config_epoch, assigned_hashslots, master_id, master_port, known_nodes, last_ping, last_pong, link_state }
+    }
+    
+}
 pub struct NeighborNode{
     id: Uuid,
     socket: TcpStream,
@@ -51,6 +62,14 @@ impl NeighborNode {
             Err(_) => String::new()
         }
     }
+
+    pub fn get_id(&self) -> Uuid {
+        self.id
+    }
+
+    pub fn get_last_ping_received(&self) -> u64 {
+        self.last_ping_received
+    }
 }
 
 // impl Default for Node {
@@ -64,23 +83,29 @@ impl Node {
 
     pub fn new(port: u16, ip: Ipv4Addr ,starting_hashlot: u16, finishing_hashlot: u16, logger: Sender<Vec<u8>>) -> Option<Node> {
         let hashslots: HashMap<String, HashData> = HashMap::new();
-        let mut node = Node { hashslots,
-            id: Uuid::new_v4()/* .as_u128() as u32 */,
-            port: port,
-            ip: ip,
-            master_id: None,
-            master_port: None,
-            last_ping: 0,
-            last_pong: 0,
-            config_epoch: 0,
-            link_state: false, 
-            known_nodes: Arc::new(Mutex::new(Vec::new())),
-            assigned_haslots: (starting_hashlot, finishing_hashlot),
+        let mut node = Node { 
+            hashslots,
             logger,
-            replication_streams: Arc::new(Mutex::new(Vec::new()))
+            cluster_info: Arc::new(Mutex::new(ClusterInfo::new(
+                Uuid::new_v4(), // Genera un nuevo UUID para el nodo
+                ip,
+                port,
+                0, // Config epoch inicial
+                (starting_hashlot, finishing_hashlot), // Asignación de hashslots
+                None, // Master ID inicial
+                None, // Master port inicial
+                Arc::new(Mutex::new(Vec::new())), // Inicializa known_nodes como un vector vacío
+                Utc::now().timestamp_millis() as u64, // Último ping en milisegundos
+                Utc::now().timestamp_millis() as u64, // Último pong en milisegundos
+                false,
+            ))) 
         };
         Self::connect_nodes(&mut node, ip, port);
         Some(node)
+    }
+
+    pub fn get_cluster_info(&self) -> Arc<Mutex<ClusterInfo>> {
+        self.cluster_info.clone()
     }
 
     fn get_logger(&mut self) -> &Sender<Vec<u8>> {
@@ -94,11 +119,14 @@ impl Node {
     }
 
     pub fn get_neighbors_reference(&mut self) -> KnownNodesReference {
-        self.known_nodes.clone()
-    }
-
-    pub fn get_replication_streams_reference(&mut self) -> ReplicationStreamsReference {
-        self.replication_streams.clone()
+        if let Ok(cluster) = self.cluster_info.lock(){
+            return cluster.known_nodes.clone();
+        } else {  // to do ARREGLAR MANEJO DE ERROR
+            let logger = self.get_logger().clone();
+            let log = "[ERR] No se pudo obtener el lock de known_nodes".to_string();
+            Node::log_message(&logger, &log);
+            return Arc::new(Mutex::new(Vec::new())); 
+        }
     }
 
     pub fn connect_nodes(node: &mut Node, ip: Ipv4Addr, port: u16) {
@@ -114,6 +142,7 @@ impl Node {
         };
 
         let neighbors = node.get_neighbors_reference();
+        let cluster_info_reference = node.cluster_info.clone();
         println!("LLegue aca");
         thread::spawn(move || {
             for stream in listener.incoming() {
@@ -122,9 +151,10 @@ impl Node {
                         let log = format!("[INFO] Conexion aceptada");
                         Node::log_message(&logger, &log);
                         let neighbors_clone = neighbors.clone();
+                        let node_reference_clone: Arc<Mutex<ClusterInfo>> = cluster_info_reference.clone();
                         let logger_clone = logger.clone();
 
-                        Node::handle_first_message(val, logger_clone, neighbors_clone);
+                        Node::handle_first_message( val, logger_clone, neighbors_clone, node_reference_clone);
                     }
                     Err(err) => {
                         let log = format!("[ERR] Error al aceptar conexión al nodo: {}", err);
@@ -136,7 +166,7 @@ impl Node {
         });
     }
 
-    fn handle_first_message(mut stream: TcpStream, logger: Sender<Vec<u8>>, neighbors: KnownNodesReference, node: Node){
+    fn handle_first_message(mut stream: TcpStream, logger: Sender<Vec<u8>>, neighbors: KnownNodesReference, node: Arc<Mutex<ClusterInfo>>) {
         let mut buf = [0u8; 1024];
         println!("Tamos en handle first messageee");
         loop {
@@ -180,7 +210,7 @@ impl Node {
                                             let log = format!("[INFO] Nodo agregado: {:?}", message.header.node_id);
                                             let _ = logger.send(log.into_bytes());
 
-                                            let message_data = build_meet_message();
+                                            let message_data = Node::build_pong_message(node.lock().unwrap());
                                             let bytes = message_data.serialize();
                                             stream.write_all(&bytes);
 
@@ -235,7 +265,7 @@ impl Node {
     }
 
     pub fn get_id(&self) -> Uuid {
-        self.id
+        self.cluster_info.lock().unwrap().node_id
     }
 
     /// Agrega en el hashMap 'HashSlots' una nueva clave del tipo String, con un nuevo valor del tipo HashData
@@ -294,29 +324,29 @@ impl Node {
 
     /// Agrega un Nodo conocido al listado de Nodos Vecinos
     pub fn add_neighbor(&mut self, neighbor: NeighborNode) {
-        if let Ok(mut vec) = self.known_nodes.lock() {
+        if let Ok(mut vec) = self.get_neighbors_reference().lock() {
             vec.push(neighbor)
         }
     }
 
 
-    pub fn build_meet_message(&self) -> Message {
+    pub fn build_meet_message(clusterinfo: MutexGuard<ClusterInfo>) -> Message {
         let header = NodeHeader::new(
-            self.id,
-            self.ip,
-            self.port,
-            self.config_epoch,
-            self.assigned_haslots,
+            clusterinfo.node_id,
+            clusterinfo.ip,
+            clusterinfo.port,
+            clusterinfo.config_epoch,
+            clusterinfo.assigned_hashslots,
             1,
-            self.master_id, // si usás u32 también
-            self.master_port,
+            clusterinfo.master_id, // si usás u32 también
+            clusterinfo.master_port,
         );
 
         // Podés mandarte vos mismo como gossip si querés testear
         let self_gossip = GossipEntry::new(
-            self.id,
-            self.ip,
-            self.port,
+            clusterinfo.node_id,
+            clusterinfo.ip,
+            clusterinfo.port,
             0,
             0,
         );
@@ -326,23 +356,23 @@ impl Node {
         Message { header, data }
     }
 
-    pub fn build_pong_message(&self) -> Message {
+    pub fn build_pong_message(clusterinfo: MutexGuard<ClusterInfo>) -> Message {
         let header = NodeHeader::new(
-            self.id,
-            self.ip,
-            self.port,
-            self.config_epoch,
-            self.assigned_haslots,
+            clusterinfo.node_id,
+            clusterinfo.ip,
+            clusterinfo.port,
+            clusterinfo.config_epoch,
+            clusterinfo.assigned_hashslots,
             1,
-            self.master_id, // si usás u32 también
-            self.master_port,
+            clusterinfo.master_id, // si usás u32 también
+            clusterinfo.master_port,
         );
 
         // Podés mandarte vos mismo como gossip si querés testear
         let self_gossip = GossipEntry::new(
-            self.id,
-            self.ip,
-            self.port,
+            clusterinfo.node_id,
+            clusterinfo.ip,
+            clusterinfo.port,
             0,
             0,
         );

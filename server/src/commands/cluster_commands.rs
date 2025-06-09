@@ -3,6 +3,7 @@ pub mod cluster{
     use crate::node::redis_node::Node;
     use crate::node::redis_node::NeighborNode;
     use crate::commands::errors::CommandError;
+    use std::fmt::format;
     use std::io::Read;
     use std::io::Write;
     use std::net::TcpStream;
@@ -27,7 +28,7 @@ pub mod cluster{
         println!("CONECTADO AL OTRO NODO?");
 
 
-        let message_data = node.build_meet_message();
+        let message_data = Node::build_meet_message(node.get_cluster_info().lock().unwrap());
 
         let bytes = message_data.serialize();
         stream.write_all(&bytes);
@@ -71,7 +72,7 @@ pub mod cluster{
     pub fn neighbors(node: &mut Node, mut elements: Vec<String>) -> Result<Vec<u8>, CommandError> {
         match node.get_neighbors_reference().lock() {
             Ok(vec) => {
-                let ids: Vec<String> = vec.iter().map(|neighbor| neighbor.get_addr()).collect();
+                let ids: Vec<String> = vec.iter().map(|neighbor| format!("{} {} {}", neighbor.get_addr(), neighbor.get_id().to_string(), neighbor.get_last_ping_received())).collect();
                 let serializer = Serializer::new();
                 Ok(serializer.serialize_bulk_strings_array(&ids))
             },
