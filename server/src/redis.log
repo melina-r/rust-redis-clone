@@ -175,3 +175,32 @@
 09/06/2025 - 20:01:36 [LOG] Meet Command: meet
 09/06/2025 - 20:01:45 [LOG] comando recibido: neighbors
 09/06/2025 - 20:01:45 [LOG] Neighbors Command: neighbors
+09/06/2025 - 20:23:31 [ERR] Hubo un error al leer del socket.
+09/06/2025 - 20:23:31 Desconectamos al cliente: 1749510067180477800
+09/06/2025 - 20:52:08 [LOG] Server conectado. Esperando conexiones...
+09/06/2025 - 20:52:08 [LOG] Se inició el nodo con ID: 9d957a96-4b47-47f2-8ffa-f676c839642d
+09/06/2025 - 20:52:37 [LOG] Conexion establecida!
+09/06/2025 - 20:52:37 [LOG] A punto de lanzar el thread del cliente: 1749513157706567200
+09/06/2025 - 20:52:59 [LOG] comando recibido: meet
+09/06/2025 - 20:52:59 [LOG] Meet Command: meet
+09/06/2025 - 20:53:08 [INFO] PING enviado a 127.0.0.1:16390
+09/06/2025 - 20:53:38 [INFO] PING enviado a 127.0.0.1:16390
+09/06/2025 - 20:54:08 [INFO] PING enviado a 127.0.0.1:16390
+09/06/2025 - 20:54:38 [INFO] PING enviado a 127.0.0.1:16390
+09/06/2025 - 20:55:08 [INFO] PING enviado a 127.0.0.1:16390
+09/06/2025 - 20:55:38 [INFO] PING enviado a 127.0.0.1:16390
+09/06/2025 - 20:56:08 [INFO] PING enviado a 127.0.0.1:16390
+09/06/2025 - 20:56:29 [ERR] Hubo un error al leer del socket.
+09/06/2025 - 20:56:29 Desconectamos al cliente: 1749513157706567200
+09/06/2025 - 20:56:48 [LOG] Server conectado. Esperando conexiones...
+09/06/2025 - 20:56:48 [LOG] Se inició el nodo con ID: 344c13d1-749c-4cdf-b149-6963e336cf9b
+09/06/2025 - 20:57:10 [LOG] Conexion establecida!
+09/06/2025 - 20:57:10 [LOG] A punto de lanzar el thread del cliente: 1749513430952961400
+09/06/2025 - 20:57:22 [LOG] comando recibido: meet
+09/06/2025 - 20:57:22 [LOG] Meet Command: meet
+09/06/2025 - 20:57:48 [INFO] PING enviado a 127.0.0.1:16390
+09/06/2025 - 20:58:18 [INFO] PING enviado a 127.0.0.1:16390
+09/06/2025 - 20:58:48 [INFO] PING enviado a 127.0.0.1:16390
+09/06/2025 - 20:59:18 [INFO] PING enviado a 127.0.0.1:16390
+09/06/2025 - 20:59:48 [INFO] PING enviado a 127.0.0.1:16390
+09/06/2025 - 21:00:18 [INFO] PING enviado a 127.0.0.1:16390

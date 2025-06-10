@@ -21,3 +21,33 @@
 09/06/2025 - 20:02:48 [LOG] A punto de lanzar el thread del cliente: 1749510168632011100
 09/06/2025 - 20:02:53 [LOG] comando recibido: neighbors
 09/06/2025 - 20:02:53 [LOG] Neighbors Command: neighbors
+09/06/2025 - 20:23:28 [ERR] Hubo un error al leer del socket.
+09/06/2025 - 20:23:28 Desconectamos al cliente: 1749510168632011100
+09/06/2025 - 20:52:21 [LOG] Server conectado. Esperando conexiones...
+09/06/2025 - 20:52:21 [LOG] Se inició el nodo con ID: 588bd10c-655f-4171-91bd-a66b8129f2fe
+09/06/2025 - 20:52:59 [INFO] Conexion aceptada
+09/06/2025 - 20:52:59 [INFO] Nodo agregado: 9d957a96-4b47-47f2-8ffa-f676c839642d
+09/06/2025 - 20:53:21 [INFO] PING enviado a 127.0.0.1:52885
+09/06/2025 - 20:53:51 [INFO] PING enviado a 127.0.0.1:52885
+09/06/2025 - 20:54:21 [INFO] PING enviado a 127.0.0.1:52885
+09/06/2025 - 20:54:51 [INFO] PING enviado a 127.0.0.1:52885
+09/06/2025 - 20:55:21 [INFO] PING enviado a 127.0.0.1:52885
+09/06/2025 - 20:55:51 [INFO] PING enviado a 127.0.0.1:52885
+09/06/2025 - 20:56:21 [INFO] PING enviado a 127.0.0.1:52885
+09/06/2025 - 20:56:53 [LOG] Server conectado. Esperando conexiones...
+09/06/2025 - 20:56:53 [LOG] Se inició el nodo con ID: 900529ff-914a-47ad-b0e3-153c5c7227ef
+09/06/2025 - 20:57:22 [INFO] Conexion aceptada
+09/06/2025 - 20:57:22 [INFO] Nodo agregado: 344c13d1-749c-4cdf-b149-6963e336cf9b
+09/06/2025 - 20:57:23 [INFO] PING enviado a 127.0.0.1:52915
+09/06/2025 - 20:57:48 [INFO] PING actualizado para nodo: 344c13d1-749c-4cdf-b149-6963e336cf9b
+09/06/2025 - 20:57:53 [INFO] PING enviado a 127.0.0.1:52915
+09/06/2025 - 20:58:18 [INFO] PING actualizado para nodo: 344c13d1-749c-4cdf-b149-6963e336cf9b
+09/06/2025 - 20:58:23 [INFO] PING enviado a 127.0.0.1:52915
+09/06/2025 - 20:58:48 [INFO] PING actualizado para nodo: 344c13d1-749c-4cdf-b149-6963e336cf9b
+09/06/2025 - 20:58:53 [INFO] PING enviado a 127.0.0.1:52915
+09/06/2025 - 20:59:18 [INFO] PING actualizado para nodo: 344c13d1-749c-4cdf-b149-6963e336cf9b
+09/06/2025 - 20:59:23 [INFO] PING enviado a 127.0.0.1:52915
+09/06/2025 - 20:59:48 [INFO] PING actualizado para nodo: 344c13d1-749c-4cdf-b149-6963e336cf9b
+09/06/2025 - 20:59:53 [INFO] PING enviado a 127.0.0.1:52915
+09/06/2025 - 21:00:18 [INFO] PING actualizado para nodo: 344c13d1-749c-4cdf-b149-6963e336cf9b
+09/06/2025 - 21:00:23 [INFO] PING enviado a 127.0.0.1:52915

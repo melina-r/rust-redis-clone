@@ -1,4 +1,4 @@
-use crate::commands::cluster_commands::cluster;
+use crate::{commands::cluster_commands::cluster};
 
 use super::hash_encoding::redis_hash_encoding;
 use chrono::Utc;
@@ -7,7 +7,7 @@ use cluster_protocol::node_header::NodeHeader;
 use cluster_protocol::message_data::MessageData;
 use cluster_protocol::gossip_entry::GossipEntry;
 use hashdata::HashData;
-use std::{collections::HashMap, io::{Read, Write}, net::Ipv4Addr, sync::{mpsc::{channel, Sender}, Arc, Mutex, MutexGuard}, thread};
+use std::{collections::HashMap, io::{Read, Write}, net::Ipv4Addr, sync::{mpsc::{channel, Sender}, Arc, Mutex, MutexGuard}, thread::{self, sleep}, time};
 use writer::writer::*;
 use uuid::Uuid;
 use std::net::{TcpListener, TcpStream};
@@ -70,6 +70,10 @@ impl NeighborNode {
     pub fn get_last_ping_received(&self) -> u64 {
         self.last_ping_received
     }
+
+    pub fn send_mesage(&mut self, bytes: &[u8]) -> std::io::Result<()> {
+        self.socket.write_all(bytes)
+    }
 }
 
 // impl Default for Node {
@@ -101,6 +105,7 @@ impl Node {
             ))) 
         };
         Self::connect_nodes(&mut node, ip, port);
+        Self::send_ping(&mut node);
         Some(node)
     }
 
@@ -264,6 +269,34 @@ impl Node {
         }
     }
 
+    pub fn send_ping(node: &mut Node) {
+        let cluster_info = node.cluster_info.lock().unwrap();
+        let message_data = Node::build_ping_message(cluster_info);
+        let bytes = message_data.serialize();
+        let neighbor_reference = node.get_neighbors_reference();
+        let logger_reference = node.get_logger().clone();
+
+        thread::spawn(move || {
+            loop {
+                if let Ok(mut neighbors) = neighbor_reference.lock() {
+                    for neighbor in neighbors.iter_mut() {
+                        if let Err(e) = neighbor.send_mesage(&bytes) {
+                            let log = format!("[ERR] Error enviando PING a {}: {}", neighbor.get_addr(), e);
+                            Node::log_message(&logger_reference, &log);
+                        } else {
+                            let log = format!("[INFO] PING enviado a {}", neighbor.get_addr());
+                            Node::log_message(&logger_reference, &log);
+                        }
+                    }
+                } else {
+                    Node::log_message(&logger_reference, "[ERR] No se pudo obtener el lock de known_nodes");
+                }
+
+                sleep(time::Duration::from_millis(30000));
+            }
+        });
+    }
+
     pub fn get_id(&self) -> Uuid {
         self.cluster_info.lock().unwrap().node_id
     }
@@ -378,6 +411,32 @@ impl Node {
         );
 
         let data = MessageData::new_pong(vec![self_gossip]);
+
+        Message { header, data }
+    }
+
+    pub fn build_ping_message(clusterinfo: MutexGuard<ClusterInfo>) -> Message {
+        let header = NodeHeader::new(
+            clusterinfo.node_id,
+            clusterinfo.ip,
+            clusterinfo.port,
+            clusterinfo.config_epoch,
+            clusterinfo.assigned_hashslots,
+            1,
+            clusterinfo.master_id, // si usás u32 también
+            clusterinfo.master_port,
+        );
+
+        // Podés mandarte vos mismo como gossip si querés testear
+        let self_gossip = GossipEntry::new(
+            clusterinfo.node_id,
+            clusterinfo.ip,
+            clusterinfo.port,
+            0,
+            0,
+        );
+
+        let data = MessageData::new_ping(vec![self_gossip]);
 
         Message { header, data }
     }
