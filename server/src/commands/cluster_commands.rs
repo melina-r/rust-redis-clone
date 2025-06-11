@@ -1,11 +1,12 @@
 pub mod cluster{
 
     use crate::node::redis_node::Node;
-    use crate::node::redis_node::NeighborNode;
+    use crate::node::neighbor_node::NeighborNode;
     use crate::commands::errors::CommandError;
-    use std::fmt::format;
     use std::io::Read;
     use std::io::Write;
+    use std::net::IpAddr;
+    use std::net::Ipv4Addr;
     use std::net::TcpStream;
     use chrono::Utc;
     use cluster_protocol::message_data::MessageData;
@@ -15,23 +16,26 @@ pub mod cluster{
     pub fn meet(node: &mut Node, mut elements: Vec<String>) -> Result<Vec<u8>, CommandError> {
         
         let ip = elements.remove(0);
-        let port = elements.remove(0);
+        let port_str = elements.remove(0);
+        let port: u16 = port_str.parse().map_err(|_| CommandError::InvalidAdress)?;
         let addr = format!("{}:{}", ip, port);
 
-        println!("ABRIENDO STREAM AL OTRO NODO");
+        println!("ABRIENDO STREAM AL OTRO NODO en la direccion: {}:{}", ip, port);
         let mut stream = match TcpStream::connect(addr) {
-            Ok(value) => value,
-            Err(e) => {
+            Ok(value) => {
+                println!("Se creó el tcp stream para la direccion: {}", value.peer_addr().unwrap());
+                value
+            },
+            Err(_) => {
                 return Err(CommandError::InvalidAdress);
             }
         };
         println!("CONECTADO AL OTRO NODO?");
 
-
         let message_data = Node::build_meet_message(node.get_cluster_info().lock().unwrap());
 
         let bytes = message_data.serialize();
-        stream.write_all(&bytes);
+        let _ = stream.write_all(&bytes);
 
         let mut buffer = [0u8; 1024];
         let n = stream.read(&mut buffer).map_err(|_| CommandError::NoValueAssociated)?;
@@ -50,13 +54,18 @@ pub mod cluster{
             let header = pong_msg.header;
 
             // 5. Crear y guardar el NeighborNode
+            let ipv4_addr: Ipv4Addr = ip.parse().map_err(|_| CommandError::InvalidAdress)?;
             let neighbor = NeighborNode::new(
                 header.node_id,
+                IpAddr::V4(ipv4_addr),
+                port,
                 stream.try_clone().expect("falló try_clone"), //TODO: sacar el expect
                 header.assigned_hashslots,
                 Utc::now().timestamp_millis() as u64,
                 Utc::now().timestamp_millis() as u64,
                 header.config_epoch,
+                header.master_id,
+                header.master_port
             );
             node.add_neighbor(neighbor);
 
@@ -64,15 +73,15 @@ pub mod cluster{
             let serializer = Serializer::new();
             Ok(serializer.serialize_simple_string("OK"))
         } else {
-            return Err(CommandError::InvalidNodeClusterMessage)
+            Err(CommandError::InvalidNodeClusterMessage)
         }
 
     }
 
-    pub fn neighbors(node: &mut Node, mut elements: Vec<String>) -> Result<Vec<u8>, CommandError> {
+    pub fn neighbors(node: &mut Node, mut _elements: Vec<String>) -> Result<Vec<u8>, CommandError> {
         match node.get_neighbors_reference().lock() {
             Ok(vec) => {
-                let ids: Vec<String> = vec.iter().map(|neighbor| format!("{} {} {}", neighbor.get_addr(), neighbor.get_id().to_string(), neighbor.get_last_ping_received())).collect();
+                let ids: Vec<String> = vec.iter().map(|neighbor| format!("{} {} {}", neighbor.get_addr(), neighbor.get_id(), neighbor.get_last_ping_received())).collect();
                 let serializer = Serializer::new();
                 Ok(serializer.serialize_bulk_strings_array(&ids))
             },

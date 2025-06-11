@@ -4,7 +4,8 @@ use crate::commands::set_commands::set::*;
 use crate::commands::cluster_commands::cluster::*;
 use crate::{commands::string_commands::string::*, node::redis_node::Node};
 use channels::channel_controller::ChannelController;
-use std::sync::mpsc::{channel, Receiver, Sender};
+use uuid::Uuid;
+use std::sync::mpsc::Sender;
 use server::config::config_struct::{Config, ConfigParameter};
 use server::logs::logger::Logger;
 use core::str;
@@ -29,12 +30,13 @@ pub struct Server {
     node: Arc<Mutex<Node>>,
     channel_controller: Arc<Mutex<ChannelController>>,
     log_channel: Sender<Vec<u8>>,
-    config: Config
+    config: Config,
+    is_master: bool
 }
 
 impl Server {
-    pub fn new(conf_path: &String, replication: Option<&str>) -> Option<Server> {
-        let config = match Config::build_config(conf_path.as_str()){
+    pub fn new(conf_path: &str, replication: Option<&str>) -> Option<Server> {
+        let config = match Config::build_config(conf_path){
             Ok(config) => config,
             Err(_) => {
                 println!("[ERR] Hubo un error al ingresar archivo config.");
@@ -61,12 +63,23 @@ impl Server {
 
         let channel_controller = Arc::new(Mutex::new(ChannelController::new()));
 
+        let master_id = match replication {
+            Some(id) => {
+                if let Ok(parsed_id) = Uuid::try_parse(id) {
+                    Some(parsed_id)
+                } else {
+                    None
+                }
+            },
+            None => None
+        };
         let node = match Node::new(
                 Server::read_usize_value(config.get_for_server("node_port".to_string()))?,
                 Server::read_ip_value(config.get_for_server("node_ip".to_string()))?,
                 Server::read_usize_value(config.get_for_server("node_starting_hashlot".to_string()))?,
                 Server::read_usize_value(config.get_for_server("node_finishing_hashlot".to_string()))?,
-                log_channel.clone()
+                log_channel.clone(),
+                master_id
             ){
             Some(node) => {
                 let log = format!("[LOG] Se inició el nodo con ID: {}", node.get_id());
@@ -84,7 +97,8 @@ impl Server {
             node,
             channel_controller,
             log_channel,
-            config
+            config,
+            is_master: replication.is_none()
         })
     }
 
@@ -200,6 +214,7 @@ impl Server {
             Server::log_message(log_channel, &log);
 
             if let Ok(mut node) = node.lock() {
+                node.broadcast_command(buffer.as_ref());
                 let response = Server::match_command(&mut node, data, logger);
                 node.save_to_file();
                 send_response(stream, response, logger);
@@ -244,12 +259,14 @@ impl Server {
 
     fn handle_connection(&self, mut stream: TcpStream, logger: Sender<Vec<u8>>) {
         let node = Arc::clone(&self.node); // Clonar la referencia compartida
+
         let controller = self.channel_controller.clone();
         let id = Server::generate_id();
 
         let log = format!("[LOG] A punto de lanzar el thread del cliente: {}", id);
         Server::log_message(&self.log_channel, &log);
 
+        let is_replica = !self.is_master;
         thread::spawn(move || {
             let mut buffer = [0; 1024];
             let bytes_read = read_from_stream(&stream, &mut buffer, &logger);
@@ -257,35 +274,39 @@ impl Server {
                 return;
             }
 
-            match Server::handle_parser(&buffer, &mut stream, &logger) {
-                Some(data) => {
-                    let comm = match data.first() {
-                        Some(value) => value,
-                        None => return,
-                    };
-                    let serializer: Serializer = Serializer::new();
-                    match comm.as_str() {
-                        "channels" => {
-                            let msg: &str = "Interfaz de documentos. Ingrese su comando: ";
-                            let response = serializer.serialize_simple_string(msg);
-                            send_response(&mut stream, response, &logger);
-                            Server::handle_channels(&mut stream, &logger, controller, &id)
-                        }
-                        "comandos" => {
-                            let msg: &str = "Interfaz de comando. Ingrese su comando: ";
-                            let response = serializer.serialize_simple_string(msg);
-                            send_response(&mut stream, response, &logger);
-                            Server::handle_commands(&mut stream, &logger, node, &logger)
-                        }
-                        _ => {
-                            let error: &str = "No ingresó ningún comando válido. Adios!";
-                            let response = serializer.serialize_simple_string(error);
-                            send_response(&mut stream, response, &logger);
+            if is_replica {
+                Server::handle_commands(&mut stream, &logger, node, &logger)
+            } else {
+                match Server::handle_parser(&buffer, &mut stream, &logger) {
+                    Some(data) => {
+                        let comm = match data.first() {
+                            Some(value) => value,
+                            None => return,
+                        };
+                        let serializer: Serializer = Serializer::new();
+                        match comm.as_str() {
+                            "channels" => {
+                                let msg: &str = "Interfaz de documentos. Ingrese su comando: ";
+                                let response = serializer.serialize_simple_string(msg);
+                                send_response(&mut stream, response, &logger);
+                                Server::handle_channels(&mut stream, &logger, controller, &id)
+                            }
+                            "comandos" => {
+                                let msg: &str = "Interfaz de comando. Ingrese su comando: ";
+                                let response = serializer.serialize_simple_string(msg);
+                                send_response(&mut stream, response, &logger);
+                                Server::handle_commands(&mut stream, &logger, node, &logger)
+                            }
+                            _ => {
+                                let error: &str = "No ingresó ningún comando válido. Adios!";
+                                let response = serializer.serialize_simple_string(error);
+                                send_response(&mut stream, response, &logger);
+                            }
                         }
                     }
-                }
-                None => return,
-            };
+                    None => return,
+                };
+            }
 
             let _ = stream.shutdown(Shutdown::Both);
 

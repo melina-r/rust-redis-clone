@@ -1,27 +1,28 @@
-use std::{io::Write, net::TcpStream};
+use std::{io::Write, net::{IpAddr, Ipv4Addr, TcpStream}};
 
 use uuid::Uuid;
 
 
 pub struct NeighborNode{
     id: Uuid,
+    ip: IpAddr,
+    port: u16,
     socket: TcpStream,
     assigned_haslots: (u16, u16),
     last_ping_received: u64,
     last_ping_sent: u64,
-    config_epoch: u64
+    config_epoch: u64,
+    pub master_id: Option<Uuid>,
+    pub master_port: Option<u16>
 }
 
 impl NeighborNode {
-    pub fn new(id: Uuid, socket: TcpStream, assigned_haslots: (u16, u16), last_ping_received: u64, last_ping_sent: u64, config_epoch: u64) -> NeighborNode {
-        NeighborNode { id, socket, assigned_haslots, last_ping_received, last_ping_sent, config_epoch }
+    pub fn new(id: Uuid, ip: IpAddr, port: u16, socket: TcpStream, assigned_haslots: (u16, u16), last_ping_received: u64, last_ping_sent: u64, config_epoch: u64, master_id: Option<Uuid>, master_port: Option<u16>) -> NeighborNode {
+        NeighborNode { id, ip, port, socket, assigned_haslots, last_ping_received, last_ping_sent, config_epoch, master_id, master_port }
     }
 
     pub fn get_addr(&self) -> String {
-        match self.socket.peer_addr() {
-            Ok(addr) => format!("{}:{}", addr.ip(), addr.port()),
-            Err(_) => String::new()
-        }
+        format!("{}:{}", self.ip, self.port)
     }
 
     pub fn get_id(&self) -> Uuid {
@@ -33,6 +34,7 @@ impl NeighborNode {
     }
 
     pub fn send_mesage(&mut self, bytes: &[u8]) -> std::io::Result<()> {
+        println!("Vamos a enviar un mensaje al: {}", self.socket.peer_addr().unwrap());
         self.socket.write_all(bytes)
     }
 
@@ -42,5 +44,13 @@ impl NeighborNode {
 
     pub fn set_config_epoch(&mut self, epoch: u64) {
         self.config_epoch = epoch;
+    }
+
+    pub fn get_stream_clone(&self) -> std::io::Result<TcpStream> {
+        self.socket.try_clone()
+    }
+
+    pub fn get_master_id(&self) -> Option<Uuid> {
+        self.master_id
     }
 }

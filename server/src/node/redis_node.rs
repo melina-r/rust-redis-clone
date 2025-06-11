@@ -1,6 +1,6 @@
 
 
-use crate::node::neighbor_node::NeighborNode;
+use crate::node::{neighbor_node::NeighborNode, replica::Replica};
 
 use super::hash_encoding::redis_hash_encoding;
 use chrono::Utc;
@@ -9,18 +9,21 @@ use cluster_protocol::node_header::NodeHeader;
 use cluster_protocol::message_data::MessageData;
 use cluster_protocol::gossip_entry::GossipEntry;
 use hashdata::HashData;
-use std::{collections::HashMap, io::{Read, Write}, net::Ipv4Addr, sync::{mpsc::Sender, Arc, Mutex, MutexGuard}, thread::{self, sleep}, time};
+use std::{collections::HashMap, io::{Read, Write}, net::{IpAddr, Ipv4Addr}, sync::{mpsc::Sender, Arc, Mutex, MutexGuard}, thread::{self, sleep}, time};
 use writer::writer::*;
 use uuid::Uuid;
 use std::net::{TcpListener, TcpStream};
 
 type KnownNodesReference = Arc<Mutex<Vec<NeighborNode>>>;
+type ReplicasReference = Arc<Mutex<Vec<Replica>>>;
+type ClusterInfoReference = Arc<Mutex<ClusterInfo>>;
 
 // #[derive(Debug, PartialEq)]
 pub struct Node {
     hashslots: HashMap<String, HashData>,
     logger: Sender<Vec<u8>>,
-    cluster_info: Arc<Mutex<ClusterInfo>>,
+    cluster_info: ClusterInfoReference,
+    replicas: ReplicasReference,
 }   
 
 pub struct ClusterInfo {
@@ -41,7 +44,14 @@ impl ClusterInfo {
     pub fn new(node_id: Uuid, ip: Ipv4Addr, port: u16, config_epoch: u64, assigned_hashslots: (u16, u16), master_id: Option<Uuid>, master_port: Option<u16>, known_nodes: KnownNodesReference, last_ping: u64, last_pong: u64, link_state: bool) -> Self {
         ClusterInfo { node_id, ip, port, config_epoch, assigned_hashslots, master_id, master_port, known_nodes, last_ping, last_pong, link_state }
     }
+
+    pub fn get_master_id(&self) -> Option<Uuid> {
+        self.master_id
+    }
     
+    pub fn get_self_id(&self) -> Uuid {
+        self.node_id
+    }
 }
 // impl Default for Node {
 //     fn default() -> Self {
@@ -52,7 +62,7 @@ impl ClusterInfo {
 #[allow(dead_code)]
 impl Node {
 
-    pub fn new(port: u16, ip: Ipv4Addr ,starting_hashlot: u16, finishing_hashlot: u16, logger: Sender<Vec<u8>>) -> Option<Node> {
+    pub fn new(port: u16, ip: Ipv4Addr ,starting_hashlot: u16, finishing_hashlot: u16, logger: Sender<Vec<u8>>, master_id: Option<Uuid>) -> Option<Node> {
         let hashslots: HashMap<String, HashData> = HashMap::new();
         let mut node = Node { 
             hashslots,
@@ -63,13 +73,14 @@ impl Node {
                 port,
                 0, // Config epoch inicial
                 (starting_hashlot, finishing_hashlot), // Asignación de hashslots
-                None, // Master ID inicial
+                master_id, // Master ID inicial
                 None, // Master port inicial
                 Arc::new(Mutex::new(Vec::new())), // Inicializa known_nodes como un vector vacío
                 Utc::now().timestamp_millis() as u64, // Último ping en milisegundos
                 Utc::now().timestamp_millis() as u64, // Último pong en milisegundos
                 false,
-            ))) 
+            ))),
+            replicas: Arc::new(Mutex::new(Vec::new())),
         };
         Self::connect_nodes(&mut node, ip, port);
         Self::send_ping(&mut node);
@@ -78,6 +89,17 @@ impl Node {
 
     pub fn get_cluster_info(&self) -> Arc<Mutex<ClusterInfo>> {
         self.cluster_info.clone()
+    }
+
+    pub fn is_master(&self) -> bool {
+        let cluster_info = match self.cluster_info.lock() {
+            Ok(info) => info,
+            Err(_) => {
+                // manejar error
+                return false;
+            }
+        };
+        cluster_info.master_id.is_none()
     }
 
     fn get_logger(&mut self) -> &Sender<Vec<u8>> {
@@ -92,20 +114,63 @@ impl Node {
 
     pub fn get_neighbors_reference(&mut self) -> KnownNodesReference {
         if let Ok(cluster) = self.cluster_info.lock(){
-            return cluster.known_nodes.clone();
+            cluster.known_nodes.clone()
         } else {  // to do ARREGLAR MANEJO DE ERROR
             let logger = self.get_logger().clone();
             let log = "[ERR] No se pudo obtener el lock de known_nodes".to_string();
             Node::log_message(&logger, &log);
-            return Arc::new(Mutex::new(Vec::new())); 
+            Arc::new(Mutex::new(Vec::new()))
         }
+    }
+
+    pub fn get_replicas_reference(&mut self) -> ReplicasReference {
+        self.replicas.clone()
+    }
+
+    pub fn broadcast_command(&mut self, command: &[u8]) {
+        if self.is_master() {
+            return;
+        }
+
+        let replicas = self.get_replicas_reference();
+
+        if let Ok(mut replicas_guard) = replicas.lock() {
+            for replica in replicas_guard.iter_mut() {
+                if let Err(e) = replica.tx_command(command) {
+                    let log = format!("[ERR] Error enviando comando a replica {}: {}", replica.get_node_id(), e);
+                    Node::log_message(self.get_logger(), &log);
+                } else {
+                    let log = format!("[INFO] Comando enviado a replica {}", replica.get_node_id());
+                    Node::log_message(self.get_logger(), &log);
+                }
+            }
+        } else {
+            Node::log_message(self.get_logger(), "[ERR] No se pudo obtener el lock de replicas");
+        }
+    }
+
+    pub fn handle_cluster_bus(stream: TcpStream, logger: Sender<Vec<u8>>, neighbors: KnownNodesReference, replicas: ReplicasReference, cluster: ClusterInfoReference) {
+        thread::spawn(move || {
+            println!("La direccion del que se quiere conectar a nosotros es: {} y local addr es: {}", stream.peer_addr().unwrap(), stream.local_addr().unwrap());
+            Node::log_message(&logger, "[INFO] Conexion aceptada");
+            let neighbors_clone = neighbors.clone();
+            let node_reference_clone: Arc<Mutex<ClusterInfo>> = cluster.clone();
+            let replicas_reference_clone = replicas.clone();
+            let logger_clone = logger.clone();
+
+            println!("vamos a llamar a handle first message");
+            Node::handle_first_message( stream, logger_clone, neighbors_clone, replicas_reference_clone, node_reference_clone);
+        });
     }
 
     pub fn connect_nodes(node: &mut Node, ip: Ipv4Addr, port: u16) {
         println!("CONNECT NODES");
         let logger = node.get_logger().clone();
         let listener = match TcpListener::bind((ip, port)) {
-            Ok(stream) => stream,
+            Ok(stream) => {
+                println!("ABRIMOS UN STREAM PARA ESCUCHAR CONEXIONES EN LA DIRECCION: {}", stream.local_addr().unwrap());
+                stream
+            },
             Err(err) => {
                 let log = format!("[ERR] Error al abrir el stream de escucha para las conexiones al nodo: {}", err);
                 Node::log_message(&logger, &log);
@@ -114,33 +179,30 @@ impl Node {
         };
 
         let neighbors = node.get_neighbors_reference();
+        let replicas = node.get_replicas_reference();
         let cluster_info_reference = node.cluster_info.clone();
         println!("LLegue aca");
         thread::spawn(move || {
             for stream in listener.incoming() {
-                match stream {
-                    Ok(val) => {
-                        let log = format!("[INFO] Conexion aceptada");
-                        Node::log_message(&logger, &log);
-                        let neighbors_clone = neighbors.clone();
-                        let node_reference_clone: Arc<Mutex<ClusterInfo>> = cluster_info_reference.clone();
-                        let logger_clone = logger.clone();
+                println!("RECIBIMOS UNA CONEXIÓN DE UN NODO");
+                let logger_clone = logger.clone();
+                let neighbors_clone = neighbors.clone();
+                let replicas_clone = replicas.clone();
+                let cluster_clone = cluster_info_reference.clone();
 
-                        Node::handle_first_message( val, logger_clone, neighbors_clone, node_reference_clone);
-                    }
-                    Err(err) => {
-                        let log = format!("[ERR] Error al aceptar conexión al nodo: {}", err);
-                        Node::log_message(&logger, &log);
-                        break;
-                    }
+                if let Ok(value) = stream {
+                    Node::handle_cluster_bus(value, logger_clone, neighbors_clone, replicas_clone, cluster_clone);
+                } else {
+                    Node::log_message(&logger, "[ERR] Hubo un error al recibir la conexión de un nodo.");
                 }
             }
         });
     }
 
-    fn handle_first_message(mut stream: TcpStream, logger: Sender<Vec<u8>>, neighbors: KnownNodesReference, node: Arc<Mutex<ClusterInfo>>) {
+    fn handle_first_message(mut stream: TcpStream, logger: Sender<Vec<u8>>, neighbors: KnownNodesReference, replicas: ReplicasReference, node: Arc<Mutex<ClusterInfo>>) {
         let mut buf = [0u8; 1024];
         println!("Tamos en handle first messageee");
+        println!("Vamos a leer los mensajes del puerto: {}", stream.peer_addr().unwrap());
         loop {
             match stream.read(&mut buf) {
                 Ok(bytes_read) => {
@@ -148,7 +210,7 @@ impl Node {
                         let _ = logger.send(b"[WARN] Empty connection".to_vec());
                         return;
                     }
-
+                    println!("RECIBIMOS UN MENSAJE");
                     match Message::from_bytes(&buf[..bytes_read]) {
                         Ok(message) => {
 
@@ -165,18 +227,41 @@ impl Node {
 
                             match message.data {
                                 MessageData::Meet{..} => {
+                                    println!("MEET");
                                     if already_known {
                                         let log = format!("[INFO] Llego un meet de un nodo ya conocido: {:?}", message.header.node_id);
                                         let _ = logger.send(log.into_bytes());
                                     } else {
                                         let neighbor = NeighborNode::new(
                                             message.header.node_id,
+                                            IpAddr::V4(message.header.ip),
+                                            message.header.port,
                                             stream.try_clone().expect("falló try_clone"), //TODO: sacar el expect
                                             message.header.assigned_hashslots, 
                                             0, 
                                             0, 
-                                            message.header.config_epoch
+                                            message.header.config_epoch,
+                                            message.header.master_id,
+                                            message.header.master_port
                                         );
+
+
+                                        // Lo que sigue es para ver si es una replica nuestra y agregarla como tal
+                                        let self_id = node.lock().unwrap().get_self_id();
+                                        println!("master_id: {} - self_id: {}", neighbor.get_master_id().unwrap_or(Uuid::parse_str("550e8400-e29b-41d4-a716-000000000000").unwrap()), self_id);
+                                        if let Some(master_id) = neighbor.get_master_id() {
+                                            if master_id == self_id {
+                                                Node::log_message(&logger, &format!("vamos a crear una replica en el nodo master: {} - con el nodo replica: {}",self_id, message.header.node_id));
+                                                let new_replica = Replica::new(&neighbor);
+                                                if let Some(repl) = new_replica {
+                                                    if let Ok(mut vec) = replicas.lock() {
+                                                        vec.push(repl);
+                                                    }
+                                                }
+                                            }
+                                        } 
+
+                                        // Lo siguiente agrega la replica y le manda un pong
                                         if let Ok(mut vec) = neighbors.lock() {
                                             vec.push(neighbor);
                                             let log = format!("[INFO] Nodo agregado: {:?}", message.header.node_id);
@@ -184,13 +269,16 @@ impl Node {
 
                                             let message_data = Node::build_pong_message(node.lock().unwrap());
                                             let bytes = message_data.serialize();
-                                            stream.write_all(&bytes);
+                                            let _ = stream.write_all(&bytes);
 
                                         }
+
+                                        
                                     }
                                 }
 
                                 MessageData::Ping{..} => {
+                                    println!("PING");
                                     if !already_known {
                                         let log = format!("[WARN] Llegó un PING de un nodo desconocido: {:?}", message.header.node_id);
                                         let _ = logger.send(log.into_bytes());
@@ -210,15 +298,48 @@ impl Node {
 
                                             let log = format!("[INFO] PING actualizado para nodo: {:?}", node_sender.get_id());
                                             let _ = logger.send(log.into_bytes());
+
+                                            let message_data = Node::build_pong_message(node.lock().unwrap());
+                                            let bytes = message_data.serialize();
+                                            let _ = stream.write_all(&bytes);
+                                            
                                         } else {
                                             let log = format!("[ERR] Error al obtener nodo conocido {:?}", message.header.node_id);
                                             let _ = logger.send(log.into_bytes());
                                         }
                                     }
-                                }
+                                },
+
+                                MessageData::Pong { .. } => {
+                                    println!("PONG");
+                                    if !already_known {
+                                        let log = format!("[WARN] Llegó un PONG de un nodo desconocido: {:?}", message.header.node_id);
+                                        let _ = logger.send(log.into_bytes());
+                                    } else {
+                                        let mut neighbors_guard = match neighbors.lock() {
+                                            Ok(guard) => guard,
+                                            Err(_) => {
+                                                let _ = logger.send(b"[ERR] No se pudo lockear known_nodes".to_vec());
+                                                return;
+                                            }
+                                        };
+
+                                        if let Some(node_sender) = neighbors_guard.iter_mut().find(|n| n.get_id() == message.header.node_id) {
+                                            node_sender.set_last_ping_received(Utc::now().timestamp_millis() as u64);
+                                            //node_sender.link_state = true;
+                                            node_sender.set_config_epoch(message.header.config_epoch);
+
+                                            let log = format!("[INFO] PONG recibido de nodo: {:?}", node_sender.get_id());
+                                            let _ = logger.send(log.into_bytes());
+                                        } else {
+                                            let log = format!("[ERR] Error al obtener nodo conocido {:?}", message.header.node_id);
+                                            let _ = logger.send(log.into_bytes());
+                                        }
+                                    }
+                                },
 
                                 _ => {
-
+                                    println!("MENSAJE DESCONOCIDO")
                                 }
                             };
                         }
@@ -351,6 +472,7 @@ impl Node {
             0,
         );
 
+        println!("estamos en meet con: {}", clusterinfo.node_id);
         let data = MessageData::new_meet(vec![self_gossip]);
 
         Message { header, data }
@@ -377,7 +499,9 @@ impl Node {
             0,
         );
 
+        println!("estamos en pong con: {}", clusterinfo.node_id);
         let data = MessageData::new_pong(vec![self_gossip]);
+
 
         Message { header, data }
     }
@@ -403,6 +527,7 @@ impl Node {
             0,
         );
 
+        println!("estamos en ping con: {}", clusterinfo.node_id);
         let data = MessageData::new_ping(vec![self_gossip]);
 
         Message { header, data }
