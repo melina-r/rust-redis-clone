@@ -9,6 +9,8 @@ pub enum CommandError {
     InvalidArrayStringSize,
     InvalidArrayStringValue,
     InvalidCommand,
+    InvalidAdress,
+    InvalidNodeClusterMessage, //para cuando un nodo mando un mensaje inesperado
 }
 
 impl fmt::Display for CommandError {
@@ -20,7 +22,8 @@ impl fmt::Display for CommandError {
             CommandError::InvalidArrayStringValue  => "value is not an integer or out of range",
             CommandError::ListOutOfBounds => "Index Out Of Bounds", 
             CommandError::InvalidCommand => "Invalid Command",
-
+            CommandError::InvalidAdress => "Invalid Address",
+            CommandError::InvalidNodeClusterMessage => "Invalid Message received from node",
         }; 
         write!(f, "{}", message)
     }

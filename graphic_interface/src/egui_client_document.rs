@@ -17,8 +17,9 @@ pub struct EguiClientDocument {
 impl EguiClientDocument {
     pub fn new() -> Self {
         let response_to_print = Arc::new(Mutex::new(String::new()));
+        const SERVER_ADDR: &str = "127.0.0.1:6379";
         let mut ec = Self {
-            client: Client::new().unwrap(),
+            client: Client::new(SERVER_ADDR).unwrap(),
             message: String::new(),
             server_response: response_to_print,
             ignore_next_update: Arc::new(Mutex::new(false)),

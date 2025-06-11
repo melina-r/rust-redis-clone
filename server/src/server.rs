@@ -1,13 +1,14 @@
 use crate::commands::errors::CommandError;
 use crate::commands::list_commands::list::*;
 use crate::commands::set_commands::set::*;
+use crate::commands::cluster_commands::cluster::*;
 use crate::{commands::string_commands::string::*, node::redis_node::Node};
 use channels::channel_controller::ChannelController;
+use std::sync::mpsc::{channel, Receiver, Sender};
 use server::config::config_struct::{Config, ConfigParameter};
 use server::logs::logger::Logger;
 use core::str;
 use std::net::Ipv4Addr;
-use std::sync::mpsc::Sender;
 use protocol::parser::Parser;
 use protocol::resp_value::RespValue;
 use protocol::serializer::Serializer;
@@ -32,16 +33,20 @@ pub struct Server {
 }
 
 impl Server {
-    pub fn new(conf_path: &String) -> Option<Server> {
-        let logger = Logger::new("src/logs.txt")?;
-        let log_channel = logger.get_log_channel();
+    pub fn new(conf_path: &String, replication: Option<&str>) -> Option<Server> {
         let config = match Config::build_config(conf_path.as_str()){
             Ok(config) => config,
-            Err(_) => {Server::log_message(&log_channel, "[ERR] Hubo un error al ingresar archivo config.");
-                return None;},
+            Err(_) => {
+                println!("[ERR] Hubo un error al ingresar archivo config.");
+                return None;
+            },
         };
         let ip = Server::read_ip_value(config.get_for_server("ip".to_string()))?;
         let port = Server::read_usize_value(config.get_for_server("port".to_string()))?;
+        let log_file = Server::read_string_value(config.get_for_server("log_file".to_string()))?;
+        
+        let logger = Logger::new(&log_file)?;
+        let log_channel = logger.get_log_channel();
 
         let listener = match TcpListener::bind((ip, port)) {
             Ok(listener) => {
@@ -56,9 +61,27 @@ impl Server {
 
         let channel_controller = Arc::new(Mutex::new(ChannelController::new()));
 
+        let node = match Node::new(
+                Server::read_usize_value(config.get_for_server("node_port".to_string()))?,
+                Server::read_ip_value(config.get_for_server("node_ip".to_string()))?,
+                Server::read_usize_value(config.get_for_server("node_starting_hashlot".to_string()))?,
+                Server::read_usize_value(config.get_for_server("node_finishing_hashlot".to_string()))?,
+                log_channel.clone()
+            ){
+            Some(node) => {
+                let log = format!("[LOG] Se inició el nodo con ID: {}", node.get_id());
+                Server::log_message(&log_channel, &log);
+                Arc::new(Mutex::new(node))
+            },
+            None => {
+                Server::log_message(&log_channel, "[ERR] Hubo un error al crear el nodo.");
+                return None;
+            }
+        };
+
         Some(Server {
             listener,
-            node: Arc::new(Mutex::new(Node::new())),
+            node,
             channel_controller,
             log_channel,
             config
@@ -77,6 +100,14 @@ impl Server {
         let value = values.remove(0);
         if let ConfigParameter::ParamUsize(val) = value{
             return Some(val as u16);
+        }
+        None
+    }
+
+    fn read_string_value(mut values: Vec<ConfigParameter>) -> Option<String>{
+        let value = values.remove(0);
+        if let ConfigParameter::ParamString(val) = value{
+            return Some(val as String);
         }
         None
     }
@@ -268,6 +299,22 @@ impl Server {
         let command = msg.remove(0).to_ascii_lowercase();
         match command.as_str() {
             "ping" => serializer.serialize_simple_string("Pong!"),
+            "meet" => {
+                let log = format!("[LOG] Meet Command: {}", command);
+                Server::log_message(logger, &log);
+                match meet(node, msg) {
+                    Ok(response) => response,
+                    Err(e) => serializer.serialize_error(e.to_string().as_str()),
+                }
+            },
+            "neighbors" => {
+                let log = format!("[LOG] Neighbors Command: {}", command);
+                Server::log_message(logger, &log);
+                match neighbors(node, msg) {
+                    Ok(response) => response,
+                    Err(e) => serializer.serialize_error(e.to_string().as_str()),
+                }
+            }
             "lpush" | "rpush" | "lpop" | "rpop" | "lset" | "lindex" | "linsert" | "ltrim"
             | "llen" | "lmove" | "lrem" | "lrange" => {
                 let log = format!("[LOG] List Command: {}", command);

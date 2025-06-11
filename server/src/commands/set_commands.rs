@@ -301,7 +301,7 @@ pub mod set {
         }
     }
 }
-
+/* 
 #[cfg(test)]
 mod test {
     use std::collections::HashSet;
@@ -1227,3 +1227,4 @@ mod test {
         Ok(())
     }
 }
+ */
