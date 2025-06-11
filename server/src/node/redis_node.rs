@@ -1,4 +1,6 @@
-use crate::{commands::cluster_commands::cluster};
+
+
+use crate::node::neighbor_node::NeighborNode;
 
 use super::hash_encoding::redis_hash_encoding;
 use chrono::Utc;
@@ -7,13 +9,12 @@ use cluster_protocol::node_header::NodeHeader;
 use cluster_protocol::message_data::MessageData;
 use cluster_protocol::gossip_entry::GossipEntry;
 use hashdata::HashData;
-use std::{collections::HashMap, io::{Read, Write}, net::Ipv4Addr, sync::{mpsc::{channel, Sender}, Arc, Mutex, MutexGuard}, thread::{self, sleep}, time};
+use std::{collections::HashMap, io::{Read, Write}, net::Ipv4Addr, sync::{mpsc::Sender, Arc, Mutex, MutexGuard}, thread::{self, sleep}, time};
 use writer::writer::*;
 use uuid::Uuid;
 use std::net::{TcpListener, TcpStream};
 
 type KnownNodesReference = Arc<Mutex<Vec<NeighborNode>>>;
-type ReplicationStreamsReference = Arc<Mutex<Vec<Sender<u8>>>>;
 
 // #[derive(Debug, PartialEq)]
 pub struct Node {
@@ -42,40 +43,6 @@ impl ClusterInfo {
     }
     
 }
-pub struct NeighborNode{
-    id: Uuid,
-    socket: TcpStream,
-    assigned_haslots: (u16, u16),
-    last_ping_received: u64,
-    last_ping_sent: u64,
-    config_epoch: u64
-}
-
-impl NeighborNode {
-    pub fn new(id: Uuid, socket: TcpStream, assigned_haslots: (u16, u16), last_ping_received: u64, last_ping_sent: u64, config_epoch: u64) -> NeighborNode {
-        NeighborNode { id, socket, assigned_haslots, last_ping_received, last_ping_sent, config_epoch }
-    }
-
-    pub fn get_addr(&self) -> String {
-        match self.socket.peer_addr() {
-            Ok(addr) => format!("{}:{}", addr.ip(), addr.port()),
-            Err(_) => String::new()
-        }
-    }
-
-    pub fn get_id(&self) -> Uuid {
-        self.id
-    }
-
-    pub fn get_last_ping_received(&self) -> u64 {
-        self.last_ping_received
-    }
-
-    pub fn send_mesage(&mut self, bytes: &[u8]) -> std::io::Result<()> {
-        self.socket.write_all(bytes)
-    }
-}
-
 // impl Default for Node {
 //     fn default() -> Self {
 //         Self::new(0, 0, 0, 16383)
@@ -188,7 +155,7 @@ impl Node {
                             let node_id = message.header.node_id;
                             let already_known = {
                                 if let Ok(vec) = neighbors.lock() {
-                                    vec.iter().any(|n| n.id == node_id)
+                                    vec.iter().any(|n| n.get_id() == node_id)
                                 } else {
                                     false
                                 }
@@ -198,7 +165,7 @@ impl Node {
 
                             match message.data {
                                 MessageData::Meet{..} => {
-                                    if (already_known){
+                                    if already_known {
                                         let log = format!("[INFO] Llego un meet de un nodo ya conocido: {:?}", message.header.node_id);
                                         let _ = logger.send(log.into_bytes());
                                     } else {
@@ -224,7 +191,7 @@ impl Node {
                                 }
 
                                 MessageData::Ping{..} => {
-                                    if (!already_known){
+                                    if !already_known {
                                         let log = format!("[WARN] Llegó un PING de un nodo desconocido: {:?}", message.header.node_id);
                                         let _ = logger.send(log.into_bytes());
                                     } else {
@@ -236,12 +203,12 @@ impl Node {
                                             }
                                         };
 
-                                        if let Some(node_sender) = neighbors_guard.iter_mut().find(|n| n.id == message.header.node_id) {
-                                            node_sender.last_ping_received = Utc::now().timestamp_millis() as u64;
+                                        if let Some(node_sender) = neighbors_guard.iter_mut().find(|n| n.get_id() == message.header.node_id) {
+                                            node_sender.set_last_ping_received(Utc::now().timestamp_millis() as u64);
                                             //node_sender.link_state = true;
-                                            node_sender.config_epoch = message.header.config_epoch;
+                                            node_sender.set_config_epoch(message.header.config_epoch);
 
-                                            let log = format!("[INFO] PING actualizado para nodo: {:?}", node_sender.id);
+                                            let log = format!("[INFO] PING actualizado para nodo: {:?}", node_sender.get_id());
                                             let _ = logger.send(log.into_bytes());
                                         } else {
                                             let log = format!("[ERR] Error al obtener nodo conocido {:?}", message.header.node_id);
