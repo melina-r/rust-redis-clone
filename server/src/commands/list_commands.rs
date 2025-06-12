@@ -3,19 +3,18 @@
 pub mod list {
 
     use protocol::serializer::Serializer;
-    use std::collections::VecDeque;
+    use std::collections::{HashMap, VecDeque};
 
     use crate::commands::errors::CommandError;
-    use crate::node::redis_node::Node;
     use hashdata::HashData;
 
-    //It searchs in the node for a key value, and if key exists and it's value has type HashData::List it returns the value inside
+    //It searchs in the hashslots for a key value, and if key exists and it's value has type HashData::List it returns the value inside
     //HashData::List wrapped in a Result.
     pub fn search_in_slot<'a>(
-        node: &'a mut Node,
+        hashslots: &'a mut HashMap<String, HashData>,
         key: &String,
     ) -> Result<&'a mut VecDeque<String>, CommandError> {
-        match node.get_element(key) {
+        match hashslots.get_mut(key) {
             Some(value) => match value {
                 HashData::List(list_val) => Ok(list_val),
                 HashData::Set(_) => Err(CommandError::InvalidType),
@@ -28,7 +27,7 @@ pub mod list {
     //Insert all the specified values at the head of the list stored at key.
     //If key does not exist, it is created as empty list before performing the push operations.
     //When key holds a value that is not a list, an error is returned. Returns the length of the list after the push operation.
-    pub fn lpush(node: &mut Node, mut elements: Vec<String>) -> Result<Vec<u8>, CommandError> {
+    pub fn lpush(hashslots: &mut HashMap<String, HashData>, mut elements: Vec<String>) -> Result<Vec<u8>, CommandError> {
         if elements.len() < 2 {
             return Err(CommandError::InvalidArrayStringSize);
         }
@@ -36,7 +35,7 @@ pub mod list {
         let mut list = &mut new_list;
         let key = elements.remove(0);
         let mut exists = true;
-        match search_in_slot(node, &key) {
+        match search_in_slot(hashslots, &key) {
             Ok(val_list) => list = val_list,
             Err(comm_err) => match comm_err {
                 CommandError::InvalidType => return Err(CommandError::InvalidType),
@@ -49,7 +48,7 @@ pub mod list {
         }
         let list_len = list.len();
         if !exists {
-            node.update_slot(key, HashData::List(new_list));
+            hashslots.insert(key, HashData::List(new_list));
         }
         let serializer = Serializer::new();
         Ok(serializer.serialize_integer_from_usize(&list_len))
@@ -58,7 +57,7 @@ pub mod list {
     //Insert all the specified values at the tail of the list stored at key.
     //If key does not exist, it is created as empty list before performing the push operations.
     //When key holds a value that is not a list, an error is returned. Returns the length of the list after the push operation.
-    pub fn rpush(node: &mut Node, mut elements: Vec<String>) -> Result<Vec<u8>, CommandError> {
+    pub fn rpush(hashslots: &mut HashMap<String, HashData>, mut elements: Vec<String>) -> Result<Vec<u8>, CommandError> {
         if elements.len() < 2 {
             return Err(CommandError::InvalidArrayStringSize);
         }
@@ -66,7 +65,7 @@ pub mod list {
         let mut list = &mut new_list;
         let key = elements.remove(0);
         let mut exists = true;
-        match search_in_slot(node, &key) {
+        match search_in_slot(hashslots, &key) {
             Ok(val_list) => list = val_list,
             Err(comm_err) => match comm_err {
                 CommandError::InvalidType => return Err(CommandError::InvalidType),
@@ -79,7 +78,7 @@ pub mod list {
         }
         let list_len = list.len();
         if !exists {
-            node.update_slot(key, HashData::List(new_list));
+            hashslots.insert(key, HashData::List(new_list));
         }
         let serializer = Serializer::new();
         Ok(serializer.serialize_integer_from_usize(&list_len))
@@ -87,13 +86,13 @@ pub mod list {
 
     //Returns the length of the list stored at key. If key does not exist, it is interpreted as an
     // empty list and 0 is returned. An error is returned when the value stored at key is not a list.
-    pub fn llen(node: &mut Node, mut elements: Vec<String>) -> Result<Vec<u8>, CommandError> {
+    pub fn llen(hashslots: &mut HashMap<String, HashData>, mut elements: Vec<String>) -> Result<Vec<u8>, CommandError> {
         if elements.is_empty() {
             return Err(CommandError::InvalidArrayStringSize);
         }
         let key = elements.remove(0);
         let serializer = Serializer::new();
-        match search_in_slot(node, &key) {
+        match search_in_slot(hashslots, &key) {
             Ok(val_list) => Ok(serializer.serialize_integer_from_usize(&val_list.len())),
             Err(comm_err) => match comm_err {
                 CommandError::InvalidType => Err(CommandError::InvalidType),
@@ -106,7 +105,7 @@ pub mod list {
     //Sets the list element at index to element.
     //An error is returned for out of range indexes.
     //Returns "OK" if everything goes okay.
-    pub fn lset(node: &mut Node, mut elements: Vec<String>) -> Result<Vec<u8>, CommandError> {
+    pub fn lset(hashslots: &mut HashMap<String, HashData>, mut elements: Vec<String>) -> Result<Vec<u8>, CommandError> {
         if elements.len() != 3 {
             return Err(CommandError::InvalidArrayStringSize);
         }
@@ -117,7 +116,7 @@ pub mod list {
         };
         let value = elements.remove(0);
 
-        match search_in_slot(node, &key) {
+        match search_in_slot(hashslots, &key) {
             Ok(val_list) => {
                 match index < 0 {
                     true => {
@@ -156,13 +155,13 @@ pub mod list {
     //Removes and returns the first elements of the list stored at key.
     //By default, the command pops a single element from the beginning of the list. When provided with the optional count argument,
     //the reply will consist of up to count elements, depending on the list's length.
-    pub fn lpop(node: &mut Node, mut elements: Vec<String>) -> Result<Vec<u8>, CommandError> {
+    pub fn lpop(hashslots: &mut HashMap<String, HashData>, mut elements: Vec<String>) -> Result<Vec<u8>, CommandError> {
         if elements.is_empty() {
             return Err(CommandError::InvalidArrayStringSize);
         }
         let key = elements.remove(0);
         let serializer = Serializer::new();
-        let list = match search_in_slot(node, &key) {
+        let list = match search_in_slot(hashslots, &key) {
             Ok(val_list) => val_list,
             Err(comm_err) => match comm_err {
                 CommandError::InvalidType => return Err(CommandError::InvalidType),
@@ -199,13 +198,13 @@ pub mod list {
     //Removes and returns the first elements of the list stored at key.
     //By default, the command pops a single element from the beginning of the list. When provided with the optional count argument,
     //the reply will consist of up to count elements, depending on the list's length.
-    pub fn rpop(node: &mut Node, mut elements: Vec<String>) -> Result<Vec<u8>, CommandError> {
+    pub fn rpop(hashslots: &mut HashMap<String, HashData>, mut elements: Vec<String>) -> Result<Vec<u8>, CommandError> {
         if elements.is_empty() {
             return Err(CommandError::InvalidArrayStringSize);
         }
         let key = elements.remove(0);
         let serializer = Serializer::new();
-        let list = match search_in_slot(node, &key) {
+        let list = match search_in_slot(hashslots, &key) {
             Ok(val_list) => val_list,
             Err(comm_err) => match comm_err {
                 CommandError::InvalidType => return Err(CommandError::InvalidType),
@@ -242,7 +241,7 @@ pub mod list {
     //Atomically returns and removes the first/last element (head/tail depending on the wherefrom argument) of the list stored at source,
     //and pushes the element at the first/last element (head/tail depending on the whereto argument) of the list stored at destination.
     //Return a bulk string with the poped element or nil if the list is empty.
-    pub fn lmove(node: &mut Node, mut elements: Vec<String>) -> Result<Vec<u8>, CommandError> {
+    pub fn lmove(hashslots: &mut HashMap<String, HashData>, mut elements: Vec<String>) -> Result<Vec<u8>, CommandError> {
         if elements.len() != 4 {
             return Err(CommandError::InvalidArrayStringSize);
         }
@@ -255,8 +254,8 @@ pub mod list {
         let vec_string: Vec<String> = vec![source_list];
 
         let result = match position_source.as_str() {
-            "RIGHT" => rpop(node, vec_string),
-            "LEFT" => lpop(node, vec_string),
+            "RIGHT" => rpop(hashslots, vec_string),
+            "LEFT" => lpop(hashslots, vec_string),
             &_ => return Err(CommandError::InvalidArrayStringValue),
         };
 
@@ -271,15 +270,15 @@ pub mod list {
         vec_string.push(value_string);
 
         let _ = match position_destination.as_str() {
-            "RIGHT" => rpush(node, vec_string),
-            "LEFT" => lpush(node, vec_string),
+            "RIGHT" => rpush(hashslots, vec_string),
+            "LEFT" => lpush(hashslots, vec_string),
             &_ => return Err(CommandError::InvalidArrayStringValue),
         };
 
         Ok(poped_value)
     }
 
-    pub fn linsert(node: &mut Node, mut elements: Vec<String>) -> Result<Vec<u8>, CommandError> {
+    pub fn linsert(hashslots: &mut HashMap<String, HashData>, mut elements: Vec<String>) -> Result<Vec<u8>, CommandError> {
         if elements.len() != 4 {
             return Err(CommandError::InvalidArrayStringSize);
         }
@@ -290,7 +289,7 @@ pub mod list {
         let value_to_insert = elements.remove(0);
 
         let list_len: usize;
-        match search_in_slot(node, &key_source_list) {
+        match search_in_slot(hashslots, &key_source_list) {
             Ok(val_list) => {
                 match val_list.iter().position(|x| *x == pivot) {
                     Some(pos) => match position_to_insert.as_str() {
@@ -319,7 +318,7 @@ pub mod list {
 
     //When the value at key is not a list, an error is returned.
 
-    pub fn lindex(node: &mut Node, mut elements: Vec<String>) -> Result<Vec<u8>, CommandError> {
+    pub fn lindex(hashslots: &mut HashMap<String, HashData>, mut elements: Vec<String>) -> Result<Vec<u8>, CommandError> {
         if elements.len() != 2 {
             return Err(CommandError::InvalidArrayStringSize);
         }
@@ -329,7 +328,7 @@ pub mod list {
             Err(_) => return Err(CommandError::InvalidType),
         };
         let serializer = Serializer::new();
-        match search_in_slot(node, &key) {
+        match search_in_slot(hashslots, &key) {
             Ok(val_list) => {
                 let mut position: i32 = val_list.len().try_into().unwrap_or(0);
                 match index < 0 {
@@ -354,7 +353,7 @@ pub mod list {
     //Trim an existing list so that it will contain only the specified range of elements specified.
     //Both start and stop are zero-based indexes, where 0 is the first element of the list (the head), 1 the next element and so on.
     //For example: LTRIM foobar 0 2 will modify the list stored at foobar so that only the first three elements of the list will remain.
-    pub fn ltrim(node: &mut Node, mut elements: Vec<String>) -> Result<Vec<u8>, CommandError> {
+    pub fn ltrim(hashslots: &mut HashMap<String, HashData>, mut elements: Vec<String>) -> Result<Vec<u8>, CommandError> {
         if elements.len() != 3 {
             return Err(CommandError::InvalidArrayStringSize);
         }
@@ -369,7 +368,7 @@ pub mod list {
             Err(_) => return Err(CommandError::InvalidType),
         };
 
-        let list_len: i32 = match search_in_slot(node, &key)?.len().try_into() {
+        let list_len: i32 = match search_in_slot(hashslots, &key)?.len().try_into() {
             Ok(val) => val,
             Err(_) => return Err(CommandError::InvalidType),
         };
@@ -394,9 +393,9 @@ pub mod list {
             || (start_trim < 0 && end_trim < 0)
             || (start_trim > (list_len - 1))
         {
-            node.remove_element(&key);
+            hashslots.remove(&key);
         } else {
-            let list = search_in_slot(node, &key)?;
+            let list = search_in_slot(hashslots, &key)?;
             while end_trim != (list_len - 1) {
                 list.pop_back();
                 end_trim += 1;
@@ -417,7 +416,7 @@ pub mod list {
     //count = 0: Remove all elements equal to element.
 
     //Note that non-existing keys are treated like empty lists, so when key does not exist, the command will always return 0.
-    pub fn lrem(node: &mut Node, mut elements: Vec<String>) -> Result<Vec<u8>, CommandError> {
+    pub fn lrem(hashslots: &mut HashMap<String, HashData>, mut elements: Vec<String>) -> Result<Vec<u8>, CommandError> {
         if elements.len() != 3 {
             return Err(CommandError::InvalidArrayStringSize);
         }
@@ -428,7 +427,7 @@ pub mod list {
         };
         let value = elements.remove(0);
         let serializer = Serializer::new();
-        let list = match search_in_slot(node, &key) {
+        let list = match search_in_slot(hashslots, &key) {
             Ok(val_list) => val_list,
             Err(_) => return Ok(serializer.serialize_integer_from_usize(&0)),
         };
@@ -483,7 +482,7 @@ pub mod list {
     //These offsets can also be negative numbers indicating offsets starting at the end of the list.
     //For example, -1 is the last element of the list, -2 the penultimate, and so on.
 
-    pub fn lrange(node: &mut Node, mut elements: Vec<String>) -> Result<Vec<u8>, CommandError> {
+    pub fn lrange(hashslots: &mut HashMap<String, HashData>, mut elements: Vec<String>) -> Result<Vec<u8>, CommandError> {
         if elements.len() != 3 {
             return Err(CommandError::InvalidArrayStringSize);
         }
@@ -498,7 +497,7 @@ pub mod list {
             Err(_) => return Err(CommandError::InvalidType),
         };
 
-        let list_len: i32 = match search_in_slot(node, &key)?.len().try_into() {
+        let list_len: i32 = match search_in_slot(hashslots, &key)?.len().try_into() {
             Ok(val) => val,
             Err(_) => return Err(CommandError::InvalidType),
         };
@@ -526,7 +525,7 @@ pub mod list {
             Ok(serializer.serialize_bulk_strings_array(&[]))
         } else {
             let mut values: Vec<&String> = Vec::new();
-            let list = search_in_slot(node, &key)?;
+            let list = search_in_slot(hashslots, &key)?;
 
             while start_trim <= end_trim {
                 values.push(&list[start_trim.try_into().unwrap_or(0)]);
@@ -555,15 +554,15 @@ pub mod list {
 #[cfg(test)]
 mod test {
     use crate::{
-        commands::errors::CommandError, commands::list_commands::list::*, node::redis_node::Node,
+        commands::errors::CommandError, commands::list_commands::list::*,
     };
     use hashdata::HashData;
-    use std::{collections::VecDeque, vec};
+    use std::{collections::{HashMap, VecDeque}, vec};
 
-    fn compare_lists(mut node: Node, key: String, elements: Vec<String>) {
+    fn compare_lists(hashslots: &mut HashMap<String, HashData>, key: String, elements: Vec<String>) {
         let mut list = VecDeque::new();
         let mut list_referencing = &mut list;
-        if let Some(HashData::List(val)) = node.get_element(&key) {
+        if let Some(HashData::List(val)) = hashslots.get_mut(&key) {
             list_referencing = val;
         }
 
@@ -576,7 +575,7 @@ mod test {
     }
     #[test]
     fn test01_rpush_creates_new_list_and_push() {
-        let mut node = Node::new();
+        let mut hashslots = HashMap::new();
         let elements: Vec<String> = vec![
             "Herramientas".to_string(),
             "pala".to_string(),
@@ -584,21 +583,21 @@ mod test {
             "destornillador".to_string(),
         ];
 
-        assert_eq!(None, node.get_element(&"Herramientas".to_string()));
+        assert_eq!(None, hashslots.get(&"Herramientas".to_string()));
 
-        let _ = rpush(&mut node, elements);
+        let _ = rpush(&mut hashslots, elements);
 
         let compare_list = vec![
             "pala".to_string(),
             "martillo".to_string(),
             "destornillador".to_string(),
         ];
-        self::compare_lists(node, "Herramientas".to_string(), compare_list);
+        self::compare_lists(&mut hashslots, "Herramientas".to_string(), compare_list);
     }
 
     #[test]
     fn test02_rpush_used_twice_times() {
-        let mut node = Node::new();
+        let mut hashslots = HashMap::new();
         let elements: Vec<String> = vec![
             "Herramientas".to_string(),
             "pala".to_string(),
@@ -606,16 +605,16 @@ mod test {
             "destornillador".to_string(),
         ];
 
-        assert_eq!(None, node.get_element(&"Herramientas".to_string()));
+        assert_eq!(None, hashslots.get(&"Herramientas".to_string()));
 
-        let _ = rpush(&mut node, elements);
+        let _ = rpush(&mut hashslots, elements);
 
         let more_elements: Vec<String> = vec![
             "Herramientas".to_string(),
             "pinza".to_string(),
             "llave_inglesa".to_string(),
         ];
-        let _ = rpush(&mut node, more_elements);
+        let _ = rpush(&mut hashslots, more_elements);
 
         let compare_list = vec![
             "pala".to_string(),
@@ -624,12 +623,12 @@ mod test {
             "pinza".to_string(),
             "llave_inglesa".to_string(),
         ];
-        self::compare_lists(node, "Herramientas".to_string(), compare_list);
+        self::compare_lists(&mut hashslots, "Herramientas".to_string(), compare_list);
     }
 
     #[test]
     fn test03_lpush_creates_new_list_and_push() {
-        let mut node = Node::new();
+        let mut hashslots = HashMap::new();
         let elements: Vec<String> = vec![
             "Herramientas".to_string(),
             "pala".to_string(),
@@ -637,21 +636,21 @@ mod test {
             "destornillador".to_string(),
         ];
 
-        assert_eq!(None, node.get_element(&"Herramientas".to_string()));
+        assert_eq!(None, hashslots.get(&"Herramientas".to_string()));
 
-        let _ = lpush(&mut node, elements);
+        let _ = lpush(&mut hashslots, elements);
 
         let compare_list = vec![
             "destornillador".to_string(),
             "martillo".to_string(),
             "pala".to_string(),
         ];
-        self::compare_lists(node, "Herramientas".to_string(), compare_list);
+        self::compare_lists(&mut hashslots, "Herramientas".to_string(), compare_list);
     }
 
     #[test]
     fn test04_lpush_used_twice_times() {
-        let mut node = Node::new();
+        let mut hashslots = HashMap::new();
         let elements: Vec<String> = vec![
             "Herramientas".to_string(),
             "pala".to_string(),
@@ -659,16 +658,16 @@ mod test {
             "destornillador".to_string(),
         ];
 
-        assert_eq!(None, node.get_element(&"Herramientas".to_string()));
+        assert_eq!(None, hashslots.get(&"Herramientas".to_string()));
 
-        let _ = lpush(&mut node, elements);
+        let _ = lpush(&mut hashslots, elements);
 
         let more_elements: Vec<String> = vec![
             "Herramientas".to_string(),
             "pinza".to_string(),
             "llave_inglesa".to_string(),
         ];
-        let _ = lpush(&mut node, more_elements);
+        let _ = lpush(&mut hashslots, more_elements);
 
         let compare_list = vec![
             "llave_inglesa".to_string(),
@@ -677,15 +676,15 @@ mod test {
             "martillo".to_string(),
             "pala".to_string(),
         ];
-        self::compare_lists(node, "Herramientas".to_string(), compare_list);
+        self::compare_lists(&mut hashslots, "Herramientas".to_string(), compare_list);
     }
 
     #[test]
     fn test05_llen_non_existing_key_returns_0() -> Result<(), CommandError> {
-        let mut node = Node::new();
+        let mut hashslots = HashMap::new();
         let key_searched = vec!["Herramientas".to_string()];
 
-        let result = llen(&mut node, key_searched)?;
+        let result = llen(&mut hashslots, key_searched)?;
         let result = String::from_utf8_lossy(&result);
 
         assert_eq!(":0\r\n".to_string(), result);
@@ -695,17 +694,17 @@ mod test {
 
     #[test]
     fn test06_llen_returns_list_size() -> Result<(), CommandError> {
-        let mut node = Node::new();
+        let mut hashslots = HashMap::new();
         let key_and_elements: Vec<String> = vec![
             "Herramientas".to_string(),
             "pala".to_string(),
             "martillo".to_string(),
             "destornillador".to_string(),
         ];
-        let _ = lpush(&mut node, key_and_elements);
+        let _ = lpush(&mut hashslots, key_and_elements);
 
         let key_searched = vec!["Herramientas".to_string()];
-        let result = llen(&mut node, key_searched)?;
+        let result = llen(&mut hashslots, key_searched)?;
         let result = String::from_utf8_lossy(&result);
 
         assert_eq!(":3\r\n".to_string(), result);
@@ -715,112 +714,112 @@ mod test {
 
     #[test]
     fn test07_lset_with_positive_index() {
-        let mut node = Node::new();
+        let mut hashslots = HashMap::new();
         let elements: Vec<String> = vec![
             "Herramientas".to_string(),
             "pala".to_string(),
             "martillo".to_string(),
             "destornillador".to_string(),
         ];
-        let _ = rpush(&mut node, elements);
+        let _ = rpush(&mut hashslots, elements);
 
         let set_message: Vec<String> = vec![
             "Herramientas".to_string(),
             "2".to_string(),
             "llave_allen".to_string(),
         ];
-        let _ = lset(&mut node, set_message);
+        let _ = lset(&mut hashslots, set_message);
 
         let compare_list = vec![
             "pala".to_string(),
             "martillo".to_string(),
             "llave_allen".to_string(),
         ];
-        self::compare_lists(node, "Herramientas".to_string(), compare_list);
+        self::compare_lists(&mut hashslots, "Herramientas".to_string(), compare_list);
     }
 
     #[test]
     fn test08_lset_with_negative_index() {
-        let mut node = Node::new();
+        let mut hashslots = HashMap::new();
         let elements: Vec<String> = vec![
             "Herramientas".to_string(),
             "pala".to_string(),
             "martillo".to_string(),
             "destornillador".to_string(),
         ];
-        let _ = rpush(&mut node, elements);
+        let _ = rpush(&mut hashslots, elements);
 
         let set_message: Vec<String> = vec![
             "Herramientas".to_string(),
             "-2".to_string(),
             "llave_allen".to_string(),
         ];
-        let _ = lset(&mut node, set_message);
+        let _ = lset(&mut hashslots, set_message);
 
         let compare_list = vec![
             "pala".to_string(),
             "llave_allen".to_string(),
             "destornillador".to_string(),
         ];
-        self::compare_lists(node, "Herramientas".to_string(), compare_list);
+        self::compare_lists(&mut hashslots, "Herramientas".to_string(), compare_list);
     }
 
     #[test]
     fn test09_lset_with_positive_index_throw_out_of_bounds() {
-        let mut node = Node::new();
+        let mut hashslots = HashMap::new();
         let elements: Vec<String> = vec![
             "Herramientas".to_string(),
             "pala".to_string(),
             "martillo".to_string(),
             "destornillador".to_string(),
         ];
-        let _ = rpush(&mut node, elements);
+        let _ = rpush(&mut hashslots, elements);
 
         let set_message: Vec<String> = vec![
             "Herramientas".to_string(),
             "3".to_string(),
             "llave_allen".to_string(),
         ];
-        let result = lset(&mut node, set_message);
+        let result = lset(&mut hashslots, set_message);
 
         assert_eq!(result, Err(CommandError::ListOutOfBounds));
     }
 
     #[test]
     fn test10_lset_with_negative_index_throw_out_of_bounds() {
-        let mut node = Node::new();
+        let mut hashslots = HashMap::new();
         let elements: Vec<String> = vec![
             "Herramientas".to_string(),
             "pala".to_string(),
             "martillo".to_string(),
             "destornillador".to_string(),
         ];
-        let _ = rpush(&mut node, elements);
+        let _ = rpush(&mut hashslots, elements);
 
         let set_message: Vec<String> = vec![
             "Herramientas".to_string(),
             "-4".to_string(),
             "llave_allen".to_string(),
         ];
-        let result = lset(&mut node, set_message);
+        let result = lset(&mut hashslots, set_message);
 
         assert_eq!(result, Err(CommandError::ListOutOfBounds));
     }
 
     #[test]
     fn test11_lpop_without_count_returns_bulk_string() -> Result<(), CommandError> {
-        let mut node = Node::new();
+        let mut hashslots = HashMap::new();
         let elements: Vec<String> = vec![
             "Herramientas".to_string(),
             "pala".to_string(),
             "martillo".to_string(),
             "destornillador".to_string(),
         ];
-        let _ = rpush(&mut node, elements);
+        let _ = rpush(&mut hashslots, elements);
 
         let pop_message: Vec<String> = vec!["Herramientas".to_string()];
 
-        let result = lpop(&mut node, pop_message)?;
+        let result = lpop(&mut hashslots, pop_message)?;
         let result = String::from_utf8_lossy(&result);
         assert_eq!(result, "$4\r\npala\r\n".to_string());
 
@@ -829,18 +828,18 @@ mod test {
 
     #[test]
     fn test12_lpop_count_2_elements_returns_bulk_string() -> Result<(), CommandError> {
-        let mut node = Node::new();
+        let mut hashslots = HashMap::new();
         let elements: Vec<String> = vec![
             "Herramientas".to_string(),
             "pala".to_string(),
             "martillo".to_string(),
             "destornillador".to_string(),
         ];
-        let _ = rpush(&mut node, elements);
+        let _ = rpush(&mut hashslots, elements);
 
         let pop_message: Vec<String> = vec!["Herramientas".to_string(), "2".to_string()];
 
-        let result = lpop(&mut node, pop_message)?;
+        let result = lpop(&mut hashslots, pop_message)?;
         let result = String::from_utf8_lossy(&result);
 
         assert_eq!(result, "*2\r\n$4\r\npala\r\n$8\r\nmartillo\r\n".to_string());
@@ -850,11 +849,11 @@ mod test {
 
     #[test]
     fn test13_lpop_returns_nil_bulk_if_key_invalid() -> Result<(), CommandError> {
-        let mut node = Node::new();
+        let mut hashslots = HashMap::new();
 
         let pop_message: Vec<String> = vec!["Herramientas".to_string(), "2".to_string()];
 
-        let result = lpop(&mut node, pop_message)?;
+        let result = lpop(&mut hashslots, pop_message)?;
         let result = String::from_utf8_lossy(&result);
 
         assert_eq!(result, "$-1\r\n".to_string());
@@ -864,18 +863,18 @@ mod test {
 
     #[test]
     fn test14_rpop_without_count_returns_bulk_string() -> Result<(), CommandError> {
-        let mut node = Node::new();
+        let mut hashslots = HashMap::new();
         let elements: Vec<String> = vec![
             "Herramientas".to_string(),
             "pala".to_string(),
             "martillo".to_string(),
             "destornillador".to_string(),
         ];
-        let _ = rpush(&mut node, elements);
+        let _ = rpush(&mut hashslots, elements);
 
         let pop_message: Vec<String> = vec!["Herramientas".to_string()];
 
-        let result = rpop(&mut node, pop_message)?;
+        let result = rpop(&mut hashslots, pop_message)?;
         let result = String::from_utf8_lossy(&result);
 
         assert_eq!(result, "$14\r\ndestornillador\r\n".to_string());
@@ -885,18 +884,18 @@ mod test {
 
     #[test]
     fn test15_rpop_count_2_elements_returns_bulk_string() -> Result<(), CommandError> {
-        let mut node = Node::new();
+        let mut hashslots = HashMap::new();
         let elements: Vec<String> = vec![
             "Herramientas".to_string(),
             "pala".to_string(),
             "martillo".to_string(),
             "destornillador".to_string(),
         ];
-        let _ = rpush(&mut node, elements);
+        let _ = rpush(&mut hashslots, elements);
 
         let pop_message: Vec<String> = vec!["Herramientas".to_string(), "2".to_string()];
 
-        let result = rpop(&mut node, pop_message)?;
+        let result = rpop(&mut hashslots, pop_message)?;
         let result = String::from_utf8_lossy(&result);
 
         assert_eq!(
@@ -909,11 +908,11 @@ mod test {
 
     #[test]
     fn test16_rpop_returns_nil_bulk_if_key_invalid() -> Result<(), CommandError> {
-        let mut node = Node::new();
+                let mut hashslots = HashMap::new();
 
         let pop_message: Vec<String> = vec!["Herramientas".to_string(), "2".to_string()];
 
-        let result = lpop(&mut node, pop_message)?;
+        let result = lpop(&mut hashslots, pop_message)?;
         let result = String::from_utf8_lossy(&result);
 
         assert_eq!(result, "$-1\r\n".to_string());
@@ -922,7 +921,7 @@ mod test {
 
     #[test]
     fn test17_lmove_pops_correctly_right() -> Result<(), CommandError> {
-        let mut node = Node::new();
+                let mut hashslots = HashMap::new();
         let source_list: Vec<String> = vec![
             "Herramientas".to_string(),
             "pala".to_string(),
@@ -931,8 +930,8 @@ mod test {
         ];
         let dest_list: Vec<String> =
             vec!["Items".to_string(), "espada".to_string(), "hoz".to_string()];
-        let _ = rpush(&mut node, source_list);
-        let _ = rpush(&mut node, dest_list);
+        let _ = rpush(&mut hashslots, source_list);
+        let _ = rpush(&mut hashslots, dest_list);
 
         let move_message: Vec<String> = vec![
             "Herramientas".to_string(),
@@ -940,18 +939,18 @@ mod test {
             "RIGHT".to_string(),
             "LEFT".to_string(),
         ];
-        let result_move = lmove(&mut node, move_message)?;
+        let result_move = lmove(&mut hashslots, move_message)?;
         let result_move = String::from_utf8_lossy(&result_move);
 
         let compare_list = vec!["pala".to_string(), "martillo".to_string()];
-        self::compare_lists(node, "Herramientas".to_string(), compare_list);
+        self::compare_lists(&mut hashslots, "Herramientas".to_string(), compare_list);
         assert_eq!("$14\r\ndestornillador\r\n".to_string(), result_move);
         Ok(())
     }
 
     #[test]
     fn test18_lmove_pops_correctly_left() -> Result<(), CommandError> {
-        let mut node = Node::new();
+                let mut hashslots = HashMap::new();
         let source_list: Vec<String> = vec![
             "Herramientas".to_string(),
             "pala".to_string(),
@@ -960,8 +959,8 @@ mod test {
         ];
         let dest_list: Vec<String> =
             vec!["Items".to_string(), "espada".to_string(), "hoz".to_string()];
-        let _ = rpush(&mut node, source_list);
-        let _ = rpush(&mut node, dest_list);
+        let _ = rpush(&mut hashslots, source_list);
+        let _ = rpush(&mut hashslots, dest_list);
 
         let move_message: Vec<String> = vec![
             "Herramientas".to_string(),
@@ -969,11 +968,11 @@ mod test {
             "LEFT".to_string(),
             "LEFT".to_string(),
         ];
-        let result_move = lmove(&mut node, move_message)?;
+        let result_move = lmove(&mut hashslots, move_message)?;
         let result_move = String::from_utf8_lossy(&result_move);
 
         let compare_list = vec!["martillo".to_string(), "destornillador".to_string()];
-        self::compare_lists(node, "Herramientas".to_string(), compare_list);
+        self::compare_lists(&mut hashslots, "Herramientas".to_string(), compare_list);
         assert_eq!("$4\r\npala\r\n".to_string(), result_move);
 
         Ok(())
@@ -981,7 +980,7 @@ mod test {
 
     #[test]
     fn test19_lmove_pushes_correctly_right() -> Result<(), CommandError> {
-        let mut node = Node::new();
+                let mut hashslots = HashMap::new();
         let source_list: Vec<String> = vec![
             "Herramientas".to_string(),
             "pala".to_string(),
@@ -990,8 +989,8 @@ mod test {
         ];
         let dest_list: Vec<String> =
             vec!["Items".to_string(), "espada".to_string(), "hoz".to_string()];
-        let _ = rpush(&mut node, source_list);
-        let _ = rpush(&mut node, dest_list);
+        let _ = rpush(&mut hashslots, source_list);
+        let _ = rpush(&mut hashslots, dest_list);
 
         let move_message: Vec<String> = vec![
             "Herramientas".to_string(),
@@ -999,11 +998,11 @@ mod test {
             "LEFT".to_string(),
             "RIGHT".to_string(),
         ];
-        let result_move = lmove(&mut node, move_message)?;
+        let result_move = lmove(&mut hashslots, move_message)?;
         let result_move = String::from_utf8_lossy(&result_move);
 
         let compare_list = vec!["espada".to_string(), "hoz".to_string(), "pala".to_string()];
-        self::compare_lists(node, "Items".to_string(), compare_list);
+        self::compare_lists(&mut hashslots, "Items".to_string(), compare_list);
         assert_eq!("$4\r\npala\r\n".to_string(), result_move);
 
         Ok(())
@@ -1011,7 +1010,7 @@ mod test {
 
     #[test]
     fn test20_lmove_pushes_correctly_left() -> Result<(), CommandError> {
-        let mut node = Node::new();
+                let mut hashslots = HashMap::new();
         let source_list: Vec<String> = vec![
             "Herramientas".to_string(),
             "pala".to_string(),
@@ -1020,8 +1019,8 @@ mod test {
         ];
         let dest_list: Vec<String> =
             vec!["Items".to_string(), "espada".to_string(), "hoz".to_string()];
-        let _ = rpush(&mut node, source_list);
-        let _ = rpush(&mut node, dest_list);
+        let _ = rpush(&mut hashslots, source_list);
+        let _ = rpush(&mut hashslots, dest_list);
 
         let move_message: Vec<String> = vec![
             "Herramientas".to_string(),
@@ -1029,7 +1028,7 @@ mod test {
             "RIGHT".to_string(),
             "LEFT".to_string(),
         ];
-        let result_move = lmove(&mut node, move_message)?;
+        let result_move = lmove(&mut hashslots, move_message)?;
         let result_move = String::from_utf8_lossy(&result_move);
 
         let compare_list = vec![
@@ -1037,21 +1036,21 @@ mod test {
             "espada".to_string(),
             "hoz".to_string(),
         ];
-        self::compare_lists(node, "Items".to_string(), compare_list);
+        self::compare_lists(&mut hashslots, "Items".to_string(), compare_list);
         assert_eq!("$14\r\ndestornillador\r\n".to_string(), result_move);
 
         Ok(())
     }
     #[test]
     fn test21_lmove_used_in_the_same_list() -> Result<(), CommandError> {
-        let mut node = Node::new();
+                let mut hashslots = HashMap::new();
         let source_list: Vec<String> = vec![
             "Herramientas".to_string(),
             "pala".to_string(),
             "martillo".to_string(),
             "destornillador".to_string(),
         ];
-        let _ = rpush(&mut node, source_list);
+        let _ = rpush(&mut hashslots, source_list);
 
         let move_message: Vec<String> = vec![
             "Herramientas".to_string(),
@@ -1059,7 +1058,7 @@ mod test {
             "RIGHT".to_string(),
             "LEFT".to_string(),
         ];
-        let result_move = lmove(&mut node, move_message)?;
+        let result_move = lmove(&mut hashslots, move_message)?;
         let result_move = String::from_utf8_lossy(&result_move);
 
         let compare_list = vec![
@@ -1067,7 +1066,7 @@ mod test {
             "pala".to_string(),
             "martillo".to_string(),
         ];
-        self::compare_lists(node, "Herramientas".to_string(), compare_list);
+        self::compare_lists(&mut hashslots, "Herramientas".to_string(), compare_list);
         assert_eq!("$14\r\ndestornillador\r\n".to_string(), result_move);
 
         Ok(())
@@ -1075,7 +1074,7 @@ mod test {
 
     #[test]
     fn test22_lmove_returns_nil_on_non_existing_source() -> Result<(), CommandError> {
-        let mut node = Node::new();
+                let mut hashslots = HashMap::new();
 
         let move_message: Vec<String> = vec![
             "Herramientas".to_string(),
@@ -1083,7 +1082,7 @@ mod test {
             "RIGHT".to_string(),
             "LEFT".to_string(),
         ];
-        let result_move = lmove(&mut node, move_message)?;
+        let result_move = lmove(&mut hashslots, move_message)?;
         let result_move = String::from_utf8_lossy(&result_move);
 
         assert_eq!("$-1\r\n".to_string(), result_move);
@@ -1092,14 +1091,14 @@ mod test {
 
     #[test]
     fn test23_linsert_after_a_pivot() -> Result<(), CommandError> {
-        let mut node = Node::new();
+                let mut hashslots = HashMap::new();
         let source_list: Vec<String> = vec![
             "Herramientas".to_string(),
             "pala".to_string(),
             "martillo".to_string(),
             "destornillador".to_string(),
         ];
-        let _ = rpush(&mut node, source_list);
+        let _ = rpush(&mut hashslots, source_list);
 
         let insert_message: Vec<String> = vec![
             "Herramientas".to_string(),
@@ -1107,7 +1106,7 @@ mod test {
             "martillo".to_string(),
             "pinza".to_string(),
         ];
-        let insert_result = linsert(&mut node, insert_message)?;
+        let insert_result = linsert(&mut hashslots, insert_message)?;
         let insert_result = String::from_utf8_lossy(&insert_result);
 
         let compare_list = vec![
@@ -1116,7 +1115,7 @@ mod test {
             "pinza".to_string(),
             "destornillador".to_string(),
         ];
-        self::compare_lists(node, "Herramientas".to_string(), compare_list);
+        self::compare_lists(&mut hashslots, "Herramientas".to_string(), compare_list);
         assert_eq!(":4\r\n".to_string(), insert_result);
 
         Ok(())
@@ -1124,14 +1123,14 @@ mod test {
 
     #[test]
     fn test24_linsert_before_a_pivot() -> Result<(), CommandError> {
-        let mut node = Node::new();
+                let mut hashslots = HashMap::new();
         let source_list: Vec<String> = vec![
             "Herramientas".to_string(),
             "pala".to_string(),
             "martillo".to_string(),
             "destornillador".to_string(),
         ];
-        let _ = rpush(&mut node, source_list);
+        let _ = rpush(&mut hashslots, source_list);
 
         let insert_message: Vec<String> = vec![
             "Herramientas".to_string(),
@@ -1139,7 +1138,7 @@ mod test {
             "pala".to_string(),
             "pinza".to_string(),
         ];
-        let insert_result = linsert(&mut node, insert_message)?;
+        let insert_result = linsert(&mut hashslots, insert_message)?;
         let insert_result = String::from_utf8_lossy(&insert_result);
 
         let compare_list = vec![
@@ -1148,14 +1147,14 @@ mod test {
             "martillo".to_string(),
             "destornillador".to_string(),
         ];
-        self::compare_lists(node, "Herramientas".to_string(), compare_list);
+        self::compare_lists(&mut hashslots, "Herramientas".to_string(), compare_list);
         assert_eq!(":4\r\n".to_string(), insert_result);
         Ok(())
     }
 
     #[test]
     fn test25_lindex_with_positive_index() -> Result<(), CommandError> {
-        let mut node = Node::new();
+                let mut hashslots = HashMap::new();
         let source_list: Vec<String> = vec![
             "Herramientas".to_string(),
             "llave_allen".to_string(),
@@ -1163,10 +1162,10 @@ mod test {
             "martillo".to_string(),
             "destornillador".to_string(),
         ];
-        let _ = rpush(&mut node, source_list);
+        let _ = rpush(&mut hashslots, source_list);
 
         let index_message: Vec<String> = vec!["Herramientas".to_string(), "2".to_string()];
-        let index_result = lindex(&mut node, index_message)?;
+        let index_result = lindex(&mut hashslots, index_message)?;
         let index_result = String::from_utf8_lossy(&index_result);
 
         assert_eq!("$8\r\nmartillo\r\n".to_string(), index_result);
@@ -1175,7 +1174,7 @@ mod test {
 
     #[test]
     fn test26_lindex_with_negative_index() -> Result<(), CommandError> {
-        let mut node = Node::new();
+                let mut hashslots = HashMap::new();
         let source_list: Vec<String> = vec![
             "Herramientas".to_string(),
             "llave_allen".to_string(),
@@ -1183,10 +1182,10 @@ mod test {
             "martillo".to_string(),
             "destornillador".to_string(),
         ];
-        let _ = rpush(&mut node, source_list);
+        let _ = rpush(&mut hashslots, source_list);
 
         let index_message: Vec<String> = vec!["Herramientas".to_string(), "-4".to_string()];
-        let index_result = lindex(&mut node, index_message)?;
+        let index_result = lindex(&mut hashslots, index_message)?;
         let index_result = String::from_utf8_lossy(&index_result);
 
         assert_eq!("$11\r\nllave_allen\r\n".to_string(), index_result);
@@ -1195,7 +1194,7 @@ mod test {
 
     #[test]
     fn test27_lindex_with_positive_out_of_bounds_index() -> Result<(), CommandError> {
-        let mut node = Node::new();
+                let mut hashslots = HashMap::new();
         let source_list: Vec<String> = vec![
             "Herramientas".to_string(),
             "llave_allen".to_string(),
@@ -1203,10 +1202,10 @@ mod test {
             "martillo".to_string(),
             "destornillador".to_string(),
         ];
-        let _ = rpush(&mut node, source_list);
+        let _ = rpush(&mut hashslots, source_list);
 
         let index_message: Vec<String> = vec!["Herramientas".to_string(), "4".to_string()];
-        let index_result = lindex(&mut node, index_message)?;
+        let index_result = lindex(&mut hashslots, index_message)?;
         let index_result = String::from_utf8_lossy(&index_result);
 
         assert_eq!("$-1\r\n".to_string(), index_result);
@@ -1215,7 +1214,7 @@ mod test {
 
     #[test]
     fn test28_lindex_with_negative_out_of_bounds_index() -> Result<(), CommandError> {
-        let mut node = Node::new();
+                let mut hashslots = HashMap::new();
         let source_list: Vec<String> = vec![
             "Herramientas".to_string(),
             "llave_allen".to_string(),
@@ -1223,10 +1222,10 @@ mod test {
             "martillo".to_string(),
             "destornillador".to_string(),
         ];
-        let _ = rpush(&mut node, source_list);
+        let _ = rpush(&mut hashslots, source_list);
 
         let index_message: Vec<String> = vec!["Herramientas".to_string(), "-5".to_string()];
-        let index_result = lindex(&mut node, index_message)?;
+        let index_result = lindex(&mut hashslots, index_message)?;
         let index_result = String::from_utf8_lossy(&index_result);
 
         assert_eq!("$-1\r\n".to_string(), index_result);
@@ -1235,7 +1234,7 @@ mod test {
 
     #[test]
     fn test29_ltrim_with_positive_start_and_end() -> Result<(), CommandError> {
-        let mut node = Node::new();
+                let mut hashslots = HashMap::new();
         let source_list: Vec<String> = vec![
             "Herramientas".to_string(),
             "llave_allen".to_string(),
@@ -1243,22 +1242,22 @@ mod test {
             "martillo".to_string(),
             "destornillador".to_string(),
         ];
-        let _ = rpush(&mut node, source_list);
+        let _ = rpush(&mut hashslots, source_list);
 
         let trim_message: Vec<String> =
             vec!["Herramientas".to_string(), "2".to_string(), "3".to_string()];
-        let trim_result = ltrim(&mut node, trim_message)?;
+        let trim_result = ltrim(&mut hashslots, trim_message)?;
         let trim_result = String::from_utf8_lossy(&trim_result);
 
         let compare_list = vec!["martillo".to_string(), "destornillador".to_string()];
-        self::compare_lists(node, "Herramientas".to_string(), compare_list);
+        self::compare_lists(&mut hashslots, "Herramientas".to_string(), compare_list);
         assert_eq!("+OK\r\n".to_string(), trim_result);
         Ok(())
     }
 
     #[test]
     fn test30_ltrim_with_negative_start_and_end() -> Result<(), CommandError> {
-        let mut node = Node::new();
+                let mut hashslots = HashMap::new();
         let source_list: Vec<String> = vec![
             "Herramientas".to_string(),
             "llave_allen".to_string(),
@@ -1266,25 +1265,25 @@ mod test {
             "martillo".to_string(),
             "destornillador".to_string(),
         ];
-        let _ = rpush(&mut node, source_list);
+        let _ = rpush(&mut hashslots, source_list);
 
         let trim_message: Vec<String> = vec![
             "Herramientas".to_string(),
             "-4".to_string(),
             "-3".to_string(),
         ];
-        let trim_result = ltrim(&mut node, trim_message)?;
+        let trim_result = ltrim(&mut hashslots, trim_message)?;
         let trim_result = String::from_utf8_lossy(&trim_result);
 
         let compare_list = vec!["llave_allen".to_string(), "pala".to_string()];
-        self::compare_lists(node, "Herramientas".to_string(), compare_list);
+        self::compare_lists(&mut hashslots, "Herramientas".to_string(), compare_list);
         assert_eq!("+OK\r\n".to_string(), trim_result);
         Ok(())
     }
 
     #[test]
     fn test31_ltrim_removes_key_if_start_greater_than_end() -> Result<(), CommandError> {
-        let mut node = Node::new();
+                let mut hashslots = HashMap::new();
         let source_list: Vec<String> = vec![
             "Herramientas".to_string(),
             "llave_allen".to_string(),
@@ -1292,21 +1291,21 @@ mod test {
             "martillo".to_string(),
             "destornillador".to_string(),
         ];
-        let _ = rpush(&mut node, source_list);
+        let _ = rpush(&mut hashslots, source_list);
 
         let trim_message: Vec<String> =
             vec!["Herramientas".to_string(), "1".to_string(), "0".to_string()];
-        let trim_result = ltrim(&mut node, trim_message)?;
+        let trim_result = ltrim(&mut hashslots, trim_message)?;
         let trim_result = String::from_utf8_lossy(&trim_result);
 
-        assert_eq!(node.get_element(&"Herramientas".to_string()), None);
+        assert_eq!(hashslots.get(&"Herramientas".to_string()), None);
         assert_eq!("+OK\r\n".to_string(), trim_result);
         Ok(())
     }
 
     #[test]
     fn test32_ltrim_removes_key_if_start_greater_than_list_len() -> Result<(), CommandError> {
-        let mut node = Node::new();
+                let mut hashslots = HashMap::new();
         let source_list: Vec<String> = vec![
             "Herramientas".to_string(),
             "llave_allen".to_string(),
@@ -1314,21 +1313,21 @@ mod test {
             "martillo".to_string(),
             "destornillador".to_string(),
         ];
-        let _ = rpush(&mut node, source_list);
+        let _ = rpush(&mut hashslots, source_list);
 
         let trim_message: Vec<String> =
             vec!["Herramientas".to_string(), "6".to_string(), "8".to_string()];
-        let trim_result = ltrim(&mut node, trim_message)?;
+        let trim_result = ltrim(&mut hashslots, trim_message)?;
         let trim_result = String::from_utf8_lossy(&trim_result);
 
-        assert_eq!(node.get_element(&"Herramientas".to_string()), None);
+        assert_eq!(hashslots.get(&"Herramientas".to_string()), None);
         assert_eq!("+OK\r\n".to_string(), trim_result);
         Ok(())
     }
 
     #[test]
     fn test33_lrem_with_positive_count() -> Result<(), CommandError> {
-        let mut node = Node::new();
+                let mut hashslots = HashMap::new();
         let source_list: Vec<String> = vec![
             "Herramientas".to_string(),
             "pala".to_string(),
@@ -1337,14 +1336,14 @@ mod test {
             "destornillador".to_string(),
             "pala".to_string(),
         ];
-        let _ = rpush(&mut node, source_list);
+        let _ = rpush(&mut hashslots, source_list);
 
         let rem_message: Vec<String> = vec![
             "Herramientas".to_string(),
             "2".to_string(),
             "pala".to_string(),
         ];
-        let rem_result = lrem(&mut node, rem_message)?;
+        let rem_result = lrem(&mut hashslots, rem_message)?;
         let rem_result = String::from_utf8_lossy(&rem_result);
 
         let compare_list = vec![
@@ -1352,14 +1351,14 @@ mod test {
             "destornillador".to_string(),
             "pala".to_string(),
         ];
-        self::compare_lists(node, "Herramientas".to_string(), compare_list);
+        self::compare_lists(&mut hashslots, "Herramientas".to_string(), compare_list);
         assert_eq!(":3\r\n".to_string(), rem_result);
         Ok(())
     }
 
     #[test]
     fn test34_lrem_with_negative_count() -> Result<(), CommandError> {
-        let mut node = Node::new();
+                let mut hashslots = HashMap::new();
         let source_list: Vec<String> = vec![
             "Herramientas".to_string(),
             "pala".to_string(),
@@ -1368,14 +1367,14 @@ mod test {
             "destornillador".to_string(),
             "pala".to_string(),
         ];
-        let _ = rpush(&mut node, source_list);
+        let _ = rpush(&mut hashslots, source_list);
 
         let rem_message: Vec<String> = vec![
             "Herramientas".to_string(),
             "-2".to_string(),
             "pala".to_string(),
         ];
-        let rem_result = lrem(&mut node, rem_message)?;
+        let rem_result = lrem(&mut hashslots, rem_message)?;
         let rem_result = String::from_utf8_lossy(&rem_result);
 
         let compare_list = vec![
@@ -1383,14 +1382,14 @@ mod test {
             "martillo".to_string(),
             "destornillador".to_string(),
         ];
-        self::compare_lists(node, "Herramientas".to_string(), compare_list);
+        self::compare_lists(&mut hashslots, "Herramientas".to_string(), compare_list);
         assert_eq!(":3\r\n".to_string(), rem_result);
         Ok(())
     }
 
     #[test]
     fn test35_lrem_remove_all() -> Result<(), CommandError> {
-        let mut node = Node::new();
+                let mut hashslots = HashMap::new();
         let source_list: Vec<String> = vec![
             "Herramientas".to_string(),
             "pala".to_string(),
@@ -1399,25 +1398,25 @@ mod test {
             "destornillador".to_string(),
             "pala".to_string(),
         ];
-        let _ = rpush(&mut node, source_list);
+        let _ = rpush(&mut hashslots, source_list);
 
         let rem_message: Vec<String> = vec![
             "Herramientas".to_string(),
             "0".to_string(),
             "pala".to_string(),
         ];
-        let rem_result = lrem(&mut node, rem_message)?;
+        let rem_result = lrem(&mut hashslots, rem_message)?;
         let rem_result = String::from_utf8_lossy(&rem_result);
 
         let compare_list = vec!["martillo".to_string(), "destornillador".to_string()];
-        self::compare_lists(node, "Herramientas".to_string(), compare_list);
+        self::compare_lists(&mut hashslots, "Herramientas".to_string(), compare_list);
         assert_eq!(":2\r\n".to_string(), rem_result);
         Ok(())
     }
 
     #[test]
     fn test36_lrange_with_positive_start_and_end() -> Result<(), CommandError> {
-        let mut node = Node::new();
+                let mut hashslots = HashMap::new();
         let source_list: Vec<String> = vec![
             "Herramientas".to_string(),
             "llave_allen".to_string(),
@@ -1427,14 +1426,14 @@ mod test {
             "llave_allen".to_string(),
             "pala".to_string(),
         ];
-        let _ = rpush(&mut node, source_list);
+        let _ = rpush(&mut hashslots, source_list);
 
         let range_message: Vec<String> = vec![
             "Herramientas".to_string(),
             "-4".to_string(),
             "-1".to_string(),
         ];
-        let range_result = lrange(&mut node, range_message)?;
+        let range_result = lrange(&mut hashslots, range_message)?;
         let range_result = String::from_utf8_lossy(&range_result);
 
         assert_eq!(
@@ -1447,7 +1446,7 @@ mod test {
 
     #[test]
     fn test37_lrange_with_negative_start_and_end() -> Result<(), CommandError> {
-        let mut node = Node::new();
+                let mut hashslots = HashMap::new();
         let source_list: Vec<String> = vec![
             "Herramientas".to_string(),
             "llave_allen".to_string(),
@@ -1457,14 +1456,14 @@ mod test {
             "llave_allen".to_string(),
             "pala".to_string(),
         ];
-        let _ = rpush(&mut node, source_list);
+        let _ = rpush(&mut hashslots, source_list);
 
         let range_message: Vec<String> = vec![
             "Herramientas".to_string(),
             "-4".to_string(),
             "-1".to_string(),
         ];
-        let range_result = lrange(&mut node, range_message)?;
+        let range_result = lrange(&mut hashslots, range_message)?;
         let range_result = String::from_utf8_lossy(&range_result);
 
         assert_eq!(
@@ -1477,7 +1476,7 @@ mod test {
 
     #[test]
     fn test38_lrange_with_complete_range() -> Result<(), CommandError> {
-        let mut node = Node::new();
+                let mut hashslots = HashMap::new();
         let source_list: Vec<String> = vec![
             "Herramientas".to_string(),
             "llave_allen".to_string(),
@@ -1487,14 +1486,14 @@ mod test {
             "llave_allen".to_string(),
             "pala".to_string(),
         ];
-        let _ = rpush(&mut node, source_list);
+        let _ = rpush(&mut hashslots, source_list);
 
         let range_message: Vec<String> = vec![
             "Herramientas".to_string(),
             "0".to_string(),
             "-1".to_string(),
         ];
-        let range_result = lrange(&mut node, range_message)?;
+        let range_result = lrange(&mut hashslots, range_message)?;
         let range_result = String::from_utf8_lossy(&range_result);
 
         assert_eq!("*6\r\n$11\r\nllave_allen\r\n$4\r\npala\r\n$8\r\nmartillo\r\n$14\r\ndestornillador\r\n$11\r\nllave_allen\r\n$4\r\npala\r\n".to_string(), range_result);
