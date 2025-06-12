@@ -508,7 +508,7 @@ impl<'a> Node {
 
     pub fn is_in_hashlot(key: &String) -> Result<(), CommandError> {
         Ok(())
-
+    }
     pub fn build_meet_message(clusterinfo: MutexGuard<ClusterInfo>) -> Message {
         let header = NodeHeader::new(
             clusterinfo.node_id,
