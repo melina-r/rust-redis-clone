@@ -1,8 +1,6 @@
 use crate::commands::errors::CommandError;
-use crate::commands::list_commands::list::*;
-use crate::commands::set_commands::set::*;
 use crate::commands::cluster_commands::cluster::*;
-use crate::{commands::string_commands::string::*, node::redis_node::Node};
+use crate::node::redis_node::Node;
 use channels::channel_controller::ChannelController;
 use server::config::config_struct::{Config, ConfigParameter};
 use server::logs::logger::Logger;
@@ -23,6 +21,9 @@ use std::{
 };
 
 //const SERVER_ADDR: &str = "127.0.0.1:6379";
+const ALLOWED_COMMANDS: &str = "lpush rpush lpop rpop lset lindex linsert ltrim llen lmove lrem lrange 
+                                sadd scard sdiff sinter sismember smembers smove spop srem sunion
+                                append get getdel getrange getset set strlen mget mset incr decr";
 
 pub struct Server {
     listener: TcpListener,
@@ -315,226 +316,13 @@ impl Server {
                     Err(e) => serializer.serialize_error(e.to_string().as_str()),
                 }
             }
-            "lpush" | "rpush" | "lpop" | "rpop" | "lset" | "lindex" | "linsert" | "ltrim"
-            | "llen" | "lmove" | "lrem" | "lrange" => {
-                let log = format!("[LOG] List Command: {}", command);
-                Server::log_message(logger, &log);
-                Server::list_match_command(node, command.as_str(), msg, logger)
+            _ => match ALLOWED_COMMANDS.contains(&command){
+                true => match node.execute_command(command, msg){
+                    Ok(response) => response,
+                    Err(e) => serializer.serialize_error(e.to_string().as_str()),
+                },
+                false => serializer.serialize_error(CommandError::InvalidCommand.to_string().as_str()),
             }
-            "sadd" | "scard" | "sdiff" | "sinter" | "sismember" | "smembers" | "smove" | "spop"
-            | "srem" | "sunion" => {
-                let log = format!("[LOG] Set Command: {}", command);
-                Server::log_message(logger, &log);
-                Server::set_match_command(node, command.as_str(), msg, logger)
-            }
-            "append" | "get" | "getdel" | "getrange" | "getset" | "set" | "strlen" | "mget"
-            | "mset" | "incr" | "decr" => {
-                let log = format!("[LOG] String Command: {}", command);
-                Server::log_message(logger, &log);
-                Server::string_match_command(node, command.as_str(), msg, logger)
-            }
-            _ => serializer.serialize_error(CommandError::InvalidCommand.to_string().as_str()),
-        }
-    }
-
-    fn list_match_command(node: &mut Node, command: &str, args: Vec<String>, logger: &Sender<Vec<u8>>) -> Vec<u8> {
-        let serializer = Serializer::new();
-        let response = match command {
-            "lpush" => {
-                let log = format!("[LOG] Lpush Command: {}", command);
-                Server::log_message(logger, &log);
-                lpush(node, args)
-            }
-            "rpush" => {
-                let log = format!("[LOG] Rpush Command: {}", command);
-                Server::log_message(logger, &log);
-                rpush(node, args)
-            }
-            "lpop" => {
-                let log = format!("[LOG] Lpop Command: {}", command);
-                Server::log_message(logger, &log);
-                lpop(node, args)
-            }
-            "rpop" => {
-                let log = format!("[LOG] Rpop Command: {}", command);
-                Server::log_message(logger, &log);
-                rpop(node, args)
-            }
-            "lset" => {
-                let log = format!("[LOG] Lset Command: {}", command);
-                Server::log_message(logger, &log);
-                lset(node, args)
-            }
-            "lindex" => {
-                let log = format!("[LOG] Lindex Command: {}", command);
-                Server::log_message(logger, &log);
-                lindex(node, args)
-            }
-            "linsert" => {
-                let log = format!("[LOG] Linsert Command: {}", command);
-                Server::log_message(logger, &log);
-                linsert(node, args)
-            }
-            "ltrim" => {
-                let log = format!("[LOG] Ltrim Command: {}", command);
-                Server::log_message(logger, &log);
-                ltrim(node, args)
-            }
-            "llen" => {
-                let log = format!("[LOG] Llen Command: {}", command);
-                Server::log_message(logger, &log);
-                llen(node, args)
-            }
-            "lmove" => {
-                let log = format!("[LOG] Lmove Command: {}", command);
-                Server::log_message(logger, &log);
-                lmove(node, args)
-            }
-            "lrem" => {
-                let log = format!("[LOG] Lrem Command: {}", command);
-                Server::log_message(logger, &log);
-                lrem(node, args)
-            }
-            "lrange" => {
-                let log = format!("[LOG] Lrange Command: {}", command);
-                Server::log_message(logger, &log);
-                lrange(node, args)
-            }
-            _ => Err(CommandError::InvalidCommand),
-        };
-
-        match response {
-            Ok(resp_response) => resp_response,
-            Err(e) => serializer.serialize_error(e.to_string().as_str()),
-        }
-    }
-
-    fn set_match_command(node: &mut Node, command: &str, args: Vec<String>, logger: &Sender<Vec<u8>>) -> Vec<u8> {
-        let serializer = Serializer::new();
-        let response = match command {
-            "sadd" => {
-                let log = format!("[LOG] Sadd Command: {}", command);
-                Server::log_message(logger, &log);
-                sadd(node, args)
-            }
-            "sinter" => {
-                let log = format!("[LOG] Sinter Command: {}", command);
-                Server::log_message(logger, &log);
-                sinter(node, args)
-            }
-            "smembers" => {
-                let log = format!("[LOG] Smembers Command: {}", command);
-                Server::log_message(logger, &log);
-                smember(node, args)
-            }
-            "scard" => {
-                let log = format!("[LOG] Scard Command: {}", command);
-                Server::log_message(logger, &log);
-                scard(node, args)
-            }
-            "sunion" => {
-                let log = format!("[LOG] Sunion Command: {}", command);
-                Server::log_message(logger, &log);
-                sunion(node, args)
-            }
-            "sdiff" => {
-                let log = format!("[LOG] Sdiff Command: {}", command);
-                Server::log_message(logger, &log);
-                sdiff(node, args)
-            }
-            "sismember" => {
-                let log = format!("[LOG] Sismember Command: {}", command);
-                Server::log_message(logger, &log);
-                sismember(node, args)
-            }
-            "smove" => {
-                let log = format!("[LOG] Smove Command: {}", command);
-                Server::log_message(logger, &log);
-                smove(node, args)
-            }
-            "srem" => {
-                let log = format!("[LOG] Srem Command: {}", command);
-                Server::log_message(logger, &log);
-                srem(node, args)
-            }
-            "spop" => {
-                let log = format!("[LOG] Spop Command: {}", command);
-                Server::log_message(logger, &log);
-                spop(node, args)
-            }
-            _ => Err(CommandError::InvalidCommand),
-        };
-
-        match response {
-            Ok(resp_response) => resp_response,
-            Err(e) => serializer.serialize_error(e.to_string().as_str()),
-        }
-    }
-
-    fn string_match_command(node: &mut Node, command: &str, args: Vec<String>, logger: &Sender<Vec<u8>>) -> Vec<u8> {
-        let serializer = Serializer::new();
-        let response = match command {
-            "append" => {
-                let log = format!("[LOG] append Command: {}", command);
-                Server::log_message(logger, &log);
-                append(node, args)
-            }
-            "get" => {
-                let log = format!("[LOG] get Command: {}", command);
-                Server::log_message(logger, &log);
-                get(node, args)
-            }
-            "getdel" => {
-                let log = format!("[LOG] getdel Command: {}", command);
-                Server::log_message(logger, &log);
-                getdel(node, args)
-            }
-            "getrange" => {
-                let log = format!("[LOG] getrange Command: {}", command);
-                Server::log_message(logger, &log);
-                getrange(node, args)
-            }
-            "getset" => {
-                let log = format!("[LOG] getset Command: {}", command);
-                Server::log_message(logger, &log);
-                getset(node, args)
-            }
-            "set" => {
-                let log = format!("[LOG] set Command: {}", command);
-                Server::log_message(logger, &log);
-                set(node, args)
-            }
-            "strlen" => {
-                let log = format!("[LOG] strlen Command: {}", command);
-                Server::log_message(logger, &log);
-                strlen(node, args)
-            }
-            "mget" => {
-                let log = format!("[LOG] mget Command: {}", command);
-                Server::log_message(logger, &log);
-                mget(node, args)
-            }
-            "mset" => {
-                let log = format!("[LOG] mset Command: {}", command);
-                Server::log_message(logger, &log);
-                mset(node, args)
-            }
-            "incr" => {
-                let log = format!("[LOG] incr Command: {}", command);
-                Server::log_message(logger, &log);
-                incr(node, args)
-            }
-            "decr" => {
-                let log = format!("[LOG] decr Command: {}", command);
-                Server::log_message(logger, &log);
-                decr(node, args)
-            }
-            _ => Err(CommandError::InvalidCommand),
-        };
-
-        match response {
-            Ok(resp_response) => resp_response,
-            Err(e) => serializer.serialize_error(e.to_string().as_str()),
         }
     }
 

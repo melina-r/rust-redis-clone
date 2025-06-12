@@ -1,12 +1,17 @@
+use crate::commands::{errors::CommandError, list_commands::list::*, set_commands::set::*, string_commands::string::*};
+
 use super::hash_encoding::redis_hash_encoding;
 use hashdata::HashData;
-use std::{collections::HashMap, net::Ipv4Addr, sync::{mpsc::Sender, Arc, Mutex}, thread};
+use std::{collections::{HashMap, HashSet, VecDeque}, net::Ipv4Addr, ptr::hash, sync::{mpsc::Sender, Arc, Mutex}, thread};
 use writer::writer::*;
 use uuid::Uuid;
 use std::net::{TcpListener, TcpStream};
 
 type KnownNodesReference = Arc<Mutex<Vec<NeighborNode>>>;
 
+const COMMANDS: &str = "lpush rpush lpop rpop lmove lset lindex linsert ltrim llen lrem lrange
+                            sadd scard sismember smembers sunion sinter sdiff smove spop srem 
+                            append get getdel getrange getset set strlen mget mset incr decr";
 // #[derive(Debug, PartialEq)]
 pub struct Node {
     hashslots: HashMap<String, HashData>,
@@ -49,7 +54,7 @@ impl NeighborNode {
 // }
 
 #[allow(dead_code)]
-impl Node {
+impl<'a> Node {
 
     pub fn new(port: u16, ip: Ipv4Addr ,starting_hashlot: u16, finishing_hashlot: u16, logger: Sender<Vec<u8>>) -> Option<Node> {
         let hashslots: HashMap<String, HashData> = HashMap::new();
@@ -127,20 +132,6 @@ impl Node {
         self.hashslots.insert(key, value);
     }
 
-    /// Obtener de HashSlots un valor basado en una clave del tipo String
-    pub fn get_element(&mut self, key: &String) -> Option<&mut HashData> {
-        self.hashslots.get_mut(key)
-    }
-
-    /// Remueve un elemento del HashSlots basado en una clave del tipo String
-    pub fn get_element_non_mut(&self, key: &String) -> Option<&HashData> {
-        self.hashslots.get(key)
-    }
-
-    pub fn remove_element(&mut self, key: &String) -> Option<HashData> {
-        self.hashslots.remove(key)
-    }
-
     /// Transforma en valor de una clave del tipo String a un valor codificado del tipo u16
     pub fn get_key(&self, key: &str) -> u16 {
         redis_hash_encoding::hash_slot(key)
@@ -181,6 +172,167 @@ impl Node {
             vec.push(neighbor)
         }
     }
+
+    pub fn execute_command(&mut self, command: String, mut args: Vec<String>) -> Result<Vec<u8>, CommandError>{
+        if args.is_empty(){
+            return Err(CommandError::InvalidArrayStringValue)
+        }
+        match command.as_str() {
+                "lpush" => {
+                    Self::is_in_hashlot(&args[0])?;
+                    lpush(&mut self.hashslots, args)
+                }
+                "rpush" => {
+                    Self::is_in_hashlot(&args[0])?;
+                    rpush(&mut self.hashslots, args)
+                }
+                "lpop" => {
+                    Self::is_in_hashlot(&args[0])?;
+                    lpop(&mut self.hashslots, args)
+                }
+                "rpop" => {
+                    Self::is_in_hashlot(&args[0])?;
+                    rpop(&mut self.hashslots, args)
+                }
+                "lmove" => {
+                    Self::is_in_hashlot(&args[0])?;
+                    Self::is_in_hashlot(&args[1])?;
+                    lmove(&mut self.hashslots, args)
+                }
+                "lset" => {
+                    Self::is_in_hashlot(&args[0])?;
+                    lset(&mut self.hashslots, args)
+                }
+                "lindex" => {
+                    Self::is_in_hashlot(&args[0])?;
+                    lindex(&mut self.hashslots, args)
+                }
+                "linsert" => {
+                    Self::is_in_hashlot(&args[0])?;
+                    linsert(&mut self.hashslots, args)
+                }
+                "ltrim" => {
+                    Self::is_in_hashlot(&args[0])?;
+                    ltrim(&mut self.hashslots, args)
+                }
+                "llen" => {
+                    Self::is_in_hashlot(&args[0])?;
+                    llen(&mut self.hashslots, args)
+                }
+                "lrem" => {
+                    Self::is_in_hashlot(&args[0])?;
+                    lrem(&mut self.hashslots, args)
+                }
+                "lrange" => {
+                    Self::is_in_hashlot(&args[0])?;
+                    lrange(&mut self.hashslots, args)
+                }
+                "sadd" => {
+                    Self::is_in_hashlot(&args[0])?;
+                    sadd(&mut self.hashslots, args)
+                }
+                "sunion" => {
+                    for arg in &args{
+                        Self::is_in_hashlot(arg)?;
+                    }
+                    sunion(&mut self.hashslots, args)
+                }
+                "sinter" => {
+                    for arg in &args{
+                        Self::is_in_hashlot(arg)?;
+                    }
+                    sinter(&mut self.hashslots, args)
+                }
+                "scard" => {
+                    Self::is_in_hashlot(&args[0])?;
+                    scard(& self.hashslots, args)
+                }
+                "sdiff" => {
+                    for arg in &args{
+                        Self::is_in_hashlot(arg)?;
+                    }
+                    sdiff(&mut self.hashslots, args)
+                }
+                "spop" => {
+                    Self::is_in_hashlot(&args[0])?;
+                    spop(&mut self.hashslots, args)
+                }
+                "smembers" => {
+                    Self::is_in_hashlot(&args[0])?;
+                    smember(&self.hashslots, args)
+                }
+                "smove" => {
+                    Self::is_in_hashlot(&args[0])?;
+                    Self::is_in_hashlot(&args[1])?;
+                    smove(&mut self.hashslots, args)
+                }
+                "sismember" => {
+                    Self::is_in_hashlot(&args[0])?;
+                    sismember(&self.hashslots, args)
+                }
+                "srem" => {
+                    Self::is_in_hashlot(&args[0])?;
+                    srem(&mut self.hashslots, args)
+                }
+                "append" => {
+                    Self::is_in_hashlot(&args[0])?;
+                    append(&mut self.hashslots, args)
+                }
+                "set" => {
+                    Self::is_in_hashlot(&args[0])?;
+                    set(&mut self.hashslots, args)
+                }
+                "get" => {
+                    Self::is_in_hashlot(&args[0])?;
+                    get(&mut self.hashslots, args)
+                }
+                "getdel" => {
+                    Self::is_in_hashlot(&args[0])?;
+                    getdel(&mut self.hashslots, args)
+                }
+                "getrange" => {
+                    Self::is_in_hashlot(&args[0])?;
+                    getrange(&mut self.hashslots, args)
+                }
+                "getset" => {
+                    Self::is_in_hashlot(&args[0])?;
+                    getset(&mut self.hashslots, args)
+                }
+                "mset" => {
+                    for i in 0..(args.len()-1){
+                        if i&2 == 0 {
+                            Self::is_in_hashlot(&args[i])?;
+                        }
+                    }
+                    mset(&mut self.hashslots, args)
+                }
+                "mget" => {
+                    for arg in &args{
+                        Self::is_in_hashlot(arg)?;
+                    }
+                    mget(&mut self.hashslots, args)
+                }
+                "strlen" => {
+                    Self::is_in_hashlot(&args[0])?;
+                    strlen(&mut self.hashslots, args)
+                }
+                "incr" => {
+                    Self::is_in_hashlot(&args[0])?;
+                    incr(&mut self.hashslots, args)
+                }
+                "decr" => {
+                    Self::is_in_hashlot(&args[0])?;
+                    decr(&mut self.hashslots, args)
+                }
+                _ => Err(CommandError::InvalidCommand),
+        }
+    }
+
+    pub fn is_in_hashlot(key: &String) -> Result<(), CommandError> {
+        Ok(())
+    }
+
+
 }
 
 // #[ignore]
