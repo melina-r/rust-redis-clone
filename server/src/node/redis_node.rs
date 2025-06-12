@@ -102,11 +102,11 @@ impl Node {
         cluster_info.master_id.is_none()
     }
 
-    fn get_logger(&mut self) -> &Sender<Vec<u8>> {
+    pub fn get_logger(&mut self) -> &Sender<Vec<u8>> {
         &self.logger
     }
 
-    fn log_message(logger: &Sender<Vec<u8>>, message: &str) {
+    pub fn log_message(logger: &Sender<Vec<u8>>, message: &str) {
         if let Err(err) = logger.send(message.as_bytes().to_vec()) {
             println!("ERROR ENVIANDO AL LOG: {}", err); // TODO: manejar el error del logger
         };
@@ -199,7 +199,7 @@ impl Node {
         });
     }
 
-    fn handle_first_message(mut stream: TcpStream, logger: Sender<Vec<u8>>, neighbors: KnownNodesReference, replicas: ReplicasReference, node: Arc<Mutex<ClusterInfo>>) {
+    pub fn handle_first_message(mut stream: TcpStream, logger: Sender<Vec<u8>>, neighbors: KnownNodesReference, replicas: ReplicasReference, node: Arc<Mutex<ClusterInfo>>) {
         let mut buf = [0u8; 1024];
         println!("Tamos en handle first messageee");
         println!("Vamos a leer los mensajes del puerto: {}", stream.peer_addr().unwrap());

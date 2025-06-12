@@ -751,3 +751,31 @@
 11/06/2025 - 20:22:44 [INFO] PING enviado a 127.0.0.1:16379
 11/06/2025 - 20:23:13 [INFO] PING actualizado para nodo: 604c5eb9-240f-45cd-a077-0d4c3bb42ddc
 11/06/2025 - 20:23:14 [INFO] PING enviado a 127.0.0.1:16379
+12/06/2025 - 00:40:25 [LOG] Server conectado. Esperando conexiones...
+12/06/2025 - 00:40:25 [LOG] Se inició el nodo con ID: 207e310f-6013-418c-8301-2c89faffc1db
+12/06/2025 - 00:41:05 [INFO] Conexion aceptada
+12/06/2025 - 00:41:05 [INFO] Nodo agregado: a4914a0d-1f6f-4627-bba3-8d4750c3c118
+12/06/2025 - 00:41:21 [INFO] PING actualizado para nodo: a4914a0d-1f6f-4627-bba3-8d4750c3c118
+12/06/2025 - 00:41:25 [INFO] PING enviado a 127.0.0.1:16379
+12/06/2025 - 00:41:25 [INFO] PONG recibido de nodo: a4914a0d-1f6f-4627-bba3-8d4750c3c118
+12/06/2025 - 00:41:51 [INFO] PING actualizado para nodo: a4914a0d-1f6f-4627-bba3-8d4750c3c118
+12/06/2025 - 00:41:55 [INFO] PING enviado a 127.0.0.1:16379
+12/06/2025 - 00:41:55 [INFO] PONG recibido de nodo: a4914a0d-1f6f-4627-bba3-8d4750c3c118
+12/06/2025 - 00:42:21 [INFO] PING actualizado para nodo: a4914a0d-1f6f-4627-bba3-8d4750c3c118
+12/06/2025 - 00:42:25 [INFO] PING enviado a 127.0.0.1:16379
+12/06/2025 - 00:42:25 [INFO] PONG recibido de nodo: a4914a0d-1f6f-4627-bba3-8d4750c3c118
+12/06/2025 - 00:42:51 [INFO] PING actualizado para nodo: a4914a0d-1f6f-4627-bba3-8d4750c3c118
+12/06/2025 - 00:42:55 [INFO] PING enviado a 127.0.0.1:16379
+12/06/2025 - 00:42:55 [INFO] PONG recibido de nodo: a4914a0d-1f6f-4627-bba3-8d4750c3c118
+12/06/2025 - 00:43:21 [INFO] PING actualizado para nodo: a4914a0d-1f6f-4627-bba3-8d4750c3c118
+12/06/2025 - 00:43:25 [INFO] PING enviado a 127.0.0.1:16379
+12/06/2025 - 00:43:25 [INFO] PONG recibido de nodo: a4914a0d-1f6f-4627-bba3-8d4750c3c118
+12/06/2025 - 00:43:51 [INFO] PING actualizado para nodo: a4914a0d-1f6f-4627-bba3-8d4750c3c118
+12/06/2025 - 00:44:12 [LOG] Server conectado. Esperando conexiones...
+12/06/2025 - 00:44:12 [LOG] Se inició el nodo con ID: 1790f0c0-36d6-444b-8e47-3b2bd3b3d6ff
+12/06/2025 - 00:44:22 [LOG] Conexion establecida!
+12/06/2025 - 00:44:22 [LOG] A punto de lanzar el thread del cliente: 1749699862641006140
+12/06/2025 - 00:44:56 [LOG] Server conectado. Esperando conexiones...
+12/06/2025 - 00:44:56 [LOG] Se inició el nodo con ID: 5481bb52-bae9-4e67-abb6-b0dbcb34b1c0
+12/06/2025 - 00:45:04 [LOG] Conexion establecida!
+12/06/2025 - 00:45:04 [LOG] A punto de lanzar el thread del cliente: 1749699904586327716

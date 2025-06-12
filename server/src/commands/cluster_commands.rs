@@ -1,8 +1,10 @@
 pub mod cluster{
 
+    use crate::node;
     use crate::node::redis_node::Node;
     use crate::node::neighbor_node::NeighborNode;
     use crate::commands::errors::CommandError;
+    use crate::node::replica;
     use std::io::Read;
     use std::io::Write;
     use std::net::IpAddr;
@@ -68,6 +70,12 @@ pub mod cluster{
                 header.master_port
             );
             node.add_neighbor(neighbor);
+            
+            let neighbors = node.get_neighbors_reference();
+            let replicas = node.get_replicas_reference();
+            let logger = node.get_logger().clone();
+            let cluster = node.get_cluster_info();
+            Node::handle_first_message(stream, logger.clone(), neighbors.clone(), replicas.clone(), cluster.clone());
 
             // 6. OK
             let serializer = Serializer::new();
@@ -75,6 +83,8 @@ pub mod cluster{
         } else {
             Err(CommandError::InvalidNodeClusterMessage)
         }
+
+
 
     }
 

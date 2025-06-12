@@ -727,3 +727,32 @@
 11/06/2025 - 20:22:13 [INFO] PING enviado a 127.0.0.1:16390
 11/06/2025 - 20:22:43 [INFO] PING enviado a 127.0.0.1:16390
 11/06/2025 - 20:23:13 [INFO] PING enviado a 127.0.0.1:16390
+12/06/2025 - 00:40:21 [LOG] Server conectado. Esperando conexiones...
+12/06/2025 - 00:40:21 [LOG] Se inició el nodo con ID: a4914a0d-1f6f-4627-bba3-8d4750c3c118
+12/06/2025 - 00:40:41 [LOG] Conexion establecida!
+12/06/2025 - 00:40:41 [LOG] A punto de lanzar el thread del cliente: 1749699641616122805
+12/06/2025 - 00:40:44 Desconectamos al cliente: 1749699641616122805
+12/06/2025 - 00:40:55 [LOG] Conexion establecida!
+12/06/2025 - 00:40:55 [LOG] A punto de lanzar el thread del cliente: 1749699655217136886
+12/06/2025 - 00:41:05 [LOG] comando recibido: meet
+12/06/2025 - 00:41:05 [LOG] Meet Command: meet
+12/06/2025 - 00:41:21 [INFO] PING enviado a 127.0.0.1:16390
+12/06/2025 - 00:41:21 [INFO] PONG recibido de nodo: 207e310f-6013-418c-8301-2c89faffc1db
+12/06/2025 - 00:41:25 [INFO] PING actualizado para nodo: 207e310f-6013-418c-8301-2c89faffc1db
+12/06/2025 - 00:41:51 [INFO] PING enviado a 127.0.0.1:16390
+12/06/2025 - 00:41:51 [INFO] PONG recibido de nodo: 207e310f-6013-418c-8301-2c89faffc1db
+12/06/2025 - 00:41:55 [INFO] PING actualizado para nodo: 207e310f-6013-418c-8301-2c89faffc1db
+12/06/2025 - 00:42:21 [INFO] PING enviado a 127.0.0.1:16390
+12/06/2025 - 00:42:21 [INFO] PONG recibido de nodo: 207e310f-6013-418c-8301-2c89faffc1db
+12/06/2025 - 00:42:25 [INFO] PING actualizado para nodo: 207e310f-6013-418c-8301-2c89faffc1db
+12/06/2025 - 00:42:51 [INFO] PING enviado a 127.0.0.1:16390
+12/06/2025 - 00:42:51 [INFO] PONG recibido de nodo: 207e310f-6013-418c-8301-2c89faffc1db
+12/06/2025 - 00:42:55 [INFO] PING actualizado para nodo: 207e310f-6013-418c-8301-2c89faffc1db
+12/06/2025 - 00:43:21 [INFO] PING enviado a 127.0.0.1:16390
+12/06/2025 - 00:43:21 [INFO] PONG recibido de nodo: 207e310f-6013-418c-8301-2c89faffc1db
+12/06/2025 - 00:43:25 [INFO] PING actualizado para nodo: 207e310f-6013-418c-8301-2c89faffc1db
+12/06/2025 - 00:43:51 [INFO] PING enviado a 127.0.0.1:16390
+12/06/2025 - 00:43:51 [INFO] PONG recibido de nodo: 207e310f-6013-418c-8301-2c89faffc1db
+12/06/2025 - 00:43:54 [WARN] Empty connection
+12/06/2025 - 00:44:01 [LOG] Server conectado. Esperando conexiones...
+12/06/2025 - 00:44:01 [LOG] Se inició el nodo con ID: 42fd4fb5-4ffe-4269-993f-1b6f6f01fb48
