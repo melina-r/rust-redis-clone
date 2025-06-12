@@ -1,4 +1,4 @@
-use crate::commands::{cluster_commands::cluster. errors::CommandError, list_commands::list::*, set_commands::set::*, string_commands::string::*};
+use crate::commands::{cluster_commands::cluster, errors::CommandError, list_commands::list::*, set_commands::set::*, string_commands::string::*};
 
 use super::hash_encoding::redis_hash_encoding;
 use chrono::Utc;
