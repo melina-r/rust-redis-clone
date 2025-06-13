@@ -17,7 +17,8 @@ use crate::{
     node::{
         cluster_info::{ClusterInfo, ClusterInfoReference, KnownNodesReference},
         neighbor_node::NeighborNode,
-        redis_node::Node, replica::Replica,
+        redis_node::Node,
+        replica::Replica,
     },
 };
 
@@ -348,7 +349,11 @@ pub fn handle_messages(
     }
 }
 
-pub fn handle_replicas(logger: &Sender<Vec<u8>>, mut stream: TcpStream, replicas: ReplicasReference) {
+pub fn handle_replicas(
+    logger: &Sender<Vec<u8>>,
+    mut stream: TcpStream,
+    replicas: ReplicasReference,
+) {
     log_info!(logger, "Conexion aceptada para replica nueva");
     let mut buf = [0u8; 1024];
     match stream.read(&mut buf) {
@@ -381,11 +386,7 @@ pub fn handle_replicas(logger: &Sender<Vec<u8>>, mut stream: TcpStream, replicas
                     }
                 },
                 Err(e) => {
-                    log_error!(
-                        &logger,
-                        "Error parseando mensaje de replica: {}",
-                        e
-                    );
+                    log_error!(&logger, "Error parseando mensaje de replica: {}", e);
                 }
             }
         }
@@ -438,4 +439,3 @@ pub fn send_ping(node: &mut Node) {
         }
     });
 }
-

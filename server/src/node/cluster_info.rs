@@ -1,4 +1,7 @@
-use std::{net::Ipv4Addr, sync::{Arc, Mutex}};
+use std::{
+    net::Ipv4Addr,
+    sync::{Arc, Mutex},
+};
 
 use uuid::Uuid;
 
@@ -14,15 +17,37 @@ pub struct ClusterInfo {
     config_epoch: u64,
     assigned_hashslots: (u16, u16),
     master: Option<Master>,
-    known_nodes: KnownNodesReference, 
-    last_ping: u64,//String,
-    last_pong: u64,//String,
+    known_nodes: KnownNodesReference,
+    last_ping: u64, //String,
+    last_pong: u64, //String,
     link_state: bool,
 }
 
 impl ClusterInfo {
-    pub fn new(node_id: Uuid, ip: Ipv4Addr, port: u16, config_epoch: u64, assigned_hashslots: (u16, u16), master: Option<Master>, known_nodes: KnownNodesReference, last_ping: u64, last_pong: u64, link_state: bool) -> Self {
-        ClusterInfo { node_id, ip, port, config_epoch, assigned_hashslots, master, known_nodes, last_ping, last_pong, link_state }
+    pub fn new(
+        node_id: Uuid,
+        ip: Ipv4Addr,
+        port: u16,
+        config_epoch: u64,
+        assigned_hashslots: (u16, u16),
+        master: Option<Master>,
+        known_nodes: KnownNodesReference,
+        last_ping: u64,
+        last_pong: u64,
+        link_state: bool,
+    ) -> Self {
+        ClusterInfo {
+            node_id,
+            ip,
+            port,
+            config_epoch,
+            assigned_hashslots,
+            master,
+            known_nodes,
+            last_ping,
+            last_pong,
+            link_state,
+        }
     }
 
     // Getters
@@ -127,13 +152,15 @@ impl ClusterInfo {
         if let Some(master) = &mut self.master {
             master.set_port(master_port);
         } else {
-            self.master = Some(Master::new(Ipv4Addr::UNSPECIFIED, master_port, Uuid::new_v4()));
+            self.master = Some(Master::new(
+                Ipv4Addr::UNSPECIFIED,
+                master_port,
+                Uuid::new_v4(),
+            ));
         }
     }
 
     pub fn set_master(&mut self, master: Master) {
         self.master = Some(master);
     }
-
-
 }

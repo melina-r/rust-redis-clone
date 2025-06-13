@@ -1844,3 +1844,19 @@
 13/06/2025 - 02:07:44 [LOG] comando recibido: sadd
 13/06/2025 - 02:07:44 [LOG] Set Command: sadd
 13/06/2025 - 02:07:44 [LOG] Sadd Command: sadd
+13/06/2025 - 15:15:04 [INFO] Server conectado. Esperando conexiones...
+13/06/2025 - 15:15:04 [INFO] Abriendo un socket para replicas en 127.0.0.1:17390
+13/06/2025 - 15:15:04 [INFO] Nodo creado con ID: f64f6ab0-c760-48f8-ad71-30f07ca2443c
+13/06/2025 - 15:16:26 [INFO] Server conectado. Esperando conexiones...
+13/06/2025 - 15:16:26 [INFO] Nodo creado con ID: 4b43828a-8f62-4c74-82cb-aa0fa2138d2c
+13/06/2025 - 15:16:26 [INFO] Conectando al nodo maestro: 127.0.0.1
+13/06/2025 - 15:16:26 [INFO] Abriendo un socket para el master en 127.0.0.1:17379
+13/06/2025 - 15:16:26 [INFO] Escuchando en el puerto de replicacion: 7390
+13/06/2025 - 15:16:26 [INFO] Iniciando el thread de comandos del nodo maestro.
+13/06/2025 - 15:17:59 [INFO] Comando recibido: sadd
+13/06/2025 - 15:17:59 [INFO] Comando recibido: sadd
+13/06/2025 - 15:17:59 [INFO] Comando de set recibido: sadd
+13/06/2025 - 15:19:01 [INFO] Comando recibido: sadd
+13/06/2025 - 15:19:01 [INFO] Comando recibido: sadd
+13/06/2025 - 15:19:01 [INFO] Comando de set recibido: sadd
+13/06/2025 - 15:19:27 [ERROR] Hubo un error al leer del socket.

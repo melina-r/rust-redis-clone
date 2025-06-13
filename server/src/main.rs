@@ -4,8 +4,8 @@ use server_struct::Server;
 
 mod commands;
 mod config;
-mod node;
 mod logs;
+mod node;
 mod server_struct;
 
 fn main() {
@@ -14,13 +14,13 @@ fn main() {
     let args: Vec<String> = args().collect();
     let mut replication: Option<&str> = None;
     if args.len() > 2 {
-        replication = args[2].split("=").last(); 
+        replication = args[2].split("=").last();
     }
-    
+
     let server = match Server::new(&args[1], replication) {
         Some(svr) => svr,
         None => return,
     };
-    
+
     server.accept_clients();
 }

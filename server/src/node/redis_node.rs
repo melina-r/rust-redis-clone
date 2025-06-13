@@ -1,7 +1,11 @@
 use crate::{
-    logs::{log_error, log_info}, node::{
-        cluster_bus::{self, ReplicasReference}, cluster_info::{ClusterInfo, ClusterInfoReference, KnownNodesReference}, master::Master, neighbor_node::NeighborNode
-    }
+    logs::{log_error, log_info},
+    node::{
+        cluster_bus::{self, ReplicasReference},
+        cluster_info::{ClusterInfo, ClusterInfoReference, KnownNodesReference},
+        master::Master,
+        neighbor_node::NeighborNode,
+    },
 };
 
 use super::hash_encoding::redis_hash_encoding;
@@ -71,7 +75,7 @@ impl Node {
         Some(node)
     }
 
-    /// Obtiene una referencia a la información del clúster, para esto hace un 
+    /// Obtiene una referencia a la información del clúster, para esto hace un
     /// clone del Arc<Mutex<ClusterInfo>> que es atributo del nodo.
     /// Para acceder a la información del clúster, se debe hacer un lock al Mutex.
     pub fn get_cluster_info(&self) -> Arc<Mutex<ClusterInfo>> {
@@ -170,7 +174,6 @@ impl Node {
         &self.logger
     }
 
-
     pub fn get_neighbors_reference(&mut self) -> KnownNodesReference {
         if let Ok(cluster) = self.cluster_info.lock() {
             cluster.get_known_nodes()
@@ -220,7 +223,6 @@ impl Node {
         }
     }
 
-
     pub fn connect_to_master(node: &mut Node, ip: Ipv4Addr, port: u16) -> Option<TcpStream> {
         let logger = node.get_logger().clone();
         let addr = format!("{}:{}", ip, port);
@@ -269,7 +271,7 @@ impl Node {
                         let replicas_clone = replicas.clone();
                         let logger_clone = logger.clone();
                         cluster_bus::handle_replicas(&logger_clone, stream, replicas_clone);
-                    },
+                    }
                     Err(err) => {
                         let logger_clone = logger.clone();
                         log_error!(
@@ -279,9 +281,7 @@ impl Node {
                         );
                         continue;
                     }
-                    
                 }
-                
             }
         });
     }
@@ -305,7 +305,12 @@ impl Node {
                 let cluster_clone = cluster_info_reference.clone();
 
                 if let Ok(value) = stream {
-                    cluster_bus::handle_cluster_bus(value, logger_clone, neighbors_clone, cluster_clone);
+                    cluster_bus::handle_cluster_bus(
+                        value,
+                        logger_clone,
+                        neighbors_clone,
+                        cluster_clone,
+                    );
                 } else {
                     log_error!(&logger, "Hubo un error al recibir la conexión de un nodo.");
                 }
@@ -381,10 +386,7 @@ impl Node {
             vec.push(neighbor)
         }
     }
-
-
 }
-
 
 // #[ignore]
 // #[cfg(test)]

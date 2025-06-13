@@ -1,12 +1,10 @@
-
-
 pub mod cluster {
     use crate::commands::errors::CommandError;
     use crate::logs::log_error;
     use crate::logs::log_info;
     use crate::node::cluster_bus;
-    use crate::node::neighbor_node::NeighborNode;
     use crate::node::cluster_info::ClusterInfo;
+    use crate::node::neighbor_node::NeighborNode;
     use crate::node::redis_node::Node;
     use cluster_protocol::Message;
     use cluster_protocol::message_data::MessageData;
@@ -51,7 +49,12 @@ pub mod cluster {
             Ok(msg) => Ok(msg),
             Err(e) => {
                 let raw = String::from_utf8_lossy(&buffer[..bytes]);
-                log_error!(logger, "Error parseando PONG: {} - Contenido crudo: {}", e, raw);
+                log_error!(
+                    logger,
+                    "Error parseando PONG: {} - Contenido crudo: {}",
+                    e,
+                    raw
+                );
                 Err(CommandError::InvalidNodeClusterMessage)
             }
         }
@@ -78,10 +81,7 @@ pub mod cluster {
         Ok(stream)
     }
 
-    fn launch_receive_thread(
-        node: &mut Node,
-        stream: TcpStream,
-    ) {
+    fn launch_receive_thread(node: &mut Node, stream: TcpStream) {
         let neighbors = node.get_neighbors_reference();
         let logger = node.get_logger().clone();
         let cluster = node.get_cluster_info();
@@ -101,15 +101,16 @@ pub mod cluster {
 
         // Esperamos un PONG del nodo
         let pong_msg = recv_pong(&mut stream, &logger)?;
-        log_info!(logger, "Mensaje PONG recibido correctamente");        
+        log_info!(logger, "Mensaje PONG recibido correctamente");
 
         // Validar que sea un PONG
         if let MessageData::Pong { .. } = pong_msg.data {
             // Crear y guardar el NeighborNode
-            let neighbor = NeighborNode::from_header(&pong_msg.header, &ip, port, &stream).map_err(|e| {
-                log_error!(logger, "Error creando NeighborNode: {}", e);
-                CommandError::NoValueAssociated
-            })?;
+            let neighbor = NeighborNode::from_header(&pong_msg.header, &ip, port, &stream)
+                .map_err(|e| {
+                    log_error!(logger, "Error creando NeighborNode: {}", e);
+                    CommandError::NoValueAssociated
+                })?;
             node.add_neighbor(neighbor);
             log_info!(logger, "Nodo vecino agregado: {}", pong_msg.header.node_id);
 
