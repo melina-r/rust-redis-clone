@@ -13,12 +13,13 @@ pub struct NeighborNode{
     last_ping_sent: u64,
     config_epoch: u64,
     pub master_id: Option<Uuid>,
+    pub master_ip: Option<Ipv4Addr>,
     pub master_port: Option<u16>
 }
 
 impl NeighborNode {
-    pub fn new(id: Uuid, ip: IpAddr, port: u16, socket: TcpStream, assigned_haslots: (u16, u16), last_ping_received: u64, last_ping_sent: u64, config_epoch: u64, master_id: Option<Uuid>, master_port: Option<u16>) -> NeighborNode {
-        NeighborNode { id, ip, port, socket, assigned_haslots, last_ping_received, last_ping_sent, config_epoch, master_id, master_port }
+    pub fn new(id: Uuid, ip: IpAddr, port: u16, socket: TcpStream, assigned_haslots: (u16, u16), last_ping_received: u64, last_ping_sent: u64, config_epoch: u64, master_id: Option<Uuid>, master_ip: Option<Ipv4Addr>, master_port: Option<u16>) -> NeighborNode {
+        NeighborNode { id, ip, port, socket, assigned_haslots, last_ping_received, last_ping_sent, config_epoch, master_id, master_ip, master_port }
     }
 
     pub fn get_addr(&self) -> String {
@@ -52,5 +53,19 @@ impl NeighborNode {
 
     pub fn get_master_id(&self) -> Option<Uuid> {
         self.master_id
+    }
+
+    pub fn get_master_ip(&self) -> Option<IpAddr> {
+        self.master_id.map(|_| self.ip)
+    }
+
+    pub fn get_master_addr(&self) -> String {
+        match self.master_ip {
+            Some(ip) => match self.master_port {
+                Some(port) => format!("{}:{}", ip, port),
+                None => ip.to_string()
+            },
+            None => "".to_string()
+        }
     }
 }

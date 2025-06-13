@@ -1,6 +1,6 @@
 
 
-use crate::node::{neighbor_node::NeighborNode, replica::Replica};
+use crate::node::{neighbor_node::{self, NeighborNode}, replica::Replica};
 
 use super::hash_encoding::redis_hash_encoding;
 use chrono::Utc;
@@ -33,6 +33,7 @@ pub struct ClusterInfo {
     config_epoch: u64,
     assigned_hashslots: (u16, u16),
     master_id: Option<Uuid>,
+    master_ip: Option<Ipv4Addr>,
     master_port: Option<u16>,
     known_nodes: KnownNodesReference, 
     last_ping: u64,//String,
@@ -41,8 +42,9 @@ pub struct ClusterInfo {
 }
 
 impl ClusterInfo {
-    pub fn new(node_id: Uuid, ip: Ipv4Addr, port: u16, config_epoch: u64, assigned_hashslots: (u16, u16), master_id: Option<Uuid>, master_port: Option<u16>, known_nodes: KnownNodesReference, last_ping: u64, last_pong: u64, link_state: bool) -> Self {
-        ClusterInfo { node_id, ip, port, config_epoch, assigned_hashslots, master_id, master_port, known_nodes, last_ping, last_pong, link_state }
+    pub fn new(node_id: Uuid, ip: Ipv4Addr, port: u16, config_epoch: u64, assigned_hashslots: (u16, u16), master_id: Option<Uuid>, master_ip: Option<Ipv4Addr>, master_port: Option<u16>, known_nodes: KnownNodesReference, last_ping: u64, last_pong: u64, link_state: bool) -> Self {
+        println!("CREANDO CLUSTER INFO con master: {}:{}", master_ip.unwrap_or(ip), master_port.unwrap_or(port));
+        ClusterInfo { node_id, ip, port, config_epoch, assigned_hashslots, master_id, master_ip, master_port, known_nodes, last_ping, last_pong, link_state }
     }
 
     pub fn get_master_id(&self) -> Option<Uuid> {
@@ -51,6 +53,25 @@ impl ClusterInfo {
     
     pub fn get_self_id(&self) -> Uuid {
         self.node_id
+    }
+
+    pub fn get_addr(&self) -> String {
+        format!("{}:{}", self.ip, self.port)
+    }
+
+    pub fn set_master_id(&mut self, master_id: Uuid) {
+        println!("SET MASTER ID: {}", master_id);
+        self.master_id = Some(master_id);
+    }
+
+    pub fn set_master_ip(&mut self, master_ip: Ipv4Addr) {
+        println!("SET MASTER IP: {}", master_ip);
+        self.master_ip = Some(master_ip);
+    }
+
+    pub fn set_master_port(&mut self, master_port: u16) {
+        println!("SET MASTER PORT: {}", master_port);
+        self.master_port = Some(master_port);
     }
 }
 // impl Default for Node {
@@ -62,7 +83,7 @@ impl ClusterInfo {
 #[allow(dead_code)]
 impl Node {
 
-    pub fn new(port: u16, ip: Ipv4Addr ,starting_hashlot: u16, finishing_hashlot: u16, logger: Sender<Vec<u8>>, master_id: Option<Uuid>) -> Option<Node> {
+    pub fn new(port: u16, ip: Ipv4Addr ,starting_hashlot: u16, finishing_hashlot: u16, logger: Sender<Vec<u8>>, master_ip: Option<Ipv4Addr>, master_port: Option<u16>) -> Option<Node> {
         let hashslots: HashMap<String, HashData> = HashMap::new();
         let mut node = Node { 
             hashslots,
@@ -73,8 +94,9 @@ impl Node {
                 port,
                 0, // Config epoch inicial
                 (starting_hashlot, finishing_hashlot), // Asignación de hashslots
-                master_id, // Master ID inicial
-                None, // Master port inicial
+                None, // Master ID inicial
+                master_ip,
+                master_port, // Master port inicial
                 Arc::new(Mutex::new(Vec::new())), // Inicializa known_nodes como un vector vacío
                 Utc::now().timestamp_millis() as u64, // Último ping en milisegundos
                 Utc::now().timestamp_millis() as u64, // Último pong en milisegundos
@@ -83,12 +105,51 @@ impl Node {
             replicas: Arc::new(Mutex::new(Vec::new())),
         };
         Self::connect_nodes(&mut node, ip, port);
+        let replication_port = port + 1000; // Asignamos un puerto diferente para las réplicas
+        if master_ip.is_none() {
+            println!("Soy el master, me conecto a las réplicas en {}:{}", ip, replication_port);
+            Self::connect_replicas(&mut node, ip, replication_port);
+        } 
+
         Self::send_ping(&mut node);
         Some(node)
     }
 
     pub fn get_cluster_info(&self) -> Arc<Mutex<ClusterInfo>> {
         self.cluster_info.clone()
+    }
+
+    pub fn set_master_id(&mut self, master_id: Uuid) {
+        let mut cluster_info = match self.cluster_info.lock() {
+            Ok(info) => info,
+            Err(_) => {
+                // manejar error
+                return;
+            }
+        };
+        cluster_info.set_master_id(master_id);
+    }
+
+    pub fn set_master_ip(&mut self, master_ip: Ipv4Addr) {
+        let mut cluster_info = match self.cluster_info.lock() {
+            Ok(info) => info,
+            Err(_) => {
+                // manejar error
+                return;
+            }
+        };
+        cluster_info.set_master_ip(master_ip);
+    }
+
+    pub fn set_master_port(&mut self, master_port: u16) {
+        let mut cluster_info = match self.cluster_info.lock() {
+            Ok(info) => info,
+            Err(_) => {
+                // manejar error
+                return;
+            }
+        };
+        cluster_info.set_master_port(master_port);
     }
 
     pub fn is_master(&self) -> bool {
@@ -100,6 +161,39 @@ impl Node {
             }
         };
         cluster_info.master_id.is_none()
+    }
+
+    pub fn get_master_addr(&self) -> Option<String> {
+        let cluster_info = match self.cluster_info.lock() {
+            Ok(info) => info,
+            Err(_) => {
+                // manejar error
+                return None;
+            }
+        };
+        cluster_info.master_ip.map(|ip| format!("{}:{}", ip, cluster_info.master_port.unwrap_or(0)))
+    }
+
+    pub fn get_master_ipv4(&self) -> Option<Ipv4Addr> {
+        let cluster_info = match self.cluster_info.lock() {
+            Ok(info) => info,
+            Err(_) => {
+                // manejar error
+                return None;
+            }
+        };
+        cluster_info.master_ip
+    }
+
+    pub fn get_master_port(&self) -> Option<u16> {
+        let cluster_info = match self.cluster_info.lock() {
+            Ok(info) => info,
+            Err(_) => {
+                // manejar error
+                return None;
+            }
+        };
+        cluster_info.master_port
     }
 
     pub fn get_logger(&mut self) -> &Sender<Vec<u8>> {
@@ -128,7 +222,7 @@ impl Node {
     }
 
     pub fn broadcast_command(&mut self, command: &[u8]) {
-        if self.is_master() {
+        if !self.is_master() {
             return;
         }
 
@@ -149,19 +243,132 @@ impl Node {
         }
     }
 
-    pub fn handle_cluster_bus(stream: TcpStream, logger: Sender<Vec<u8>>, neighbors: KnownNodesReference, replicas: ReplicasReference, cluster: ClusterInfoReference) {
+    pub fn handle_cluster_bus(stream: TcpStream, logger: Sender<Vec<u8>>, neighbors: KnownNodesReference, cluster: ClusterInfoReference) {
         thread::spawn(move || {
             println!("La direccion del que se quiere conectar a nosotros es: {} y local addr es: {}", stream.peer_addr().unwrap(), stream.local_addr().unwrap());
             Node::log_message(&logger, "[INFO] Conexion aceptada");
             let neighbors_clone = neighbors.clone();
             let node_reference_clone: Arc<Mutex<ClusterInfo>> = cluster.clone();
-            let replicas_reference_clone = replicas.clone();
             let logger_clone = logger.clone();
 
             println!("vamos a llamar a handle first message");
-            Node::handle_first_message( stream, logger_clone, neighbors_clone, replicas_reference_clone, node_reference_clone);
+            Node::handle_first_message( stream, logger_clone, neighbors_clone, node_reference_clone);
         });
     }
+
+    pub fn connect_to_master(node: &mut Node, ip: Ipv4Addr, port: u16) -> Option<TcpStream> {
+        println!("CONNECT TO MASTER");
+        let logger = node.get_logger().clone();
+
+        let addr = format!("{}:{}", ip, port);
+        println!("Abriendo un socket para el master en {}", addr);
+        Node::log_message(&logger, &format!("[INFO] Abriendo un socket para el master en {}", addr));
+
+        let mut stream = match TcpStream::connect((ip, port)) {
+            Ok(value) => {
+                println!("Conectado al master en {}", value.peer_addr().unwrap());
+                value
+            },
+            Err(err) => {
+                let log = format!("[ERR] Error al conectar al master: {}", err);
+                Node::log_message(&logger, &log);
+                return None;
+            }
+        };
+
+        println!("CONECTADO AL MASTER?");
+
+        let message_data = Node::build_meet_message(node.get_cluster_info().lock().unwrap());
+        let bytes = message_data.serialize();
+        if let Err(err) = stream.write_all(&bytes) {
+            let log = format!("[ERR] Error enviando mensaje de meet al master: {}", err);
+            Node::log_message(&logger, &log);
+            return None;
+        }
+
+        println!("Se envió el mensaje de meet al master");
+        Some(stream)
+    }
+
+    pub fn connect_replicas(node: &mut Node, ip: Ipv4Addr, port: u16) {
+        println!("CONNECT REPLICAS");
+        let logger = node.get_logger().clone();
+        let addr = format!("{}:{}", ip, port);
+        println!("Abriendo un socket para replicas en {}", addr);
+        Node::log_message(&logger, &format!("[INFO] Abriendo un socket para replicas en {}", addr));
+        
+        let listener = match TcpListener::bind((ip, port)) {
+            Ok(stream) => {
+                println!("ABRIMOS UN STREAM PARA ESCUCHAR CONEXIONES EN LA DIRECCION: {}", stream.local_addr().unwrap());
+                stream
+            },
+            Err(err) => {
+                let log = format!("[ERR] Error al abrir el stream de escucha para las conexiones al nodo: {}", err);
+                Node::log_message(&logger, &log);
+                return;
+            }
+        };
+
+        let replicas = node.get_replicas_reference();
+        println!("LLegue aca");
+        thread::spawn(move || {
+            for stream in listener.incoming() {
+                println!("RECIBIMOS UNA CONEXIÓN DE UN NODO");
+                let logger_clone = logger.clone();
+                let replicas_clone = replicas.clone();
+
+                if let Ok(mut value) = stream {
+                    let mut buf = [0u8; 1024];
+                    match value.read(&mut buf) {
+                        Ok(bytes_read) => {
+                            if bytes_read == 0 {
+                                Node::log_message(&logger_clone, "[WARN] Empty connection");
+                                continue;
+                            }
+
+                            println!("RECIBIMOS UN MENSAJE DE UNA REPLICA");
+                            match Message::from_bytes(&buf[..bytes_read]) {
+                                Ok(message) => {
+                                    match message.data {
+                                        MessageData::Meet{..} => {
+                                            println!("MEET");
+                                            println!("Peer addr: {} - Replica addr: {}", value.peer_addr().unwrap(), message.header.ip.to_string() + ":" + &message.header.port.to_string());
+                                            let new_replica = Replica::new(
+                                                &(message.header.ip.to_string() + ":" + &message.header.port.to_string()),
+                                                message.header.node_id
+                                            );
+
+                                            replicas_clone.lock().unwrap().push(new_replica.unwrap());
+                                            Node::log_message(&logger_clone, &format!("[INFO] Nueva replica agregada: {}", message.header.node_id));
+                                        },
+                                        _ => {
+                                            Node::log_message(&logger_clone, "[ERR] Mensaje recibido no es un MEET");
+                                            continue;
+                                        }
+                                    }
+                                },
+                                Err(e) => {
+                                    Node::log_message(&logger_clone, &format!("[ERR] Error parseando mensaje de replica: {}", e));
+                                    continue;
+                                }
+                            }
+
+                            bytes_read
+                        },
+                        Err(err) => {
+                            Node::log_message(&logger_clone, &format!("[ERR] Error reading from stream: {}", err));
+                            continue;
+                        }
+                    };
+
+                } else {
+                    Node::log_message(&logger, "[ERR] Hubo un error al recibir la conexión de un nodo.");
+                }
+            }
+        });
+    }
+
+
 
     pub fn connect_nodes(node: &mut Node, ip: Ipv4Addr, port: u16) {
         println!("CONNECT NODES");
@@ -179,7 +386,6 @@ impl Node {
         };
 
         let neighbors = node.get_neighbors_reference();
-        let replicas = node.get_replicas_reference();
         let cluster_info_reference = node.cluster_info.clone();
         println!("LLegue aca");
         thread::spawn(move || {
@@ -187,11 +393,10 @@ impl Node {
                 println!("RECIBIMOS UNA CONEXIÓN DE UN NODO");
                 let logger_clone = logger.clone();
                 let neighbors_clone = neighbors.clone();
-                let replicas_clone = replicas.clone();
                 let cluster_clone = cluster_info_reference.clone();
 
                 if let Ok(value) = stream {
-                    Node::handle_cluster_bus(value, logger_clone, neighbors_clone, replicas_clone, cluster_clone);
+                    Node::handle_cluster_bus(value, logger_clone, neighbors_clone, cluster_clone);
                 } else {
                     Node::log_message(&logger, "[ERR] Hubo un error al recibir la conexión de un nodo.");
                 }
@@ -199,7 +404,7 @@ impl Node {
         });
     }
 
-    pub fn handle_first_message(mut stream: TcpStream, logger: Sender<Vec<u8>>, neighbors: KnownNodesReference, replicas: ReplicasReference, node: Arc<Mutex<ClusterInfo>>) {
+    pub fn handle_first_message(mut stream: TcpStream, logger: Sender<Vec<u8>>, neighbors: KnownNodesReference, node: Arc<Mutex<ClusterInfo>>) {
         let mut buf = [0u8; 1024];
         println!("Tamos en handle first messageee");
         println!("Vamos a leer los mensajes del puerto: {}", stream.peer_addr().unwrap());
@@ -213,7 +418,7 @@ impl Node {
                     println!("RECIBIMOS UN MENSAJE");
                     match Message::from_bytes(&buf[..bytes_read]) {
                         Ok(message) => {
-
+                            println!("Mensaje recibido: {:?}", message);
                             let node_id = message.header.node_id;
                             let already_known = {
                                 if let Ok(vec) = neighbors.lock() {
@@ -242,24 +447,9 @@ impl Node {
                                             0, 
                                             message.header.config_epoch,
                                             message.header.master_id,
+                                            message.header.master_ip,
                                             message.header.master_port
                                         );
-
-
-                                        // Lo que sigue es para ver si es una replica nuestra y agregarla como tal
-                                        let self_id = node.lock().unwrap().get_self_id();
-                                        println!("master_id: {} - self_id: {}", neighbor.get_master_id().unwrap_or(Uuid::parse_str("550e8400-e29b-41d4-a716-000000000000").unwrap()), self_id);
-                                        if let Some(master_id) = neighbor.get_master_id() {
-                                            if master_id == self_id {
-                                                Node::log_message(&logger, &format!("vamos a crear una replica en el nodo master: {} - con el nodo replica: {}",self_id, message.header.node_id));
-                                                let new_replica = Replica::new(&neighbor);
-                                                if let Some(repl) = new_replica {
-                                                    if let Ok(mut vec) = replicas.lock() {
-                                                        vec.push(repl);
-                                                    }
-                                                }
-                                            }
-                                        } 
 
                                         // Lo siguiente agrega la replica y le manda un pong
                                         if let Ok(mut vec) = neighbors.lock() {
@@ -452,6 +642,7 @@ impl Node {
 
 
     pub fn build_meet_message(clusterinfo: MutexGuard<ClusterInfo>) -> Message {
+        println!("HOLA SOY {} Y MI MASTER ES {}:{}", clusterinfo.node_id, clusterinfo.master_ip.unwrap_or(clusterinfo.ip), clusterinfo.master_port.unwrap_or(clusterinfo.port));
         let header = NodeHeader::new(
             clusterinfo.node_id,
             clusterinfo.ip,
@@ -460,6 +651,7 @@ impl Node {
             clusterinfo.assigned_hashslots,
             1,
             clusterinfo.master_id, // si usás u32 también
+            clusterinfo.master_ip,
             clusterinfo.master_port,
         );
 
@@ -472,6 +664,7 @@ impl Node {
             0,
         );
 
+        println!("le envió un meet con mi master: {}:{}", header.master_ip.unwrap_or(header.ip), header.master_port.unwrap_or(header.port));
         println!("estamos en meet con: {}", clusterinfo.node_id);
         let data = MessageData::new_meet(vec![self_gossip]);
 
@@ -487,6 +680,7 @@ impl Node {
             clusterinfo.assigned_hashslots,
             1,
             clusterinfo.master_id, // si usás u32 también
+            clusterinfo.master_ip,
             clusterinfo.master_port,
         );
 
@@ -515,6 +709,7 @@ impl Node {
             clusterinfo.assigned_hashslots,
             1,
             clusterinfo.master_id, // si usás u32 también
+            clusterinfo.master_ip,
             clusterinfo.master_port,
         );
 

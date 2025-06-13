@@ -1,10 +1,8 @@
 pub mod cluster{
 
-    use crate::node;
     use crate::node::redis_node::Node;
     use crate::node::neighbor_node::NeighborNode;
     use crate::commands::errors::CommandError;
-    use crate::node::replica;
     use std::io::Read;
     use std::io::Write;
     use std::net::IpAddr;
@@ -38,7 +36,8 @@ pub mod cluster{
 
         let bytes = message_data.serialize();
         let _ = stream.write_all(&bytes);
-
+        println!("Se envió el mensaje de meet al otro nodo");
+        
         let mut buffer = [0u8; 1024];
         let n = stream.read(&mut buffer).map_err(|_| CommandError::NoValueAssociated)?;
         let pong_msg = match Message::from_bytes(&buffer[..n]) {
@@ -67,15 +66,23 @@ pub mod cluster{
                 Utc::now().timestamp_millis() as u64,
                 header.config_epoch,
                 header.master_id,
+                header.master_ip,
                 header.master_port
             );
             node.add_neighbor(neighbor);
-            
+
+            if let Some(master_ip) = node.get_master_ipv4() {
+                if let Some(master_port) = node.get_master_port() {
+                    if header.ip == master_ip && header.port == master_port {
+                        node.set_master_id(header.node_id);
+                    }
+                }
+            }
+
             let neighbors = node.get_neighbors_reference();
-            let replicas = node.get_replicas_reference();
             let logger = node.get_logger().clone();
             let cluster = node.get_cluster_info();
-            Node::handle_first_message(stream, logger.clone(), neighbors.clone(), replicas.clone(), cluster.clone());
+            Node::handle_first_message(stream, logger.clone(), neighbors.clone(), cluster.clone());
 
             // 6. OK
             let serializer = Serializer::new();
@@ -99,5 +106,15 @@ pub mod cluster{
         }
     }
 
+    pub fn replicas(node: &mut Node, mut _elements: Vec<String>) -> Result<Vec<u8>, CommandError> {
+        match node.get_replicas_reference().lock() {
+            Ok(vec) => {
+                let ids: Vec<String> = vec.iter().map(|repl| format!("{}", repl.get_node_id())).collect();
+                let serializer = Serializer::new();
+                Ok(serializer.serialize_bulk_strings_array(&ids))
+            },
+            Err(_) => Err(CommandError::NoValueAssociated)
+        }
+    }
 
 }

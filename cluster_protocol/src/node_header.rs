@@ -1,5 +1,5 @@
 use uuid::Uuid;
-use std::{io::{self, Read}, net::Ipv4Addr};
+use std::{io::{self, Read}, net::{IpAddr, Ipv4Addr}};
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct NodeHeader {
@@ -10,6 +10,7 @@ pub struct NodeHeader {
     pub assigned_hashslots: (u16, u16),
     pub state: u8,
     pub master_id: Option<Uuid>,
+    pub master_ip: Option<Ipv4Addr>,
     pub master_port: Option<u16>
 }
 
@@ -23,6 +24,7 @@ impl NodeHeader {
         assigned_hashslots: (u16, u16),
         state: u8,
         master_id: Option<Uuid>,
+        master_ip: Option<Ipv4Addr>,
         master_port: Option<u16>,
     ) -> NodeHeader {
         NodeHeader {
@@ -33,6 +35,7 @@ impl NodeHeader {
             assigned_hashslots,
             state,
             master_id,
+            master_ip,
             master_port,
         }
     }
@@ -64,6 +67,11 @@ impl NodeHeader {
             Some(uuid) => buf.extend_from_slice(uuid.as_bytes()),
             None => buf.extend_from_slice(&[0u8; 16]),
         }
+
+        match self.master_ip {
+            Some(master) => buf.extend(&master.octets()),
+            None => buf.extend(&[0u8; 4]),
+        }
     
         // Master port (2 bytes si existe, sino 0)
         match self.master_port {
@@ -83,16 +91,19 @@ impl NodeHeader {
         2 + 2 + // assigned_hashslots
         1 +  // state
         16 + // master_id
+        4 + // master ip
         2    // master_port
     }
 
     pub fn from_bytes(buf: &[u8]) -> io::Result<NodeHeader> {
         if buf.len() < Self::get_serialized_size() {
+            println!("Buffer length: {} - Expected size: {} - FROM BYTES", buf.len(), Self::get_serialized_size());
             return Err(io::Error::new(io::ErrorKind::UnexpectedEof, "Incomplete buffer"));
         }
 
         let mut cursor = 0;
 
+        println!("Vamos a leer el node_id");
         // UUID
         let node_id = Uuid::from_slice(&buf[cursor..cursor+16])
             .map_err(|e| io::Error::new(io::ErrorKind::InvalidData, e))?;
@@ -120,19 +131,20 @@ impl NodeHeader {
         let state = buf[cursor];
         cursor += 1;
 
+        println!("Vamos a leer el master_id");
         // Master ID
-        let master_id_slice = &buf[cursor..cursor+16];
-        let master_id = if master_id_slice.iter().all(|&b| b == 0) {
-            None
-        } else {
-            Some(Uuid::from_slice(master_id_slice)
-                .map_err(|e| io::Error::new(io::ErrorKind::InvalidData, e))?)
-        };
-        cursor += 16;
+        let master_id = Uuid::from_slice(&buf[cursor..cursor+16])
+            .map_err(|e| io::Error::new(io::ErrorKind::InvalidData, e))?;
+
+        println!("Vamos a leer el master_ip");
+        // Master IP - a chequear si es asi
+        let master_ip = Ipv4Addr::new(buf[cursor], buf[cursor+1], buf[cursor+2], buf[cursor+3]);
+        cursor += 4;
 
         // Master port
         let master_port_raw = u16::from_be_bytes([buf[cursor], buf[cursor+1]]);
         let master_port = if master_port_raw == 0 { None } else { Some(master_port_raw) };
+
 
         Ok(NodeHeader {
             node_id,
@@ -141,7 +153,8 @@ impl NodeHeader {
             config_epoch,
             assigned_hashslots: (start, end),
             state,
-            master_id,
+            master_id: Some(master_id),
+            master_ip: Some(master_ip),
             master_port,
         })
     }

@@ -5,6 +5,7 @@ use crate::commands::cluster_commands::cluster::*;
 use crate::{commands::string_commands::string::*, node::redis_node::Node};
 use channels::channel_controller::ChannelController;
 use uuid::Uuid;
+use std::str::FromStr;
 use std::sync::mpsc::Sender;
 use server::config::config_struct::{Config, ConfigParameter};
 use server::logs::logger::Logger;
@@ -49,7 +50,8 @@ impl Server {
         
         let logger = Logger::new(&log_file)?;
         let log_channel = logger.get_log_channel();
-
+        let log_node = log_channel.clone();
+        
         let listener = match TcpListener::bind((ip, port)) {
             Ok(listener) => {
                 Server::log_message(&log_channel, "[LOG] Server conectado. Esperando conexiones...");
@@ -62,24 +64,35 @@ impl Server {
         };
 
         let channel_controller = Arc::new(Mutex::new(ChannelController::new()));
+        
+        // esto si quiero que mande el id
+        // let master_id = match replication {
+        //     Some(id) => {
+        //         if let Ok(parsed_id) = Uuid::try_parse(id) {
+        //             Some(parsed_id)
+        //         } else {
+        //             None
+        //         }
+        //     },
+        //     None => None
+        // };
 
-        let master_id = match replication {
-            Some(id) => {
-                if let Ok(parsed_id) = Uuid::try_parse(id) {
-                    Some(parsed_id)
-                } else {
-                    None
-                }
-            },
-            None => None
-        };
+        let mut master_ip = String::new();
+        let mut master_port = String::new();
+        if let Some(master_addr) = replication {
+            let mut parts = master_addr.split(":");
+            master_ip = parts.next().unwrap().to_string();
+            master_port = parts.next().unwrap().to_string();
+        }
+
         let node = match Node::new(
                 Server::read_usize_value(config.get_for_server("node_port".to_string()))?,
                 Server::read_ip_value(config.get_for_server("node_ip".to_string()))?,
                 Server::read_usize_value(config.get_for_server("node_starting_hashlot".to_string()))?,
                 Server::read_usize_value(config.get_for_server("node_finishing_hashlot".to_string()))?,
                 log_channel.clone(),
-                master_id
+                Ipv4Addr::from_str(&master_ip).ok(),
+                master_port.parse::<u16>().ok(),
             ){
             Some(node) => {
                 let log = format!("[LOG] Se inició el nodo con ID: {}", node.get_id());
@@ -92,13 +105,50 @@ impl Server {
             }
         };
 
+        if replication.is_some() {
+            let log = format!("[LOG] Conectando al nodo maestro: {}", replication.unwrap());
+            Server::log_message(&log_channel, &log);
+            let mut node_ref = node.lock().unwrap();
+            let master_ip = Ipv4Addr::from_str(&master_ip).unwrap();
+            let master_port = master_port.parse::<u16>().unwrap();
+            let _ = Node::connect_to_master(&mut node_ref, master_ip, master_port);
+
+            let port_replication = port + 1000;
+            let stream = match TcpListener::bind((ip, port_replication)) {
+                Ok(stream) => {
+                    println!("Estamos escuchando en : {}", stream.local_addr().unwrap());
+                    Server::log_message(&log_channel, "[LOG] Conectado al nodo maestro. Esperando comandos...");
+                    stream
+                }
+                Err(_) => {
+                    Server::log_message(&log_channel, "[ERR] No se pudo conectar al nodo maestro.");
+                    return None;
+                }
+            };
+
+            let mut master_stream = match stream.accept() {
+                Ok((stream, _)) => stream,
+                Err(_) => {
+                    Server::log_message(&log_channel, "[ERR] No se pudo aceptar la conexion del nodo maestro.");
+                    return None;
+                }
+            };
+
+            let log_repl = log_channel.clone();
+            let node_repl = Arc::clone(&node);
+            thread::spawn(move || {
+                Server::log_message(&log_repl, "[LOG] Iniciando el thread de comandos del nodo maestro.");
+                Server::handle_commands(&mut master_stream, &log_repl, node_repl);
+            });
+        }
+
         Some(Server {
             listener,
             node,
             channel_controller,
-            log_channel,
+            log_channel: log_node,
             config,
-            is_master: replication.is_none()
+            is_master: replication.is_none(),
         })
     }
 
@@ -201,7 +251,7 @@ impl Server {
         None
     }
 
-    fn handle_commands(stream: &mut TcpStream, logger: &Sender<Vec<u8>>, node: Arc<Mutex<Node>>, log_channel: &Sender<Vec<u8>>) {
+    fn handle_commands(stream: &mut TcpStream, logger: &Sender<Vec<u8>>, node: Arc<Mutex<Node>>) {
         let mut buffer = [0; 1024];
         let mut bytes_read = read_from_stream(stream, &mut buffer, logger);
         while bytes_read != 0 {
@@ -211,7 +261,7 @@ impl Server {
             };
 
             let log = format!("[LOG] comando recibido: {}", data[0]);
-            Server::log_message(log_channel, &log);
+            Server::log_message(logger, &log);
 
             if let Ok(mut node) = node.lock() {
                 node.broadcast_command(buffer.as_ref());
@@ -266,7 +316,15 @@ impl Server {
         let log = format!("[LOG] A punto de lanzar el thread del cliente: {}", id);
         Server::log_message(&self.log_channel, &log);
 
-        let is_replica = !self.is_master;
+        let client_addr = match stream.peer_addr() {
+            Ok(addr) => addr.to_string(),
+            Err(_) => "Desconocido".to_string(),
+        };
+        let master_addr = match node.lock().unwrap().get_master_addr() {
+            Some(addr) => addr,
+            None => "N/A".to_string(),
+        };
+
         thread::spawn(move || {
             let mut buffer = [0; 1024];
             let bytes_read = read_from_stream(&stream, &mut buffer, &logger);
@@ -274,8 +332,13 @@ impl Server {
                 return;
             }
 
-            if is_replica {
-                Server::handle_commands(&mut stream, &logger, node, &logger)
+            if client_addr == master_addr {
+                let msg = format!(
+                    "[LOG] Cliente {} conectado como MASTER. Direccion: {}",
+                    id, client_addr
+                );
+                Server::log_message(&logger, &msg);
+                Server::handle_commands(&mut stream, &logger, node)
             } else {
                 match Server::handle_parser(&buffer, &mut stream, &logger) {
                     Some(data) => {
@@ -295,7 +358,7 @@ impl Server {
                                 let msg: &str = "Interfaz de comando. Ingrese su comando: ";
                                 let response = serializer.serialize_simple_string(msg);
                                 send_response(&mut stream, response, &logger);
-                                Server::handle_commands(&mut stream, &logger, node, &logger)
+                                Server::handle_commands(&mut stream, &logger, node)
                             }
                             _ => {
                                 let error: &str = "No ingresó ningún comando válido. Adios!";
@@ -335,7 +398,15 @@ impl Server {
                     Ok(response) => response,
                     Err(e) => serializer.serialize_error(e.to_string().as_str()),
                 }
-            }
+            },
+            "replicas" => {
+                let log = format!("[LOG] Neighbors Command: {}", command);
+                Server::log_message(logger, &log);
+                match replicas(node, msg) {
+                    Ok(response) => response,
+                    Err(e) => serializer.serialize_error(e.to_string().as_str()),
+                }
+            },
             "lpush" | "rpush" | "lpop" | "rpop" | "lset" | "lindex" | "linsert" | "ltrim"
             | "llen" | "lmove" | "lrem" | "lrange" => {
                 let log = format!("[LOG] List Command: {}", command);

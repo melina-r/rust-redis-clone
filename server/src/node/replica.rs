@@ -2,18 +2,15 @@ use std::{io::Write, net::TcpStream, sync::mpsc::{Receiver, Sender}};
 
 use uuid::Uuid;
 
-use crate::node::neighbor_node::NeighborNode;
-
-
 pub struct Replica {
     node_id: Uuid,
     tx_channel: Sender<Vec<u8>>
 }
 
 impl Replica {
-    pub fn new(node_info: &NeighborNode) -> Option<Replica> {
+    pub fn new(repl_addr: &str, repl_id: Uuid) -> Option<Replica> {
         let (tx_channel, rx_channel) = std::sync::mpsc::channel();
-        let addr = node_info.get_addr();
+        let addr = repl_addr;
         let mut parts = addr.split(':');
         let ip = parts.next().unwrap_or("");
         let mut port: u16 = match parts.next().unwrap_or("").parse() {
@@ -24,11 +21,11 @@ impl Replica {
             }
         };
 
-        port -= 10000;
+        port -= 9000;
 
         println!("Vamos a intentar conectarnos a la replica en {}:{}", ip, port);
         Replica::send_commands(format!("{}:{}", ip, port), rx_channel);
-        Some(Replica { tx_channel, node_id: node_info.get_id() })
+        Some(Replica { tx_channel, node_id: repl_id })
     }
     
     pub fn get_node_id(&self) -> uuid::Uuid {
@@ -49,7 +46,7 @@ impl Replica {
                 Ok(value) => value,
                 Err(_) => return
             };
-
+            println!("Enviando comandos a la replica en: {}", stream.peer_addr().unwrap());
             while let Ok(command) = channel.recv() {
                 if let Err(e) = stream.write_all(&command) {
                     eprintln!("Error sending command: {}", e);
