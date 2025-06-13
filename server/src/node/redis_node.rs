@@ -1,6 +1,7 @@
 use crate::commands::{
     errors::CommandError, list_commands::list::*, set_commands::set::*, string_commands::string::*,
 };
+use crate::commands::cluster_commands::cluster::recv_pong;
 use crate::{
     logs::{log_error, log_info},
     node::{
@@ -127,6 +128,17 @@ impl Node {
         cluster_info.set_master_port(master_port);
     }
 
+    pub fn set_assigned_hashslots(&mut self, assigned_hashslots: (u16, u16)) {
+        let mut cluster_info = match self.cluster_info.lock() {
+            Ok(info) => info,
+            Err(_) => {
+                // manejar error
+                return;
+            }
+        };
+        cluster_info.set_assigned_hashslots(assigned_hashslots);
+    }
+
     /// Verifica si el nodo actual es master, si lo es su master_id será None.
     pub fn is_master(&self) -> bool {
         let cluster_info = match self.cluster_info.lock() {
@@ -148,9 +160,14 @@ impl Node {
                 return None;
             }
         };
-        cluster_info
-            .get_master_ip()
-            .map(|ip| format!("{}:{}", ip, cluster_info.get_master_port().unwrap_or(0)))
+        let master_ip = cluster_info.get_master_ip();
+        let master_port = cluster_info.get_master_port();
+        if let Some(ip) = master_ip {
+            if let Some(port) = master_port {
+                return Some(format!("{}:{}", ip, port));
+            }
+        }
+        None
     }
 
     /// Si es un nodo replica retorna el ip del master como un Ipv4Addr. Solo el ip.
@@ -244,12 +261,31 @@ impl Node {
             }
         };
 
-        let message_data = cluster_bus::build_meet_message(node.get_cluster_info().lock().unwrap());
-        let bytes = message_data.serialize();
+        let bytes: Vec<u8>;
+        if let Ok(cluster) = node.get_cluster_info().lock() {
+            let message_data = cluster_bus::build_meet_message(cluster);
+            bytes = message_data.serialize();
+        } else {
+            log_error!(&logger, "No se pudo obtener el lock de cluster_info para enviar MEET");
+            return None;
+        }
+        
         if let Err(err) = stream.write_all(&bytes) {
             log_error!(&logger, "Error enviando mensaje de meet al master: {}", err);
             return None;
         }
+
+        let pong_message = match recv_pong(&mut stream, &logger) {
+            Ok(msg) => msg,
+            Err(err) => {
+                log_error!(&logger, "Error recibiendo PONG del master: {}", err);
+                return None;
+            }
+        };
+
+        node.set_assigned_hashslots(
+            pong_message.header.assigned_hashslots,
+        );
 
         Some(stream)
     }

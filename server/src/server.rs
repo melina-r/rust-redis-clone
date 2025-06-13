@@ -72,12 +72,32 @@ impl Server {
 
         let channel_controller = Arc::new(Mutex::new(ChannelController::new()));
 
-        let mut master_ip = String::new();
-        let mut master_port = String::new();
+        let mut master_ip = "";
+        let mut master_port = "";
         if let Some(master_addr) = replication {
-            let mut parts = master_addr.split(":");
-            master_ip = parts.next().unwrap().to_string();
-            master_port = parts.next().unwrap().to_string();
+            let mut parts = master_addr.split(':');
+            master_ip = match parts.next() {
+                Some(ip) => ip,
+                None => {
+                    log_error!(
+                        log_channel,
+                        "No se pudo obtener la IP de la replica: {}",
+                        master_addr
+                    );
+                    return None;
+                }
+            };
+            master_port = match parts.next() {
+                Some(port_str) => port_str,
+                None => {
+                    log_error!(
+                        log_channel,
+                        "No se pudo obtener el puerto de la replica: {}",
+                        master_addr
+                    );
+                    return None;
+                }
+            };
         }
 
         let node = match Node::new(
@@ -86,7 +106,7 @@ impl Server {
             Server::read_usize_value(config.get_for_server("node_starting_hashlot".to_string()))?,
             Server::read_usize_value(config.get_for_server("node_finishing_hashlot".to_string()))?,
             log_channel.clone(),
-            Ipv4Addr::from_str(&master_ip).ok(),
+            Ipv4Addr::from_str(master_ip).ok(),
             master_port.parse::<u16>().ok(),
         ) {
             Some(node) => {
@@ -103,8 +123,8 @@ impl Server {
             Server::start_replication(
                 ip,
                 port,
-                &master_ip,
-                &master_port,
+                master_ip,
+                master_port,
                 Arc::clone(&node),
                 log_node.clone(),
             );
@@ -129,9 +149,36 @@ impl Server {
         log_channel: Sender<Vec<u8>>,
     ) {
         log_info!(log_channel, "Conectando al nodo maestro: {}", master_ip);
-        let mut node_ref = node.lock().unwrap();
-        let master_ip = Ipv4Addr::from_str(master_ip).unwrap();
-        let master_port = master_port.parse::<u16>().unwrap();
+
+        let mut node_ref = match node.lock() {
+            Ok(node) => node,
+            Err(_) => {
+                log_error!(
+                    log_channel,
+                    "No se pudo bloquear el nodo para la replicacion."
+                );
+                return;
+            }
+        };
+
+        let master_ip = match Ipv4Addr::from_str(master_ip) {
+            Ok(ip) => ip,
+            Err(_) => {
+                log_error!(log_channel, "IP del nodo maestro inválida: {}", master_ip);
+                return;
+            }
+        };
+        let master_port = match master_port.parse::<u16>() {
+            Ok(port) => port,
+            Err(_) => {
+                log_error!(
+                    log_channel,
+                    "Puerto del nodo maestro inválido: {}",
+                    master_port
+                );
+                return;
+            }
+        };
         let _ = Node::connect_to_master(&mut node_ref, master_ip, master_port);
 
         let port_replication = self_port + 1000;
@@ -317,11 +364,11 @@ impl Server {
     }
 
     fn generate_id() -> String {
-        let timestamp = SystemTime::now()
-            .duration_since(UNIX_EPOCH)
-            .unwrap()
-            .as_nanos();
-        format!("{}", timestamp)
+        if let Ok(timestamp) = SystemTime::now().duration_since(UNIX_EPOCH) {
+            format!("{}", timestamp.as_nanos())
+        } else {
+            "0".to_string()
+        }
     }
 
     fn handle_connection(&self, mut stream: TcpStream, logger: Sender<Vec<u8>>) {
@@ -336,9 +383,14 @@ impl Server {
             Ok(addr) => addr.to_string(),
             Err(_) => "Desconocido".to_string(),
         };
-        let master_addr = match node.lock().unwrap().get_master_addr() {
-            Some(addr) => addr,
-            None => "N/A".to_string(),
+        let master_addr = if let Ok(node_ref) = node.lock() {
+            if let Some(addr) = node_ref.get_master_addr() {
+                addr
+            } else {
+                "N/A".to_string()
+            }
+        } else {
+            "N/A".to_string()
         };
 
         thread::spawn(move || {
@@ -406,10 +458,6 @@ impl Server {
         match command.as_str() {
             "ping" => serializer.serialize_simple_string("Pong!"),
             "meet" => match meet(node, msg) {
-                Ok(response) => response,
-                Err(e) => serializer.serialize_error(e.to_string().as_str()),
-            },
-            "neighbors" => match neighbors(node, msg) {
                 Ok(response) => response,
                 Err(e) => serializer.serialize_error(e.to_string().as_str()),
             },

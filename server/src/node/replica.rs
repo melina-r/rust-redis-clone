@@ -1,6 +1,6 @@
 use std::{
     io::Write,
-    net::TcpStream,
+    net::{IpAddr, Ipv4Addr, TcpStream},
     sync::mpsc::{Receiver, Sender},
 };
 
@@ -17,15 +17,35 @@ pub struct Replica {
 impl Replica {
     pub fn new(repl_addr: &str, repl_id: Uuid, logger: Sender<Vec<u8>>) -> Option<Replica> {
         let (tx_channel, rx_channel) = std::sync::mpsc::channel();
-        let addr = repl_addr;
-        let mut parts = addr.split(':');
-        let ip = parts.next().unwrap_or("");
-        let mut port: u16 = match parts.next().unwrap_or("").parse() {
-            Ok(p) => p,
-            Err(_) => {
+
+        let mut parts = repl_addr.split(':');
+        let ip = match parts.next() {
+            Some(ip) => ip,
+            None => {
                 log_error!(
                     logger,
-                    "No se pudo parsear el puerto de la replica: {}",
+                    "No se pudo obtener la IP de la replica: {}",
+                    repl_addr
+                );
+                return None;
+            }
+        };
+        let mut port: u16 = match parts.next() {
+            Some(port_str) => match port_str.parse::<u16>() {
+                Ok(p) => p,
+                Err(_) => {
+                    log_error!(
+                        logger,
+                        "No se pudo parsear el puerto de la replica: {}",
+                        repl_addr
+                    );
+                    return None;
+                }
+            },
+            None => {
+                log_error!(
+                    logger,
+                    "No se pudo obtener el puerto de la replica: {}",
                     repl_addr
                 );
                 return None;
@@ -71,11 +91,11 @@ impl Replica {
                 Err(_) => return,
             };
 
-            log_info!(
-                logger,
-                "Conectado a la replica en {}",
-                stream.peer_addr().unwrap()
-            );
+            let addr = match stream.peer_addr() {
+                Ok(addr) => addr,
+                Err(_e) => std::net::SocketAddr::from(([0, 0, 0, 0], 0)),
+            };
+            log_info!(logger, "Conectado a la replica en {}", addr);
             while let Ok(command) = channel.recv() {
                 if let Err(e) = stream.write_all(&command) {
                     log_error!(logger, "Error enviando comando a la replica: {}", e);
