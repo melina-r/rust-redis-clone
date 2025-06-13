@@ -1,5 +1,19 @@
 pub mod logger;
-pub mod macros;
+/*
+A continuación se definen macros para enviar logs a través del logger.
+
+Estas macros encapsulan la logica de tener que crear un mensaje con format! y luego 
+enviarlo al logger a través del canal de comunicación.
+
+Ya incluyen el prefijo correspondiente para cada tipo de log (INFO, ERROR, WARN, DEBUG).
+
+Se pueden usar de la siguiente manera:
+log_info!(logger, "Este es un mensaje informativo con un valor: {}", valor);
+
+El log debug lo pueden usar mientras crean nuevas features para después poder eliminarlos 
+más fácil buscando el 'log_debug!' en el código.
+
+*/
 
 macro_rules! log_info {
     ($logger:expr, $fmt:expr $(, $arg:expr)* $(,)?) => {{
