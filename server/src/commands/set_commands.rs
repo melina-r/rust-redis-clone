@@ -118,7 +118,10 @@ pub mod set {
     }
 
     //Returns all the members of the set value stored at key.
-    pub fn smember(hashslots: &HashMap<String, HashData>, args: Vec<String>) -> Result<Vec<u8>, CommandError> {
+    pub fn smember(
+        hashslots: &HashMap<String, HashData>,
+        args: Vec<String>,
+    ) -> Result<Vec<u8>, CommandError> {
         if args.len() != 1 {
             return Err(CommandError::InvalidArrayStringSize);
         }
@@ -130,7 +133,10 @@ pub mod set {
     }
 
     //Returns the set cardinality (number of elements) of the set stored at key.
-    pub fn scard(hashslots: &HashMap<String, HashData>, args: Vec<String>) -> Result<Vec<u8>, CommandError> {
+    pub fn scard(
+        hashslots: &HashMap<String, HashData>,
+        args: Vec<String>,
+    ) -> Result<Vec<u8>, CommandError> {
         if args.len() != 1 {
             return Err(CommandError::InvalidArrayStringSize);
         }
@@ -207,7 +213,10 @@ pub mod set {
     }
 
     //Returns if member is a member of the set stored at key.
-    pub fn sismember(hashslots: &HashMap<String, HashData>, args: Vec<String>) -> Result<Vec<u8>, CommandError> {
+    pub fn sismember(
+        hashslots: &HashMap<String, HashData>,
+        args: Vec<String>,
+    ) -> Result<Vec<u8>, CommandError> {
         let serializer = Serializer::new();
         if args.len() != 2 {
             return Err(CommandError::InvalidArrayStringSize);

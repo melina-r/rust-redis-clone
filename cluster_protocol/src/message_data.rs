@@ -10,15 +10,14 @@ pub enum MessageData {
 }
 
 impl MessageData {
-
     pub fn new_ping(gossip: Vec<GossipEntry>) -> Self {
         MessageData::Ping { gossip }
     }
-    
+
     pub fn new_pong(gossip: Vec<GossipEntry>) -> Self {
         MessageData::Pong { gossip }
     }
-    
+
     pub fn new_meet(gossip: Vec<GossipEntry>) -> Self {
         MessageData::Meet { gossip }
     }
@@ -60,7 +59,7 @@ impl MessageData {
             let entry = GossipEntry::from_bytes(slice)?;
             entries.push(entry);
             cursor += GossipEntry::get_serialized_size();
-        };
+        }
 
         match kind {
             1 => Ok(MessageData::Ping { gossip: entries }),
@@ -69,5 +68,4 @@ impl MessageData {
             _ => Err(Error::new(ErrorKind::InvalidData, "Unknown message type")),
         }
     }
-
 }

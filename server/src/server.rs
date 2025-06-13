@@ -23,7 +23,8 @@ use std::{
 };
 
 //const SERVER_ADDR: &str = "127.0.0.1:6379";
-const ALLOWED_COMMANDS: &str = "lpush rpush lpop rpop lset lindex linsert ltrim llen lmove lrem lrange 
+const ALLOWED_COMMANDS: &str =
+    "lpush rpush lpop rpop lset lindex linsert ltrim llen lmove lrem lrange 
                                 sadd scard sdiff sinter sismember smembers smove spop srem sunion
                                 append get getdel getrange getset set strlen mget mset incr decr";
 
@@ -412,25 +413,23 @@ impl Server {
                 Ok(response) => response,
                 Err(e) => serializer.serialize_error(e.to_string().as_str()),
             },
-            "neighbors" => {
-                match neighbors(node, msg) {
-                    Ok(response) => response,
-                    Err(e) => serializer.serialize_error(e.to_string().as_str()),
-                }
-            }
-            "replicas" => {
-                match replicas(node, msg) {
-                    Ok(response) => response,
-                    Err(e) => serializer.serialize_error(e.to_string().as_str()),
-                }
-            }
-            _ => match ALLOWED_COMMANDS.contains(&command){
-                true => match node.execute_command(command, msg){
+            "neighbors" => match neighbors(node, msg) {
+                Ok(response) => response,
+                Err(e) => serializer.serialize_error(e.to_string().as_str()),
+            },
+            "replicas" => match replicas(node, msg) {
+                Ok(response) => response,
+                Err(e) => serializer.serialize_error(e.to_string().as_str()),
+            },
+            _ => match ALLOWED_COMMANDS.contains(&command) {
+                true => match node.execute_command(command, msg) {
                     Ok(response) => response,
                     Err(e) => serializer.serialize_error(e.to_string().as_str()),
                 },
-                false => serializer.serialize_error(CommandError::InvalidCommand.to_string().as_str()),
-            }
+                false => {
+                    serializer.serialize_error(CommandError::InvalidCommand.to_string().as_str())
+                }
+            },
         }
     }
 

@@ -1,4 +1,3 @@
-
 use std::io;
 
 use crate::{message_data::MessageData, node_header::NodeHeader};
@@ -6,13 +5,11 @@ use crate::{message_data::MessageData, node_header::NodeHeader};
 #[derive(Debug, Clone, PartialEq)]
 pub struct Message {
     pub header: NodeHeader,
-    pub data: MessageData
+    pub data: MessageData,
 }
 
-
 impl Message {
-
-    pub fn serialize(&self) -> Vec<u8>{
+    pub fn serialize(&self) -> Vec<u8> {
         let mut buf = Vec::new();
 
         // Serializar el encabezado
@@ -29,7 +26,10 @@ impl Message {
         let header_size = NodeHeader::get_serialized_size();
 
         if buf.len() < header_size {
-            return Err(io::Error::new(io::ErrorKind::UnexpectedEof, "Incomplete message"));
+            return Err(io::Error::new(
+                io::ErrorKind::UnexpectedEof,
+                "Incomplete message",
+            ));
         }
 
         let header = NodeHeader::from_bytes(&buf[..header_size])?;
@@ -39,5 +39,4 @@ impl Message {
 
         Ok(Message { header, data })
     }
-
 }

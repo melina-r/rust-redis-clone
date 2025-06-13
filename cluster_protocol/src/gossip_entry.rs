@@ -1,4 +1,7 @@
-use std::{io::{self, Cursor, Error, ErrorKind}, net::Ipv4Addr};
+use std::{
+    io::{self, Cursor, Error, ErrorKind},
+    net::Ipv4Addr,
+};
 
 use uuid::Uuid;
 
@@ -12,8 +15,8 @@ pub struct GossipEntry {
 }
 
 impl GossipEntry {
-
-    pub fn new(node_id: Uuid,
+    pub fn new(
+        node_id: Uuid,
         ip: Ipv4Addr,
         port: u16,
         last_ping_sent: u64,
@@ -27,7 +30,6 @@ impl GossipEntry {
             last_ping_received,
         }
     }
-
 
     pub fn serialize(&self) -> Vec<u8> {
         let mut buf = Vec::with_capacity(Self::get_serialized_size());
@@ -46,26 +48,33 @@ impl GossipEntry {
         4 +  // IP
         2 +  // Port
         8 +  // Last ping sent
-        8    // Last ping received
+        8 // Last ping received
     }
-
 
     pub fn from_bytes(buf: &[u8]) -> io::Result<Self> {
         if buf.len() < Self::get_serialized_size() {
-            return Err(Error::new(ErrorKind::UnexpectedEof, "GossipEntry incompleto"));
+            return Err(Error::new(
+                ErrorKind::UnexpectedEof,
+                "GossipEntry incompleto",
+            ));
         }
 
         let mut cursor = 0;
 
         //node id
-        let node_id = Uuid::from_slice(&buf[cursor..cursor+16])
+        let node_id = Uuid::from_slice(&buf[cursor..cursor + 16])
             .map_err(|e| Error::new(ErrorKind::InvalidData, e))?;
         cursor += 16;
 
         //ip
-        let ip = Ipv4Addr::new(buf[cursor], buf[cursor + 1], buf[cursor + 2], buf[cursor + 3]);
+        let ip = Ipv4Addr::new(
+            buf[cursor],
+            buf[cursor + 1],
+            buf[cursor + 2],
+            buf[cursor + 3],
+        );
         cursor += 4;
-        
+
         let port = u16::from_be_bytes([buf[cursor], buf[cursor + 1]]);
         cursor += 2;
 
@@ -83,6 +92,4 @@ impl GossipEntry {
             last_ping_received,
         })
     }
-
 }
-

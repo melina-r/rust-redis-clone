@@ -3,7 +3,9 @@ use std::io::{self};
 
 fn main() {
     let mut addr = String::new();
-    println!("Bienvenido al programa! Ingrese la direccion a la que se quiere conectar. Ej: 127.0.0.1:6379");
+    println!(
+        "Bienvenido al programa! Ingrese la direccion a la que se quiere conectar. Ej: 127.0.0.1:6379"
+    );
     match io::stdin().read_line(&mut addr) {
         Ok(value) => value,
         Err(_) => return,

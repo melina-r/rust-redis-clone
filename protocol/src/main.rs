@@ -1,7 +1,6 @@
 mod errors;
-mod resp_value;
 mod parser;
-
+mod resp_value;
 
 fn main() {
     println!("Hello, world!");
