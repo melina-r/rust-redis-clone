@@ -1,9 +1,13 @@
-use std::{io::Write, net::{IpAddr, Ipv4Addr, TcpStream}};
+use std::{
+    io::Write,
+    net::{IpAddr, Ipv4Addr, TcpStream},
+};
 
+use chrono::Utc;
+use cluster_protocol::node_header::NodeHeader;
 use uuid::Uuid;
 
-
-pub struct NeighborNode{
+pub struct NeighborNode {
     id: Uuid,
     ip: IpAddr,
     port: u16,
@@ -14,12 +18,36 @@ pub struct NeighborNode{
     config_epoch: u64,
     pub master_id: Option<Uuid>,
     pub master_ip: Option<Ipv4Addr>,
-    pub master_port: Option<u16>
+    pub master_port: Option<u16>,
 }
 
 impl NeighborNode {
-    pub fn new(id: Uuid, ip: IpAddr, port: u16, socket: TcpStream, assigned_haslots: (u16, u16), last_ping_received: u64, last_ping_sent: u64, config_epoch: u64, master_id: Option<Uuid>, master_ip: Option<Ipv4Addr>, master_port: Option<u16>) -> NeighborNode {
-        NeighborNode { id, ip, port, socket, assigned_haslots, last_ping_received, last_ping_sent, config_epoch, master_id, master_ip, master_port }
+    pub fn new(
+        id: Uuid,
+        ip: IpAddr,
+        port: u16,
+        socket: TcpStream,
+        assigned_haslots: (u16, u16),
+        last_ping_received: u64,
+        last_ping_sent: u64,
+        config_epoch: u64,
+        master_id: Option<Uuid>,
+        master_ip: Option<Ipv4Addr>,
+        master_port: Option<u16>,
+    ) -> NeighborNode {
+        NeighborNode {
+            id,
+            ip,
+            port,
+            socket,
+            assigned_haslots,
+            last_ping_received,
+            last_ping_sent,
+            config_epoch,
+            master_id,
+            master_ip,
+            master_port,
+        }
     }
 
     pub fn get_addr(&self) -> String {
@@ -35,7 +63,10 @@ impl NeighborNode {
     }
 
     pub fn send_mesage(&mut self, bytes: &[u8]) -> std::io::Result<()> {
-        println!("Vamos a enviar un mensaje al: {}", self.socket.peer_addr().unwrap());
+        println!(
+            "Vamos a enviar un mensaje al: {}",
+            self.socket.peer_addr().unwrap()
+        );
         self.socket.write_all(bytes)
     }
 
@@ -63,9 +94,36 @@ impl NeighborNode {
         match self.master_ip {
             Some(ip) => match self.master_port {
                 Some(port) => format!("{}:{}", ip, port),
-                None => ip.to_string()
+                None => ip.to_string(),
             },
-            None => "".to_string()
+            None => "".to_string(),
         }
+    }
+
+    pub fn from_header(
+        header: &NodeHeader,
+        ip: &str,
+        port: u16,
+        stream: &TcpStream,
+    ) -> Result<NeighborNode, std::io::Error> {
+        let ipv4_addr: Ipv4Addr = ip
+            .parse()
+            .map_err(|e| std::io::Error::new(std::io::ErrorKind::InvalidInput, e))?;
+        let stream_node = stream.try_clone()?;
+        let neighbor = NeighborNode::new(
+            header.node_id,
+            IpAddr::V4(ipv4_addr),
+            port,
+            stream_node,
+            header.assigned_hashslots,
+            Utc::now().timestamp_millis() as u64,
+            Utc::now().timestamp_millis() as u64,
+            header.config_epoch,
+            header.master_id,
+            header.master_ip,
+            header.master_port,
+        );
+
+        Ok(neighbor)
     }
 }

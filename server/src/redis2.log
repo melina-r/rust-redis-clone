@@ -1817,3 +1817,30 @@
 12/06/2025 - 22:32:13 [LOG] Smembers Command: smembers
 12/06/2025 - 22:32:21 Desconectamos al cliente: 1749778323172954634
 12/06/2025 - 22:32:25 [ERR] Hubo un error al leer del socket.
+12/06/2025 - 23:31:52 [LOG] Server conectado. Esperando conexiones...
+12/06/2025 - 23:31:52 [LOG] Se inició el nodo con ID: f0da9c81-1fd5-434b-9a71-0b1da22b544f
+12/06/2025 - 23:31:52 [LOG] Conectando al nodo maestro: 127.0.0.1:17379
+12/06/2025 - 23:31:52 [INFO] Abriendo un socket para el master en 127.0.0.1:17379
+12/06/2025 - 23:31:52 [LOG] Conectado al nodo maestro. Esperando comandos...
+12/06/2025 - 23:31:52 [LOG] Iniciando el thread de comandos del nodo maestro.
+12/06/2025 - 23:32:15 [LOG] comando recibido: sadd
+12/06/2025 - 23:32:15 [LOG] Set Command: sadd
+12/06/2025 - 23:32:15 [LOG] Sadd Command: sadd
+12/06/2025 - 23:43:18 [LOG] Server conectado. Esperando conexiones...
+12/06/2025 - 23:43:18 [LOG] Se inició el nodo con ID: 605abe75-58ff-488a-9105-444a51cd338a
+12/06/2025 - 23:43:18 [LOG] Conectando al nodo maestro: 127.0.0.1:17379
+12/06/2025 - 23:43:18 [INFO] Abriendo un socket para el master en 127.0.0.1:17379
+12/06/2025 - 23:43:18 [LOG] Conectado al nodo maestro. Esperando comandos...
+12/06/2025 - 23:43:18 [LOG] Iniciando el thread de comandos del nodo maestro.
+12/06/2025 - 23:43:37 [LOG] comando recibido: sadd
+12/06/2025 - 23:43:37 [LOG] Set Command: sadd
+12/06/2025 - 23:43:37 [LOG] Sadd Command: sadd
+13/06/2025 - 02:07:16 [LOG] Server conectado. Esperando conexiones...
+13/06/2025 - 02:07:16 [LOG] Se inició el nodo con ID: 0e965905-9c99-4cf7-b1b0-5ff485c65207
+13/06/2025 - 02:07:16 [LOG] Conectando al nodo maestro: 127.0.0.1:17379
+13/06/2025 - 02:07:16 [INFO] Abriendo un socket para el master en 127.0.0.1:17379
+13/06/2025 - 02:07:16 [LOG] Conectado al nodo maestro. Esperando comandos...
+13/06/2025 - 02:07:16 [LOG] Iniciando el thread de comandos del nodo maestro.
+13/06/2025 - 02:07:44 [LOG] comando recibido: sadd
+13/06/2025 - 02:07:44 [LOG] Set Command: sadd
+13/06/2025 - 02:07:44 [LOG] Sadd Command: sadd

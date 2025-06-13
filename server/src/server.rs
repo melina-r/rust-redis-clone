@@ -4,7 +4,6 @@ use crate::commands::set_commands::set::*;
 use crate::commands::cluster_commands::cluster::*;
 use crate::{commands::string_commands::string::*, node::redis_node::Node};
 use channels::channel_controller::ChannelController;
-use uuid::Uuid;
 use std::str::FromStr;
 use std::sync::mpsc::Sender;
 use server::config::config_struct::{Config, ConfigParameter};

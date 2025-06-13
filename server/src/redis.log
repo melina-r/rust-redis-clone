@@ -1835,3 +1835,35 @@
 12/06/2025 - 22:31:48 [INFO] Comando enviado a replica a9a76961-c60f-4c26-9027-9135139344f4
 12/06/2025 - 22:31:48 [LOG] Set Command: smembers
 12/06/2025 - 22:31:48 [LOG] Smembers Command: smembers
+12/06/2025 - 23:31:34 [LOG] Server conectado. Esperando conexiones...
+12/06/2025 - 23:31:34 [INFO] Abriendo un socket para replicas en 127.0.0.1:17379
+12/06/2025 - 23:31:34 [LOG] Se inició el nodo con ID: 87f743d2-4e86-4262-af98-03656910c644
+12/06/2025 - 23:31:52 [INFO] Nueva replica agregada: f0da9c81-1fd5-434b-9a71-0b1da22b544f
+12/06/2025 - 23:32:07 [LOG] Conexion establecida!
+12/06/2025 - 23:32:07 [LOG] A punto de lanzar el thread del cliente: 1749781927968529397
+12/06/2025 - 23:32:15 [LOG] comando recibido: sadd
+12/06/2025 - 23:32:15 [INFO] Comando enviado a replica f0da9c81-1fd5-434b-9a71-0b1da22b544f
+12/06/2025 - 23:32:15 [LOG] Set Command: sadd
+12/06/2025 - 23:32:15 [LOG] Sadd Command: sadd
+12/06/2025 - 23:32:34 Desconectamos al cliente: 1749781927968529397
+12/06/2025 - 23:43:16 [LOG] Server conectado. Esperando conexiones...
+12/06/2025 - 23:43:16 [INFO] Abriendo un socket para replicas en 127.0.0.1:17379
+12/06/2025 - 23:43:16 [LOG] Se inició el nodo con ID: 6d81616e-8906-443d-8f13-89132e1b65a4
+12/06/2025 - 23:43:18 [INFO] Nueva replica agregada: 605abe75-58ff-488a-9105-444a51cd338a
+12/06/2025 - 23:43:29 [LOG] Conexion establecida!
+12/06/2025 - 23:43:29 [LOG] A punto de lanzar el thread del cliente: 1749782609301962693
+12/06/2025 - 23:43:37 [LOG] comando recibido: sadd
+12/06/2025 - 23:43:37 [INFO] Comando enviado a replica 605abe75-58ff-488a-9105-444a51cd338a
+12/06/2025 - 23:43:37 [LOG] Set Command: sadd
+12/06/2025 - 23:43:37 [LOG] Sadd Command: sadd
+13/06/2025 - 02:07:13 [LOG] Server conectado. Esperando conexiones...
+13/06/2025 - 02:07:13 [INFO] Abriendo un socket para replicas en 127.0.0.1:17379
+13/06/2025 - 02:07:13 [LOG] Se inició el nodo con ID: c6a4123b-1fce-4ad4-b8a1-bcb1f41736b7
+13/06/2025 - 02:07:16 [INFO] Nueva replica agregada: 0e965905-9c99-4cf7-b1b0-5ff485c65207
+13/06/2025 - 02:07:32 [LOG] Conexion establecida!
+13/06/2025 - 02:07:32 [LOG] A punto de lanzar el thread del cliente: 1749791252993917479
+13/06/2025 - 02:07:44 [LOG] comando recibido: sadd
+13/06/2025 - 02:07:44 [INFO] Comando enviado a replica 0e965905-9c99-4cf7-b1b0-5ff485c65207
+13/06/2025 - 02:07:44 [LOG] Set Command: sadd
+13/06/2025 - 02:07:44 [LOG] Sadd Command: sadd
+13/06/2025 - 02:08:02 Desconectamos al cliente: 1749791252993917479

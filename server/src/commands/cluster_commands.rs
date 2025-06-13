@@ -1,8 +1,9 @@
-pub mod cluster {
 
+
+pub mod cluster {
     use crate::commands::errors::CommandError;
     use crate::node::neighbor_node::NeighborNode;
-    use crate::node::redis_node::ClusterInfo;
+    use crate::node::cluster_info::ClusterInfo;
     use crate::node::redis_node::Node;
     use chrono::Utc;
     use cluster_protocol::Message;
@@ -25,8 +26,7 @@ pub mod cluster {
         let addr = format!("{}:{}", ip, port);
         match TcpStream::connect(addr) {
             Ok(stream) => {
-                let log = format!("[INFO] Conectando al nodo {}:{}", ip, port);
-                Node::log_message(logger, &log);
+                Node::log_message(logger, &format!("Conectando al nodo {}:{}", ip, port));
                 Ok(stream)
             }
             Err(_) => Err(CommandError::InvalidAdress),
@@ -62,33 +62,6 @@ pub mod cluster {
         }
     }
 
-    fn create_neighbor_node(
-        header: &NodeHeader,
-        ip: &str,
-        port: u16,
-        stream: &TcpStream,
-    ) -> Result<NeighborNode, CommandError> {
-        let ipv4_addr: Ipv4Addr = ip.parse().map_err(|_| CommandError::InvalidAdress)?;
-        let stream_node = stream
-            .try_clone()
-            .map_err(|_| CommandError::NoValueAssociated)?;
-        let neighbor = NeighborNode::new(
-            header.node_id,
-            IpAddr::V4(ipv4_addr),
-            port,
-            stream_node,
-            header.assigned_hashslots,
-            Utc::now().timestamp_millis() as u64,
-            Utc::now().timestamp_millis() as u64,
-            header.config_epoch,
-            header.master_id,
-            header.master_ip,
-            header.master_port,
-        );
-
-        Ok(neighbor)
-    }
-
     fn start_conection(
         ip: &str,
         port: u16,
@@ -118,7 +91,7 @@ pub mod cluster {
         let logger = node.get_logger().clone();
         let cluster = node.get_cluster_info();
 
-        Node::handle_first_message(stream, logger.clone(), neighbors.clone(), cluster.clone());
+        Node::handle_messages(stream, logger.clone(), neighbors.clone(), cluster.clone());
     }
 
     pub fn meet(node: &mut Node, mut elements: Vec<String>) -> Result<Vec<u8>, CommandError> {
@@ -138,7 +111,10 @@ pub mod cluster {
         // Validar que sea un PONG
         if let MessageData::Pong { .. } = pong_msg.data {
             // Crear y guardar el NeighborNode
-            let neighbor = create_neighbor_node(&pong_msg.header, &ip, port, &stream)?;
+            let neighbor = NeighborNode::from_header(&pong_msg.header, &ip, port, &stream).map_err(|e| {
+                Node::log_message(&logger, &format!("[ERR] Error creando NeighborNode: {}", e));
+                CommandError::NoValueAssociated
+            })?;
             node.add_neighbor(neighbor);
 
             let log = format!("[INFO] Nodo vecino agregado: {}", pong_msg.header.node_id);
@@ -146,7 +122,7 @@ pub mod cluster {
 
             // Crear hilo para recibir mensajes
             launch_receive_thread(node, stream);
-            
+
             // Retornar OK
             let serializer = Serializer::new();
             Ok(serializer.serialize_simple_string("OK"))
