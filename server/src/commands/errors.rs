@@ -10,7 +10,8 @@ pub enum CommandError {
     InvalidArrayStringValue,
     InvalidCommand,
     InvalidAdress,
-    InvalidNodeClusterMessage, //para cuando un nodo mando un mensaje inesperado
+    InvalidNodeClusterMessage,  //para cuando un nodo mando un mensaje inesperado
+    MovedError(u16, String),
 }
 
 impl fmt::Display for CommandError {
@@ -24,6 +25,8 @@ impl fmt::Display for CommandError {
             CommandError::InvalidCommand => "Invalid Command",
             CommandError::InvalidAdress => "Invalid Address",
             CommandError::InvalidNodeClusterMessage => "Invalid Message received from node",
+            CommandError::MovedError(hashslot_position, ip_port) => {let message = format!("-MOVED {} {}", hashslot_position, ip_port);
+                return write!(f, "{}", message)},
         }; 
         write!(f, "{}", message)
     }
