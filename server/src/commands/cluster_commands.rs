@@ -2,18 +2,17 @@
 
 pub mod cluster {
     use crate::commands::errors::CommandError;
+    use crate::logs::log_error;
+    use crate::logs::log_info;
+    use crate::node::cluster_bus;
     use crate::node::neighbor_node::NeighborNode;
     use crate::node::cluster_info::ClusterInfo;
     use crate::node::redis_node::Node;
-    use chrono::Utc;
     use cluster_protocol::Message;
     use cluster_protocol::message_data::MessageData;
-    use cluster_protocol::node_header::NodeHeader;
     use protocol::serializer::Serializer;
     use std::io::Read;
     use std::io::Write;
-    use std::net::IpAddr;
-    use std::net::Ipv4Addr;
     use std::net::TcpStream;
     use std::sync::MutexGuard;
     use std::sync::mpsc::Sender;
@@ -26,7 +25,7 @@ pub mod cluster {
         let addr = format!("{}:{}", ip, port);
         match TcpStream::connect(addr) {
             Ok(stream) => {
-                Node::log_message(logger, &format!("Conectando al nodo {}:{}", ip, port));
+                log_info!(logger, "Conectando al nodo {}:{}", ip, port);
                 Ok(stream)
             }
             Err(_) => Err(CommandError::InvalidAdress),
@@ -34,7 +33,7 @@ pub mod cluster {
     }
 
     fn send_meet(stream: &mut TcpStream, cluster_info: MutexGuard<ClusterInfo>) {
-        let message_data = Node::build_meet_message(cluster_info);
+        let message_data = cluster_bus::build_meet_message(cluster_info);
         let bytes = message_data.serialize();
         let _ = stream.write_all(&bytes);
     }
@@ -52,11 +51,7 @@ pub mod cluster {
             Ok(msg) => Ok(msg),
             Err(e) => {
                 let raw = String::from_utf8_lossy(&buffer[..bytes]);
-                let log = format!(
-                    "[ERR] Error parseando PONG: {} - Contenido crudo: {}",
-                    e, raw
-                );
-                Node::log_message(logger, &log);
+                log_error!(logger, "Error parseando PONG: {} - Contenido crudo: {}", e, raw);
                 Err(CommandError::InvalidNodeClusterMessage)
             }
         }
@@ -79,7 +74,7 @@ pub mod cluster {
             .map_err(|_| CommandError::NoValueAssociated)?;
         send_meet(&mut stream, cluster_info);
 
-        Node::log_message(logger, "[INFO] Mensaje MEET enviado correctamente");
+        log_info!(logger, "Conexión establecida con el nodo {}:{}", ip, port);
         Ok(stream)
     }
 
@@ -91,7 +86,7 @@ pub mod cluster {
         let logger = node.get_logger().clone();
         let cluster = node.get_cluster_info();
 
-        Node::handle_messages(stream, logger.clone(), neighbors.clone(), cluster.clone());
+        cluster_bus::handle_messages(stream, logger.clone(), neighbors.clone(), cluster.clone());
     }
 
     pub fn meet(node: &mut Node, mut elements: Vec<String>) -> Result<Vec<u8>, CommandError> {
@@ -106,19 +101,17 @@ pub mod cluster {
 
         // Esperamos un PONG del nodo
         let pong_msg = recv_pong(&mut stream, &logger)?;
-        Node::log_message(&logger, "[INFO] Mensaje PONG recibido correctamente");
+        log_info!(logger, "Mensaje PONG recibido correctamente");        
 
         // Validar que sea un PONG
         if let MessageData::Pong { .. } = pong_msg.data {
             // Crear y guardar el NeighborNode
             let neighbor = NeighborNode::from_header(&pong_msg.header, &ip, port, &stream).map_err(|e| {
-                Node::log_message(&logger, &format!("[ERR] Error creando NeighborNode: {}", e));
+                log_error!(logger, "Error creando NeighborNode: {}", e);
                 CommandError::NoValueAssociated
             })?;
             node.add_neighbor(neighbor);
-
-            let log = format!("[INFO] Nodo vecino agregado: {}", pong_msg.header.node_id);
-            Node::log_message(&logger, &log);
+            log_info!(logger, "Nodo vecino agregado: {}", pong_msg.header.node_id);
 
             // Crear hilo para recibir mensajes
             launch_receive_thread(node, stream);

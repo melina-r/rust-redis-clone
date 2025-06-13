@@ -1,10 +1,12 @@
 use std::env::args;
 
-use server::Server;
+use server_struct::Server;
 
 mod commands;
+mod config;
 mod node;
-mod server;
+mod logs;
+mod server_struct;
 
 fn main() {
     // cargo run <config_file> replicaof=NO_ONE

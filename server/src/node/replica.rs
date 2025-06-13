@@ -2,13 +2,16 @@ use std::{io::Write, net::TcpStream, sync::mpsc::{Receiver, Sender}};
 
 use uuid::Uuid;
 
+use crate::logs::{log_error, log_info};
+
 pub struct Replica {
     node_id: Uuid,
-    tx_channel: Sender<Vec<u8>>
+    tx_channel: Sender<Vec<u8>>,
+    logger: Sender<Vec<u8>>,
 }
 
 impl Replica {
-    pub fn new(repl_addr: &str, repl_id: Uuid) -> Option<Replica> {
+    pub fn new(repl_addr: &str, repl_id: Uuid, logger: Sender<Vec<u8>>) -> Option<Replica> {
         let (tx_channel, rx_channel) = std::sync::mpsc::channel();
         let addr = repl_addr;
         let mut parts = addr.split(':');
@@ -16,16 +19,16 @@ impl Replica {
         let mut port: u16 = match parts.next().unwrap_or("").parse() {
             Ok(p) => p,
             Err(_) => {
-            eprintln!("Failed to parse port");
-            return None;
+                log_error!(logger, "No se pudo parsear el puerto de la replica: {}", repl_addr);
+                return None;
             }
         };
 
         port -= 9000;
 
-        println!("Vamos a intentar conectarnos a la replica en {}:{}", ip, port);
-        Replica::send_commands(format!("{}:{}", ip, port), rx_channel);
-        Some(Replica { tx_channel, node_id: repl_id })
+        log_info!(logger, "Intentando conectarnos a la replica en {}:{}", ip, port);
+        Replica::send_commands(format!("{}:{}", ip, port), rx_channel, logger.clone());
+        Some(Replica { tx_channel, node_id: repl_id, logger })
     }
     
     pub fn get_node_id(&self) -> uuid::Uuid {
@@ -36,23 +39,25 @@ impl Replica {
         if self.tx_channel.send(command.to_vec()).is_err() {
             return Err(std::io::Error::new(std::io::ErrorKind::Other, "Failed to send command")); // TODO: Mejorar el error
         }
-        println!("Enviamos el comando al channel");
+
+        log_info!(self.logger, "Comando enviado a la replica: {:?}", command);
         Ok(())
     }
 
-    pub fn send_commands(addr: String, channel: Receiver<Vec<u8>>) {
+    pub fn send_commands(addr: String, channel: Receiver<Vec<u8>>, logger: Sender<Vec<u8>>) {
         std::thread::spawn(move || {
             let mut stream = match TcpStream::connect(addr) {
                 Ok(value) => value,
                 Err(_) => return
             };
-            println!("Enviando comandos a la replica en: {}", stream.peer_addr().unwrap());
+
+            log_info!(logger, "Conectado a la replica en {}", stream.peer_addr().unwrap());
             while let Ok(command) = channel.recv() {
                 if let Err(e) = stream.write_all(&command) {
-                    eprintln!("Error sending command: {}", e);
-                    break; 
+                    log_error!(logger, "Error enviando comando a la replica: {}", e);
+                    break;
                 }
-                println!("Enviamos el comando");
+                log_info!(logger, "Comando enviado a la replica: {:?}", command);
             }
         });
     }
