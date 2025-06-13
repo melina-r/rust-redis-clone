@@ -35,6 +35,32 @@ impl Logger {
         self.tx_channel.clone()
     }
 
+    pub fn log_message(channel: &Sender<Vec<u8>>, msg: &str) {
+        if let Err(err) = channel.send(msg.as_bytes().to_vec()) {
+            println!("ERROR AL ENVIAR EL MENSAJE AL LOG: {}", err);
+        }
+    }
+
+    pub fn info(channel: &Sender<Vec<u8>>, args: std::fmt::Arguments) {
+        let log = format!("[INFO] {}", args);
+        Logger::log_message(channel, &log);
+    }
+
+    pub fn error(channel: &Sender<Vec<u8>>, args: std::fmt::Arguments) {
+        let log = format!("[ERROR] {}", args);
+        Logger::log_message(channel, &log);
+    }
+
+    pub fn warning(channel: &Sender<Vec<u8>>, args: std::fmt::Arguments) {
+        let log = format!("[WARNING] {}", args);
+        Logger::log_message(channel, &log);
+    }
+
+    pub fn debug(channel: &Sender<Vec<u8>>, args: std::fmt::Arguments) {
+        let log = format!("[DEBUG] {}", args);
+        Logger::log_message(channel, &log);
+    }
+
     fn format_log(msg: &mut Vec<u8>) -> Option<Vec<u8>> {
         let mut log: Vec<u8> = Vec::new();
         let timezone = FixedOffset::west_opt(3 * 3600).unwrap();

@@ -62,7 +62,7 @@ impl NeighborNode {
         self.last_ping_received
     }
 
-    pub fn send_mesage(&mut self, bytes: &[u8]) -> std::io::Result<()> {
+    pub fn send_message(&mut self, bytes: &[u8]) -> std::io::Result<()> {
         println!(
             "Vamos a enviar un mensaje al: {}",
             self.socket.peer_addr().unwrap()

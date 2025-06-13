@@ -6,14 +6,14 @@ use crate::{commands::string_commands::string::*, node::redis_node::Node};
 use channels::channel_controller::ChannelController;
 use std::str::FromStr;
 use std::sync::mpsc::Sender;
-use server::config::config_struct::{Config, ConfigParameter};
-use server::logs::logger::Logger;
+use crate::config::config_struct::{Config, ConfigParameter};
+use crate::logs::logger::Logger;
 use core::str;
 use std::net::Ipv4Addr;
 use protocol::parser::Parser;
 use protocol::resp_value::RespValue;
 use protocol::serializer::Serializer;
-use server::commands::channels::channel::{publish_message, subscribe, unsubscribe};
+use crate::commands::channels::channel::{publish_message, subscribe, unsubscribe};
 use std::sync::{Arc, Mutex};
 use std::{
     io::{Read, Write},
