@@ -12,7 +12,7 @@ pub struct NeighborNode {
     ip: IpAddr,
     port: u16,
     socket: TcpStream,
-    assigned_haslots: (u16, u16),
+    assigned_hashslots: (u16, u16),
     last_ping_received: u64,
     last_ping_sent: u64,
     config_epoch: u64,
@@ -27,7 +27,7 @@ impl NeighborNode {
         ip: IpAddr,
         port: u16,
         socket: TcpStream,
-        assigned_haslots: (u16, u16),
+        assigned_hashslots: (u16, u16),
         last_ping_received: u64,
         last_ping_sent: u64,
         config_epoch: u64,
@@ -40,7 +40,7 @@ impl NeighborNode {
             ip,
             port,
             socket,
-            assigned_haslots,
+            assigned_hashslots,
             last_ping_received,
             last_ping_sent,
             config_epoch,
@@ -54,12 +54,23 @@ impl NeighborNode {
         format!("{}:{}", self.ip, self.port)
     }
 
+    pub fn get_addr_for_moved(&self) -> String {
+        match self.socket.peer_addr() {
+            Ok(addr) => format!("{}:{}", addr.ip(), addr.port()-10000),
+            Err(_) => String::new()
+        }
+    }
+
     pub fn get_id(&self) -> Uuid {
         self.id
     }
 
     pub fn get_last_ping_received(&self) -> u64 {
         self.last_ping_received
+    }
+
+    pub fn check_hashslots(&self, hashslot_position: u16) -> bool{
+        hashslot_position >= self.assigned_hashslots.0 && hashslot_position <= self.assigned_hashslots.1
     }
 
     pub fn send_message(&mut self, bytes: &[u8]) -> std::io::Result<()> {

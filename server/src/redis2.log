@@ -1860,3 +1860,45 @@
 13/06/2025 - 15:19:01 [INFO] Comando recibido: sadd
 13/06/2025 - 15:19:01 [INFO] Comando de set recibido: sadd
 13/06/2025 - 15:19:27 [ERROR] Hubo un error al leer del socket.
+13/06/2025 - 17:26:10 [INFO] Server conectado. Esperando conexiones...
+13/06/2025 - 17:26:10 [INFO] Abriendo un socket para replicas en 127.0.0.1:17390
+13/06/2025 - 17:26:10 [INFO] Nodo creado con ID: c5a2b7b2-7ac4-4c10-af55-899f80a60191
+13/06/2025 - 17:26:27 [INFO] Server conectado. Esperando conexiones...
+13/06/2025 - 17:26:27 [INFO] Nodo creado con ID: 4161f362-e4ad-4e3d-a590-cf68775eac2d
+13/06/2025 - 17:26:27 [INFO] Conectando al nodo maestro: 127.0.0.1
+13/06/2025 - 17:26:27 [INFO] Abriendo un socket para el master en 127.0.0.1:17379
+13/06/2025 - 17:26:27 [INFO] Escuchando en el puerto de replicacion: 7390
+13/06/2025 - 17:26:27 [INFO] Iniciando el thread de comandos del nodo maestro.
+13/06/2025 - 17:26:48 [INFO] Comando recibido: sadd
+13/06/2025 - 17:26:48 [INFO] Comando recibido: sadd
+13/06/2025 - 17:31:11 [ERROR] Hubo un error al leer del socket.
+13/06/2025 - 17:31:18 [INFO] Server conectado. Esperando conexiones...
+13/06/2025 - 17:31:18 [INFO] Nodo creado con ID: a2f13f52-f7d6-4c7d-8cc9-c2476cce402b
+13/06/2025 - 17:31:18 [INFO] Conectando al nodo maestro: 127.0.0.1
+13/06/2025 - 17:31:18 [INFO] Abriendo un socket para el master en 127.0.0.1:17379
+13/06/2025 - 17:31:18 [INFO] Escuchando en el puerto de replicacion: 7390
+13/06/2025 - 17:31:18 [INFO] Iniciando el thread de comandos del nodo maestro.
+13/06/2025 - 17:31:35 [INFO] Comando recibido: sadd
+13/06/2025 - 17:31:35 [INFO] Comando recibido: sadd
+13/06/2025 - 17:31:48 [ERROR] No se pudo obtener el lock de known_nodes
+13/06/2025 - 17:32:31 [INFO] Server conectado. Esperando conexiones...
+13/06/2025 - 17:32:31 [INFO] Nodo creado con ID: d50b7b53-051f-4c7e-b6eb-b07afc8aa681
+13/06/2025 - 17:32:31 [INFO] Conectando al nodo maestro: 127.0.0.1
+13/06/2025 - 17:32:31 [INFO] Abriendo un socket para el master en 127.0.0.1:17379
+13/06/2025 - 17:32:31 [INFO] Escuchando en el puerto de replicacion: 7390
+13/06/2025 - 17:32:31 [INFO] Iniciando el thread de comandos del nodo maestro.
+13/06/2025 - 17:32:46 [INFO] Comando recibido: sadd
+13/06/2025 - 17:32:46 [INFO] Comando recibido: sadd
+13/06/2025 - 17:33:25 [INFO] Comando recibido: sadd
+13/06/2025 - 17:33:25 [INFO] Comando recibido: sadd
+13/06/2025 - 17:33:29 [INFO] Comando recibido: sadd
+13/06/2025 - 17:33:29 [INFO] Comando recibido: sadd
+13/06/2025 - 17:33:36 [INFO] Comando recibido: smembers
+13/06/2025 - 17:33:36 [INFO] Comando recibido: smembers
+13/06/2025 - 17:33:44 [INFO] Comando recibido: sadd
+13/06/2025 - 17:33:44 [INFO] Comando recibido: sadd
+13/06/2025 - 17:33:49 [INFO] Comando recibido: sadd
+13/06/2025 - 17:33:49 [INFO] Comando recibido: sadd
+13/06/2025 - 17:33:54 [INFO] Comando recibido: sinter
+13/06/2025 - 17:33:54 [INFO] Comando recibido: sinter
+13/06/2025 - 17:33:59 [ERROR] Hubo un error al leer del socket.

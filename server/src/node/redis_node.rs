@@ -7,21 +7,22 @@ use crate::{
         neighbor_node::NeighborNode,
     },
 };
+use crate::commands::{errors::CommandError, list_commands::list::*, set_commands::set::*, string_commands::string::*};
+use crc16::{State, XMODEM};
 
 use super::hash_encoding::redis_hash_encoding;
 use chrono::Utc;
 use hashdata::HashData;
-use std::net::{TcpListener, TcpStream};
-use std::{
-    collections::HashMap,
-    io::Write,
-    net::Ipv4Addr,
-    sync::{Arc, Mutex, mpsc::Sender},
-    thread,
-};
-use uuid::Uuid;
-use writer::writer::*;
 
+use std::{collections::HashMap, io::Write, net::Ipv4Addr, sync::{mpsc::Sender, Arc, Mutex}, thread::{self}};
+use writer::writer::*;
+use uuid::Uuid;
+use std::net::{TcpListener, TcpStream};
+
+
+const COMMANDS: &str = "lpush rpush lpop rpop lmove lset lindex linsert ltrim llen lrem lrange
+                            sadd scard sismember smembers sunion sinter sdiff smove spop srem 
+                            append get getdel getrange getset set strlen mget mset incr decr";
 // #[derive(Debug, PartialEq)]
 pub struct Node {
     hashslots: HashMap<String, HashData>,
@@ -332,20 +333,6 @@ impl Node {
         self.hashslots.insert(key, value);
     }
 
-    /// Obtener de HashSlots un valor basado en una clave del tipo String
-    pub fn get_element(&mut self, key: &String) -> Option<&mut HashData> {
-        self.hashslots.get_mut(key)
-    }
-
-    /// Remueve un elemento del HashSlots basado en una clave del tipo String
-    pub fn get_element_non_mut(&self, key: &String) -> Option<&HashData> {
-        self.hashslots.get(key)
-    }
-
-    pub fn remove_element(&mut self, key: &String) -> Option<HashData> {
-        self.hashslots.remove(key)
-    }
-
     /// Transforma en valor de una clave del tipo String a un valor codificado del tipo u16
     pub fn get_key(&self, key: &str) -> u16 {
         redis_hash_encoding::hash_slot(key)
@@ -386,6 +373,203 @@ impl Node {
             vec.push(neighbor)
         }
     }
+
+    pub fn execute_command(&mut self, command: String, args: Vec<String>) -> Result<Vec<u8>, CommandError>{
+        if args.is_empty(){
+            return Err(CommandError::InvalidArrayStringValue)
+        }
+        match command.as_str() {
+                "lpush" => {
+                    self.is_in_hashlot(&args[0])?;
+                    lpush(&mut self.hashslots, args)
+                }
+                "rpush" => {
+                    self.is_in_hashlot(&args[0])?;
+                    rpush(&mut self.hashslots, args)
+                }
+                "lpop" => {
+                    self.is_in_hashlot(&args[0])?;
+                    lpop(&mut self.hashslots, args)
+                }
+                "rpop" => {
+                    self.is_in_hashlot(&args[0])?;
+                    rpop(&mut self.hashslots, args)
+                }
+                "lmove" => {
+                    self.is_in_hashlot(&args[0])?;
+                    self.is_in_hashlot(&args[1])?;
+                    lmove(&mut self.hashslots, args)
+                }
+                "lset" => {
+                    self.is_in_hashlot(&args[0])?;
+                    lset(&mut self.hashslots, args)
+                }
+                "lindex" => {
+                    self.is_in_hashlot(&args[0])?;
+                    lindex(&mut self.hashslots, args)
+                }
+                "linsert" => {
+                    self.is_in_hashlot(&args[0])?;
+                    linsert(&mut self.hashslots, args)
+                }
+                "ltrim" => {
+                    self.is_in_hashlot(&args[0])?;
+                    ltrim(&mut self.hashslots, args)
+                }
+                "llen" => {
+                    self.is_in_hashlot(&args[0])?;
+                    llen(&mut self.hashslots, args)
+                }
+                "lrem" => {
+                    self.is_in_hashlot(&args[0])?;
+                    lrem(&mut self.hashslots, args)
+                }
+                "lrange" => {
+                    self.is_in_hashlot(&args[0])?;
+                    lrange(&mut self.hashslots, args)
+                }
+                "sadd" => {
+                    self.is_in_hashlot(&args[0])?;
+                    sadd(&mut self.hashslots, args)
+                }
+                "sunion" => {
+                    for arg in &args{
+                        self.is_in_hashlot(arg)?;
+                    }
+                    sunion(&mut self.hashslots, args)
+                }
+                "sinter" => {
+                    for arg in &args{
+                        self.is_in_hashlot(arg)?;
+                    }
+                    sinter(&mut self.hashslots, args)
+                }
+                "scard" => {
+                    self.is_in_hashlot(&args[0])?;
+                    scard(& self.hashslots, args)
+                }
+                "sdiff" => {
+                    for arg in &args{
+                        self.is_in_hashlot(arg)?;
+                    }
+                    sdiff(&mut self.hashslots, args)
+                }
+                "spop" => {
+                    self.is_in_hashlot(&args[0])?;
+                    spop(&mut self.hashslots, args)
+                }
+                "smembers" => {
+                    self.is_in_hashlot(&args[0])?;
+                    smember(&self.hashslots, args)
+                }
+                "smove" => {
+                    self.is_in_hashlot(&args[0])?;
+                    self.is_in_hashlot(&args[1])?;
+                    smove(&mut self.hashslots, args)
+                }
+                "sismember" => {
+                    self.is_in_hashlot(&args[0])?;
+                    sismember(&self.hashslots, args)
+                }
+                "srem" => {
+                    self.is_in_hashlot(&args[0])?;
+                    srem(&mut self.hashslots, args)
+                }
+                "append" => {
+                    self.is_in_hashlot(&args[0])?;
+                    append(&mut self.hashslots, args)
+                }
+                "set" => {
+                    self.is_in_hashlot(&args[0])?;
+                    set(&mut self.hashslots, args)
+                }
+                "get" => {
+                    self.is_in_hashlot(&args[0])?;
+                    get(&mut self.hashslots, args)
+                }
+                "getdel" => {
+                    self.is_in_hashlot(&args[0])?;
+                    getdel(&mut self.hashslots, args)
+                }
+                "getrange" => {
+                    self.is_in_hashlot(&args[0])?;
+                    getrange(&mut self.hashslots, args)
+                }
+                "getset" => {
+                    self.is_in_hashlot(&args[0])?;
+                    getset(&mut self.hashslots, args)
+                }
+                "mset" => {
+                    for i in 0..(args.len()-1){
+                        if i&2 == 0 {
+                            self.is_in_hashlot(&args[i])?;
+                        }
+                    }
+                    mset(&mut self.hashslots, args)
+                }
+                "mget" => {
+                    for arg in &args{
+                        self.is_in_hashlot(arg)?;
+                    }
+                    mget(&mut self.hashslots, args)
+                }
+                "strlen" => {
+                    self.is_in_hashlot(&args[0])?;
+                    strlen(&mut self.hashslots, args)
+                }
+                "incr" => {
+                    self.is_in_hashlot(&args[0])?;
+                    incr(&mut self.hashslots, args)
+                }
+                "decr" => {
+                    self.is_in_hashlot(&args[0])?;
+                    decr(&mut self.hashslots, args)
+                }
+                _ => Err(CommandError::InvalidCommand),
+        }
+    }
+
+    pub fn is_in_hashlot(&self, key: &String) -> Result<(), CommandError> {
+        let slot_position = match Self::search_hashtag(key){
+            Some(hashtag) => State::<XMODEM>::calculate(hashtag.as_bytes()) & 16383,
+            None => State::<XMODEM>::calculate(key.as_bytes()) & 16383,
+        };
+        match self.cluster_info.lock(){
+            Ok(cluster_info) => match cluster_info.check_hashslots(slot_position){
+                true => Ok(()),
+                false => Err(Self::moved(cluster_info.get_known_nodes().clone(), slot_position)),
+            },
+            Err(_) => Err(CommandError::InvalidNodeClusterMessage),
+        }
+        
+    }
+
+    pub fn search_hashtag(key: &String) -> Option<String>{
+        let mut key = key.clone();
+        match key.find('{') {
+            Some(open_bracket) => {let mut substr = key.split_off(open_bracket+1);
+                match substr.find('}'){
+                    Some(close_bracket) => {let _ = substr.split_off(close_bracket);
+                        println!("{substr}");
+                    Some(substr)}
+                    None => None,
+            }},
+            None => None,
+        }
+    }
+
+    pub fn moved(neighbors_reference: KnownNodesReference, slot_position: u16) -> CommandError{
+        match neighbors_reference.lock(){
+            Ok(neighbor_vector) => match neighbor_vector[0].check_hashslots(slot_position){
+                true => CommandError::MovedError(slot_position, neighbor_vector[0].get_addr_for_moved()),
+                false => CommandError::InvalidNodeClusterMessage,
+
+            }
+            Err(_) => CommandError::InvalidNodeClusterMessage,
+        }
+
+    }
+
 }
 
 // #[ignore]

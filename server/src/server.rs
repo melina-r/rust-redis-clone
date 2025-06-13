@@ -1,10 +1,8 @@
 use crate::commands::channels::channel::{publish_message, subscribe, unsubscribe};
 use crate::commands::cluster_commands::cluster::*;
 use crate::commands::errors::CommandError;
-use crate::commands::list_commands::list::*;
-use crate::commands::set_commands::set::*;
 use crate::logs::{log_error, log_info};
-use crate::{commands::string_commands::string::*, node::redis_node::Node};
+use crate::node::redis_node::Node;
 use channels::channel_controller::ChannelController;
 use core::str;
 use protocol::parser::Parser;
@@ -25,6 +23,9 @@ use std::{
 };
 
 //const SERVER_ADDR: &str = "127.0.0.1:6379";
+const ALLOWED_COMMANDS: &str = "lpush rpush lpop rpop lset lindex linsert ltrim llen lmove lrem lrange 
+                                sadd scard sdiff sinter sismember smembers smove spop srem sunion
+                                append get getdel getrange getset set strlen mget mset incr decr";
 
 pub struct Server {
     listener: TcpListener,
@@ -411,108 +412,25 @@ impl Server {
                 Ok(response) => response,
                 Err(e) => serializer.serialize_error(e.to_string().as_str()),
             },
-            "replicas" => match replicas(node, msg) {
-                Ok(response) => response,
-                Err(e) => serializer.serialize_error(e.to_string().as_str()),
-            },
-            "lpush" | "rpush" | "lpop" | "rpop" | "lset" | "lindex" | "linsert" | "ltrim"
-            | "llen" | "lmove" | "lrem" | "lrange" => {
-                Server::list_match_command(node, command.as_str(), msg, logger)
+            "neighbors" => {
+                match neighbors(node, msg) {
+                    Ok(response) => response,
+                    Err(e) => serializer.serialize_error(e.to_string().as_str()),
+                }
             }
-            "sadd" | "scard" | "sdiff" | "sinter" | "sismember" | "smembers" | "smove" | "spop"
-            | "srem" | "sunion" => Server::set_match_command(node, command.as_str(), msg, logger),
-            "append" | "get" | "getdel" | "getrange" | "getset" | "set" | "strlen" | "mget"
-            | "mset" | "incr" | "decr" => {
-                Server::string_match_command(node, command.as_str(), msg, logger)
+            "replicas" => {
+                match replicas(node, msg) {
+                    Ok(response) => response,
+                    Err(e) => serializer.serialize_error(e.to_string().as_str()),
+                }
             }
-            _ => serializer.serialize_error(CommandError::InvalidCommand.to_string().as_str()),
-        }
-    }
-
-    fn list_match_command(
-        node: &mut Node,
-        command: &str,
-        args: Vec<String>,
-        logger: &Sender<Vec<u8>>,
-    ) -> Vec<u8> {
-        let serializer = Serializer::new();
-        log_info!(logger, "Comando de lista recibido: {}", command);
-        let response = match command {
-            "lpush" => lpush(node, args),
-            "rpush" => rpush(node, args),
-            "lpop" => lpop(node, args),
-            "rpop" => rpop(node, args),
-            "lset" => lset(node, args),
-            "lindex" => lindex(node, args),
-            "linsert" => linsert(node, args),
-            "ltrim" => ltrim(node, args),
-            "llen" => llen(node, args),
-            "lmove" => lmove(node, args),
-            "lrem" => lrem(node, args),
-            "lrange" => lrange(node, args),
-            _ => Err(CommandError::InvalidCommand),
-        };
-
-        match response {
-            Ok(resp_response) => resp_response,
-            Err(e) => serializer.serialize_error(e.to_string().as_str()),
-        }
-    }
-
-    fn set_match_command(
-        node: &mut Node,
-        command: &str,
-        args: Vec<String>,
-        logger: &Sender<Vec<u8>>,
-    ) -> Vec<u8> {
-        log_info!(logger, "Comando de set recibido: {}", command);
-        let serializer = Serializer::new();
-        let response = match command {
-            "sadd" => sadd(node, args),
-            "sinter" => sinter(node, args),
-            "smembers" => smember(node, args),
-            "scard" => scard(node, args),
-            "sunion" => sunion(node, args),
-            "sdiff" => sdiff(node, args),
-            "sismember" => sismember(node, args),
-            "smove" => smove(node, args),
-            "srem" => srem(node, args),
-            "spop" => spop(node, args),
-            _ => Err(CommandError::InvalidCommand),
-        };
-
-        match response {
-            Ok(resp_response) => resp_response,
-            Err(e) => serializer.serialize_error(e.to_string().as_str()),
-        }
-    }
-
-    fn string_match_command(
-        node: &mut Node,
-        command: &str,
-        args: Vec<String>,
-        logger: &Sender<Vec<u8>>,
-    ) -> Vec<u8> {
-        log_info!(logger, "Comando de string recibido: {}", command);
-        let serializer = Serializer::new();
-        let response = match command {
-            "append" => append(node, args),
-            "get" => get(node, args),
-            "getdel" => getdel(node, args),
-            "getrange" => getrange(node, args),
-            "getset" => getset(node, args),
-            "set" => set(node, args),
-            "strlen" => strlen(node, args),
-            "mget" => mget(node, args),
-            "mset" => mset(node, args),
-            "incr" => incr(node, args),
-            "decr" => decr(node, args),
-            _ => Err(CommandError::InvalidCommand),
-        };
-
-        match response {
-            Ok(resp_response) => resp_response,
-            Err(e) => serializer.serialize_error(e.to_string().as_str()),
+            _ => match ALLOWED_COMMANDS.contains(&command){
+                true => match node.execute_command(command, msg){
+                    Ok(response) => response,
+                    Err(e) => serializer.serialize_error(e.to_string().as_str()),
+                },
+                false => serializer.serialize_error(CommandError::InvalidCommand.to_string().as_str()),
+            }
         }
     }
 

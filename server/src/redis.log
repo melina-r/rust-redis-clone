@@ -1889,3 +1889,85 @@
 13/06/2025 - 15:19:01 [INFO] Comando de set recibido: sadd
 13/06/2025 - 15:19:01 [INFO] Comando enviado a la replica: [42, 51, 13, 10, 36, 52, 13, 10, 115, 97, 100, 100, 13, 10, 36, 49, 13, 10, 107, 13, 10, 36, 49, 13, 10, 50, 13, 10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
 13/06/2025 - 15:19:23 [INFO] Cliente 1749838670409872552 desconectado. Direccion: 127.0.0.1:53364
+13/06/2025 - 17:25:58 [INFO] Server conectado. Esperando conexiones...
+13/06/2025 - 17:25:58 [INFO] Abriendo un socket para replicas en 127.0.0.1:17379
+13/06/2025 - 17:25:58 [INFO] Nodo creado con ID: 283620a8-db53-47c3-a484-a2575c05b06e
+13/06/2025 - 17:26:27 [INFO] Conexion aceptada para replica nueva
+13/06/2025 - 17:26:27 [INFO] Intentando conectarnos a la replica en 127.0.0.1:7390
+13/06/2025 - 17:26:27 [INFO] Nueva replica agregada: 4161f362-e4ad-4e3d-a590-cf68775eac2d
+13/06/2025 - 17:26:27 [INFO] Conectado a la replica en 127.0.0.1:7390
+13/06/2025 - 17:26:42 [INFO] Conexión establecida
+13/06/2025 - 17:26:42 [INFO] A punto de lanzar el thread del cliente: 1749846402564721112
+13/06/2025 - 17:26:48 [INFO] Comando recibido: sadd
+13/06/2025 - 17:26:48 [INFO] Comando enviado a la replica
+13/06/2025 - 17:26:48 [INFO] Comando enviado a replica 4161f362-e4ad-4e3d-a590-cf68775eac2d
+13/06/2025 - 17:26:48 [INFO] Comando recibido: sadd
+13/06/2025 - 17:26:48 [INFO] Comando enviado a la replica
+13/06/2025 - 17:26:58 [ERROR] No se pudo obtener el lock de known_nodes
+13/06/2025 - 17:27:28 [ERROR] No se pudo obtener el lock de known_nodes
+13/06/2025 - 17:27:58 [ERROR] No se pudo obtener el lock de known_nodes
+13/06/2025 - 17:28:28 [ERROR] No se pudo obtener el lock de known_nodes
+13/06/2025 - 17:28:58 [ERROR] No se pudo obtener el lock de known_nodes
+13/06/2025 - 17:29:28 [ERROR] No se pudo obtener el lock de known_nodes
+13/06/2025 - 17:29:58 [ERROR] No se pudo obtener el lock de known_nodes
+13/06/2025 - 17:30:28 [ERROR] No se pudo obtener el lock de known_nodes
+13/06/2025 - 17:30:58 [ERROR] No se pudo obtener el lock de known_nodes
+13/06/2025 - 17:31:15 [INFO] Server conectado. Esperando conexiones...
+13/06/2025 - 17:31:15 [INFO] Abriendo un socket para replicas en 127.0.0.1:17379
+13/06/2025 - 17:31:15 [INFO] Nodo creado con ID: 6bd40c5c-8c42-4fd6-83d8-f75e0803e0bb
+13/06/2025 - 17:31:18 [INFO] Conexion aceptada para replica nueva
+13/06/2025 - 17:31:18 [INFO] Intentando conectarnos a la replica en 127.0.0.1:7390
+13/06/2025 - 17:31:18 [INFO] Nueva replica agregada: a2f13f52-f7d6-4c7d-8cc9-c2476cce402b
+13/06/2025 - 17:31:18 [INFO] Conectado a la replica en 127.0.0.1:7390
+13/06/2025 - 17:31:29 [INFO] Conexión establecida
+13/06/2025 - 17:31:29 [INFO] A punto de lanzar el thread del cliente: 1749846689100784333
+13/06/2025 - 17:31:35 [INFO] Comando recibido: sadd
+13/06/2025 - 17:31:35 [INFO] Comando enviado a la replica
+13/06/2025 - 17:31:35 [INFO] Comando enviado a replica a2f13f52-f7d6-4c7d-8cc9-c2476cce402b
+13/06/2025 - 17:31:35 [INFO] Comando recibido: sadd
+13/06/2025 - 17:31:35 [INFO] Comando enviado a la replica
+13/06/2025 - 17:32:29 [INFO] Server conectado. Esperando conexiones...
+13/06/2025 - 17:32:29 [INFO] Abriendo un socket para replicas en 127.0.0.1:17379
+13/06/2025 - 17:32:29 [INFO] Nodo creado con ID: c881597e-ee5e-4b8a-a730-fed8309a3cd9
+13/06/2025 - 17:32:31 [INFO] Conexion aceptada para replica nueva
+13/06/2025 - 17:32:31 [INFO] Intentando conectarnos a la replica en 127.0.0.1:7390
+13/06/2025 - 17:32:31 [INFO] Nueva replica agregada: d50b7b53-051f-4c7e-b6eb-b07afc8aa681
+13/06/2025 - 17:32:31 [INFO] Conectado a la replica en 127.0.0.1:7390
+13/06/2025 - 17:32:40 [INFO] Conexión establecida
+13/06/2025 - 17:32:40 [INFO] A punto de lanzar el thread del cliente: 1749846760520671800
+13/06/2025 - 17:32:46 [INFO] Comando recibido: sadd
+13/06/2025 - 17:32:46 [INFO] Comando enviado a la replica
+13/06/2025 - 17:32:46 [INFO] Comando enviado a replica d50b7b53-051f-4c7e-b6eb-b07afc8aa681
+13/06/2025 - 17:32:46 [INFO] Comando recibido: sadd
+13/06/2025 - 17:32:46 [INFO] Comando enviado a la replica
+13/06/2025 - 17:33:25 [INFO] Comando recibido: sadd
+13/06/2025 - 17:33:25 [INFO] Comando enviado a la replica
+13/06/2025 - 17:33:25 [INFO] Comando enviado a replica d50b7b53-051f-4c7e-b6eb-b07afc8aa681
+13/06/2025 - 17:33:25 [INFO] Comando recibido: sadd
+13/06/2025 - 17:33:25 [INFO] Comando enviado a la replica
+13/06/2025 - 17:33:29 [INFO] Comando recibido: sadd
+13/06/2025 - 17:33:29 [INFO] Comando enviado a la replica
+13/06/2025 - 17:33:29 [INFO] Comando enviado a replica d50b7b53-051f-4c7e-b6eb-b07afc8aa681
+13/06/2025 - 17:33:29 [INFO] Comando recibido: sadd
+13/06/2025 - 17:33:29 [INFO] Comando enviado a la replica
+13/06/2025 - 17:33:36 [INFO] Comando recibido: smembers
+13/06/2025 - 17:33:36 [INFO] Comando enviado a la replica
+13/06/2025 - 17:33:36 [INFO] Comando enviado a replica d50b7b53-051f-4c7e-b6eb-b07afc8aa681
+13/06/2025 - 17:33:36 [INFO] Comando recibido: smembers
+13/06/2025 - 17:33:36 [INFO] Comando enviado a la replica
+13/06/2025 - 17:33:44 [INFO] Comando recibido: sadd
+13/06/2025 - 17:33:44 [INFO] Comando enviado a la replica
+13/06/2025 - 17:33:44 [INFO] Comando enviado a replica d50b7b53-051f-4c7e-b6eb-b07afc8aa681
+13/06/2025 - 17:33:44 [INFO] Comando recibido: sadd
+13/06/2025 - 17:33:44 [INFO] Comando enviado a la replica
+13/06/2025 - 17:33:49 [INFO] Comando recibido: sadd
+13/06/2025 - 17:33:49 [INFO] Comando enviado a la replica
+13/06/2025 - 17:33:49 [INFO] Comando enviado a replica d50b7b53-051f-4c7e-b6eb-b07afc8aa681
+13/06/2025 - 17:33:49 [INFO] Comando recibido: sadd
+13/06/2025 - 17:33:49 [INFO] Comando enviado a la replica
+13/06/2025 - 17:33:54 [INFO] Comando recibido: sinter
+13/06/2025 - 17:33:54 [INFO] Comando enviado a la replica
+13/06/2025 - 17:33:54 [INFO] Comando enviado a replica d50b7b53-051f-4c7e-b6eb-b07afc8aa681
+13/06/2025 - 17:33:54 [INFO] Comando recibido: sinter
+13/06/2025 - 17:33:54 [INFO] Comando enviado a la replica
+13/06/2025 - 17:33:59 [INFO] Cliente 1749846760520671800 desconectado. Direccion: 127.0.0.1:51740
