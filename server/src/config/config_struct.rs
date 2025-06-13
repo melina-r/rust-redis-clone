@@ -102,28 +102,26 @@ impl Config {
         is_string || is_usize || is_ipv4
     }
 
-    pub fn get_for_client(&mut self, keys: Vec<String>) -> Result<Vec<u8>, ConfigError>{
+    pub fn get_for_client(&mut self, keys: Vec<String>) -> Result<Vec<u8>, ConfigError> {
         let mut get_values: Vec<String> = Vec::new();
         let serializer = Serializer::new();
 
-        for key in keys{
-            if key == "*"{
+        for key in keys {
+            if key == "*" {
                 self.get_everything(&mut get_values);
                 break;
-            }
-            else if key.contains('*') && key.len() > 1{
+            } else if key.contains('*') && key.len() > 1 {
                 self.get_keywords_with_condition(&key, &mut get_values)?;
-            }
-            else{
+            } else {
                 self.get_value_and_key(&key, &mut get_values)?;
             }
         }
         Ok(serializer.serialize_bulk_strings_array(&get_values))
     }
 
-    fn get_everything(&mut self, vec_string: &mut Vec<String>){
+    fn get_everything(&mut self, vec_string: &mut Vec<String>) {
         for parameter in &self.configuraciones {
-            for val in parameter{
+            for val in parameter {
                 vec_string.push(val.to_string());
             }
         }
@@ -132,7 +130,7 @@ impl Config {
     fn get_keywords_with_condition(
         &mut self,
         order: &str,
-        vec_string: &mut Vec<String>
+        vec_string: &mut Vec<String>,
     ) -> Result<(), ConfigError> {
         let mut keyword_looked_for;
         let orders: Vec<&str> = order.split_terminator('*').collect();
@@ -145,7 +143,7 @@ impl Config {
                 }
             }
             if keyword_looked_for {
-                for val in parameter{
+                for val in parameter {
                     vec_string.push(val.to_string());
                 }
             }
@@ -159,14 +157,14 @@ impl Config {
     fn get_value_and_key(
         &mut self,
         order: &String,
-        vec_string: &mut Vec<String>
+        vec_string: &mut Vec<String>,
     ) -> Result<(), ConfigError> {
         for parameter in &self.configuraciones {
             if &parameter[0] == order {
-                for val in parameter{
+                for val in parameter {
                     vec_string.push(val.to_string());
                 }
-                return Ok(())
+                return Ok(());
             }
         }
         Err(ConfigError::InvalidKeyword)
@@ -287,7 +285,10 @@ mod tests {
         let result = config.get_for_client(vec_string).unwrap();
         let result_as_string = String::from_utf8_lossy(&result);
 
-        assert_eq!("*2\r\n$7\r\nip_test\r\n$9\r\n127.0.0.1\r\n", &result_as_string);
+        assert_eq!(
+            "*2\r\n$7\r\nip_test\r\n$9\r\n127.0.0.1\r\n",
+            &result_as_string
+        );
     }
 
     #[test]
@@ -298,10 +299,12 @@ mod tests {
         let vec_string = vec!["password_test".to_string()];
 
         let result = config.get_for_client(vec_string).unwrap();
-                let result_as_string = String::from_utf8_lossy(&result);
+        let result_as_string = String::from_utf8_lossy(&result);
 
-
-        assert_eq!("*2\r\n$13\r\npassword_test\r\n$11\r\npass_123456\r\n", &result_as_string);
+        assert_eq!(
+            "*2\r\n$13\r\npassword_test\r\n$11\r\npass_123456\r\n",
+            &result_as_string
+        );
     }
 
     #[test]
@@ -312,10 +315,12 @@ mod tests {
         let vec_string = vec!["replicaof".to_string()];
 
         let result = config.get_for_client(vec_string).unwrap();
-                let result_as_string = String::from_utf8_lossy(&result);
+        let result_as_string = String::from_utf8_lossy(&result);
 
-
-        assert_eq!("*3\r\n$9\r\nreplicaof\r\n$9\r\n127.0.0.1\r\n$4\r\n6379\r\n", &result_as_string);
+        assert_eq!(
+            "*3\r\n$9\r\nreplicaof\r\n$9\r\n127.0.0.1\r\n$4\r\n6379\r\n",
+            &result_as_string
+        );
     }
 
     #[test]
@@ -433,7 +438,7 @@ mod tests {
 
         let _ = config.set_value(changes_vec);
         let result = config.get_for_client(vec_get).unwrap();
-        let result_as_string = String::from_utf8_lossy(&result); 
+        let result_as_string = String::from_utf8_lossy(&result);
 
         assert_eq!("*2\r\n$9\r\nport_test\r\n$4\r\n6987\r\n", &result_as_string);
     }
@@ -450,7 +455,10 @@ mod tests {
         let result = config.get_for_client(vec_get).unwrap();
         let result_as_string = String::from_utf8_lossy(&result);
 
-        assert_eq!("*2\r\n$7\r\nip_test\r\n$9\r\n128.9.6.7\r\n", &result_as_string);
+        assert_eq!(
+            "*2\r\n$7\r\nip_test\r\n$9\r\n128.9.6.7\r\n",
+            &result_as_string
+        );
     }
 
     #[test]
@@ -487,7 +495,10 @@ mod tests {
         let result = config.get_for_client(vec_get).unwrap();
         let result_as_string = String::from_utf8_lossy(&result);
 
-        assert_eq!("*3\r\n$9\r\nreplicaof\r\n$9\r\n128.9.8.7\r\n$4\r\n6997\r\n", &result_as_string);
+        assert_eq!(
+            "*3\r\n$9\r\nreplicaof\r\n$9\r\n128.9.8.7\r\n$4\r\n6997\r\n",
+            &result_as_string
+        );
     }
 
     #[test]

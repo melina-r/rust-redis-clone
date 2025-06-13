@@ -3,6 +3,8 @@ use std::env::args;
 use server::Server;
 
 mod commands;
+mod config;
+mod logs;
 mod node;
 mod server;
 
@@ -12,9 +14,9 @@ fn main() {
     let args: Vec<String> = args().collect();
     let mut replication: Option<&str> = None;
     if args.len() > 2 {
-        replication = args[2].split("=").last(); 
+        replication = args[2].split("=").last();
     }
-    
+
     let server = match Server::new(&args[1], replication) {
         Some(svr) => svr,
         None => return,

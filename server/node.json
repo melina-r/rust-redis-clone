@@ -1,3 +1,4 @@
 {
-
+  "clave": {"type": "Set", "value": ["3", "1"]},
+  "key": {"type": "Set", "value": ["1", "3", "2"]}
 }

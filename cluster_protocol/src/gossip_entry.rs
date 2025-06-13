@@ -30,7 +30,7 @@ impl GossipEntry {
 
 
     pub fn serialize(&self) -> Vec<u8> {
-        let mut buf = Vec::with_capacity(38);
+        let mut buf = Vec::with_capacity(Self::get_serialized_size());
 
         buf.extend_from_slice(self.node_id.as_bytes());
         buf.extend_from_slice(&self.ip.octets());
