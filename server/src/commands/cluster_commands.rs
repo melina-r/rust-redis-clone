@@ -1,120 +1,192 @@
-pub mod cluster{
+pub mod cluster {
 
-    use crate::node::redis_node::Node;
-    use crate::node::neighbor_node::NeighborNode;
     use crate::commands::errors::CommandError;
+    use crate::node::neighbor_node::NeighborNode;
+    use crate::node::redis_node::ClusterInfo;
+    use crate::node::redis_node::Node;
+    use chrono::Utc;
+    use cluster_protocol::Message;
+    use cluster_protocol::message_data::MessageData;
+    use cluster_protocol::node_header::NodeHeader;
+    use protocol::serializer::Serializer;
     use std::io::Read;
     use std::io::Write;
     use std::net::IpAddr;
     use std::net::Ipv4Addr;
     use std::net::TcpStream;
-    use chrono::Utc;
-    use cluster_protocol::message_data::MessageData;
-    use cluster_protocol::Message;
-    use protocol::serializer::Serializer;
+    use std::sync::MutexGuard;
+    use std::sync::mpsc::Sender;
+
+    fn connect_to_node(
+        ip: &str,
+        port: u16,
+        logger: &Sender<Vec<u8>>,
+    ) -> Result<TcpStream, CommandError> {
+        let addr = format!("{}:{}", ip, port);
+        match TcpStream::connect(addr) {
+            Ok(stream) => {
+                let log = format!("[INFO] Conectando al nodo {}:{}", ip, port);
+                Node::log_message(logger, &log);
+                Ok(stream)
+            }
+            Err(_) => Err(CommandError::InvalidAdress),
+        }
+    }
+
+    fn send_meet(stream: &mut TcpStream, cluster_info: MutexGuard<ClusterInfo>) {
+        let message_data = Node::build_meet_message(cluster_info);
+        let bytes = message_data.serialize();
+        let _ = stream.write_all(&bytes);
+    }
+
+    fn recv_pong(
+        stream: &mut TcpStream,
+        logger: &Sender<Vec<u8>>,
+    ) -> Result<Message, CommandError> {
+        let mut buffer = [0u8; 1024];
+        let bytes = stream
+            .read(&mut buffer)
+            .map_err(|_| CommandError::NoValueAssociated)?;
+
+        match Message::from_bytes(&buffer[..bytes]) {
+            Ok(msg) => Ok(msg),
+            Err(e) => {
+                let raw = String::from_utf8_lossy(&buffer[..bytes]);
+                let log = format!(
+                    "[ERR] Error parseando PONG: {} - Contenido crudo: {}",
+                    e, raw
+                );
+                Node::log_message(logger, &log);
+                Err(CommandError::InvalidNodeClusterMessage)
+            }
+        }
+    }
+
+    fn create_neighbor_node(
+        header: &NodeHeader,
+        ip: &str,
+        port: u16,
+        stream: &TcpStream,
+    ) -> Result<NeighborNode, CommandError> {
+        let ipv4_addr: Ipv4Addr = ip.parse().map_err(|_| CommandError::InvalidAdress)?;
+        let stream_node = stream
+            .try_clone()
+            .map_err(|_| CommandError::NoValueAssociated)?;
+        let neighbor = NeighborNode::new(
+            header.node_id,
+            IpAddr::V4(ipv4_addr),
+            port,
+            stream_node,
+            header.assigned_hashslots,
+            Utc::now().timestamp_millis() as u64,
+            Utc::now().timestamp_millis() as u64,
+            header.config_epoch,
+            header.master_id,
+            header.master_ip,
+            header.master_port,
+        );
+
+        Ok(neighbor)
+    }
+
+    fn start_conection(
+        ip: &str,
+        port: u16,
+        node: &mut Node,
+        logger: &Sender<Vec<u8>>,
+    ) -> Result<TcpStream, CommandError> {
+        // Creamos una conexión TCP al nodo especificado
+        let mut stream =
+            connect_to_node(ip, port, logger).map_err(|_| CommandError::InvalidAdress)?;
+
+        // Enviamos un mensaje MEET al nodo
+        let cluster_ref = node.get_cluster_info();
+        let cluster_info = cluster_ref
+            .lock()
+            .map_err(|_| CommandError::NoValueAssociated)?;
+        send_meet(&mut stream, cluster_info);
+
+        Node::log_message(logger, "[INFO] Mensaje MEET enviado correctamente");
+        Ok(stream)
+    }
+
+    fn launch_receive_thread(
+        node: &mut Node,
+        stream: TcpStream,
+    ) {
+        let neighbors = node.get_neighbors_reference();
+        let logger = node.get_logger().clone();
+        let cluster = node.get_cluster_info();
+
+        Node::handle_first_message(stream, logger.clone(), neighbors.clone(), cluster.clone());
+    }
 
     pub fn meet(node: &mut Node, mut elements: Vec<String>) -> Result<Vec<u8>, CommandError> {
-        
         let ip = elements.remove(0);
         let port_str = elements.remove(0);
         let port: u16 = port_str.parse().map_err(|_| CommandError::InvalidAdress)?;
-        let addr = format!("{}:{}", ip, port);
 
-        println!("ABRIENDO STREAM AL OTRO NODO en la direccion: {}:{}", ip, port);
-        let mut stream = match TcpStream::connect(addr) {
-            Ok(value) => {
-                println!("Se creó el tcp stream para la direccion: {}", value.peer_addr().unwrap());
-                value
-            },
-            Err(_) => {
-                return Err(CommandError::InvalidAdress);
-            }
-        };
-        println!("CONECTADO AL OTRO NODO?");
+        let logger = node.get_logger().clone();
 
-        let message_data = Node::build_meet_message(node.get_cluster_info().lock().unwrap());
+        // Iniciar conexión con el nodo
+        let mut stream = start_conection(&ip, port, node, &logger)?;
 
-        let bytes = message_data.serialize();
-        let _ = stream.write_all(&bytes);
-        println!("Se envió el mensaje de meet al otro nodo");
-        
-        let mut buffer = [0u8; 1024];
-        let n = stream.read(&mut buffer).map_err(|_| CommandError::NoValueAssociated)?;
-        let pong_msg = match Message::from_bytes(&buffer[..n]) {
-            Ok(msg) => msg,
-            Err(e) => {
-                println!("errorxd");
-                let raw = String::from_utf8_lossy(&buffer[..n]);
-                eprintln!("[ERR] Error parseando PONG: {}\nContenido crudo: {}", e, raw);
-                return Err(CommandError::InvalidNodeClusterMessage);
-            }
-        };
-        println!("Se leyó algo");
-        // 4. Validar que sea un PONG
+        // Esperamos un PONG del nodo
+        let pong_msg = recv_pong(&mut stream, &logger)?;
+        Node::log_message(&logger, "[INFO] Mensaje PONG recibido correctamente");
+
+        // Validar que sea un PONG
         if let MessageData::Pong { .. } = pong_msg.data {
-            let header = pong_msg.header;
-
-            // 5. Crear y guardar el NeighborNode
-            let ipv4_addr: Ipv4Addr = ip.parse().map_err(|_| CommandError::InvalidAdress)?;
-            let neighbor = NeighborNode::new(
-                header.node_id,
-                IpAddr::V4(ipv4_addr),
-                port,
-                stream.try_clone().expect("falló try_clone"), //TODO: sacar el expect
-                header.assigned_hashslots,
-                Utc::now().timestamp_millis() as u64,
-                Utc::now().timestamp_millis() as u64,
-                header.config_epoch,
-                header.master_id,
-                header.master_ip,
-                header.master_port
-            );
+            // Crear y guardar el NeighborNode
+            let neighbor = create_neighbor_node(&pong_msg.header, &ip, port, &stream)?;
             node.add_neighbor(neighbor);
 
-            if let Some(master_ip) = node.get_master_ipv4() {
-                if let Some(master_port) = node.get_master_port() {
-                    if header.ip == master_ip && header.port == master_port {
-                        node.set_master_id(header.node_id);
-                    }
-                }
-            }
+            let log = format!("[INFO] Nodo vecino agregado: {}", pong_msg.header.node_id);
+            Node::log_message(&logger, &log);
 
-            let neighbors = node.get_neighbors_reference();
-            let logger = node.get_logger().clone();
-            let cluster = node.get_cluster_info();
-            Node::handle_first_message(stream, logger.clone(), neighbors.clone(), cluster.clone());
-
-            // 6. OK
+            // Crear hilo para recibir mensajes
+            launch_receive_thread(node, stream);
+            
+            // Retornar OK
             let serializer = Serializer::new();
             Ok(serializer.serialize_simple_string("OK"))
         } else {
             Err(CommandError::InvalidNodeClusterMessage)
         }
-
-
-
     }
 
     pub fn neighbors(node: &mut Node, mut _elements: Vec<String>) -> Result<Vec<u8>, CommandError> {
         match node.get_neighbors_reference().lock() {
             Ok(vec) => {
-                let ids: Vec<String> = vec.iter().map(|neighbor| format!("{} {} {}", neighbor.get_addr(), neighbor.get_id(), neighbor.get_last_ping_received())).collect();
+                let ids: Vec<String> = vec
+                    .iter()
+                    .map(|neighbor| {
+                        format!(
+                            "{} {} {}",
+                            neighbor.get_addr(),
+                            neighbor.get_id(),
+                            neighbor.get_last_ping_received()
+                        )
+                    })
+                    .collect();
                 let serializer = Serializer::new();
                 Ok(serializer.serialize_bulk_strings_array(&ids))
-            },
-            Err(_) => Err(CommandError::NoValueAssociated)
+            }
+            Err(_) => Err(CommandError::NoValueAssociated),
         }
     }
 
     pub fn replicas(node: &mut Node, mut _elements: Vec<String>) -> Result<Vec<u8>, CommandError> {
         match node.get_replicas_reference().lock() {
             Ok(vec) => {
-                let ids: Vec<String> = vec.iter().map(|repl| format!("{}", repl.get_node_id())).collect();
+                let ids: Vec<String> = vec
+                    .iter()
+                    .map(|repl| format!("{}", repl.get_node_id()))
+                    .collect();
                 let serializer = Serializer::new();
                 Ok(serializer.serialize_bulk_strings_array(&ids))
-            },
-            Err(_) => Err(CommandError::NoValueAssociated)
+            }
+            Err(_) => Err(CommandError::NoValueAssociated),
         }
     }
-
 }
