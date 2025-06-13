@@ -1,5 +1,6 @@
+use std::{io, net::Ipv4Addr};
+
 use uuid::Uuid;
-use std::{io::{self, Read}, net::{IpAddr, Ipv4Addr}};
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct NodeHeader {
@@ -97,13 +98,11 @@ impl NodeHeader {
 
     pub fn from_bytes(buf: &[u8]) -> io::Result<NodeHeader> {
         if buf.len() < Self::get_serialized_size() {
-            println!("Buffer length: {} - Expected size: {} - FROM BYTES", buf.len(), Self::get_serialized_size());
             return Err(io::Error::new(io::ErrorKind::UnexpectedEof, "Incomplete buffer"));
         }
 
         let mut cursor = 0;
 
-        println!("Vamos a leer el node_id");
         // UUID
         let node_id = Uuid::from_slice(&buf[cursor..cursor+16])
             .map_err(|e| io::Error::new(io::ErrorKind::InvalidData, e))?;
@@ -131,12 +130,10 @@ impl NodeHeader {
         let state = buf[cursor];
         cursor += 1;
 
-        println!("Vamos a leer el master_id");
         // Master ID
         let master_id = Uuid::from_slice(&buf[cursor..cursor+16])
             .map_err(|e| io::Error::new(io::ErrorKind::InvalidData, e))?;
 
-        println!("Vamos a leer el master_ip");
         // Master IP - a chequear si es asi
         let master_ip = Ipv4Addr::new(buf[cursor], buf[cursor+1], buf[cursor+2], buf[cursor+3]);
         cursor += 4;
