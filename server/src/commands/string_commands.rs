@@ -9,7 +9,7 @@ pub mod string {
     //It searchs in the hashslots for a key value, and if key exists and it's value has type HashData::List it returns the value inside
     //HashData::List wrapped in a Result.
     fn search_in_slot<'a>(
-        hashslots: &'a mut HashMap<String,HashData>,
+        hashslots: &'a mut HashMap<String, HashData>,
         key: &String,
     ) -> Result<&'a mut String, CommandError> {
         match hashslots.get_mut(key) {
@@ -23,7 +23,7 @@ pub mod string {
     }
 
     fn search_in_slot_non_mutable<'a>(
-        hashslots: &'a HashMap<String,HashData>,
+        hashslots: &'a HashMap<String, HashData>,
         key: &String,
     ) -> Result<&'a String, CommandError> {
         match hashslots.get(key) {
@@ -36,7 +36,10 @@ pub mod string {
         }
     }
 
-    pub fn append(hashslots: &mut HashMap<String,HashData>, mut args: Vec<String>) -> Result<Vec<u8>, CommandError> {
+    pub fn append(
+        hashslots: &mut HashMap<String, HashData>,
+        mut args: Vec<String>,
+    ) -> Result<Vec<u8>, CommandError> {
         if args.len() != 2 {
             return Err(CommandError::InvalidArrayStringSize);
         }
@@ -61,7 +64,10 @@ pub mod string {
         Ok(serializer.serialize_integer_from_usize(&string_len))
     }
 
-    pub fn get(hashslots: &mut HashMap<String,HashData>, args: Vec<String>) -> Result<Vec<u8>, CommandError> {
+    pub fn get(
+        hashslots: &mut HashMap<String, HashData>,
+        args: Vec<String>,
+    ) -> Result<Vec<u8>, CommandError> {
         if args.len() != 1 {
             return Err(CommandError::InvalidArrayStringSize);
         }
@@ -75,7 +81,10 @@ pub mod string {
         }
     }
 
-    pub fn getdel(hashslots: &mut HashMap<String,HashData>, args: Vec<String>) -> Result<Vec<u8>, CommandError> {
+    pub fn getdel(
+        hashslots: &mut HashMap<String, HashData>,
+        args: Vec<String>,
+    ) -> Result<Vec<u8>, CommandError> {
         if args.len() != 1 {
             return Err(CommandError::InvalidArrayStringSize);
         }
@@ -90,7 +99,10 @@ pub mod string {
         Ok(value_to_return)
     }
 
-    pub fn getrange(hashslots: &mut HashMap<String,HashData>, mut args: Vec<String>) -> Result<Vec<u8>, CommandError> {
+    pub fn getrange(
+        hashslots: &mut HashMap<String, HashData>,
+        mut args: Vec<String>,
+    ) -> Result<Vec<u8>, CommandError> {
         if args.len() != 3 {
             return Err(CommandError::InvalidArrayStringSize);
         }
@@ -139,7 +151,10 @@ pub mod string {
         }
     }
 
-    pub fn getset(hashslots: &mut HashMap<String,HashData>, mut args: Vec<String>) -> Result<Vec<u8>, CommandError> {
+    pub fn getset(
+        hashslots: &mut HashMap<String, HashData>,
+        mut args: Vec<String>,
+    ) -> Result<Vec<u8>, CommandError> {
         if args.len() != 2 {
             return Err(CommandError::InvalidArrayStringSize);
         }
@@ -158,7 +173,10 @@ pub mod string {
         Ok(string_deleted)
     }
 
-    pub fn set(hashslots: &mut HashMap<String,HashData>, mut args: Vec<String>) -> Result<Vec<u8>, CommandError> {
+    pub fn set(
+        hashslots: &mut HashMap<String, HashData>,
+        mut args: Vec<String>,
+    ) -> Result<Vec<u8>, CommandError> {
         if args.len() != 2 {
             return Err(CommandError::InvalidArrayStringSize);
         }
@@ -170,7 +188,10 @@ pub mod string {
         Ok(serializer.serialize_simple_string("OK"))
     }
 
-    pub fn strlen(hashslots: &HashMap<String,HashData>, mut args: Vec<String>) -> Result<Vec<u8>, CommandError> {
+    pub fn strlen(
+        hashslots: &HashMap<String, HashData>,
+        mut args: Vec<String>,
+    ) -> Result<Vec<u8>, CommandError> {
         if args.len() != 1 {
             return Err(CommandError::InvalidArrayStringSize);
         };
@@ -185,7 +206,10 @@ pub mod string {
         }
     }
 
-    pub fn mget(hashslots: &HashMap<String,HashData>, args: Vec<String>) -> Result<Vec<u8>, CommandError> {
+    pub fn mget(
+        hashslots: &HashMap<String, HashData>,
+        args: Vec<String>,
+    ) -> Result<Vec<u8>, CommandError> {
         if args.is_empty() {
             return Err(CommandError::InvalidArrayStringSize);
         }
@@ -202,7 +226,10 @@ pub mod string {
         Ok(serializer.serialize_bulk_strings_array_with_references(&vec_strings))
     }
 
-    pub fn mset(hashslots: &mut HashMap<String,HashData>, mut args: Vec<String>) -> Result<Vec<u8>, CommandError> {
+    pub fn mset(
+        hashslots: &mut HashMap<String, HashData>,
+        mut args: Vec<String>,
+    ) -> Result<Vec<u8>, CommandError> {
         if args.len() % 2 != 0 {
             return Err(CommandError::InvalidArrayStringSize);
         }
@@ -214,7 +241,10 @@ pub mod string {
         Ok(serializer.serialize_simple_string("OK"))
     }
 
-    pub fn decr(hashslots: &mut HashMap<String,HashData>, mut args: Vec<String>) -> Result<Vec<u8>, CommandError> {
+    pub fn decr(
+        hashslots: &mut HashMap<String, HashData>,
+        mut args: Vec<String>,
+    ) -> Result<Vec<u8>, CommandError> {
         if args.len() != 1 {
             return Err(CommandError::InvalidArrayStringSize);
         }
@@ -240,7 +270,10 @@ pub mod string {
         Ok(return_as_int)
     }
 
-    pub fn incr(hashslots: &mut HashMap<String,HashData>, mut args: Vec<String>) -> Result<Vec<u8>, CommandError> {
+    pub fn incr(
+        hashslots: &mut HashMap<String, HashData>,
+        mut args: Vec<String>,
+    ) -> Result<Vec<u8>, CommandError> {
         if args.len() != 1 {
             return Err(CommandError::InvalidArrayStringSize);
         }

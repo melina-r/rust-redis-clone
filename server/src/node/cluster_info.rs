@@ -111,8 +111,9 @@ impl ClusterInfo {
         self.master.as_ref().map(|master| master.get_addr())
     }
 
-    pub fn check_hashslots(&self, hashslot_position: u16) -> bool{
-        hashslot_position >= self.assigned_hashslots.0 && hashslot_position <= self.assigned_hashslots.1
+    pub fn check_hashslots(&self, hashslot_position: u16) -> bool {
+        hashslot_position >= self.assigned_hashslots.0
+            && hashslot_position <= self.assigned_hashslots.1
     }
 
     // Setters

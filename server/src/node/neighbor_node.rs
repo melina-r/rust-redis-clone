@@ -56,8 +56,8 @@ impl NeighborNode {
 
     pub fn get_addr_for_moved(&self) -> String {
         match self.socket.peer_addr() {
-            Ok(addr) => format!("{}:{}", addr.ip(), addr.port()-10000),
-            Err(_) => String::new()
+            Ok(addr) => format!("{}:{}", addr.ip(), addr.port() - 10000),
+            Err(_) => String::new(),
         }
     }
 
@@ -69,8 +69,9 @@ impl NeighborNode {
         self.last_ping_received
     }
 
-    pub fn check_hashslots(&self, hashslot_position: u16) -> bool{
-        hashslot_position >= self.assigned_hashslots.0 && hashslot_position <= self.assigned_hashslots.1
+    pub fn check_hashslots(&self, hashslot_position: u16) -> bool {
+        hashslot_position >= self.assigned_hashslots.0
+            && hashslot_position <= self.assigned_hashslots.1
     }
 
     pub fn send_message(&mut self, bytes: &[u8]) -> std::io::Result<()> {

@@ -27,7 +27,10 @@ pub mod list {
     //Insert all the specified values at the head of the list stored at key.
     //If key does not exist, it is created as empty list before performing the push operations.
     //When key holds a value that is not a list, an error is returned. Returns the length of the list after the push operation.
-    pub fn lpush(hashslots: &mut HashMap<String, HashData>, mut elements: Vec<String>) -> Result<Vec<u8>, CommandError> {
+    pub fn lpush(
+        hashslots: &mut HashMap<String, HashData>,
+        mut elements: Vec<String>,
+    ) -> Result<Vec<u8>, CommandError> {
         if elements.len() < 2 {
             return Err(CommandError::InvalidArrayStringSize);
         }
@@ -57,7 +60,10 @@ pub mod list {
     //Insert all the specified values at the tail of the list stored at key.
     //If key does not exist, it is created as empty list before performing the push operations.
     //When key holds a value that is not a list, an error is returned. Returns the length of the list after the push operation.
-    pub fn rpush(hashslots: &mut HashMap<String, HashData>, mut elements: Vec<String>) -> Result<Vec<u8>, CommandError> {
+    pub fn rpush(
+        hashslots: &mut HashMap<String, HashData>,
+        mut elements: Vec<String>,
+    ) -> Result<Vec<u8>, CommandError> {
         if elements.len() < 2 {
             return Err(CommandError::InvalidArrayStringSize);
         }
@@ -86,7 +92,10 @@ pub mod list {
 
     //Returns the length of the list stored at key. If key does not exist, it is interpreted as an
     // empty list and 0 is returned. An error is returned when the value stored at key is not a list.
-    pub fn llen(hashslots: &mut HashMap<String, HashData>, mut elements: Vec<String>) -> Result<Vec<u8>, CommandError> {
+    pub fn llen(
+        hashslots: &mut HashMap<String, HashData>,
+        mut elements: Vec<String>,
+    ) -> Result<Vec<u8>, CommandError> {
         if elements.is_empty() {
             return Err(CommandError::InvalidArrayStringSize);
         }
@@ -105,7 +114,10 @@ pub mod list {
     //Sets the list element at index to element.
     //An error is returned for out of range indexes.
     //Returns "OK" if everything goes okay.
-    pub fn lset(hashslots: &mut HashMap<String, HashData>, mut elements: Vec<String>) -> Result<Vec<u8>, CommandError> {
+    pub fn lset(
+        hashslots: &mut HashMap<String, HashData>,
+        mut elements: Vec<String>,
+    ) -> Result<Vec<u8>, CommandError> {
         if elements.len() != 3 {
             return Err(CommandError::InvalidArrayStringSize);
         }
@@ -155,7 +167,10 @@ pub mod list {
     //Removes and returns the first elements of the list stored at key.
     //By default, the command pops a single element from the beginning of the list. When provided with the optional count argument,
     //the reply will consist of up to count elements, depending on the list's length.
-    pub fn lpop(hashslots: &mut HashMap<String, HashData>, mut elements: Vec<String>) -> Result<Vec<u8>, CommandError> {
+    pub fn lpop(
+        hashslots: &mut HashMap<String, HashData>,
+        mut elements: Vec<String>,
+    ) -> Result<Vec<u8>, CommandError> {
         if elements.is_empty() {
             return Err(CommandError::InvalidArrayStringSize);
         }
@@ -198,7 +213,10 @@ pub mod list {
     //Removes and returns the first elements of the list stored at key.
     //By default, the command pops a single element from the beginning of the list. When provided with the optional count argument,
     //the reply will consist of up to count elements, depending on the list's length.
-    pub fn rpop(hashslots: &mut HashMap<String, HashData>, mut elements: Vec<String>) -> Result<Vec<u8>, CommandError> {
+    pub fn rpop(
+        hashslots: &mut HashMap<String, HashData>,
+        mut elements: Vec<String>,
+    ) -> Result<Vec<u8>, CommandError> {
         if elements.is_empty() {
             return Err(CommandError::InvalidArrayStringSize);
         }
@@ -241,7 +259,10 @@ pub mod list {
     //Atomically returns and removes the first/last element (head/tail depending on the wherefrom argument) of the list stored at source,
     //and pushes the element at the first/last element (head/tail depending on the whereto argument) of the list stored at destination.
     //Return a bulk string with the poped element or nil if the list is empty.
-    pub fn lmove(hashslots: &mut HashMap<String, HashData>, mut elements: Vec<String>) -> Result<Vec<u8>, CommandError> {
+    pub fn lmove(
+        hashslots: &mut HashMap<String, HashData>,
+        mut elements: Vec<String>,
+    ) -> Result<Vec<u8>, CommandError> {
         if elements.len() != 4 {
             return Err(CommandError::InvalidArrayStringSize);
         }
@@ -278,7 +299,10 @@ pub mod list {
         Ok(poped_value)
     }
 
-    pub fn linsert(hashslots: &mut HashMap<String, HashData>, mut elements: Vec<String>) -> Result<Vec<u8>, CommandError> {
+    pub fn linsert(
+        hashslots: &mut HashMap<String, HashData>,
+        mut elements: Vec<String>,
+    ) -> Result<Vec<u8>, CommandError> {
         if elements.len() != 4 {
             return Err(CommandError::InvalidArrayStringSize);
         }
@@ -318,7 +342,10 @@ pub mod list {
 
     //When the value at key is not a list, an error is returned.
 
-    pub fn lindex(hashslots: &mut HashMap<String, HashData>, mut elements: Vec<String>) -> Result<Vec<u8>, CommandError> {
+    pub fn lindex(
+        hashslots: &mut HashMap<String, HashData>,
+        mut elements: Vec<String>,
+    ) -> Result<Vec<u8>, CommandError> {
         if elements.len() != 2 {
             return Err(CommandError::InvalidArrayStringSize);
         }
@@ -353,7 +380,10 @@ pub mod list {
     //Trim an existing list so that it will contain only the specified range of elements specified.
     //Both start and stop are zero-based indexes, where 0 is the first element of the list (the head), 1 the next element and so on.
     //For example: LTRIM foobar 0 2 will modify the list stored at foobar so that only the first three elements of the list will remain.
-    pub fn ltrim(hashslots: &mut HashMap<String, HashData>, mut elements: Vec<String>) -> Result<Vec<u8>, CommandError> {
+    pub fn ltrim(
+        hashslots: &mut HashMap<String, HashData>,
+        mut elements: Vec<String>,
+    ) -> Result<Vec<u8>, CommandError> {
         if elements.len() != 3 {
             return Err(CommandError::InvalidArrayStringSize);
         }
@@ -416,7 +446,10 @@ pub mod list {
     //count = 0: Remove all elements equal to element.
 
     //Note that non-existing keys are treated like empty lists, so when key does not exist, the command will always return 0.
-    pub fn lrem(hashslots: &mut HashMap<String, HashData>, mut elements: Vec<String>) -> Result<Vec<u8>, CommandError> {
+    pub fn lrem(
+        hashslots: &mut HashMap<String, HashData>,
+        mut elements: Vec<String>,
+    ) -> Result<Vec<u8>, CommandError> {
         if elements.len() != 3 {
             return Err(CommandError::InvalidArrayStringSize);
         }
@@ -482,7 +515,10 @@ pub mod list {
     //These offsets can also be negative numbers indicating offsets starting at the end of the list.
     //For example, -1 is the last element of the list, -2 the penultimate, and so on.
 
-    pub fn lrange(hashslots: &mut HashMap<String, HashData>, mut elements: Vec<String>) -> Result<Vec<u8>, CommandError> {
+    pub fn lrange(
+        hashslots: &mut HashMap<String, HashData>,
+        mut elements: Vec<String>,
+    ) -> Result<Vec<u8>, CommandError> {
         if elements.len() != 3 {
             return Err(CommandError::InvalidArrayStringSize);
         }

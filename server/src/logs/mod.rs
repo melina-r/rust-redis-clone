@@ -2,7 +2,7 @@ pub mod logger;
 /*
 A continuación se definen macros para enviar logs a través del logger.
 
-Estas macros encapsulan la logica de tener que crear un mensaje con format! y luego 
+Estas macros encapsulan la logica de tener que crear un mensaje con format! y luego
 enviarlo al logger a través del canal de comunicación.
 
 Ya incluyen el prefijo correspondiente para cada tipo de log (INFO, ERROR, WARN, DEBUG).
@@ -10,7 +10,7 @@ Ya incluyen el prefijo correspondiente para cada tipo de log (INFO, ERROR, WARN,
 Se pueden usar de la siguiente manera:
 log_info!(logger, "Este es un mensaje informativo con un valor: {}", valor);
 
-El log debug lo pueden usar mientras crean nuevas features para después poder eliminarlos 
+El log debug lo pueden usar mientras crean nuevas features para después poder eliminarlos
 más fácil buscando el 'log_debug!' en el código.
 
 */
