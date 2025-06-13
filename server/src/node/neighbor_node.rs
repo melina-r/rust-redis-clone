@@ -75,10 +75,6 @@ impl NeighborNode {
     }
 
     pub fn send_message(&mut self, bytes: &[u8]) -> std::io::Result<()> {
-        println!(
-            "Vamos a enviar un mensaje al: {}",
-            self.socket.peer_addr().unwrap()
-        );
         self.socket.write_all(bytes)
     }
 

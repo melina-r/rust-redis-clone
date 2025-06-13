@@ -171,9 +171,11 @@ fn handle_ping_message(
             node_sender.get_id()
         );
 
-        let message_data = build_pong_message(cluster.lock().unwrap());
-        let bytes = message_data.serialize();
-        let _ = stream.write_all(&bytes);
+        if let Ok(cluster_info) = cluster.lock() {
+            let message_data = build_pong_message(cluster_info);
+            let bytes = message_data.serialize();
+            let _ = stream.write_all(&bytes);
+        }
     } else {
         log_error!(
             logger,
@@ -374,12 +376,17 @@ pub fn handle_replicas(
                             logger.clone(),
                         );
 
-                        replicas.lock().unwrap().push(new_replica.unwrap());
-                        log_info!(
-                            &logger,
-                            "Nueva replica agregada: {}",
-                            message.header.node_id
-                        );
+                        if let Some(new_repl) = new_replica {
+                            if let Ok(mut repl_vec) = replicas.lock() {
+                                repl_vec.push(new_repl);
+                            }
+
+                            log_info!(
+                                &logger,
+                                "Nueva replica agregada: {}",
+                                message.header.node_id
+                            );
+                        }
                     }
                     _ => {
                         log_error!(&logger, "Mensaje recibido no es un MEET");

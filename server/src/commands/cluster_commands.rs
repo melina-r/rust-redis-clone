@@ -36,7 +36,7 @@ pub mod cluster {
         let _ = stream.write_all(&bytes);
     }
 
-    fn recv_pong(
+    pub fn recv_pong(
         stream: &mut TcpStream,
         logger: &Sender<Vec<u8>>,
     ) -> Result<Message, CommandError> {
