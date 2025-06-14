@@ -1,7 +1,7 @@
 use crate::commands::channels::channel::{publish_message, subscribe, unsubscribe};
 use crate::commands::cluster_commands::cluster::*;
 use crate::commands::errors::CommandError;
-use crate::logs::{log_error, log_info};
+use crate::logs::{log_debug, log_error, log_info};
 use crate::node::redis_node::Node;
 use channels::channel_controller::ChannelController;
 use core::str;
@@ -27,6 +27,8 @@ const ALLOWED_COMMANDS: &str =
     "lpush rpush lpop rpop lset lindex linsert ltrim llen lmove lrem lrange 
                                 sadd scard sdiff sinter sismember smembers smove spop srem sunion
                                 append get getdel getrange getset set strlen mget mset incr decr";
+
+
 
 pub struct Server {
     listener: TcpListener,
@@ -332,6 +334,10 @@ impl Server {
                 let response = Server::match_command(&mut node, data, logger);
                 node.save_to_file();
                 send_response(stream, response, logger);
+                log_debug!(
+                    logger,
+                    "Comando procesado y respuesta enviada al cliente en handle_commands."
+                );
             }
             bytes_read = read_from_stream(stream, &mut buffer, logger);
         }
@@ -470,9 +476,11 @@ impl Server {
                 Err(e) => serializer.serialize_error(e.to_string().as_str()),
             },
             _ => match ALLOWED_COMMANDS.contains(&command) {
-                true => match node.execute_command(command, msg) {
-                    Ok(response) => response,
-                    Err(e) => serializer.serialize_error(e.to_string().as_str()),
+                true => {
+                    match node.execute_command(command, msg) {
+                        Ok(response) => response,
+                        Err(e) => serializer.serialize_error(e.to_string().as_str()),
+                    }
                 },
                 false => {
                     serializer.serialize_error(CommandError::InvalidCommand.to_string().as_str())
@@ -542,6 +550,11 @@ fn read_from_stream(
 }
 
 fn send_response(stream: &mut TcpStream, response: Vec<u8>, logger: &Sender<Vec<u8>>) {
+    log_debug!(
+        logger,
+        "Enviando respuesta al cliente: {} bytes",
+        response.len()
+    );
     if stream.write_all(&response /* .as_bytes() */).is_err() {
         log_error!(logger, "Error al enviar la respuesta: {:?}", response);
         return;
@@ -550,4 +563,6 @@ fn send_response(stream: &mut TcpStream, response: Vec<u8>, logger: &Sender<Vec<
     if stream.flush().is_err() {
         log_error!(logger, "Error al enviar la respuesta: {:?}", response);
     }
+
+    log_debug!(logger, "Respuesta enviada correctamente.");
 }

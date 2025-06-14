@@ -1,5 +1,6 @@
 pub mod cluster {
     use crate::commands::errors::CommandError;
+    use crate::logs::log_debug;
     use crate::logs::log_error;
     use crate::logs::log_info;
     use crate::node::cluster_bus;
@@ -12,6 +13,7 @@ pub mod cluster {
     use std::io::Read;
     use std::io::Write;
     use std::net::TcpStream;
+    use std::thread;
     use std::sync::MutexGuard;
     use std::sync::mpsc::Sender;
 
@@ -44,6 +46,7 @@ pub mod cluster {
         let bytes = stream
             .read(&mut buffer)
             .map_err(|_| CommandError::NoValueAssociated)?;
+        log_debug!(logger, "Bytes leídos para el pong del master: {}", bytes);
 
         match Message::from_bytes(&buffer[..bytes]) {
             Ok(msg) => Ok(msg),
@@ -85,11 +88,17 @@ pub mod cluster {
         let neighbors = node.get_neighbors_reference();
         let logger = node.get_logger().clone();
         let cluster = node.get_cluster_info();
-
-        cluster_bus::handle_messages(stream, logger.clone(), neighbors.clone(), cluster.clone());
+        thread::spawn(move || {
+            log_info!(logger, "Hilo de recepción de mensajes iniciado");
+            cluster_bus::handle_messages(stream, logger.clone(), neighbors.clone(), cluster.clone());
+        });
     }
 
     pub fn meet(node: &mut Node, mut elements: Vec<String>) -> Result<Vec<u8>, CommandError> {
+        if elements.len() < 2 {
+            return Err(CommandError::InvalidArrayStringSize);
+        }
+
         let ip = elements.remove(0);
         let port_str = elements.remove(0);
         let port: u16 = port_str.parse().map_err(|_| CommandError::InvalidAdress)?;

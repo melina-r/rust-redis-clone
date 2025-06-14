@@ -1,0 +1,110 @@
+14/06/2025 - 11:55:20 [INFO] Server conectado. Esperando conexiones...
+14/06/2025 - 11:55:20 [INFO] Nodo creado con ID: f1757d06-d80f-4fff-8a36-d36d9333a594
+14/06/2025 - 11:55:20 [INFO] Conectando al nodo maestro: 127.0.0.1
+14/06/2025 - 11:55:20 [INFO] Abriendo un socket para el master en 127.0.0.1:16379
+14/06/2025 - 11:55:20 [INFO] Escuchando en el puerto de replicacion: 7378
+14/06/2025 - 11:58:51 [INFO] Server conectado. Esperando conexiones...
+14/06/2025 - 11:58:51 [INFO] Nodo creado con ID: 0f58f4dd-0d04-40af-a294-e78f67dce0a5
+14/06/2025 - 11:58:51 [INFO] Conectando al nodo maestro: 127.0.0.1
+14/06/2025 - 11:58:51 [INFO] Abriendo un socket para el master en 127.0.0.1:17379
+14/06/2025 - 11:58:51 [ERROR] Error parseando PONG: Incomplete message - Contenido crudo: 
+14/06/2025 - 11:58:51 [ERROR] Error recibiendo PONG del master: Invalid Message received from node
+14/06/2025 - 11:58:51 [INFO] Escuchando en el puerto de replicacion: 7378
+14/06/2025 - 12:35:09 [INFO] Server conectado. Esperando conexiones...
+14/06/2025 - 12:35:09 [INFO] Nodo creado con ID: 9fa69cf6-26d2-49a4-9fb6-c5bb10f8bfd9
+14/06/2025 - 12:35:09 [INFO] Conectando al nodo maestro: 127.0.0.1
+14/06/2025 - 12:35:09 [INFO] Abriendo un socket para el master en 127.0.0.1:17379
+14/06/2025 - 12:35:09 [ERROR] Error parseando PONG: Incomplete message - Contenido crudo: 
+14/06/2025 - 12:35:09 [ERROR] Error recibiendo PONG del master: Invalid Message received from node
+14/06/2025 - 12:35:09 [INFO] Escuchando en el puerto de replicacion: 7378
+14/06/2025 - 12:50:08 [INFO] Server conectado. Esperando conexiones...
+14/06/2025 - 12:50:08 [INFO] Nodo creado con ID: 78ad1d3d-fad3-41d1-b7d4-7574f83971cc
+14/06/2025 - 12:50:08 [INFO] Conectando al nodo maestro: 127.0.0.1
+14/06/2025 - 12:50:08 [INFO] Abriendo un socket para el master en 127.0.0.1:17379
+14/06/2025 - 12:50:08 [INFO] Mensaje MEET enviado al master
+14/06/2025 - 12:50:08 [DEBUG] Bytes leídos para el pong del master: 96
+14/06/2025 - 12:50:08 [INFO] Escuchando en el puerto de replicacion: 7378
+14/06/2025 - 12:50:08 [INFO] Iniciando el thread de comandos del nodo maestro.
+14/06/2025 - 12:51:58 [INFO] Comando recibido: sadd
+14/06/2025 - 12:51:58 [INFO] Comando recibido: sadd
+14/06/2025 - 12:51:58 [DEBUG] Enviando respuesta al cliente: 41 bytes
+14/06/2025 - 12:51:58 [DEBUG] Respuesta enviada correctamente.
+14/06/2025 - 12:51:58 [DEBUG] Comando procesado y respuesta enviada al cliente en handle_commands.
+14/06/2025 - 12:52:56 [INFO] Comando recibido: sadd
+14/06/2025 - 12:52:56 [INFO] Comando recibido: sadd
+14/06/2025 - 12:52:56 [DEBUG] Enviando respuesta al cliente: 41 bytes
+14/06/2025 - 12:52:56 [DEBUG] Respuesta enviada correctamente.
+14/06/2025 - 12:52:56 [DEBUG] Comando procesado y respuesta enviada al cliente en handle_commands.
+14/06/2025 - 12:53:20 [INFO] Comando recibido: sadd
+14/06/2025 - 12:53:20 [INFO] Comando recibido: sadd
+14/06/2025 - 12:53:20 [DEBUG] Enviando respuesta al cliente: 41 bytes
+14/06/2025 - 12:53:20 [DEBUG] Respuesta enviada correctamente.
+14/06/2025 - 12:53:20 [DEBUG] Comando procesado y respuesta enviada al cliente en handle_commands.
+14/06/2025 - 12:53:27 [INFO] Comando recibido: sadd
+14/06/2025 - 12:53:27 [INFO] Comando recibido: sadd
+14/06/2025 - 12:53:27 [DEBUG] Enviando respuesta al cliente: 4 bytes
+14/06/2025 - 12:53:27 [DEBUG] Respuesta enviada correctamente.
+14/06/2025 - 12:53:27 [DEBUG] Comando procesado y respuesta enviada al cliente en handle_commands.
+14/06/2025 - 12:53:38 [INFO] Comando recibido: sadd
+14/06/2025 - 12:53:38 [INFO] Comando recibido: sadd
+14/06/2025 - 12:53:38 [DEBUG] Enviando respuesta al cliente: 41 bytes
+14/06/2025 - 12:53:38 [DEBUG] Respuesta enviada correctamente.
+14/06/2025 - 12:53:38 [DEBUG] Comando procesado y respuesta enviada al cliente en handle_commands.
+14/06/2025 - 12:57:10 [INFO] Comando recibido: meet
+14/06/2025 - 12:57:10 [INFO] Comando recibido: meet
+14/06/2025 - 12:58:38 [INFO] Server conectado. Esperando conexiones...
+14/06/2025 - 12:58:38 [INFO] Nodo creado con ID: 493fee1e-9ef1-4701-a442-99f3d1ab99ac
+14/06/2025 - 12:58:38 [INFO] Conectando al nodo maestro: 127.0.0.1
+14/06/2025 - 12:58:38 [INFO] Abriendo un socket para el master en 127.0.0.1:17379
+14/06/2025 - 12:58:38 [INFO] Mensaje MEET enviado al master
+14/06/2025 - 12:58:38 [DEBUG] Bytes leídos para el pong del master: 96
+14/06/2025 - 12:58:38 [INFO] Escuchando en el puerto de replicacion: 7378
+14/06/2025 - 12:58:38 [INFO] Iniciando el thread de comandos del nodo maestro.
+14/06/2025 - 12:59:02 [INFO] Comando recibido: meet
+14/06/2025 - 12:59:02 [INFO] Comando recibido: meet
+14/06/2025 - 12:59:02 [INFO] Conectando al nodo 127.0.0.1:16389
+14/06/2025 - 12:59:02 [INFO] Conexión establecida con el nodo 127.0.0.1:16389
+14/06/2025 - 12:59:02 [DEBUG] Bytes leídos para el pong del master: 96
+14/06/2025 - 12:59:02 [INFO] Mensaje PONG recibido correctamente
+14/06/2025 - 12:59:02 [INFO] Nodo vecino agregado: edaba889-3a5c-4658-9822-4f232a233aa6
+14/06/2025 - 12:59:02 [INFO] PING actualizado para nodo: edaba889-3a5c-4658-9822-4f232a233aa6
+14/06/2025 - 12:59:08 [INFO] PING enviado a 127.0.0.1:16389
+14/06/2025 - 12:59:08 [INFO] PONG recibido de nodo: edaba889-3a5c-4658-9822-4f232a233aa6
+14/06/2025 - 12:59:32 [INFO] PING actualizado para nodo: edaba889-3a5c-4658-9822-4f232a233aa6
+14/06/2025 - 12:59:38 [INFO] PING enviado a 127.0.0.1:16389
+14/06/2025 - 12:59:38 [INFO] PONG recibido de nodo: edaba889-3a5c-4658-9822-4f232a233aa6
+14/06/2025 - 13:00:02 [INFO] PING actualizado para nodo: edaba889-3a5c-4658-9822-4f232a233aa6
+14/06/2025 - 13:00:08 [INFO] PING enviado a 127.0.0.1:16389
+14/06/2025 - 13:00:08 [INFO] PONG recibido de nodo: edaba889-3a5c-4658-9822-4f232a233aa6
+14/06/2025 - 13:00:32 [INFO] PING actualizado para nodo: edaba889-3a5c-4658-9822-4f232a233aa6
+14/06/2025 - 13:00:38 [INFO] PING enviado a 127.0.0.1:16389
+14/06/2025 - 13:00:38 [INFO] PONG recibido de nodo: edaba889-3a5c-4658-9822-4f232a233aa6
+14/06/2025 - 13:01:02 [INFO] PING actualizado para nodo: edaba889-3a5c-4658-9822-4f232a233aa6
+14/06/2025 - 13:01:08 [INFO] PING enviado a 127.0.0.1:16389
+14/06/2025 - 13:01:08 [INFO] PONG recibido de nodo: edaba889-3a5c-4658-9822-4f232a233aa6
+14/06/2025 - 13:01:32 [INFO] PING actualizado para nodo: edaba889-3a5c-4658-9822-4f232a233aa6
+14/06/2025 - 13:01:38 [INFO] PING enviado a 127.0.0.1:16389
+14/06/2025 - 13:01:38 [INFO] PONG recibido de nodo: edaba889-3a5c-4658-9822-4f232a233aa6
+14/06/2025 - 13:02:02 [INFO] PING actualizado para nodo: edaba889-3a5c-4658-9822-4f232a233aa6
+14/06/2025 - 13:02:08 [INFO] PING enviado a 127.0.0.1:16389
+14/06/2025 - 13:02:08 [INFO] PONG recibido de nodo: edaba889-3a5c-4658-9822-4f232a233aa6
+14/06/2025 - 13:02:32 [INFO] PING actualizado para nodo: edaba889-3a5c-4658-9822-4f232a233aa6
+14/06/2025 - 13:02:38 [INFO] PING enviado a 127.0.0.1:16389
+14/06/2025 - 13:02:38 [INFO] PONG recibido de nodo: edaba889-3a5c-4658-9822-4f232a233aa6
+14/06/2025 - 13:03:02 [INFO] PING actualizado para nodo: edaba889-3a5c-4658-9822-4f232a233aa6
+14/06/2025 - 13:03:08 [INFO] PING enviado a 127.0.0.1:16389
+14/06/2025 - 13:03:08 [INFO] PONG recibido de nodo: edaba889-3a5c-4658-9822-4f232a233aa6
+14/06/2025 - 13:03:32 [INFO] PING actualizado para nodo: edaba889-3a5c-4658-9822-4f232a233aa6
+14/06/2025 - 13:03:38 [INFO] PING enviado a 127.0.0.1:16389
+14/06/2025 - 13:03:38 [INFO] PONG recibido de nodo: edaba889-3a5c-4658-9822-4f232a233aa6
+14/06/2025 - 13:04:01 [WARN] Empty connection
+14/06/2025 - 13:04:01 [DEBUG] Enviando respuesta al cliente: 5 bytes
+14/06/2025 - 13:04:01 [DEBUG] Respuesta enviada correctamente.
+14/06/2025 - 13:04:01 [DEBUG] Comando procesado y respuesta enviada al cliente en handle_commands.
+14/06/2025 - 13:04:11 [INFO] Server conectado. Esperando conexiones...
+14/06/2025 - 13:04:11 [INFO] Nodo creado con ID: 75d530af-f0fc-4853-bb17-e11556409206
+14/06/2025 - 13:04:11 [INFO] Conectando al nodo maestro: 127.0.0.1
+14/06/2025 - 13:04:11 [INFO] Abriendo un socket para el master en 127.0.0.1:17379
+14/06/2025 - 13:04:11 [INFO] Mensaje MEET enviado al master
+14/06/2025 - 13:04:11 [DEBUG] Bytes leídos para el pong del master: 96
+14/06/2025 - 13:04:11 [INFO] Escuchando en el puerto de replicacion: 7378

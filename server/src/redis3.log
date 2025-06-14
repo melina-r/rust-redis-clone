@@ -1,0 +1,60 @@
+14/06/2025 - 11:54:51 [INFO] Server conectado. Esperando conexiones...
+14/06/2025 - 11:54:51 [INFO] Abriendo un socket para replicas en 127.0.0.1:17399
+14/06/2025 - 11:54:51 [INFO] Nodo creado con ID: 1e27601a-143b-446b-904a-ea71492d27a8
+14/06/2025 - 11:57:15 [INFO] Conexion aceptada
+14/06/2025 - 11:57:15 [INFO] Nodo agregado: c383ab7f-7768-498e-8bfb-5b3c5bdfec9c
+14/06/2025 - 11:57:15 [WARN] Empty connection
+14/06/2025 - 11:57:21 [INFO] PING enviado a 127.0.0.1:16398
+14/06/2025 - 11:57:51 [ERROR] Error enviando PING a 127.0.0.1:16398: Broken pipe (os error 32)
+14/06/2025 - 11:58:21 [ERROR] Error enviando PING a 127.0.0.1:16398: Broken pipe (os error 32)
+14/06/2025 - 11:58:45 [INFO] Server conectado. Esperando conexiones...
+14/06/2025 - 11:58:45 [INFO] Abriendo un socket para replicas en 127.0.0.1:17399
+14/06/2025 - 11:58:45 [INFO] Nodo creado con ID: 3008e9e6-66da-4b3f-b625-437be6300002
+14/06/2025 - 11:59:02 [INFO] Conexion aceptada para replica nueva
+14/06/2025 - 11:59:02 [INFO] Intentando conectarnos a la replica en 127.0.0.1:7398
+14/06/2025 - 11:59:02 [INFO] Nueva replica agregada: b14e6816-8786-427c-bd37-d8e277f40b0a
+14/06/2025 - 12:03:02 [INFO] Server conectado. Esperando conexiones...
+14/06/2025 - 12:03:02 [INFO] Abriendo un socket para replicas en 127.0.0.1:17399
+14/06/2025 - 12:03:02 [INFO] Nodo creado con ID: ffb00076-c436-41e6-be76-4f3a43a2075f
+14/06/2025 - 12:22:32 [INFO] Server conectado. Esperando conexiones...
+14/06/2025 - 12:22:32 [INFO] Abriendo un socket para replicas en 127.0.0.1:17399
+14/06/2025 - 12:22:32 [INFO] Nodo creado con ID: c5baa544-279a-440f-b45d-18336da6f3aa
+14/06/2025 - 12:35:01 [INFO] Server conectado. Esperando conexiones...
+14/06/2025 - 12:35:01 [INFO] Abriendo un socket para replicas en 127.0.0.1:17399
+14/06/2025 - 12:35:01 [INFO] Nodo creado con ID: abeddad3-9fd2-4995-83c6-d98c374d7fa0
+14/06/2025 - 12:50:01 [INFO] Server conectado. Esperando conexiones...
+14/06/2025 - 12:50:01 [INFO] Abriendo un socket para replicas en 127.0.0.1:17399
+14/06/2025 - 12:50:01 [INFO] Nodo creado con ID: 11e4233c-5cf7-4728-9aaa-749aa2da78f0
+14/06/2025 - 12:58:36 [INFO] Server conectado. Esperando conexiones...
+14/06/2025 - 12:58:36 [INFO] Abriendo un socket para replicas en 127.0.0.1:17399
+14/06/2025 - 12:58:36 [INFO] Nodo creado con ID: 00522e5b-bcf5-42e4-84a0-ac95ad8c94ee
+14/06/2025 - 13:04:09 [INFO] Server conectado. Esperando conexiones...
+14/06/2025 - 13:04:09 [INFO] Abriendo un socket para replicas en 127.0.0.1:17399
+14/06/2025 - 13:04:09 [INFO] Nodo creado con ID: 4e4ca9a2-d89a-4ef3-9448-a5aa10b12d09
+14/06/2025 - 13:04:55 [INFO] Conexion aceptada
+14/06/2025 - 13:04:55 [INFO] Nodo agregado: bf6f8649-5410-480b-b3d2-aa63a522e1d6
+14/06/2025 - 13:05:05 [INFO] PING actualizado para nodo: bf6f8649-5410-480b-b3d2-aa63a522e1d6
+14/06/2025 - 13:05:09 [INFO] PING enviado a 127.0.0.1:16379
+14/06/2025 - 13:05:09 [INFO] PONG recibido de nodo: bf6f8649-5410-480b-b3d2-aa63a522e1d6
+14/06/2025 - 13:05:35 [INFO] PING actualizado para nodo: bf6f8649-5410-480b-b3d2-aa63a522e1d6
+14/06/2025 - 13:05:39 [INFO] PING enviado a 127.0.0.1:16379
+14/06/2025 - 13:05:39 [INFO] PONG recibido de nodo: bf6f8649-5410-480b-b3d2-aa63a522e1d6
+14/06/2025 - 13:06:05 [INFO] PING actualizado para nodo: bf6f8649-5410-480b-b3d2-aa63a522e1d6
+14/06/2025 - 13:06:09 [INFO] PING enviado a 127.0.0.1:16379
+14/06/2025 - 13:06:09 [INFO] PONG recibido de nodo: bf6f8649-5410-480b-b3d2-aa63a522e1d6
+14/06/2025 - 13:06:29 [DEBUG] Nueva conexión de replica recibida
+14/06/2025 - 13:06:29 [INFO] Conexion aceptada para replica nueva
+14/06/2025 - 13:06:29 [INFO] Intentando conectarnos a la replica en 127.0.0.1:7398
+14/06/2025 - 13:06:29 [INFO] Nueva replica agregada: 766230a9-f8d0-44ed-aa3f-eabaf1fbfae8
+14/06/2025 - 13:06:29 [INFO] PONG enviado a replica
+14/06/2025 - 13:06:35 [INFO] PING actualizado para nodo: bf6f8649-5410-480b-b3d2-aa63a522e1d6
+14/06/2025 - 13:06:39 [INFO] PING enviado a 127.0.0.1:16379
+14/06/2025 - 13:06:39 [INFO] PONG recibido de nodo: bf6f8649-5410-480b-b3d2-aa63a522e1d6
+14/06/2025 - 13:07:05 [INFO] PING actualizado para nodo: bf6f8649-5410-480b-b3d2-aa63a522e1d6
+14/06/2025 - 13:07:09 [INFO] PING enviado a 127.0.0.1:16379
+14/06/2025 - 13:07:09 [INFO] PONG recibido de nodo: bf6f8649-5410-480b-b3d2-aa63a522e1d6
+14/06/2025 - 13:07:35 [INFO] PING actualizado para nodo: bf6f8649-5410-480b-b3d2-aa63a522e1d6
+14/06/2025 - 13:07:39 [INFO] PING enviado a 127.0.0.1:16379
+14/06/2025 - 13:07:39 [INFO] PONG recibido de nodo: bf6f8649-5410-480b-b3d2-aa63a522e1d6
+14/06/2025 - 13:08:04 [WARN] Empty connection
+14/06/2025 - 13:08:09 [INFO] PING enviado a 127.0.0.1:16379

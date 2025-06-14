@@ -355,6 +355,7 @@ pub fn handle_replicas(
     logger: &Sender<Vec<u8>>,
     mut stream: TcpStream,
     replicas: ReplicasReference,
+    clusterinfo: MutexGuard<ClusterInfo>,
 ) {
     log_info!(logger, "Conexion aceptada para replica nueva");
     let mut buf = [0u8; 1024];
@@ -386,6 +387,14 @@ pub fn handle_replicas(
                                 "Nueva replica agregada: {}",
                                 message.header.node_id
                             );
+                        }
+
+                        let pong_message = build_pong_message(clusterinfo);
+                        let bytes = pong_message.serialize();
+                        if let Err(e) = stream.write_all(&bytes) {
+                            log_error!(logger, "Error enviando PONG a replica: {}", e);
+                        } else {
+                            log_info!(logger, "PONG enviado a replica");
                         }
                     }
                     _ => {

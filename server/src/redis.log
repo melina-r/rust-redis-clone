@@ -1971,3 +1971,406 @@
 13/06/2025 - 17:33:54 [INFO] Comando recibido: sinter
 13/06/2025 - 17:33:54 [INFO] Comando enviado a la replica
 13/06/2025 - 17:33:59 [INFO] Cliente 1749846760520671800 desconectado. Direccion: 127.0.0.1:51740
+14/06/2025 - 11:53:34 [INFO] Server conectado. Esperando conexiones...
+14/06/2025 - 11:53:34 [INFO] Abriendo un socket para replicas en 127.0.0.1:17379
+14/06/2025 - 11:53:34 [INFO] Nodo creado con ID: 79cda95a-89b7-47eb-90d5-3d203e1a8623
+14/06/2025 - 11:55:20 [INFO] Conexion aceptada
+14/06/2025 - 11:55:20 [INFO] Nodo agregado: f1757d06-d80f-4fff-8a36-d36d9333a594
+14/06/2025 - 11:55:20 [WARN] Empty connection
+14/06/2025 - 11:55:34 [INFO] PING enviado a 127.0.0.1:16378
+14/06/2025 - 11:56:04 [ERROR] Error enviando PING a 127.0.0.1:16378: Broken pipe (os error 32)
+14/06/2025 - 11:56:34 [ERROR] Error enviando PING a 127.0.0.1:16378: Broken pipe (os error 32)
+14/06/2025 - 11:57:04 [ERROR] Error enviando PING a 127.0.0.1:16378: Broken pipe (os error 32)
+14/06/2025 - 11:57:34 [ERROR] Error enviando PING a 127.0.0.1:16378: Broken pipe (os error 32)
+14/06/2025 - 11:58:04 [ERROR] Error enviando PING a 127.0.0.1:16378: Broken pipe (os error 32)
+14/06/2025 - 11:58:34 [ERROR] Error enviando PING a 127.0.0.1:16378: Broken pipe (os error 32)
+14/06/2025 - 11:58:40 [INFO] Server conectado. Esperando conexiones...
+14/06/2025 - 11:58:40 [INFO] Abriendo un socket para replicas en 127.0.0.1:17379
+14/06/2025 - 11:58:40 [INFO] Nodo creado con ID: 95f65b3e-083e-4837-bff8-2b924c5721fa
+14/06/2025 - 11:58:51 [INFO] Conexion aceptada para replica nueva
+14/06/2025 - 11:58:51 [INFO] Intentando conectarnos a la replica en 127.0.0.1:7378
+14/06/2025 - 11:58:51 [INFO] Nueva replica agregada: 0f58f4dd-0d04-40af-a294-e78f67dce0a5
+14/06/2025 - 12:00:58 [INFO] Conexión establecida
+14/06/2025 - 12:00:58 [INFO] A punto de lanzar el thread del cliente: 1749913258451991941
+14/06/2025 - 12:01:12 [INFO] Comando recibido: meet
+14/06/2025 - 12:01:12 [ERROR] Error enviando comando a replica 0f58f4dd-0d04-40af-a294-e78f67dce0a5: Failed to send command
+14/06/2025 - 12:01:12 [INFO] Comando recibido: meet
+14/06/2025 - 12:01:12 [INFO] Conectando al nodo 127.0.0.1:16389
+14/06/2025 - 12:01:12 [INFO] Conexión establecida con el nodo 127.0.0.1:16389
+14/06/2025 - 12:01:12 [INFO] Mensaje PONG recibido correctamente
+14/06/2025 - 12:01:12 [INFO] Nodo vecino agregado: 77388340-5573-44a0-8529-7266012de039
+14/06/2025 - 12:01:40 [INFO] PING enviado a 127.0.0.1:16389
+14/06/2025 - 12:01:40 [INFO] PONG recibido de nodo: 77388340-5573-44a0-8529-7266012de039
+14/06/2025 - 12:01:42 [INFO] PING actualizado para nodo: 77388340-5573-44a0-8529-7266012de039
+14/06/2025 - 12:02:10 [INFO] PING enviado a 127.0.0.1:16389
+14/06/2025 - 12:02:10 [INFO] PONG recibido de nodo: 77388340-5573-44a0-8529-7266012de039
+14/06/2025 - 12:02:12 [INFO] PING actualizado para nodo: 77388340-5573-44a0-8529-7266012de039
+14/06/2025 - 12:02:40 [INFO] PING enviado a 127.0.0.1:16389
+14/06/2025 - 12:02:40 [INFO] PONG recibido de nodo: 77388340-5573-44a0-8529-7266012de039
+14/06/2025 - 12:02:42 [INFO] PING actualizado para nodo: 77388340-5573-44a0-8529-7266012de039
+14/06/2025 - 12:02:55 [WARN] Empty connection
+14/06/2025 - 12:02:55 [INFO] Comando recibido: meet
+14/06/2025 - 12:02:55 [ERROR] Error enviando comando a replica 0f58f4dd-0d04-40af-a294-e78f67dce0a5: Failed to send command
+14/06/2025 - 12:02:55 [INFO] Comando recibido: meet
+14/06/2025 - 12:02:55 [ERROR] Error al enviar la respuesta: [45, 69, 82, 82, 32, 73, 110, 118, 97, 108, 105, 100, 32, 65, 100, 100, 114, 101, 115, 115, 13, 10]
+14/06/2025 - 12:02:55 [INFO] Cliente 1749913258451991941 desconectado. Direccion: 127.0.0.1:60910
+14/06/2025 - 12:02:58 [INFO] Server conectado. Esperando conexiones...
+14/06/2025 - 12:02:58 [INFO] Abriendo un socket para replicas en 127.0.0.1:17379
+14/06/2025 - 12:02:58 [INFO] Nodo creado con ID: d6a14553-920e-4a57-a302-d0fb6b58cf7f
+14/06/2025 - 12:03:24 [INFO] Conexión establecida
+14/06/2025 - 12:03:24 [INFO] A punto de lanzar el thread del cliente: 1749913404775792691
+14/06/2025 - 12:03:49 [INFO] Comando recibido: meet
+14/06/2025 - 12:03:49 [INFO] Comando recibido: meet
+14/06/2025 - 12:03:49 [INFO] Conectando al nodo 127.0.0.1:16389
+14/06/2025 - 12:03:49 [INFO] Conexión establecida con el nodo 127.0.0.1:16389
+14/06/2025 - 12:03:49 [INFO] Mensaje PONG recibido correctamente
+14/06/2025 - 12:03:49 [INFO] Nodo vecino agregado: 1aa774f5-7d8d-4cb5-b64b-67751ced5b20
+14/06/2025 - 12:03:58 [INFO] PING enviado a 127.0.0.1:16389
+14/06/2025 - 12:03:58 [INFO] PONG recibido de nodo: 1aa774f5-7d8d-4cb5-b64b-67751ced5b20
+14/06/2025 - 12:04:00 [INFO] PING actualizado para nodo: 1aa774f5-7d8d-4cb5-b64b-67751ced5b20
+14/06/2025 - 12:04:28 [INFO] PING enviado a 127.0.0.1:16389
+14/06/2025 - 12:04:28 [INFO] PONG recibido de nodo: 1aa774f5-7d8d-4cb5-b64b-67751ced5b20
+14/06/2025 - 12:04:30 [INFO] PING actualizado para nodo: 1aa774f5-7d8d-4cb5-b64b-67751ced5b20
+14/06/2025 - 12:04:58 [INFO] PING enviado a 127.0.0.1:16389
+14/06/2025 - 12:04:58 [INFO] PONG recibido de nodo: 1aa774f5-7d8d-4cb5-b64b-67751ced5b20
+14/06/2025 - 12:05:00 [INFO] PING actualizado para nodo: 1aa774f5-7d8d-4cb5-b64b-67751ced5b20
+14/06/2025 - 12:05:28 [INFO] PING enviado a 127.0.0.1:16389
+14/06/2025 - 12:05:28 [INFO] PONG recibido de nodo: 1aa774f5-7d8d-4cb5-b64b-67751ced5b20
+14/06/2025 - 12:05:30 [INFO] PING actualizado para nodo: 1aa774f5-7d8d-4cb5-b64b-67751ced5b20
+14/06/2025 - 12:05:58 [INFO] PING enviado a 127.0.0.1:16389
+14/06/2025 - 12:05:58 [INFO] PONG recibido de nodo: 1aa774f5-7d8d-4cb5-b64b-67751ced5b20
+14/06/2025 - 12:06:00 [INFO] PING actualizado para nodo: 1aa774f5-7d8d-4cb5-b64b-67751ced5b20
+14/06/2025 - 12:06:28 [INFO] PING enviado a 127.0.0.1:16389
+14/06/2025 - 12:06:28 [INFO] PONG recibido de nodo: 1aa774f5-7d8d-4cb5-b64b-67751ced5b20
+14/06/2025 - 12:06:30 [INFO] PING actualizado para nodo: 1aa774f5-7d8d-4cb5-b64b-67751ced5b20
+14/06/2025 - 12:06:58 [INFO] PING enviado a 127.0.0.1:16389
+14/06/2025 - 12:06:58 [INFO] PONG recibido de nodo: 1aa774f5-7d8d-4cb5-b64b-67751ced5b20
+14/06/2025 - 12:07:00 [INFO] PING actualizado para nodo: 1aa774f5-7d8d-4cb5-b64b-67751ced5b20
+14/06/2025 - 12:07:28 [INFO] PING enviado a 127.0.0.1:16389
+14/06/2025 - 12:07:28 [INFO] PONG recibido de nodo: 1aa774f5-7d8d-4cb5-b64b-67751ced5b20
+14/06/2025 - 12:07:30 [INFO] PING actualizado para nodo: 1aa774f5-7d8d-4cb5-b64b-67751ced5b20
+14/06/2025 - 12:07:58 [INFO] PING enviado a 127.0.0.1:16389
+14/06/2025 - 12:07:58 [INFO] PONG recibido de nodo: 1aa774f5-7d8d-4cb5-b64b-67751ced5b20
+14/06/2025 - 12:08:00 [INFO] PING actualizado para nodo: 1aa774f5-7d8d-4cb5-b64b-67751ced5b20
+14/06/2025 - 12:08:07 [INFO] Conexión establecida
+14/06/2025 - 12:08:07 [INFO] A punto de lanzar el thread del cliente: 1749913687339742277
+14/06/2025 - 12:08:28 [INFO] PING enviado a 127.0.0.1:16389
+14/06/2025 - 12:08:28 [INFO] PONG recibido de nodo: 1aa774f5-7d8d-4cb5-b64b-67751ced5b20
+14/06/2025 - 12:08:30 [INFO] PING actualizado para nodo: 1aa774f5-7d8d-4cb5-b64b-67751ced5b20
+14/06/2025 - 12:08:58 [INFO] PING enviado a 127.0.0.1:16389
+14/06/2025 - 12:08:58 [INFO] PONG recibido de nodo: 1aa774f5-7d8d-4cb5-b64b-67751ced5b20
+14/06/2025 - 12:09:00 [INFO] PING actualizado para nodo: 1aa774f5-7d8d-4cb5-b64b-67751ced5b20
+14/06/2025 - 12:09:16 [WARN] Empty connection
+14/06/2025 - 12:09:16 [INFO] Cliente 1749913404775792691 desconectado. Direccion: 127.0.0.1:54056
+14/06/2025 - 12:09:16 [INFO] Cliente 1749913687339742277 desconectado. Direccion: 127.0.0.1:38942
+14/06/2025 - 12:09:18 [INFO] Server conectado. Esperando conexiones...
+14/06/2025 - 12:09:18 [INFO] Abriendo un socket para replicas en 127.0.0.1:17379
+14/06/2025 - 12:09:18 [INFO] Nodo creado con ID: a2a3445d-224f-4377-9095-0558ab559bc4
+14/06/2025 - 12:09:31 [INFO] Conexión establecida
+14/06/2025 - 12:09:31 [INFO] A punto de lanzar el thread del cliente: 1749913771965379581
+14/06/2025 - 12:09:44 [INFO] Comando recibido: meet
+14/06/2025 - 12:09:44 [INFO] Comando recibido: meet
+14/06/2025 - 12:09:44 [INFO] Conectando al nodo 127.0.0.1:16389
+14/06/2025 - 12:09:44 [INFO] Conexión establecida con el nodo 127.0.0.1:16389
+14/06/2025 - 12:09:44 [INFO] Mensaje PONG recibido correctamente
+14/06/2025 - 12:09:44 [INFO] Nodo vecino agregado: c9d47591-7d0c-4928-a5ec-01e9c7907a87
+14/06/2025 - 12:09:48 [INFO] PING enviado a 127.0.0.1:16389
+14/06/2025 - 12:09:48 [INFO] PONG recibido de nodo: c9d47591-7d0c-4928-a5ec-01e9c7907a87
+14/06/2025 - 12:09:50 [INFO] PING actualizado para nodo: c9d47591-7d0c-4928-a5ec-01e9c7907a87
+14/06/2025 - 12:10:18 [INFO] PING enviado a 127.0.0.1:16389
+14/06/2025 - 12:10:18 [INFO] PONG recibido de nodo: c9d47591-7d0c-4928-a5ec-01e9c7907a87
+14/06/2025 - 12:10:20 [INFO] PING actualizado para nodo: c9d47591-7d0c-4928-a5ec-01e9c7907a87
+14/06/2025 - 12:10:48 [INFO] PING enviado a 127.0.0.1:16389
+14/06/2025 - 12:10:48 [INFO] PONG recibido de nodo: c9d47591-7d0c-4928-a5ec-01e9c7907a87
+14/06/2025 - 12:10:50 [INFO] PING actualizado para nodo: c9d47591-7d0c-4928-a5ec-01e9c7907a87
+14/06/2025 - 12:11:18 [INFO] PING enviado a 127.0.0.1:16389
+14/06/2025 - 12:11:18 [INFO] PONG recibido de nodo: c9d47591-7d0c-4928-a5ec-01e9c7907a87
+14/06/2025 - 12:11:20 [INFO] PING actualizado para nodo: c9d47591-7d0c-4928-a5ec-01e9c7907a87
+14/06/2025 - 12:11:24 [WARN] Empty connection
+14/06/2025 - 12:11:24 [DEBUG] Comando procesado y respuesta enviada al cliente en handle_commands.
+14/06/2025 - 12:11:26 [INFO] Server conectado. Esperando conexiones...
+14/06/2025 - 12:11:26 [INFO] Abriendo un socket para replicas en 127.0.0.1:17379
+14/06/2025 - 12:11:26 [INFO] Nodo creado con ID: 33523906-c2a4-4eb9-8339-0e57420eb76b
+14/06/2025 - 12:11:40 [INFO] Conexión establecida
+14/06/2025 - 12:11:40 [INFO] A punto de lanzar el thread del cliente: 1749913900954974518
+14/06/2025 - 12:11:43 [DEBUG] Enviando respuesta al cliente: 44 bytes
+14/06/2025 - 12:11:43 [DEBUG] Respuesta enviada correctamente.
+14/06/2025 - 12:11:50 [INFO] Comando recibido: sadd
+14/06/2025 - 12:11:50 [INFO] Comando recibido: sadd
+14/06/2025 - 12:11:56 [ERROR] No se pudo obtener el lock de known_nodes
+14/06/2025 - 12:12:26 [ERROR] No se pudo obtener el lock de known_nodes
+
+14/06/2025 - 12:19:08 [INFO] Server conectado. Esperando conexiones...
+14/06/2025 - 12:19:08 [INFO] Abriendo un socket para replicas en 127.0.0.1:17379
+14/06/2025 - 12:19:08 [INFO] Nodo creado con ID: 1333ef59-cac7-4bcd-8787-0e27cdecf4b1
+14/06/2025 - 12:19:24 [INFO] Conexión establecida
+14/06/2025 - 12:19:24 [INFO] A punto de lanzar el thread del cliente: 1749914364724560050
+14/06/2025 - 12:19:27 [DEBUG] Enviando respuesta al cliente: 44 bytes
+14/06/2025 - 12:19:27 [DEBUG] Respuesta enviada correctamente.
+14/06/2025 - 12:19:32 [INFO] Comando recibido: sadd
+14/06/2025 - 12:19:32 [INFO] Comando recibido: sadd
+14/06/2025 - 12:19:32 [DEBUG] Enviando respuesta al cliente: 41 bytes
+14/06/2025 - 12:19:32 [DEBUG] Respuesta enviada correctamente.
+14/06/2025 - 12:19:32 [DEBUG] Comando procesado y respuesta enviada al cliente en handle_commands.
+14/06/2025 - 12:20:51 [INFO] Comando recibido: smembers
+14/06/2025 - 12:20:51 [INFO] Comando recibido: smembers
+14/06/2025 - 12:20:51 [DEBUG] Enviando respuesta al cliente: 41 bytes
+14/06/2025 - 12:20:51 [DEBUG] Respuesta enviada correctamente.
+14/06/2025 - 12:20:51 [DEBUG] Comando procesado y respuesta enviada al cliente en handle_commands.
+14/06/2025 - 12:22:19 [INFO] Cliente 1749914364724560050 desconectado. Direccion: 127.0.0.1:37692
+
+14/06/2025 - 12:22:48 [INFO] Conexión establecida
+14/06/2025 - 12:22:48 [INFO] A punto de lanzar el thread del cliente: 1749914568906492854
+14/06/2025 - 12:22:57 [DEBUG] Enviando respuesta al cliente: 44 bytes
+14/06/2025 - 12:22:57 [DEBUG] Respuesta enviada correctamente.
+14/06/2025 - 12:23:05 [INFO] Comando recibido: sadd
+14/06/2025 - 12:23:05 [INFO] Comando recibido: sadd
+14/06/2025 - 12:23:05 [DEBUG] Enviando respuesta al cliente: 41 bytes
+14/06/2025 - 12:23:05 [DEBUG] Respuesta enviada correctamente.
+14/06/2025 - 12:23:05 [DEBUG] Comando procesado y respuesta enviada al cliente en handle_commands.
+14/06/2025 - 12:24:45 [INFO] Cliente 1749914568906492854 desconectado. Direccion: 127.0.0.1:39766
+14/06/2025 - 12:25:25 [INFO] Server conectado. Esperando conexiones...
+14/06/2025 - 12:25:25 [INFO] Abriendo un socket para replicas en 127.0.0.1:17379
+14/06/2025 - 12:25:25 [INFO] Nodo creado con ID: 235f6059-373d-423c-a206-f83313248d1b
+14/06/2025 - 12:25:40 [INFO] Conexión establecida
+14/06/2025 - 12:25:40 [INFO] A punto de lanzar el thread del cliente: 1749914740319391324
+14/06/2025 - 12:25:44 [DEBUG] Enviando respuesta al cliente: 44 bytes
+14/06/2025 - 12:25:44 [DEBUG] Respuesta enviada correctamente.
+14/06/2025 - 12:25:49 [INFO] Comando recibido: sadd
+14/06/2025 - 12:25:49 [INFO] Comando recibido: sadd
+14/06/2025 - 12:25:49 [DEBUG] Enviando respuesta al cliente: 4 bytes
+14/06/2025 - 12:25:49 [DEBUG] Respuesta enviada correctamente.
+14/06/2025 - 12:25:49 [DEBUG] Comando procesado y respuesta enviada al cliente en handle_commands.
+14/06/2025 - 12:26:03 [INFO] Cliente 1749914740319391324 desconectado. Direccion: 127.0.0.1:47792
+14/06/2025 - 12:34:32 [INFO] Server conectado. Esperando conexiones...
+14/06/2025 - 12:34:32 [INFO] Abriendo un socket para replicas en 127.0.0.1:17379
+14/06/2025 - 12:34:32 [INFO] Nodo creado con ID: 859c36bd-eeb3-4fd8-b143-ca03e5ad0707
+14/06/2025 - 12:34:53 [INFO] Server conectado. Esperando conexiones...
+14/06/2025 - 12:34:53 [INFO] Abriendo un socket para replicas en 127.0.0.1:17379
+14/06/2025 - 12:34:53 [INFO] Nodo creado con ID: 363b79e7-8144-4315-b4e4-dd7c412c53c8
+14/06/2025 - 12:35:09 [INFO] Conexion aceptada para replica nueva
+14/06/2025 - 12:35:09 [INFO] Intentando conectarnos a la replica en 127.0.0.1:7378
+14/06/2025 - 12:35:09 [INFO] Nueva replica agregada: 9fa69cf6-26d2-49a4-9fb6-c5bb10f8bfd9
+14/06/2025 - 12:49:58 [INFO] Server conectado. Esperando conexiones...
+14/06/2025 - 12:49:58 [INFO] Abriendo un socket para replicas en 127.0.0.1:17379
+14/06/2025 - 12:49:58 [INFO] Nodo creado con ID: efde176a-48c6-4fe3-8a37-ec5c871539e4
+14/06/2025 - 12:50:08 [DEBUG] Nueva conexión de replica recibida
+14/06/2025 - 12:50:08 [INFO] Conexion aceptada para replica nueva
+14/06/2025 - 12:50:08 [INFO] Intentando conectarnos a la replica en 127.0.0.1:7378
+14/06/2025 - 12:50:08 [INFO] Nueva replica agregada: 78ad1d3d-fad3-41d1-b7d4-7574f83971cc
+14/06/2025 - 12:50:08 [INFO] PONG enviado a replica
+14/06/2025 - 12:50:08 [INFO] Conectado a la replica en 127.0.0.1:7378
+14/06/2025 - 12:51:27 [INFO] Conexión establecida
+14/06/2025 - 12:51:27 [INFO] A punto de lanzar el thread del cliente: 1749916287894533370
+14/06/2025 - 12:51:30 [DEBUG] Enviando respuesta al cliente: 44 bytes
+14/06/2025 - 12:51:30 [DEBUG] Respuesta enviada correctamente.
+14/06/2025 - 12:51:58 [INFO] Comando recibido: sadd
+14/06/2025 - 12:51:58 [INFO] Comando enviado a la replica
+14/06/2025 - 12:51:58 [INFO] Comando enviado a replica 78ad1d3d-fad3-41d1-b7d4-7574f83971cc
+14/06/2025 - 12:51:58 [INFO] Comando recibido: sadd
+14/06/2025 - 12:51:58 [INFO] Comando enviado a la replica
+14/06/2025 - 12:51:58 [DEBUG] Enviando respuesta al cliente: 41 bytes
+14/06/2025 - 12:51:58 [DEBUG] Respuesta enviada correctamente.
+14/06/2025 - 12:51:58 [DEBUG] Comando procesado y respuesta enviada al cliente en handle_commands.
+14/06/2025 - 12:52:56 [INFO] Comando recibido: sadd
+14/06/2025 - 12:52:56 [INFO] Comando enviado a la replica
+14/06/2025 - 12:52:56 [INFO] Comando enviado a replica 78ad1d3d-fad3-41d1-b7d4-7574f83971cc
+14/06/2025 - 12:52:56 [INFO] Comando recibido: sadd
+14/06/2025 - 12:52:56 [INFO] Comando enviado a la replica
+14/06/2025 - 12:52:56 [DEBUG] Enviando respuesta al cliente: 41 bytes
+14/06/2025 - 12:52:56 [DEBUG] Respuesta enviada correctamente.
+14/06/2025 - 12:52:56 [DEBUG] Comando procesado y respuesta enviada al cliente en handle_commands.
+14/06/2025 - 12:53:20 [INFO] Comando recibido: sadd
+14/06/2025 - 12:53:20 [INFO] Comando enviado a la replica
+14/06/2025 - 12:53:20 [INFO] Comando enviado a replica 78ad1d3d-fad3-41d1-b7d4-7574f83971cc
+14/06/2025 - 12:53:20 [INFO] Comando recibido: sadd
+14/06/2025 - 12:53:20 [INFO] Comando enviado a la replica
+14/06/2025 - 12:53:20 [DEBUG] Enviando respuesta al cliente: 41 bytes
+14/06/2025 - 12:53:20 [DEBUG] Respuesta enviada correctamente.
+14/06/2025 - 12:53:20 [DEBUG] Comando procesado y respuesta enviada al cliente en handle_commands.
+14/06/2025 - 12:53:27 [INFO] Comando recibido: sadd
+14/06/2025 - 12:53:27 [INFO] Comando enviado a la replica
+14/06/2025 - 12:53:27 [INFO] Comando enviado a replica 78ad1d3d-fad3-41d1-b7d4-7574f83971cc
+14/06/2025 - 12:53:27 [INFO] Comando recibido: sadd
+14/06/2025 - 12:53:27 [INFO] Comando enviado a la replica
+14/06/2025 - 12:53:27 [DEBUG] Enviando respuesta al cliente: 4 bytes
+14/06/2025 - 12:53:27 [DEBUG] Respuesta enviada correctamente.
+14/06/2025 - 12:53:27 [DEBUG] Comando procesado y respuesta enviada al cliente en handle_commands.
+14/06/2025 - 12:53:38 [INFO] Comando recibido: sadd
+14/06/2025 - 12:53:38 [INFO] Comando enviado a la replica
+14/06/2025 - 12:53:38 [INFO] Comando enviado a replica 78ad1d3d-fad3-41d1-b7d4-7574f83971cc
+14/06/2025 - 12:53:38 [INFO] Comando recibido: sadd
+14/06/2025 - 12:53:38 [INFO] Comando enviado a la replica
+14/06/2025 - 12:53:38 [DEBUG] Enviando respuesta al cliente: 41 bytes
+14/06/2025 - 12:53:38 [DEBUG] Respuesta enviada correctamente.
+14/06/2025 - 12:53:38 [DEBUG] Comando procesado y respuesta enviada al cliente en handle_commands.
+14/06/2025 - 12:57:10 [INFO] Comando recibido: meet
+14/06/2025 - 12:57:10 [INFO] Comando enviado a la replica
+14/06/2025 - 12:57:10 [INFO] Comando enviado a replica 78ad1d3d-fad3-41d1-b7d4-7574f83971cc
+14/06/2025 - 12:57:10 [INFO] Comando recibido: meet
+14/06/2025 - 12:57:10 [INFO] Comando enviado a la replica
+14/06/2025 - 12:58:07 [INFO] Server conectado. Esperando conexiones...
+14/06/2025 - 12:58:07 [INFO] Abriendo un socket para replicas en 127.0.0.1:17379
+14/06/2025 - 12:58:07 [INFO] Nodo creado con ID: e1b42388-3057-43a2-a68f-5b8f7432987c
+14/06/2025 - 12:58:26 [INFO] Server conectado. Esperando conexiones...
+14/06/2025 - 12:58:26 [INFO] Abriendo un socket para replicas en 127.0.0.1:17379
+14/06/2025 - 12:58:26 [INFO] Nodo creado con ID: 3c0ec965-0783-47d4-a8e3-fc8eea50987c
+14/06/2025 - 12:58:38 [DEBUG] Nueva conexión de replica recibida
+14/06/2025 - 12:58:38 [INFO] Conexion aceptada para replica nueva
+14/06/2025 - 12:58:38 [INFO] Intentando conectarnos a la replica en 127.0.0.1:7378
+14/06/2025 - 12:58:38 [INFO] Nueva replica agregada: 493fee1e-9ef1-4701-a442-99f3d1ab99ac
+14/06/2025 - 12:58:38 [INFO] PONG enviado a replica
+14/06/2025 - 12:58:38 [INFO] Conectado a la replica en 127.0.0.1:7378
+14/06/2025 - 12:58:49 [INFO] Conexión establecida
+14/06/2025 - 12:58:49 [INFO] A punto de lanzar el thread del cliente: 1749916729450784812
+14/06/2025 - 12:58:51 [DEBUG] Enviando respuesta al cliente: 44 bytes
+14/06/2025 - 12:58:51 [DEBUG] Respuesta enviada correctamente.
+14/06/2025 - 12:59:02 [INFO] Comando recibido: meet
+14/06/2025 - 12:59:02 [INFO] Comando enviado a la replica
+14/06/2025 - 12:59:02 [INFO] Comando enviado a replica 493fee1e-9ef1-4701-a442-99f3d1ab99ac
+14/06/2025 - 12:59:02 [INFO] Comando recibido: meet
+14/06/2025 - 12:59:02 [INFO] Comando enviado a la replica
+14/06/2025 - 12:59:02 [INFO] Conectando al nodo 127.0.0.1:16389
+14/06/2025 - 12:59:02 [INFO] Conexión establecida con el nodo 127.0.0.1:16389
+14/06/2025 - 12:59:02 [DEBUG] Bytes leídos para el pong del master: 96
+14/06/2025 - 12:59:02 [INFO] Mensaje PONG recibido correctamente
+14/06/2025 - 12:59:02 [INFO] Nodo vecino agregado: edaba889-3a5c-4658-9822-4f232a233aa6
+14/06/2025 - 12:59:02 [INFO] PING actualizado para nodo: edaba889-3a5c-4658-9822-4f232a233aa6
+14/06/2025 - 12:59:26 [INFO] PING enviado a 127.0.0.1:16389
+14/06/2025 - 12:59:26 [INFO] PONG recibido de nodo: edaba889-3a5c-4658-9822-4f232a233aa6
+14/06/2025 - 12:59:32 [INFO] PING actualizado para nodo: edaba889-3a5c-4658-9822-4f232a233aa6
+14/06/2025 - 12:59:56 [INFO] PING enviado a 127.0.0.1:16389
+14/06/2025 - 12:59:56 [INFO] PONG recibido de nodo: edaba889-3a5c-4658-9822-4f232a233aa6
+14/06/2025 - 13:00:02 [INFO] PING actualizado para nodo: edaba889-3a5c-4658-9822-4f232a233aa6
+14/06/2025 - 13:00:26 [INFO] PING enviado a 127.0.0.1:16389
+14/06/2025 - 13:00:26 [INFO] PONG recibido de nodo: edaba889-3a5c-4658-9822-4f232a233aa6
+14/06/2025 - 13:00:32 [INFO] PING actualizado para nodo: edaba889-3a5c-4658-9822-4f232a233aa6
+14/06/2025 - 13:00:56 [INFO] PING enviado a 127.0.0.1:16389
+14/06/2025 - 13:00:56 [INFO] PONG recibido de nodo: edaba889-3a5c-4658-9822-4f232a233aa6
+14/06/2025 - 13:01:02 [INFO] PING actualizado para nodo: edaba889-3a5c-4658-9822-4f232a233aa6
+14/06/2025 - 13:01:26 [INFO] PING enviado a 127.0.0.1:16389
+14/06/2025 - 13:01:26 [INFO] PONG recibido de nodo: edaba889-3a5c-4658-9822-4f232a233aa6
+14/06/2025 - 13:01:32 [INFO] PING actualizado para nodo: edaba889-3a5c-4658-9822-4f232a233aa6
+14/06/2025 - 13:01:56 [INFO] PING enviado a 127.0.0.1:16389
+14/06/2025 - 13:01:56 [INFO] PONG recibido de nodo: edaba889-3a5c-4658-9822-4f232a233aa6
+14/06/2025 - 13:02:02 [INFO] PING actualizado para nodo: edaba889-3a5c-4658-9822-4f232a233aa6
+14/06/2025 - 13:02:26 [INFO] PING enviado a 127.0.0.1:16389
+14/06/2025 - 13:02:26 [INFO] PONG recibido de nodo: edaba889-3a5c-4658-9822-4f232a233aa6
+14/06/2025 - 13:02:32 [INFO] PING actualizado para nodo: edaba889-3a5c-4658-9822-4f232a233aa6
+14/06/2025 - 13:02:56 [INFO] PING enviado a 127.0.0.1:16389
+14/06/2025 - 13:02:56 [INFO] PONG recibido de nodo: edaba889-3a5c-4658-9822-4f232a233aa6
+14/06/2025 - 13:03:02 [INFO] PING actualizado para nodo: edaba889-3a5c-4658-9822-4f232a233aa6
+14/06/2025 - 13:03:26 [INFO] PING enviado a 127.0.0.1:16389
+14/06/2025 - 13:03:26 [INFO] PONG recibido de nodo: edaba889-3a5c-4658-9822-4f232a233aa6
+14/06/2025 - 13:03:32 [INFO] PING actualizado para nodo: edaba889-3a5c-4658-9822-4f232a233aa6
+14/06/2025 - 13:03:56 [INFO] PING enviado a 127.0.0.1:16389
+14/06/2025 - 13:03:56 [INFO] PONG recibido de nodo: edaba889-3a5c-4658-9822-4f232a233aa6
+14/06/2025 - 13:04:05 [INFO] Server conectado. Esperando conexiones...
+14/06/2025 - 13:04:05 [INFO] Abriendo un socket para replicas en 127.0.0.1:17379
+14/06/2025 - 13:04:05 [INFO] Nodo creado con ID: bf6f8649-5410-480b-b3d2-aa63a522e1d6
+14/06/2025 - 13:04:11 [DEBUG] Nueva conexión de replica recibida
+14/06/2025 - 13:04:11 [INFO] Conexion aceptada para replica nueva
+14/06/2025 - 13:04:11 [INFO] Intentando conectarnos a la replica en 127.0.0.1:7378
+14/06/2025 - 13:04:11 [INFO] Nueva replica agregada: 75d530af-f0fc-4853-bb17-e11556409206
+14/06/2025 - 13:04:11 [INFO] PONG enviado a replica
+14/06/2025 - 13:04:25 [INFO] Conexión establecida
+14/06/2025 - 13:04:25 [INFO] A punto de lanzar el thread del cliente: 1749917065156968551
+14/06/2025 - 13:04:27 [DEBUG] Enviando respuesta al cliente: 44 bytes
+14/06/2025 - 13:04:27 [DEBUG] Respuesta enviada correctamente.
+14/06/2025 - 13:04:45 [INFO] Comando recibido: meet
+14/06/2025 - 13:04:45 [ERROR] Error enviando comando a replica 75d530af-f0fc-4853-bb17-e11556409206: Failed to send command
+14/06/2025 - 13:04:45 [INFO] Comando recibido: meet
+14/06/2025 - 13:04:45 [INFO] Conectando al nodo 127.0.0.1:16389
+14/06/2025 - 13:04:45 [INFO] Conexión establecida con el nodo 127.0.0.1:16389
+14/06/2025 - 13:04:45 [DEBUG] Bytes leídos para el pong del master: 96
+14/06/2025 - 13:04:45 [INFO] Mensaje PONG recibido correctamente
+14/06/2025 - 13:04:45 [INFO] Nodo vecino agregado: 60f6f50c-2a9d-4142-8100-d8b9dba3352d
+14/06/2025 - 13:04:45 [INFO] Hilo de recepción de mensajes iniciado
+14/06/2025 - 13:04:45 [DEBUG] Enviando respuesta al cliente: 5 bytes
+14/06/2025 - 13:04:45 [DEBUG] Respuesta enviada correctamente.
+14/06/2025 - 13:04:45 [DEBUG] Comando procesado y respuesta enviada al cliente en handle_commands.
+14/06/2025 - 13:04:55 [INFO] Comando recibido: meet
+14/06/2025 - 13:04:55 [ERROR] Error enviando comando a replica 75d530af-f0fc-4853-bb17-e11556409206: Failed to send command
+14/06/2025 - 13:04:55 [INFO] Comando recibido: meet
+14/06/2025 - 13:04:55 [INFO] Conectando al nodo 127.0.0.1:16399
+14/06/2025 - 13:04:55 [INFO] Conexión establecida con el nodo 127.0.0.1:16399
+14/06/2025 - 13:04:55 [DEBUG] Bytes leídos para el pong del master: 96
+14/06/2025 - 13:04:55 [INFO] Mensaje PONG recibido correctamente
+14/06/2025 - 13:04:55 [INFO] Nodo vecino agregado: 4e4ca9a2-d89a-4ef3-9448-a5aa10b12d09
+14/06/2025 - 13:04:55 [INFO] Hilo de recepción de mensajes iniciado
+14/06/2025 - 13:04:55 [DEBUG] Enviando respuesta al cliente: 5 bytes
+14/06/2025 - 13:04:55 [DEBUG] Respuesta enviada correctamente.
+14/06/2025 - 13:04:55 [DEBUG] Comando procesado y respuesta enviada al cliente en handle_commands.
+14/06/2025 - 13:05:01 [INFO] Comando recibido: sadd
+14/06/2025 - 13:05:01 [ERROR] Error enviando comando a replica 75d530af-f0fc-4853-bb17-e11556409206: Failed to send command
+14/06/2025 - 13:05:01 [INFO] Comando recibido: sadd
+14/06/2025 - 13:05:01 [DEBUG] Enviando respuesta al cliente: 34 bytes
+14/06/2025 - 13:05:01 [DEBUG] Respuesta enviada correctamente.
+14/06/2025 - 13:05:01 [DEBUG] Comando procesado y respuesta enviada al cliente en handle_commands.
+14/06/2025 - 13:05:05 [INFO] PING enviado a 127.0.0.1:16389
+14/06/2025 - 13:05:05 [INFO] PING enviado a 127.0.0.1:16399
+14/06/2025 - 13:05:05 [INFO] PONG recibido de nodo: 60f6f50c-2a9d-4142-8100-d8b9dba3352d
+14/06/2025 - 13:05:05 [INFO] PONG recibido de nodo: 4e4ca9a2-d89a-4ef3-9448-a5aa10b12d09
+14/06/2025 - 13:05:07 [INFO] PING actualizado para nodo: 60f6f50c-2a9d-4142-8100-d8b9dba3352d
+14/06/2025 - 13:05:09 [INFO] PING actualizado para nodo: 4e4ca9a2-d89a-4ef3-9448-a5aa10b12d09
+14/06/2025 - 13:05:29 [INFO] Comando recibido: smembers
+14/06/2025 - 13:05:29 [ERROR] Error enviando comando a replica 75d530af-f0fc-4853-bb17-e11556409206: Failed to send command
+14/06/2025 - 13:05:29 [INFO] Comando recibido: smembers
+14/06/2025 - 13:05:29 [DEBUG] Enviando respuesta al cliente: 34 bytes
+14/06/2025 - 13:05:29 [DEBUG] Respuesta enviada correctamente.
+14/06/2025 - 13:05:29 [DEBUG] Comando procesado y respuesta enviada al cliente en handle_commands.
+14/06/2025 - 13:05:35 [INFO] PING enviado a 127.0.0.1:16389
+14/06/2025 - 13:05:35 [INFO] PING enviado a 127.0.0.1:16399
+14/06/2025 - 13:05:35 [INFO] PONG recibido de nodo: 4e4ca9a2-d89a-4ef3-9448-a5aa10b12d09
+14/06/2025 - 13:05:35 [INFO] PONG recibido de nodo: 60f6f50c-2a9d-4142-8100-d8b9dba3352d
+14/06/2025 - 13:05:37 [INFO] PING actualizado para nodo: 60f6f50c-2a9d-4142-8100-d8b9dba3352d
+14/06/2025 - 13:05:37 [INFO] Comando recibido: sadd
+14/06/2025 - 13:05:37 [ERROR] Error enviando comando a replica 75d530af-f0fc-4853-bb17-e11556409206: Failed to send command
+14/06/2025 - 13:05:37 [INFO] Comando recibido: sadd
+14/06/2025 - 13:05:37 [DEBUG] Enviando respuesta al cliente: 34 bytes
+14/06/2025 - 13:05:37 [DEBUG] Respuesta enviada correctamente.
+14/06/2025 - 13:05:37 [DEBUG] Comando procesado y respuesta enviada al cliente en handle_commands.
+14/06/2025 - 13:05:39 [INFO] PING actualizado para nodo: 4e4ca9a2-d89a-4ef3-9448-a5aa10b12d09
+14/06/2025 - 13:05:41 [INFO] Comando recibido: sadd
+14/06/2025 - 13:05:41 [ERROR] Error enviando comando a replica 75d530af-f0fc-4853-bb17-e11556409206: Failed to send command
+14/06/2025 - 13:05:41 [INFO] Comando recibido: sadd
+14/06/2025 - 13:05:41 [DEBUG] Enviando respuesta al cliente: 4 bytes
+14/06/2025 - 13:05:41 [DEBUG] Respuesta enviada correctamente.
+14/06/2025 - 13:05:41 [DEBUG] Comando procesado y respuesta enviada al cliente en handle_commands.
+14/06/2025 - 13:05:47 [INFO] Comando recibido: sadd
+14/06/2025 - 13:05:47 [ERROR] Error enviando comando a replica 75d530af-f0fc-4853-bb17-e11556409206: Failed to send command
+14/06/2025 - 13:05:47 [INFO] Comando recibido: sadd
+14/06/2025 - 13:05:47 [DEBUG] Enviando respuesta al cliente: 4 bytes
+14/06/2025 - 13:05:47 [DEBUG] Respuesta enviada correctamente.
+14/06/2025 - 13:05:47 [DEBUG] Comando procesado y respuesta enviada al cliente en handle_commands.
+14/06/2025 - 13:05:54 [INFO] Comando recibido: smembers
+14/06/2025 - 13:05:54 [ERROR] Error enviando comando a replica 75d530af-f0fc-4853-bb17-e11556409206: Failed to send command
+14/06/2025 - 13:05:54 [INFO] Comando recibido: smembers
+14/06/2025 - 13:05:54 [DEBUG] Enviando respuesta al cliente: 11 bytes
+14/06/2025 - 13:05:54 [DEBUG] Respuesta enviada correctamente.
+14/06/2025 - 13:05:54 [DEBUG] Comando procesado y respuesta enviada al cliente en handle_commands.
+14/06/2025 - 13:06:03 [INFO] Cliente 1749917065156968551 desconectado. Direccion: 127.0.0.1:48368
+14/06/2025 - 13:06:05 [INFO] PING enviado a 127.0.0.1:16389
+14/06/2025 - 13:06:05 [INFO] PING enviado a 127.0.0.1:16399
+14/06/2025 - 13:06:05 [INFO] PONG recibido de nodo: 60f6f50c-2a9d-4142-8100-d8b9dba3352d
+14/06/2025 - 13:06:05 [INFO] PONG recibido de nodo: 4e4ca9a2-d89a-4ef3-9448-a5aa10b12d09
+14/06/2025 - 13:06:07 [INFO] PING actualizado para nodo: 60f6f50c-2a9d-4142-8100-d8b9dba3352d
+14/06/2025 - 13:06:09 [INFO] PING actualizado para nodo: 4e4ca9a2-d89a-4ef3-9448-a5aa10b12d09
+14/06/2025 - 13:06:35 [INFO] PING enviado a 127.0.0.1:16389
+14/06/2025 - 13:06:35 [INFO] PING enviado a 127.0.0.1:16399
+14/06/2025 - 13:06:35 [INFO] PONG recibido de nodo: 60f6f50c-2a9d-4142-8100-d8b9dba3352d
+14/06/2025 - 13:06:35 [INFO] PONG recibido de nodo: 4e4ca9a2-d89a-4ef3-9448-a5aa10b12d09
+14/06/2025 - 13:06:37 [INFO] PING actualizado para nodo: 60f6f50c-2a9d-4142-8100-d8b9dba3352d
+14/06/2025 - 13:06:39 [INFO] PING actualizado para nodo: 4e4ca9a2-d89a-4ef3-9448-a5aa10b12d09
+14/06/2025 - 13:07:05 [INFO] PING enviado a 127.0.0.1:16389
+14/06/2025 - 13:07:05 [INFO] PING enviado a 127.0.0.1:16399
+14/06/2025 - 13:07:05 [INFO] PONG recibido de nodo: 60f6f50c-2a9d-4142-8100-d8b9dba3352d
+14/06/2025 - 13:07:05 [INFO] PONG recibido de nodo: 4e4ca9a2-d89a-4ef3-9448-a5aa10b12d09
+14/06/2025 - 13:07:07 [INFO] PING actualizado para nodo: 60f6f50c-2a9d-4142-8100-d8b9dba3352d
+14/06/2025 - 13:07:09 [INFO] PING actualizado para nodo: 4e4ca9a2-d89a-4ef3-9448-a5aa10b12d09
+14/06/2025 - 13:07:35 [INFO] PING enviado a 127.0.0.1:16389
+14/06/2025 - 13:07:35 [INFO] PING enviado a 127.0.0.1:16399
+14/06/2025 - 13:07:35 [INFO] PONG recibido de nodo: 4e4ca9a2-d89a-4ef3-9448-a5aa10b12d09
+14/06/2025 - 13:07:35 [INFO] PONG recibido de nodo: 60f6f50c-2a9d-4142-8100-d8b9dba3352d
+14/06/2025 - 13:07:37 [INFO] PING actualizado para nodo: 60f6f50c-2a9d-4142-8100-d8b9dba3352d
+14/06/2025 - 13:07:39 [INFO] PING actualizado para nodo: 4e4ca9a2-d89a-4ef3-9448-a5aa10b12d09

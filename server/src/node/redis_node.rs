@@ -2,6 +2,7 @@ use crate::commands::{
     errors::CommandError, list_commands::list::*, set_commands::set::*, string_commands::string::*,
 };
 use crate::commands::cluster_commands::cluster::recv_pong;
+use crate::logs::log_debug;
 use crate::{
     logs::{log_error, log_info},
     node::{
@@ -274,6 +275,7 @@ impl Node {
             log_error!(&logger, "Error enviando mensaje de meet al master: {}", err);
             return None;
         }
+        log_info!(&logger, "Mensaje MEET enviado al master");
 
         let pong_message = match recv_pong(&mut stream, &logger) {
             Ok(msg) => msg,
@@ -308,13 +310,26 @@ impl Node {
         };
 
         let replicas = node.get_replicas_reference();
+        let cluster_info = node.get_cluster_info().clone();
         thread::spawn(move || {
             for stream in listener.incoming() {
                 match stream {
                     Ok(stream) => {
+                        log_debug!(&logger, "Nueva conexión de replica recibida");
                         let replicas_clone = replicas.clone();
                         let logger_clone = logger.clone();
-                        cluster_bus::handle_replicas(&logger_clone, stream, replicas_clone);
+                        let cluster = match cluster_info.lock() {
+                            Ok(cluster) => cluster,
+                            Err(_) => {
+                                log_error!(
+                                    &logger_clone,
+                                    "No se pudo obtener el lock de cluster_info para manejar replicas"
+                                );
+                                continue;
+                            }
+                        };
+                            
+                        cluster_bus::handle_replicas(&logger_clone, stream, replicas_clone, cluster);
                     }
                     Err(err) => {
                         let logger_clone = logger.clone();
@@ -612,14 +627,18 @@ impl Node {
     }
 
     pub fn moved(neighbors_reference: KnownNodesReference, slot_position: u16) -> CommandError {
-        match neighbors_reference.lock() {
-            Ok(neighbor_vector) => match neighbor_vector[0].check_hashslots(slot_position) {
-                true => {
-                    CommandError::MovedError(slot_position, neighbor_vector[0].get_addr_for_moved())
+        if let Ok(neighbors) = neighbors_reference.lock() {
+            for neighbor in neighbors.iter() {
+                if neighbor.check_hashslots(slot_position) {
+                    return CommandError::MovedError(
+                        slot_position,
+                        neighbor.get_addr_for_moved(),
+                    );
                 }
-                false => CommandError::InvalidNodeClusterMessage,
-            },
-            Err(_) => CommandError::InvalidNodeClusterMessage,
+            }
+            CommandError::InvalidNodeClusterMessage
+        } else {
+            CommandError::InvalidNodeClusterMessage
         }
     }
 }
