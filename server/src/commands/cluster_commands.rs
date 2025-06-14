@@ -69,6 +69,17 @@ pub mod cluster {
         node: &mut Node,
         logger: &Sender<Vec<u8>>,
     ) -> Result<TcpStream, CommandError> {
+        let neighbors = node.get_neighbors_reference();
+        if let Ok(neighbors_vec) = neighbors.lock() {
+            if neighbors_vec.iter().any(|n| n.get_addr() == format!("{}:{}", ip, port)) {
+                log_error!(logger, "Ya somos vecinos de {}:{}", ip, port);
+                return Err(CommandError::InvalidCommand);
+            }
+        } else {
+            log_error!(logger, "Error al obtener los vecinos");
+            return Err(CommandError::InvalidCommand);
+        }
+
         // Creamos una conexión TCP al nodo especificado
         let mut stream =
             connect_to_node(ip, port, logger).map_err(|_| CommandError::InvalidAdress)?;
@@ -78,6 +89,8 @@ pub mod cluster {
         let cluster_info = cluster_ref
             .lock()
             .map_err(|_| CommandError::NoValueAssociated)?;
+
+        
         send_meet(&mut stream, cluster_info);
 
         log_info!(logger, "Conexión establecida con el nodo {}:{}", ip, port);

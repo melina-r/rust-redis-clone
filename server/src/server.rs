@@ -35,8 +35,6 @@ pub struct Server {
     node: Arc<Mutex<Node>>,
     channel_controller: Arc<Mutex<ChannelController>>,
     log_channel: Sender<Vec<u8>>,
-    config: Config,
-    is_master: bool,
 }
 
 impl Server {
@@ -137,8 +135,6 @@ impl Server {
             node,
             channel_controller,
             log_channel: log_node,
-            config,
-            is_master: replication.is_none(),
         })
     }
 

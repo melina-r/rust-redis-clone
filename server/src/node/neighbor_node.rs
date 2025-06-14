@@ -1,6 +1,6 @@
 use std::{
     io::Write,
-    net::{IpAddr, Ipv4Addr, TcpStream},
+    net::{IpAddr, Ipv4Addr, TcpStream, SocketAddr},
 };
 
 use chrono::Utc;
@@ -9,13 +9,14 @@ use uuid::Uuid;
 
 pub struct NeighborNode {
     id: Uuid,
-    ip: IpAddr,
+    ip: Ipv4Addr,
     port: u16,
-    socket: TcpStream,
+    socket: Option<TcpStream>,
     assigned_hashslots: (u16, u16),
     last_ping_received: u64,
     last_ping_sent: u64,
     config_epoch: u64,
+    link_state: bool,
     pub master_id: Option<Uuid>,
     pub master_ip: Option<Ipv4Addr>,
     pub master_port: Option<u16>,
@@ -24,13 +25,14 @@ pub struct NeighborNode {
 impl NeighborNode {
     pub fn new(
         id: Uuid,
-        ip: IpAddr,
+        ip: Ipv4Addr,
         port: u16,
-        socket: TcpStream,
+        socket: Option<TcpStream>,
         assigned_hashslots: (u16, u16),
         last_ping_received: u64,
         last_ping_sent: u64,
         config_epoch: u64,
+        link_state: bool,
         master_id: Option<Uuid>,
         master_ip: Option<Ipv4Addr>,
         master_port: Option<u16>,
@@ -44,6 +46,7 @@ impl NeighborNode {
             last_ping_received,
             last_ping_sent,
             config_epoch,
+            link_state,
             master_id,
             master_ip,
             master_port,
@@ -54,19 +57,39 @@ impl NeighborNode {
         format!("{}:{}", self.ip, self.port)
     }
 
-    pub fn get_addr_for_moved(&self) -> String {
-        match self.socket.peer_addr() {
-            Ok(addr) => format!("{}:{}", addr.ip(), addr.port() - 10000),
-            Err(_) => String::new(),
+    pub fn get_socket_addr(&self) -> SocketAddr {
+        if let Some(socket) = &self.socket {
+            match socket.peer_addr() {
+                Ok(addr) => addr,
+                Err(_) => SocketAddr::new(std::net::IpAddr::V4(self.ip), self.port),
+            } 
+        } else {
+            return SocketAddr::new(std::net::IpAddr::V4(self.ip), self.port);
         }
+    }
+
+    pub fn get_addr_for_moved(&self) -> String {
+        format!("{}:{}", self.ip, self.port - 10000)
     }
 
     pub fn get_id(&self) -> Uuid {
         self.id
     }
 
+    pub fn get_ip(&self) -> Ipv4Addr {
+        self.ip
+    }
+
+    pub fn get_port(&self) -> u16 {
+        self.port
+    }
+
     pub fn get_last_ping_received(&self) -> u64 {
         self.last_ping_received
+    }
+    
+    pub fn get_link_state(&self) -> bool {
+        self.link_state
     }
 
     pub fn check_hashslots(&self, hashslot_position: u16) -> bool {
@@ -75,7 +98,14 @@ impl NeighborNode {
     }
 
     pub fn send_message(&mut self, bytes: &[u8]) -> std::io::Result<()> {
-        self.socket.write_all(bytes)
+        if let Some(socket) = self.socket.as_mut() {
+            return socket.write_all(bytes);
+        } else {
+            return Err(std::io::Error::new(
+                std::io::ErrorKind::NotConnected,
+                "Socket is not connected",
+            ));
+        }
     }
 
     pub fn set_last_ping_received(&mut self, timestamp: u64) {
@@ -86,15 +116,25 @@ impl NeighborNode {
         self.config_epoch = epoch;
     }
 
+    pub fn set_link_state(&mut self, state: bool) {
+        self.link_state = state;
+    }
+
     pub fn get_stream_clone(&self) -> std::io::Result<TcpStream> {
-        self.socket.try_clone()
+        if let Some(socket) = &self.socket {
+            return socket.try_clone();
+        }
+        Err(std::io::Error::new(
+            std::io::ErrorKind::NotConnected,
+            "Socket is not connected",
+        ))
     }
 
     pub fn get_master_id(&self) -> Option<Uuid> {
         self.master_id
     }
 
-    pub fn get_master_ip(&self) -> Option<IpAddr> {
+    pub fn get_master_ip(&self) -> Option<Ipv4Addr> {
         self.master_id.map(|_| self.ip)
     }
 
@@ -120,13 +160,14 @@ impl NeighborNode {
         let stream_node = stream.try_clone()?;
         let neighbor = NeighborNode::new(
             header.node_id,
-            IpAddr::V4(ipv4_addr),
+            Ipv4Addr::from(ipv4_addr),
             port,
-            stream_node,
+            Some(stream_node),
             header.assigned_hashslots,
             Utc::now().timestamp_millis() as u64,
             Utc::now().timestamp_millis() as u64,
             header.config_epoch,
+            header.state == 1, 
             header.master_id,
             header.master_ip,
             header.master_port,

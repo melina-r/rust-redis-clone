@@ -1,6 +1,6 @@
 use std::{
     io::Write,
-    net::{IpAddr, Ipv4Addr, TcpStream},
+    net::TcpStream,
     sync::mpsc::{Receiver, Sender},
 };
 

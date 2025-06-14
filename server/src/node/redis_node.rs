@@ -285,6 +285,27 @@ impl Node {
             }
         };
 
+        let master_neighbor = match NeighborNode::from_header(
+            &pong_message.header,
+            &ip.to_string(),
+            port,
+            &stream,
+        ) {
+            Ok(neighbor) => neighbor,
+            Err(err) => {
+                log_error!(&logger, "Error creando NeighborNode desde el header: {}", err);
+                return None;
+            }
+        };
+        
+        let neighbors = node.get_neighbors_reference();
+        if let Ok(mut neighbors_guard) = neighbors.lock() {
+            neighbors_guard.push(master_neighbor);
+        } else {
+            log_error!(&logger, "No se pudo obtener el lock de neighbors");
+            return None;
+        }
+
         node.set_assigned_hashslots(
             pong_message.header.assigned_hashslots,
         );
@@ -629,7 +650,8 @@ impl Node {
     pub fn moved(neighbors_reference: KnownNodesReference, slot_position: u16) -> CommandError {
         if let Ok(neighbors) = neighbors_reference.lock() {
             for neighbor in neighbors.iter() {
-                if neighbor.check_hashslots(slot_position) {
+                if neighbor.check_hashslots(slot_position) { 
+                    // TODO: chequear que ademas sea un master
                     return CommandError::MovedError(
                         slot_position,
                         neighbor.get_addr_for_moved(),
