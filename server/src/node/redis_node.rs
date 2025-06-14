@@ -144,12 +144,12 @@ impl<'a> Node {
 
     pub fn get_neighbors_reference(&mut self) -> KnownNodesReference {
         if let Ok(cluster) = self.cluster_info.lock(){
-            return cluster.known_nodes.clone();
+            cluster.known_nodes.clone()
         } else {  // to do ARREGLAR MANEJO DE ERROR
             let logger = self.get_logger().clone();
             let log = "[ERR] No se pudo obtener el lock de known_nodes".to_string();
             Node::log_message(&logger, &log);
-            return Arc::new(Mutex::new(Vec::new())); 
+            Arc::new(Mutex::new(Vec::new()))
         }
     }
 
@@ -167,7 +167,6 @@ impl<'a> Node {
 
         let neighbors = node.get_neighbors_reference();
         let cluster_info_reference = node.cluster_info.clone();
-        println!("LLegue aca");
         thread::spawn(move || {
             for stream in listener.incoming() {
                 match stream {
@@ -544,21 +543,24 @@ impl<'a> Node {
                 match substr.find('}'){
                     Some(close_bracket) => {let _ = substr.split_off(close_bracket);
                         println!("{substr}");
-                    return Some(substr)}
-                    None => return None,
+                    Some(substr)}
+                    None => None,
             }},
-            None => return None,
+            None => None,
         }
     }
 
     pub fn moved(neighbors_reference: KnownNodesReference, slot_position: u16) -> CommandError{
-        match neighbors_reference.lock(){
-            Ok(neighbor_vector) => match neighbor_vector[0].check_hashslots(slot_position){
-                true => CommandError::MovedError(slot_position, neighbor_vector[0].get_addr_for_moved()),
-                false => CommandError::InvalidNodeClusterMessage,
-
+        if let Ok(neighbor_vector) = neighbors_reference.lock() {
+            for neighbor in neighbor_vector.iter() {
+                if neighbor.check_hashslots(slot_position) {
+                    return CommandError::MovedError(slot_position, neighbor.get_addr_for_moved());
+                }
             }
-            Err(_) => CommandError::InvalidNodeClusterMessage,
+            CommandError::InvalidNodeClusterMessage
+        }
+        else {
+            CommandError::InvalidNodeClusterMessage
         }
 
     }
