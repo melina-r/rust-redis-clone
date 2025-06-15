@@ -199,7 +199,7 @@ pub fn build_pong_message(clusterinfo: MutexGuard<ClusterInfo>) -> Message {
     let header = build_header(&clusterinfo);
 
     let gossip_entry = build_gossip_entry(&clusterinfo);
-
+    
     let data = MessageData::new_pong(gossip_entry);
 
     Message { header, data }
@@ -265,11 +265,12 @@ fn handle_meet_message(
         // Si son iguales y el nodo que envia tiene un config_epoch menor, entonces
         // lo agregamos como replica de este nodo.
 
-        if let Ok(cluster_info) = cluster.lock() {
-            let message_data = build_pong_message(cluster_info);
-            let bytes = message_data.serialize();
-            let _ = stream.write_all(&bytes);
-        }
+    }
+    //TODO: CHEQUEAR
+    if let Ok(cluster_info) = cluster.lock() {
+        let message_data = build_pong_message(cluster_info);
+        let bytes = message_data.serialize();
+        let _ = stream.write_all(&bytes);
     }
 
     for gossip_entry in gossip {
@@ -291,46 +292,49 @@ fn handle_ping_message(
     neighbors: KnownNodesReference,
     cluster: ClusterInfoReference,
 ) {
-    let mut neighbors_guard = match neighbors.lock() {
-        Ok(guard) => guard,
-        Err(_) => {
-            log_error!(
-                logger,
-                "No se pudo lockear known_nodes para manejar el PING"
-            );
-            return;
-        }
-    };
-
-    if let Some(node_sender) = neighbors_guard
+    {
+        let mut neighbors_guard = match neighbors.lock() {
+            Ok(guard) => guard,
+            Err(_) => {
+                log_error!(
+                    logger,
+                    "No se pudo lockear known_nodes para manejar el PING"
+                );
+                return;
+            }
+        };
+        
+        if let Some(node_sender) = neighbors_guard
         .iter_mut()
         .find(|n| n.get_id() == header.node_id)
-    {
-        node_sender.set_last_ping_received(Utc::now().timestamp_millis() as u64);
-        //node_sender.link_state = true;
-        node_sender.set_config_epoch(header.config_epoch);
-
-        log_info!(
-            logger,
-            "PING actualizado para nodo: {:?}",
-            node_sender.get_id()
-        );
-
-        if let Ok(cluster_info) = cluster.lock() {
-            let message_data = build_pong_message(cluster_info);
-            let bytes = message_data.serialize();
-            let _ = stream.write_all(&bytes);
+        {
+            node_sender.set_last_ping_received(Utc::now().timestamp_millis() as u64);
+            //node_sender.link_state = true;
+            node_sender.set_config_epoch(header.config_epoch);
+            
+            
+            log_info!(
+                logger,
+                "PING actualizado para nodo: {:?}",
+                node_sender.get_id()
+            );
+            // Acá deberíamos chequear si los hashslots del nodo son los mismos que los nuestros
+            // Si son iguales y el nodo que envia tiene un config_epoch mayor, entonces
+            // nos convertimos en replica de ese nodo.
+        } else {
+            log_error!(
+                logger,
+                "Error al obtener nodo conocido {:?}",
+                header.node_id
+            );
         }
+    }
+    
 
-        // Acá deberíamos chequear si los hashslots del nodo son los mismos que los nuestros
-        // Si son iguales y el nodo que envia tiene un config_epoch mayor, entonces
-        // nos convertimos en replica de ese nodo.
-    } else {
-        log_error!(
-            logger,
-            "Error al obtener nodo conocido {:?}",
-            header.node_id
-        );
+    if let Ok(cluster_info) = cluster.lock() {
+        let message_data = build_pong_message(cluster_info);
+        let bytes = message_data.serialize();
+        let _ = stream.write_all(&bytes);
     }
 
     for gossip_entry in gossip {

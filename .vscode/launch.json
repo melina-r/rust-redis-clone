@@ -1,0 +1,60 @@
+// .vscode/launch.json
+{
+    "version": "0.2.0",
+    "configurations": [
+      {
+        "name": "Debug server",
+        "type": "lldb",
+        "request": "launch",
+  
+        // ① SOLO compilar: cargo build …
+        "cargo": {
+          "args": ["build", "-p", "server", "--bin", "server"],
+          "filter": {
+            "name": "server",
+            "kind": "bin"
+          }
+        },
+  
+        // ② CodeLLDB rellenará la ruta al ejecutable compilado
+        "program": "${cargo:program}",
+  
+        "cwd": "${workspaceFolder}",
+        "args": ["--", "7882"],    // ← argumentos a tu servidor
+        "sourceLanguages": ["rust"]
+      },
+      {
+        "name": "Debug client",
+        "type": "lldb",
+        "request": "launch",
+        "cargo": {
+          "args": ["build", "-p", "client", "--bin", "client"],
+          "filter": {
+            "name": "client",
+            "kind": "bin"
+          }
+        },
+        "program": "${cargo:program}",
+        "cwd": "${workspaceFolder}",
+        "args": ["127.0.0.1", "7882"],  // ← ajustá esto según los args que espera tu client
+        "sourceLanguages": ["rust"]
+      },
+      {
+        "name": "Debug interfaz grafica",
+        "type": "lldb",
+        "request": "launch",
+        "cargo": {
+          "args": ["build", "-p", "client", "--bin", "client"],
+          "filter": {
+            "name": "",
+            "kind": "bin"
+          }
+        },
+        "program": "${cargo:program}",
+        "cwd": "${workspaceFolder}",
+        "args": ["127.0.0.1", "7882"],  // ← ajustá esto según los args que espera tu client
+        "sourceLanguages": ["rust"]
+      }
+    ]
+  }
+  
