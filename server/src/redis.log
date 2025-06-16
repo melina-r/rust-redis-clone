@@ -1,1 +1,130 @@
 16/06/2025 - 18:03:11 [INFO] Comando recibido: neighbors
+16/06/2025 - 18:07:35 [INFO] Server conectado. Esperando conexiones...
+16/06/2025 - 18:07:35 [INFO] Abriendo un socket para replicas en 127.0.0.1:17379
+16/06/2025 - 18:07:35 [INFO] Nodo creado con ID: 0602567b-dc46-41e8-b2be-8448cf10163a
+16/06/2025 - 18:07:35 [INFO] El nodo es MASTER. Aceptando conexiones de clientes.
+16/06/2025 - 18:07:44 [INFO] Conexión establecida
+16/06/2025 - 18:07:44 [INFO] A punto de lanzar el thread del cliente: 1750108064602933400
+16/06/2025 - 18:07:47 [DEBUG] Enviando respuesta al cliente: 44 bytes
+16/06/2025 - 18:07:47 [DEBUG] Respuesta enviada correctamente.
+16/06/2025 - 18:08:23 [INFO] Comando recibido: meet
+16/06/2025 - 18:08:23 [INFO] Comando recibido: meet
+16/06/2025 - 18:08:23 [DEBUG] Vamos a entrar a star_conection con 127.0.0.1:16389
+16/06/2025 - 18:08:23 [INFO] Conectando al nodo 127.0.0.1:16389
+16/06/2025 - 18:08:23 [INFO] Conexión establecida con el nodo 127.0.0.1:16389
+16/06/2025 - 18:08:23 [DEBUG] Vamos a esperar un PONG del nodo 127.0.0.1:16389
+16/06/2025 - 18:08:23 [DEBUG] Bytes leídos para el pong del master: 96
+16/06/2025 - 18:08:23 [INFO] Mensaje PONG recibido correctamente
+16/06/2025 - 18:08:23 [DEBUG] Vamos a agregar el vecino
+16/06/2025 - 18:08:23 [INFO] Nodo vecino agregado: 49a522b6-71a1-4d15-bca1-61d69c5d36a4
+16/06/2025 - 18:08:23 [DEBUG] Vamos a lanzar el hilo de recepción de mensajes
+16/06/2025 - 18:08:23 [INFO] Hilo de recepción de mensajes iniciado
+16/06/2025 - 18:08:23 [DEBUG] Enviando respuesta al cliente: 5 bytes
+16/06/2025 - 18:08:23 [DEBUG] Respuesta enviada correctamente.
+16/06/2025 - 18:08:23 [DEBUG] Comando procesado y respuesta enviada al cliente en handle_commands.
+16/06/2025 - 18:08:25 [INFO] PING actualizado para nodo: 49a522b6-71a1-4d15-bca1-61d69c5d36a4
+16/06/2025 - 18:08:49 [INFO] Comando recibido: sadd
+16/06/2025 - 18:12:43 [INFO] Server conectado. Esperando conexiones...
+16/06/2025 - 18:12:43 [INFO] Abriendo un socket para replicas en 127.0.0.1:17379
+16/06/2025 - 18:12:43 [INFO] Nodo creado con ID: e7a2ea13-f097-4023-8a45-b44843e2dd63
+16/06/2025 - 18:12:43 [INFO] El nodo es MASTER. Aceptando conexiones de clientes.
+16/06/2025 - 18:12:55 [INFO] Conexión establecida
+16/06/2025 - 18:12:55 [INFO] A punto de lanzar el thread del cliente: 1750108375744881800
+16/06/2025 - 18:12:57 [DEBUG] Enviando respuesta al cliente: 44 bytes
+16/06/2025 - 18:12:57 [DEBUG] Respuesta enviada correctamente.
+16/06/2025 - 18:13:47 [INFO] Comando recibido: sadd
+16/06/2025 - 18:13:47 [INFO] Comando recibido: sadd
+16/06/2025 - 18:13:47 [DEBUG] Enviando respuesta al cliente: 41 bytes
+16/06/2025 - 18:13:47 [DEBUG] Respuesta enviada correctamente.
+16/06/2025 - 18:13:47 [DEBUG] Comando procesado y respuesta enviada al cliente en handle_commands.
+16/06/2025 - 18:14:05 [INFO] Comando recibido: sadd
+16/06/2025 - 18:14:05 [INFO] Comando recibido: sadd
+16/06/2025 - 18:14:05 [DEBUG] Enviando respuesta al cliente: 41 bytes
+16/06/2025 - 18:14:05 [DEBUG] Respuesta enviada correctamente.
+16/06/2025 - 18:14:05 [DEBUG] Comando procesado y respuesta enviada al cliente en handle_commands.
+16/06/2025 - 18:14:21 [INFO] Comando recibido: meet
+16/06/2025 - 18:14:21 [INFO] Comando recibido: meet
+16/06/2025 - 18:14:21 [DEBUG] Vamos a entrar a star_conection con 127.0.0.1:16389
+16/06/2025 - 18:14:21 [INFO] Conectando al nodo 127.0.0.1:16389
+16/06/2025 - 18:14:21 [INFO] Conexión establecida con el nodo 127.0.0.1:16389
+16/06/2025 - 18:14:21 [DEBUG] Vamos a esperar un PONG del nodo 127.0.0.1:16389
+16/06/2025 - 18:14:21 [DEBUG] Bytes leídos para el pong del master: 96
+16/06/2025 - 18:14:21 [INFO] Mensaje PONG recibido correctamente
+16/06/2025 - 18:14:21 [DEBUG] Vamos a agregar el vecino
+16/06/2025 - 18:14:21 [INFO] Nodo vecino agregado: 69857b5b-c7bd-4963-b46e-e40155acf474
+16/06/2025 - 18:14:21 [DEBUG] Vamos a lanzar el hilo de recepción de mensajes
+16/06/2025 - 18:14:21 [INFO] Hilo de recepción de mensajes iniciado
+16/06/2025 - 18:14:21 [DEBUG] Enviando respuesta al cliente: 5 bytes
+16/06/2025 - 18:14:21 [DEBUG] Respuesta enviada correctamente.
+16/06/2025 - 18:14:21 [DEBUG] Comando procesado y respuesta enviada al cliente en handle_commands.
+16/06/2025 - 18:14:22 [INFO] PING actualizado para nodo: 69857b5b-c7bd-4963-b46e-e40155acf474
+16/06/2025 - 18:27:45 [INFO] Server conectado. Esperando conexiones...
+16/06/2025 - 18:27:45 [INFO] Abriendo un socket para replicas en 127.0.0.1:17379
+16/06/2025 - 18:27:45 [INFO] Nodo creado con ID: 4ccc38da-6aa3-4882-af18-90e2f1e37827
+16/06/2025 - 18:27:45 [INFO] El nodo es MASTER. Aceptando conexiones de clientes.
+16/06/2025 - 18:27:54 [INFO] Conexión establecida
+16/06/2025 - 18:27:54 [INFO] A punto de lanzar el thread del cliente: 1750109274087589200
+16/06/2025 - 18:27:55 [DEBUG] Enviando respuesta al cliente: 44 bytes
+16/06/2025 - 18:27:55 [DEBUG] Respuesta enviada correctamente.
+16/06/2025 - 18:28:30 [INFO] Comando recibido: meet
+16/06/2025 - 18:28:30 [INFO] Comando recibido: meet
+16/06/2025 - 18:28:30 [DEBUG] Vamos a entrar a star_conection con 127.0.0.1:16389
+16/06/2025 - 18:28:30 [INFO] Conectando al nodo 127.0.0.1:16389
+16/06/2025 - 18:28:30 [INFO] Conexión establecida con el nodo 127.0.0.1:16389
+16/06/2025 - 18:28:30 [DEBUG] Vamos a esperar un PONG del nodo 127.0.0.1:16389
+16/06/2025 - 18:28:30 [DEBUG] Bytes leídos para el pong del master: 96
+16/06/2025 - 18:28:30 [INFO] Mensaje PONG recibido correctamente
+16/06/2025 - 18:28:30 [DEBUG] Vamos a agregar el vecino
+16/06/2025 - 18:28:30 [INFO] Nodo vecino agregado: 901d7624-7f7f-4973-959d-0d59c6bb2901
+16/06/2025 - 18:28:30 [DEBUG] Vamos a lanzar el hilo de recepción de mensajes
+16/06/2025 - 18:28:30 [INFO] Hilo de recepción de mensajes iniciado
+16/06/2025 - 18:28:30 [DEBUG] Enviando respuesta al cliente: 5 bytes
+16/06/2025 - 18:28:30 [DEBUG] Respuesta enviada correctamente.
+16/06/2025 - 18:28:30 [DEBUG] Comando procesado y respuesta enviada al cliente en handle_commands.
+16/06/2025 - 18:28:34 [INFO] PING actualizado para nodo: 901d7624-7f7f-4973-959d-0d59c6bb2901
+16/06/2025 - 18:29:25 [INFO] Comando recibido: neighbors
+16/06/2025 - 18:33:36 [INFO] Server conectado. Esperando conexiones...
+16/06/2025 - 18:33:36 [INFO] Abriendo un socket para replicas en 127.0.0.1:17379
+16/06/2025 - 18:33:36 [INFO] Nodo creado con ID: c76f6d1e-db89-45c6-975e-a5607871ac28
+16/06/2025 - 18:33:36 [INFO] El nodo es MASTER. Aceptando conexiones de clientes.
+16/06/2025 - 18:33:57 [INFO] Conexión establecida
+16/06/2025 - 18:33:57 [INFO] A punto de lanzar el thread del cliente: 1750109637764764200
+16/06/2025 - 18:33:59 [DEBUG] Enviando respuesta al cliente: 44 bytes
+16/06/2025 - 18:33:59 [DEBUG] Respuesta enviada correctamente.
+16/06/2025 - 18:34:35 [INFO] Comando recibido: meet
+16/06/2025 - 18:34:35 [INFO] Comando recibido: meet
+16/06/2025 - 18:34:35 [DEBUG] Vamos a entrar a star_conection con 127.0.0.1:16389
+16/06/2025 - 18:34:35 [INFO] Conectando al nodo 127.0.0.1:16389
+16/06/2025 - 18:34:35 [INFO] Conexión establecida con el nodo 127.0.0.1:16389
+16/06/2025 - 18:34:35 [DEBUG] Vamos a esperar un PONG del nodo 127.0.0.1:16389
+16/06/2025 - 18:34:35 [DEBUG] Bytes leídos para el pong del master: 96
+16/06/2025 - 18:34:35 [INFO] Mensaje PONG recibido correctamente
+16/06/2025 - 18:34:35 [DEBUG] Vamos a agregar el vecino
+16/06/2025 - 18:34:35 [INFO] Nodo vecino agregado: c9f98e5f-2e60-4ec4-97a8-7c3c5f230897
+16/06/2025 - 18:34:35 [DEBUG] Vamos a lanzar el hilo de recepción de mensajes
+16/06/2025 - 18:34:35 [INFO] Hilo de recepción de mensajes iniciado
+16/06/2025 - 18:34:35 [DEBUG] Enviando respuesta al cliente: 5 bytes
+16/06/2025 - 18:34:35 [DEBUG] Respuesta enviada correctamente.
+16/06/2025 - 18:34:35 [DEBUG] Comando procesado y respuesta enviada al cliente en handle_commands.
+16/06/2025 - 18:34:36 [INFO] PING enviado a 127.0.0.1:16389
+16/06/2025 - 18:35:06 [INFO] PING enviado a 127.0.0.1:16389
+16/06/2025 - 18:35:36 [INFO] PING enviado a 127.0.0.1:16389
+16/06/2025 - 18:36:06 [INFO] PING enviado a 127.0.0.1:16389
+16/06/2025 - 18:36:36 [INFO] PING enviado a 127.0.0.1:16389
+16/06/2025 - 18:36:42 [INFO] Comando recibido: neighbors
+16/06/2025 - 18:36:42 [INFO] Comando recibido: neighbors
+16/06/2025 - 18:36:42 [DEBUG] Obteniendo vecinos del nodo
+16/06/2025 - 18:36:42 [DEBUG] Vecinos obtenidos: ["127.0.0.1:16389 c9f98e5f-2e60-4ec4-97a8-7c3c5f230897 1750109675976"]
+16/06/2025 - 18:36:42 [DEBUG] Enviando respuesta al cliente: 77 bytes
+16/06/2025 - 18:36:42 [DEBUG] Respuesta enviada correctamente.
+16/06/2025 - 18:36:42 [DEBUG] Comando procesado y respuesta enviada al cliente en handle_commands.
+16/06/2025 - 18:37:06 [INFO] PING enviado a 127.0.0.1:16389
+16/06/2025 - 18:37:36 [INFO] PING enviado a 127.0.0.1:16389
+16/06/2025 - 18:38:06 [INFO] PING enviado a 127.0.0.1:16389
+16/06/2025 - 18:38:36 [INFO] PING enviado a 127.0.0.1:16389
+16/06/2025 - 18:39:06 [INFO] PING enviado a 127.0.0.1:16389
+16/06/2025 - 18:39:36 [INFO] PING enviado a 127.0.0.1:16389
+16/06/2025 - 18:40:06 [INFO] PING enviado a 127.0.0.1:16389
+16/06/2025 - 18:40:36 [INFO] PING enviado a 127.0.0.1:16389
+16/06/2025 - 18:41:06 [INFO] PING enviado a 127.0.0.1:16389
+16/06/2025 - 18:41:36 [INFO] PING enviado a 127.0.0.1:16389

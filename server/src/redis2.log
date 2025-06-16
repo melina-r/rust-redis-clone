@@ -1,0 +1,59 @@
+16/06/2025 - 18:28:04 [INFO] Server conectado. Esperando conexiones...
+16/06/2025 - 18:28:04 [INFO] Abriendo un socket para replicas en 127.0.0.1:17389
+16/06/2025 - 18:28:04 [INFO] Nodo creado con ID: 901d7624-7f7f-4973-959d-0d59c6bb2901
+16/06/2025 - 18:28:04 [INFO] El nodo es MASTER. Aceptando conexiones de clientes.
+16/06/2025 - 18:28:15 [INFO] Conexión establecida
+16/06/2025 - 18:28:15 [INFO] A punto de lanzar el thread del cliente: 1750109295999625300
+16/06/2025 - 18:28:17 [DEBUG] Enviando respuesta al cliente: 44 bytes
+16/06/2025 - 18:28:17 [DEBUG] Respuesta enviada correctamente.
+16/06/2025 - 18:28:30 [INFO] Conexion aceptada
+16/06/2025 - 18:28:30 [DEBUG] Agregando nodo vecino: 127.0.0.1:16379
+16/06/2025 - 18:28:30 [INFO] Nodo agregado: 4ccc38da-6aa3-4882-af18-90e2f1e37827
+16/06/2025 - 18:28:30 [DEBUG] Vamos a enviar un PONG al nodo: 127.0.0.1:16379
+16/06/2025 - 18:28:30 [DEBUG] Vamos a agregar a los nodos que no conocemos del gossip
+16/06/2025 - 18:28:34 [INFO] PING enviado a 127.0.0.1:16379
+16/06/2025 - 18:29:04 [INFO] PING enviado a 127.0.0.1:16379
+16/06/2025 - 18:29:34 [INFO] PING enviado a 127.0.0.1:16379
+16/06/2025 - 18:29:55 [INFO] Comando recibido: neighbors
+16/06/2025 - 18:29:55 [INFO] Comando recibido: neighbors
+16/06/2025 - 18:29:55 [DEBUG] Obteniendo vecinos del nodo
+16/06/2025 - 18:29:55 [DEBUG] Vecinos obtenidos: ["127.0.0.1:16379 4ccc38da-6aa3-4882-af18-90e2f1e37827 1750109310212"]
+16/06/2025 - 18:29:55 [DEBUG] Enviando respuesta al cliente: 77 bytes
+16/06/2025 - 18:29:55 [DEBUG] Respuesta enviada correctamente.
+16/06/2025 - 18:29:55 [DEBUG] Comando procesado y respuesta enviada al cliente en handle_commands.
+16/06/2025 - 18:30:04 [INFO] PING enviado a 127.0.0.1:16379
+16/06/2025 - 18:30:17 [INFO] Comando recibido: sadd
+16/06/2025 - 18:30:17 [INFO] Comando recibido: sadd
+16/06/2025 - 18:30:17 [DEBUG] Enviando respuesta al cliente: 4 bytes
+16/06/2025 - 18:30:17 [DEBUG] Respuesta enviada correctamente.
+16/06/2025 - 18:30:17 [DEBUG] Comando procesado y respuesta enviada al cliente en handle_commands.
+16/06/2025 - 18:30:24 [INFO] Comando recibido: neighbors
+16/06/2025 - 18:30:24 [INFO] Comando recibido: neighbors
+16/06/2025 - 18:30:24 [DEBUG] Obteniendo vecinos del nodo
+16/06/2025 - 18:30:24 [DEBUG] Vecinos obtenidos: ["127.0.0.1:16379 4ccc38da-6aa3-4882-af18-90e2f1e37827 1750109310212"]
+16/06/2025 - 18:30:24 [DEBUG] Enviando respuesta al cliente: 77 bytes
+16/06/2025 - 18:30:24 [DEBUG] Respuesta enviada correctamente.
+16/06/2025 - 18:30:24 [DEBUG] Comando procesado y respuesta enviada al cliente en handle_commands.
+16/06/2025 - 18:30:34 [INFO] PING enviado a 127.0.0.1:16379
+16/06/2025 - 18:31:04 [INFO] PING enviado a 127.0.0.1:16379
+16/06/2025 - 18:31:34 [INFO] PING enviado a 127.0.0.1:16379
+16/06/2025 - 18:32:04 [INFO] PING enviado a 127.0.0.1:16379
+16/06/2025 - 18:32:34 [INFO] PING enviado a 127.0.0.1:16379
+16/06/2025 - 18:33:04 [INFO] PING enviado a 127.0.0.1:16379
+16/06/2025 - 18:33:19 [ERROR] Hubo un error al leer del socket.
+16/06/2025 - 18:33:19 [INFO] Cliente 1750109295999625300 desconectado. Direccion: 127.0.0.1:64698
+16/06/2025 - 18:34:10 [INFO] Server conectado. Esperando conexiones...
+16/06/2025 - 18:34:10 [INFO] Abriendo un socket para replicas en 127.0.0.1:17389
+16/06/2025 - 18:34:10 [INFO] Nodo creado con ID: c9f98e5f-2e60-4ec4-97a8-7c3c5f230897
+16/06/2025 - 18:34:10 [INFO] El nodo es MASTER. Aceptando conexiones de clientes.
+16/06/2025 - 18:34:19 [INFO] Conexión establecida
+16/06/2025 - 18:34:19 [INFO] A punto de lanzar el thread del cliente: 1750109659182983700
+16/06/2025 - 18:34:22 [DEBUG] Enviando respuesta al cliente: 44 bytes
+16/06/2025 - 18:34:22 [DEBUG] Respuesta enviada correctamente.
+16/06/2025 - 18:34:35 [INFO] Conexion aceptada
+16/06/2025 - 18:34:35 [DEBUG] Agregando nodo vecino: 127.0.0.1:16379
+16/06/2025 - 18:34:35 [INFO] Nodo agregado: c76f6d1e-db89-45c6-975e-a5607871ac28
+16/06/2025 - 18:34:35 [DEBUG] Vamos a enviar un PONG al nodo: 127.0.0.1:16379
+16/06/2025 - 18:34:35 [DEBUG] Vamos a agregar a los nodos que no conocemos del gossip
+16/06/2025 - 18:34:36 [INFO] PING actualizado para nodo: c76f6d1e-db89-45c6-975e-a5607871ac28
+16/06/2025 - 18:36:49 [INFO] Comando recibido: neighbors

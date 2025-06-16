@@ -576,7 +576,7 @@ fn mark_node_as_disconnected(
                         "Nodo maestro desconectado: {}. Iniciando proceso de promoción.",
                         id
                     );
-                    start_failover_process();
+                    // start_failover_process();
                 } else {
                     log_info!(&logger, "Se desconectó el nodo en la dirección: {}", addr);
                 }
@@ -617,7 +617,7 @@ pub fn handle_messages(
                     // Tenemos que marcar el stream como cerrado y el nodo como desconectado
                     // En el caso de que el nodo que se desconectó es el master nuestro se
                     // debe iniciar el proceso de promocion.
-                    mark_node_as_disconnected(neighbors.clone(), addr, &logger, cluster.clone());
+                    // mark_node_as_disconnected(neighbors.clone(), addr, &logger, cluster.clone());
                     return;
                 }
 

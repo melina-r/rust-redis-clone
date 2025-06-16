@@ -138,13 +138,19 @@ impl Node {
 
     /// Verifica si el nodo actual es master, si lo es su master_id será None.
     pub fn is_master(&self) -> bool {
+        println!("Verificando si es master");
         let cluster_info = match self.cluster_info.lock() {
-            Ok(info) => info,
+            Ok(info) => {
+                println!("ok master");
+                info
+            }
             Err(_) => {
                 // manejar error
+                println!("error al ver si es master");
                 return false;
             }
         };
+        println!("terminado de ver si es master");
         cluster_info.get_master_id().is_none()
     }
 
@@ -211,13 +217,16 @@ impl Node {
     }
 
     pub fn get_replicas_reference(&mut self) -> ReplicasReference {
+        println!("clonando replicas");
         self.replicas.clone()
     }
 
     /// Envía un comando a todos los channels de las réplicas si el nodo es master.
     /// Si no es master, no hace nada.
     pub fn broadcast_command(&mut self, command: &[u8]) {
+        println!("entrando a broadcast");
         if !self.is_master() {
+            println!("no es un master");
             return;
         }
 
