@@ -159,7 +159,8 @@ pub mod cluster {
                 log_debug!(node.get_logger(), "Obteniendo vecinos del nodo");
                 if vec.is_empty() {
                     log_debug!(node.get_logger(), "No hay vecinos registrados");
-                    return Ok(Vec::new());
+                    let serializer = Serializer::new();
+                    return Ok(serializer.serialize_null_array_value());
                 }
                 let ids: Vec<String> = vec
                     .iter()

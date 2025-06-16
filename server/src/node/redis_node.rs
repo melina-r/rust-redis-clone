@@ -223,7 +223,9 @@ impl Node {
 
         let replicas = self.get_replicas_reference();
 
+        println!("por lockear replicas");
         if let Ok(mut replicas_guard) = replicas.lock() {
+            println!("lockeando replicas");
             for replica in replicas_guard.iter_mut() {
                 if let Err(e) = replica.tx_command(command) {
                     log_error!(

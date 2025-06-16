@@ -2,10 +2,10 @@ use crate::commands::channels::channel::{publish_message, subscribe, unsubscribe
 use crate::commands::cluster_commands::cluster::*;
 use crate::commands::errors::CommandError;
 use crate::logs::{log_debug, log_error, log_info};
-use crate::node::master;
+use crate::node::{self};
 use crate::node::redis_node::Node;
 use channels::channel_controller::ChannelController;
-use server::node::master::Master;
+use node::master::Master;
 use core::str;
 use protocol::parser::Parser;
 use protocol::resp_value::RespValue;
@@ -75,6 +75,7 @@ impl Server {
         let channel_controller = Arc::new(Mutex::new(ChannelController::new()));
 
         let mut master = None;
+        let mut master_clone = None;
         let master_ip;
         let master_port;
         if let Some(master_addr) = replication {
@@ -102,7 +103,9 @@ impl Server {
                 }
             };
 
-            master = Some(Master::new(master_ip, master_port));
+            let master_instance = Master::new(master_ip, master_port);
+            master_clone = Some(master_instance.clone());
+            master = Some(master_instance);
         }
 
         let node = match Node::new(
@@ -123,13 +126,13 @@ impl Server {
             }
         };
 
-        if let Some(master) = master {
+        if let Some(master) = master_clone {
             let log_repl = log_channel.clone();
             let node_repl = Arc::clone(&node);
-            let master_stream = match master.start_replication(
+            let mut master_stream = match master.start_replication(
                 ip,
                 port,
-                node,
+                Arc::clone(&node),
                 log_repl.clone()
             ) {
                 Some(stream) => stream,
@@ -274,9 +277,12 @@ impl Server {
             };
 
             log_info!(logger, "Comando recibido: {}", data[0]);
+            println!("antes del lock");
 
             if let Ok(mut node) = node.lock() {
+                println!("vamos a enviar comando");
                 node.broadcast_command(buffer.as_ref());
+                println!("antes del match_command");
                 let response = Server::match_command(&mut node, data, logger);
                 node.save_to_file();
                 send_response(stream, response, logger);

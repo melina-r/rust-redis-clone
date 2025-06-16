@@ -756,7 +756,9 @@ pub fn send_ping(node: &mut Node) {
 
     thread::spawn(move || {
         loop {
+            println!("Enviando PING a los vecinos...");
             if let Ok(mut neighbors) = neighbor_reference.lock() {
+                println!("Obtenido lock de neighbors");
                 for neighbor in neighbors.iter_mut() {
                     if !neighbor.get_link_state() {
                         log_warning!(
@@ -786,6 +788,8 @@ pub fn send_ping(node: &mut Node) {
                     "No se pudo obtener el lock de known_nodes"
                 );
             }
+
+            println!("lock liberado");
 
             sleep(time::Duration::from_millis(30000));
         }

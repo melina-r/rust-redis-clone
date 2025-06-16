@@ -4,6 +4,7 @@ use uuid::Uuid;
 
 use crate::{logs::{log_error, log_info}, node::redis_node::Node};
 
+#[derive(Clone)]
 pub struct Master {
     ip: Ipv4Addr,
     port: u16,

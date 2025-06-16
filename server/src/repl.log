@@ -194,3 +194,21 @@
 15/06/2025 - 11:36:53 [ERROR] Error enviando PING a 127.0.0.1:17379: Broken pipe (os error 32)
 15/06/2025 - 11:37:23 [ERROR] Error enviando PING a 127.0.0.1:17379: Broken pipe (os error 32)
 15/06/2025 - 11:37:53 [ERROR] Error enviando PING a 127.0.0.1:17379: Broken pipe (os error 32)
+16/06/2025 - 16:37:47 [INFO] Server conectado. Esperando conexiones...
+16/06/2025 - 16:37:47 [INFO] Abriendo un socket para replicas en 127.0.0.1:17378
+16/06/2025 - 16:37:47 [INFO] Nodo creado con ID: 55401755-ca5c-4a49-8019-0244350d8481
+16/06/2025 - 16:37:47 [INFO] El nodo es MASTER. Aceptando conexiones de clientes.
+16/06/2025 - 16:38:56 [INFO] Conexión establecida
+16/06/2025 - 16:38:56 [INFO] A punto de lanzar el thread del cliente: 1750102736601262800
+16/06/2025 - 16:47:06 [INFO] Conexión establecida
+16/06/2025 - 16:47:06 [INFO] A punto de lanzar el thread del cliente: 1750103226724742500
+16/06/2025 - 16:47:06 [DEBUG] Enviando respuesta al cliente: 22 bytes
+16/06/2025 - 16:47:06 [DEBUG] Respuesta enviada correctamente.
+16/06/2025 - 16:49:41 [DEBUG] Enviando respuesta al cliente: 44 bytes
+16/06/2025 - 16:49:41 [DEBUG] Respuesta enviada correctamente.
+16/06/2025 - 16:49:51 [INFO] Comando recibido: meet
+16/06/2025 - 16:49:51 [INFO] Comando recibido: meet
+16/06/2025 - 16:49:51 [DEBUG] Vamos a entrar a star_conection con 127.0.0.1:6379
+16/06/2025 - 16:49:51 [INFO] Conectando al nodo 127.0.0.1:6379
+16/06/2025 - 16:49:51 [INFO] Conexión establecida con el nodo 127.0.0.1:6379
+16/06/2025 - 16:49:51 [DEBUG] Vamos a esperar un PONG del nodo 127.0.0.1:6379
