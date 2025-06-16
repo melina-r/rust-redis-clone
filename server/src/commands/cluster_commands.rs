@@ -69,9 +69,9 @@ pub mod cluster {
         node: &mut Node,
         logger: &Sender<Vec<u8>>,
     ) -> Result<TcpStream, CommandError> {
-        let neighbors = node.get_neighbors_reference();
-        if let Ok(neighbors_vec) = neighbors.lock() {
-            if neighbors_vec.iter().any(|n| n.get_addr() == format!("{}:{}", ip, port)) {
+
+        if let Ok(cluster) = node.get_cluster_info().lock() {
+            if cluster.get_known_nodes().iter().any(|n| n.get_addr() == format!("{}:{}", ip, port)) {
                 log_error!(logger, "Ya somos vecinos de {}:{}", ip, port);
                 return Err(CommandError::InvalidCommand);
             }
@@ -98,12 +98,11 @@ pub mod cluster {
     }
 
     fn launch_receive_thread(node: &mut Node, stream: TcpStream) {
-        let neighbors = node.get_neighbors_reference();
         let logger = node.get_logger().clone();
         let cluster = node.get_cluster_info();
         thread::spawn(move || {
             log_info!(logger, "Hilo de recepción de mensajes iniciado");
-            cluster_bus::handle_messages(stream, logger.clone(), neighbors.clone(), cluster.clone());
+            cluster_bus::handle_messages(stream, logger.clone(), cluster.clone());
         });
     }
 
@@ -154,15 +153,16 @@ pub mod cluster {
     }
 
     pub fn neighbors(node: &mut Node, mut _elements: Vec<String>) -> Result<Vec<u8>, CommandError> {
-        match node.get_neighbors_reference().lock() {
-            Ok(vec) => {
+        match node.get_cluster_info().lock() {
+            Ok(cluster) => {
                 log_debug!(node.get_logger(), "Obteniendo vecinos del nodo");
-                if vec.is_empty() {
+                if cluster.get_known_nodes().is_empty() {
                     log_debug!(node.get_logger(), "No hay vecinos registrados");
                     let serializer = Serializer::new();
                     return Ok(serializer.serialize_null_array_value());
                 }
-                let ids: Vec<String> = vec
+                let ids: Vec<String> = cluster
+                    .get_known_nodes()
                     .iter()
                     .map(|neighbor| {
                         format!(

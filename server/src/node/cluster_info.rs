@@ -17,7 +17,7 @@ pub struct ClusterInfo {
     config_epoch: u64,
     assigned_hashslots: (u16, u16),
     master: Option<Master>,
-    known_nodes: KnownNodesReference,
+    known_nodes: Vec<NeighborNode>, 
     last_ping: u64, //String,
     last_pong: u64, //String,
     link_state: bool,
@@ -31,7 +31,7 @@ impl ClusterInfo {
         config_epoch: u64,
         assigned_hashslots: (u16, u16),
         master: Option<Master>,
-        known_nodes: KnownNodesReference,
+        known_nodes: Vec<NeighborNode>,
         last_ping: u64,
         last_pong: u64,
         link_state: bool,
@@ -79,8 +79,12 @@ impl ClusterInfo {
         self.assigned_hashslots
     }
 
-    pub fn get_known_nodes(&self) -> KnownNodesReference {
-        Arc::clone(&self.known_nodes)
+    pub fn get_known_nodes(&self) -> &Vec<NeighborNode> {
+        &self.known_nodes
+    }
+
+    pub fn get_mut_known_nodes(&mut self) -> &mut Vec<NeighborNode> {
+        &mut self.known_nodes
     }
 
     pub fn get_last_ping(&self) -> u64 {
@@ -168,5 +172,9 @@ impl ClusterInfo {
 
     pub fn set_master(&mut self, master: Master) {
         self.master = Some(master);
+    }
+
+    pub fn add_known_node(&mut self, node: NeighborNode) {
+        self.known_nodes.push(node);
     }
 }
