@@ -310,3 +310,49 @@
 14/06/2025 - 19:22:28 [INFO] Server conectado. Esperando conexiones...
 14/06/2025 - 19:22:28 [INFO] Abriendo un socket para replicas en 127.0.0.1:17399
 14/06/2025 - 19:22:28 [INFO] Nodo creado con ID: fc5af5c4-edd9-4a26-8716-4a115f908360
+15/06/2025 - 10:47:17 [INFO] Server conectado. Esperando conexiones...
+15/06/2025 - 10:47:17 [INFO] Abriendo un socket para replicas en 127.0.0.1:17399
+15/06/2025 - 10:47:17 [INFO] Nodo creado con ID: 2d3cd10b-f53e-4372-baff-8e09742227f6
+15/06/2025 - 10:48:32 [INFO] Conexion aceptada
+15/06/2025 - 10:48:32 [INFO] Nodo agregado: 9974fbc3-51c6-43d2-bb1f-03315608fd27
+15/06/2025 - 10:48:32 [DEBUG] Enviando MEET a uno del gossip entry: 127.0.0.1:16389
+15/06/2025 - 10:48:32 [INFO] Conectando al nodo 127.0.0.1:16389
+15/06/2025 - 10:48:32 [INFO] Conexión establecida con el nodo 127.0.0.1:16389
+15/06/2025 - 10:48:32 [DEBUG] Bytes leídos para el pong del master: 134
+15/06/2025 - 10:48:32 [INFO] Mensaje PONG recibido correctamente
+15/06/2025 - 10:48:32 [INFO] Nodo vecino agregado: 37b3252a-c56d-42a9-b751-44e700f1463d
+15/06/2025 - 10:48:32 [INFO] Hilo de recepción de mensajes iniciado
+15/06/2025 - 10:48:35 [INFO] PING actualizado para nodo: 37b3252a-c56d-42a9-b751-44e700f1463d
+15/06/2025 - 10:48:47 [INFO] PING enviado a 127.0.0.1:16379
+15/06/2025 - 10:48:47 [INFO] PING enviado a 127.0.0.1:16389
+15/06/2025 - 10:48:47 [INFO] PONG recibido de nodo: 9974fbc3-51c6-43d2-bb1f-03315608fd27
+15/06/2025 - 11:01:40 [INFO] Server conectado. Esperando conexiones...
+15/06/2025 - 11:01:40 [INFO] Abriendo un socket para replicas en 127.0.0.1:17399
+15/06/2025 - 11:01:40 [INFO] Nodo creado con ID: a358f13c-e5ca-46fb-9a2b-cc54b61d4fb9
+15/06/2025 - 11:12:49 [INFO] Server conectado. Esperando conexiones...
+15/06/2025 - 11:12:49 [INFO] Abriendo un socket para replicas en 127.0.0.1:17399
+15/06/2025 - 11:12:49 [INFO] Nodo creado con ID: 4fea233d-1bdf-4107-bb0d-b3318b8244dc
+15/06/2025 - 11:20:53 [INFO] Server conectado. Esperando conexiones...
+15/06/2025 - 11:20:53 [INFO] Abriendo un socket para replicas en 127.0.0.1:17399
+15/06/2025 - 11:20:53 [INFO] Nodo creado con ID: 3f0a8232-77a0-47b6-9c98-f1371ac026b2
+15/06/2025 - 11:28:20 [INFO] Server conectado. Esperando conexiones...
+15/06/2025 - 11:28:20 [INFO] Abriendo un socket para replicas en 127.0.0.1:17399
+15/06/2025 - 11:28:20 [INFO] Nodo creado con ID: 0e20b0b0-b86a-4e1e-b590-04135d4f8dd4
+15/06/2025 - 11:35:30 [INFO] Conexion aceptada
+15/06/2025 - 11:35:30 [DEBUG] Agregando nodo vecino: 127.0.0.1:16379
+15/06/2025 - 11:35:30 [INFO] Nodo agregado: ad336b64-f8b6-41db-858b-a7efd27d9f9a
+15/06/2025 - 11:35:30 [DEBUG] Vamos a enviar un PONG al nodo: 127.0.0.1:16379
+15/06/2025 - 11:35:30 [DEBUG] Vamos a agregar a los nodos que no conocemos del gossip
+15/06/2025 - 11:35:30 [DEBUG] Enviando MEET a uno del gossip entry: 127.0.0.1:16389
+15/06/2025 - 11:35:30 [DEBUG] Intentando conectar con el nodo 127.0.0.1:16389
+15/06/2025 - 11:35:30 [INFO] Conectando al nodo 127.0.0.1:16389
+15/06/2025 - 11:35:30 [INFO] Conexión establecida con el nodo 127.0.0.1:16389
+15/06/2025 - 11:35:30 [DEBUG] Vamos a esperar un PONG del nodo 127.0.0.1:16389
+15/06/2025 - 11:35:50 [INFO] PING enviado a 127.0.0.1:16379
+15/06/2025 - 11:36:20 [INFO] PING enviado a 127.0.0.1:16379
+15/06/2025 - 11:36:50 [INFO] PING enviado a 127.0.0.1:16379
+15/06/2025 - 11:37:20 [INFO] PING enviado a 127.0.0.1:16379
+15/06/2025 - 11:37:50 [INFO] PING enviado a 127.0.0.1:16379
+15/06/2025 - 11:38:20 [DEBUG] Bytes leídos para el pong del master: 0
+15/06/2025 - 11:38:20 [ERROR] Error parseando PONG: Incomplete message - Contenido crudo: 
+15/06/2025 - 11:38:20 [INFO] PING actualizado para nodo: ad336b64-f8b6-41db-858b-a7efd27d9f9a

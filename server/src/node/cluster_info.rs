@@ -141,7 +141,9 @@ impl ClusterInfo {
         if let Some(master) = &mut self.master {
             master.set_id(master_id);
         } else {
-            self.master = Some(Master::new(Ipv4Addr::UNSPECIFIED, 0, master_id));
+            let mut new_master = Master::new(Ipv4Addr::UNSPECIFIED, 0);
+            new_master.set_id(master_id);
+            self.master = Some(new_master);
         }
     }
 
@@ -149,7 +151,7 @@ impl ClusterInfo {
         if let Some(master) = &mut self.master {
             master.set_ip(master_ip);
         } else {
-            self.master = Some(Master::new(master_ip, 0, Uuid::new_v4()));
+            self.master = Some(Master::new(master_ip, 0));
         }
     }
 
@@ -160,7 +162,6 @@ impl ClusterInfo {
             self.master = Some(Master::new(
                 Ipv4Addr::UNSPECIFIED,
                 master_port,
-                Uuid::new_v4(),
             ));
         }
     }

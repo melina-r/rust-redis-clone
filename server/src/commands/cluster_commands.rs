@@ -118,9 +118,11 @@ pub mod cluster {
 
         let logger = node.get_logger().clone();
 
+        log_debug!(logger, "Vamos a entrar a star_conection con {}:{}", ip, port);
         // Iniciar conexión con el nodo
         let mut stream = start_conection(&ip, port, node, &logger)?;
 
+        log_debug!(logger, "Vamos a esperar un PONG del nodo {}:{}", ip, port);
         // Esperamos un PONG del nodo
         let pong_msg = recv_pong(&mut stream, &logger)?;
         log_info!(logger, "Mensaje PONG recibido correctamente");
@@ -133,9 +135,13 @@ pub mod cluster {
                     log_error!(logger, "Error creando NeighborNode: {}", e);
                     CommandError::NoValueAssociated
                 })?;
+            
+
+            log_debug!(logger, "Vamos a agregar el vecino");
             node.add_neighbor(neighbor);
             log_info!(logger, "Nodo vecino agregado: {}", pong_msg.header.node_id);
 
+            log_debug!(logger, "Vamos a lanzar el hilo de recepción de mensajes");
             // Crear hilo para recibir mensajes
             launch_receive_thread(node, stream);
 
@@ -150,6 +156,11 @@ pub mod cluster {
     pub fn neighbors(node: &mut Node, mut _elements: Vec<String>) -> Result<Vec<u8>, CommandError> {
         match node.get_neighbors_reference().lock() {
             Ok(vec) => {
+                log_debug!(node.get_logger(), "Obteniendo vecinos del nodo");
+                if vec.is_empty() {
+                    log_debug!(node.get_logger(), "No hay vecinos registrados");
+                    return Ok(Vec::new());
+                }
                 let ids: Vec<String> = vec
                     .iter()
                     .map(|neighbor| {
@@ -161,6 +172,7 @@ pub mod cluster {
                         )
                     })
                     .collect();
+                log_debug!(node.get_logger(), "Vecinos obtenidos: {:?}", ids);
                 let serializer = Serializer::new();
                 Ok(serializer.serialize_bulk_strings_array(&ids))
             }
@@ -171,10 +183,16 @@ pub mod cluster {
     pub fn replicas(node: &mut Node, mut _elements: Vec<String>) -> Result<Vec<u8>, CommandError> {
         match node.get_replicas_reference().lock() {
             Ok(vec) => {
+                log_debug!(node.get_logger(), "Obteniendo réplicas del nodo");
+                if vec.is_empty() {
+                    log_debug!(node.get_logger(), "No hay réplicas registradas");
+                    return Ok(Vec::new());
+                }
                 let ids: Vec<String> = vec
                     .iter()
                     .map(|repl| format!("{}", repl.get_node_id()))
                     .collect();
+                log_debug!(node.get_logger(), "Réplicas obtenidas: {:?}", ids);
                 let serializer = Serializer::new();
                 Ok(serializer.serialize_bulk_strings_array(&ids))
             }

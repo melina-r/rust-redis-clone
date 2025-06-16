@@ -2,8 +2,10 @@ use crate::commands::channels::channel::{publish_message, subscribe, unsubscribe
 use crate::commands::cluster_commands::cluster::*;
 use crate::commands::errors::CommandError;
 use crate::logs::{log_debug, log_error, log_info};
+use crate::node::master;
 use crate::node::redis_node::Node;
 use channels::channel_controller::ChannelController;
+use server::node::master::Master;
 use core::str;
 use protocol::parser::Parser;
 use protocol::resp_value::RespValue;
@@ -72,12 +74,13 @@ impl Server {
 
         let channel_controller = Arc::new(Mutex::new(ChannelController::new()));
 
-        let mut master_ip = "";
-        let mut master_port = "";
+        let mut master = None;
+        let master_ip;
+        let master_port;
         if let Some(master_addr) = replication {
             let mut parts = master_addr.split(':');
             master_ip = match parts.next() {
-                Some(ip) => ip,
+                Some(ip) => Ipv4Addr::from_str(ip).ok()?,
                 None => {
                     log_error!(
                         log_channel,
@@ -88,7 +91,7 @@ impl Server {
                 }
             };
             master_port = match parts.next() {
-                Some(port_str) => port_str,
+                Some(port_str) => port_str.parse::<u16>().ok()?,
                 None => {
                     log_error!(
                         log_channel,
@@ -98,6 +101,8 @@ impl Server {
                     return None;
                 }
             };
+
+            master = Some(Master::new(master_ip, master_port));
         }
 
         let node = match Node::new(
@@ -106,8 +111,7 @@ impl Server {
             Server::read_usize_value(config.get_for_server("node_starting_hashlot".to_string()))?,
             Server::read_usize_value(config.get_for_server("node_finishing_hashlot".to_string()))?,
             log_channel.clone(),
-            Ipv4Addr::from_str(master_ip).ok(),
-            master_port.parse::<u16>().ok(),
+            master,
         ) {
             Some(node) => {
                 log_info!(log_channel, "Nodo creado con ID: {}", node.get_id());
@@ -119,15 +123,28 @@ impl Server {
             }
         };
 
-        if replication.is_some() {
-            Server::start_replication(
+        if let Some(master) = master {
+            let log_repl = log_channel.clone();
+            let node_repl = Arc::clone(&node);
+            let master_stream = match master.start_replication(
                 ip,
                 port,
-                master_ip,
-                master_port,
-                Arc::clone(&node),
-                log_node.clone(),
-            );
+                node,
+                log_repl.clone()
+            ) {
+                Some(stream) => stream,
+                None => {
+                    log_error!(log_repl, "No se pudo conectar al nodo maestro.");
+                    return None;
+                }
+            };
+            thread::spawn(move || {
+                log_info!(
+                    &log_repl,
+                    "Iniciando el thread de comandos del nodo maestro."
+                );
+                Server::handle_commands(&mut master_stream, &log_repl, node_repl);
+            });
         }
 
         Some(Server {
@@ -136,85 +153,6 @@ impl Server {
             channel_controller,
             log_channel: log_node,
         })
-    }
-
-    fn start_replication(
-        self_ip: Ipv4Addr,
-        self_port: u16,
-        master_ip: &str,
-        master_port: &str,
-        node: Arc<Mutex<Node>>,
-        log_channel: Sender<Vec<u8>>,
-    ) {
-        log_info!(log_channel, "Conectando al nodo maestro: {}", master_ip);
-
-        let mut node_ref = match node.lock() {
-            Ok(node) => node,
-            Err(_) => {
-                log_error!(
-                    log_channel,
-                    "No se pudo bloquear el nodo para la replicacion."
-                );
-                return;
-            }
-        };
-
-        let master_ip = match Ipv4Addr::from_str(master_ip) {
-            Ok(ip) => ip,
-            Err(_) => {
-                log_error!(log_channel, "IP del nodo maestro inválida: {}", master_ip);
-                return;
-            }
-        };
-        let master_port = match master_port.parse::<u16>() {
-            Ok(port) => port,
-            Err(_) => {
-                log_error!(
-                    log_channel,
-                    "Puerto del nodo maestro inválido: {}",
-                    master_port
-                );
-                return;
-            }
-        };
-        let _ = Node::connect_to_master(&mut node_ref, master_ip, master_port);
-
-        let port_replication = self_port + 1000;
-        let stream = match TcpListener::bind((self_ip, port_replication)) {
-            Ok(stream) => {
-                log_info!(
-                    log_channel,
-                    "Escuchando en el puerto de replicacion: {}",
-                    port_replication
-                );
-                stream
-            }
-            Err(_) => {
-                log_error!(log_channel, "No se pudo levantar el puerto de replicacion.");
-                return;
-            }
-        };
-
-        let mut master_stream = match stream.accept() {
-            Ok((stream, _)) => stream,
-            Err(_) => {
-                log_error!(
-                    log_channel,
-                    "No se pudo aceptar la conexion del nodo maestro."
-                );
-                return;
-            }
-        };
-
-        let log_repl = log_channel.clone();
-        let node_repl = Arc::clone(&node);
-        thread::spawn(move || {
-            log_info!(
-                &log_repl,
-                "Iniciando el thread de comandos del nodo maestro."
-            );
-            Server::handle_commands(&mut master_stream, &log_repl, node_repl);
-        });
     }
 
     fn read_ip_value(mut values: Vec<ConfigParameter>) -> Option<Ipv4Addr> {
@@ -248,6 +186,18 @@ impl Server {
     }
 
     pub fn accept_clients(&self) {
+        if let Ok(node) =self.node.lock() {
+            if node.is_master() {
+                log_info!(self.log_channel, "El nodo es MASTER. Aceptando conexiones de clientes.");
+            } else {
+                log_info!(self.log_channel, "El nodo es REPLICA. No se aceptan conexiones de clientes.");
+                return;
+            }
+        } else {
+            log_error!(self.log_channel, "No se pudo bloquear el nodo para aceptar clientes.");
+            return;
+        }
+
         for stream in self.listener.incoming() {
             match stream {
                 Ok(val) => {

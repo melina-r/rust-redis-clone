@@ -48,15 +48,11 @@ impl Node {
         starting_hashlot: u16,
         finishing_hashlot: u16,
         logger: Sender<Vec<u8>>,
-        master_ip: Option<Ipv4Addr>,
-        master_port: Option<u16>,
+        master: Option<Master>, 
     ) -> Option<Node> {
         let hashslots: HashMap<String, HashData> = HashMap::new();
-        let master = if let Some(ip) = master_ip {
-            master_port.map(|master_port| Master::new(ip, master_port, Uuid::nil()))
-        } else {
-            None
-        };
+        let is_master = master.is_none();
+        
         let mut node = Node {
             hashslots,
             logger,
@@ -66,7 +62,7 @@ impl Node {
                 port,
                 0,                                     // Config epoch inicial
                 (starting_hashlot, finishing_hashlot), // Asignación de hashslots
-                master,                                // Master port inicial
+                master,                                // Master inicial
                 Arc::new(Mutex::new(Vec::new())), // Inicializa known_nodes como un vector vacío
                 Utc::now().timestamp_millis() as u64, // Último ping en milisegundos
                 Utc::now().timestamp_millis() as u64, // Último pong en milisegundos
@@ -77,7 +73,7 @@ impl Node {
 
         Self::connect_nodes(&mut node, ip, port);
         let replication_port = port + 1000; // Asignamos un puerto diferente para las réplicas
-        if master_ip.is_none() {
+        if is_master {
             Self::connect_replicas(&mut node, ip, replication_port);
         }
 
@@ -252,7 +248,7 @@ impl Node {
     pub fn connect_to_master(node: &mut Node, ip: Ipv4Addr, port: u16) -> Option<TcpStream> {
         let logger = node.get_logger().clone();
         let addr = format!("{}:{}", ip, port);
-        log_info!(&logger, "Abriendo un socket para el master en {}", addr);
+        log_info!(&logger, "Conectando al socket del master en {}", addr);
 
         let mut stream = match TcpStream::connect((ip, port)) {
             Ok(value) => value,
@@ -277,6 +273,7 @@ impl Node {
         }
         log_info!(&logger, "Mensaje MEET enviado al master");
 
+        log_debug!(&logger, "Esperando PONG del master...");
         let pong_message = match recv_pong(&mut stream, &logger) {
             Ok(msg) => msg,
             Err(err) => {
@@ -284,6 +281,7 @@ impl Node {
                 return None;
             }
         };
+        log_info!(&logger, "PONG recibido del master");
 
         let master_neighbor = match NeighborNode::from_header(
             &pong_message.header,
@@ -298,6 +296,10 @@ impl Node {
             }
         };
         
+        log_debug!(
+            &logger,
+            "Vamos a crear el master neighbor",
+        );
         let neighbors = node.get_neighbors_reference();
         if let Ok(mut neighbors_guard) = neighbors.lock() {
             neighbors_guard.push(master_neighbor);
@@ -331,7 +333,7 @@ impl Node {
         };
 
         let replicas = node.get_replicas_reference();
-        let cluster_info = node.get_cluster_info().clone();
+        let cluster_info = node.get_cluster_info();
         thread::spawn(move || {
             for stream in listener.incoming() {
                 match stream {
@@ -339,18 +341,14 @@ impl Node {
                         log_debug!(&logger, "Nueva conexión de replica recibida");
                         let replicas_clone = replicas.clone();
                         let logger_clone = logger.clone();
-                        let cluster = match cluster_info.lock() {
-                            Ok(cluster) => cluster,
-                            Err(_) => {
-                                log_error!(
-                                    &logger_clone,
-                                    "No se pudo obtener el lock de cluster_info para manejar replicas"
-                                );
-                                continue;
-                            }
-                        };
+                        let cluster_clone = cluster_info.clone();
+
+                        thread::spawn(move || {
+                            log_debug!(&logger_clone, "Lanzando hilo para manejar replica");
                             
-                        cluster_bus::handle_replicas(&logger_clone, stream, replicas_clone, cluster);
+                            cluster_bus::handle_replicas(&logger_clone.clone(), stream, replicas_clone.clone(), cluster_clone);
+                        });  
+                        
                     }
                     Err(err) => {
                         let logger_clone = logger.clone();

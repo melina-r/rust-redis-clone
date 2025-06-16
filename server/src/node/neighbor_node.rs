@@ -1,6 +1,6 @@
 use std::{
     io::Write,
-    net::{IpAddr, Ipv4Addr, TcpStream, SocketAddr},
+    net::{Ipv4Addr, TcpStream, SocketAddr},
 };
 
 use chrono::Utc;
@@ -64,7 +64,7 @@ impl NeighborNode {
                 Err(_) => SocketAddr::new(std::net::IpAddr::V4(self.ip), self.port),
             } 
         } else {
-            return SocketAddr::new(std::net::IpAddr::V4(self.ip), self.port);
+            SocketAddr::new(std::net::IpAddr::V4(self.ip), self.port)
         }
     }
 
@@ -99,12 +99,12 @@ impl NeighborNode {
 
     pub fn send_message(&mut self, bytes: &[u8]) -> std::io::Result<()> {
         if let Some(socket) = self.socket.as_mut() {
-            return socket.write_all(bytes);
+            socket.write_all(bytes)
         } else {
-            return Err(std::io::Error::new(
+            Err(std::io::Error::new(
                 std::io::ErrorKind::NotConnected,
                 "Socket is not connected",
-            ));
+            ))
         }
     }
 
@@ -160,7 +160,7 @@ impl NeighborNode {
         let stream_node = stream.try_clone()?;
         let neighbor = NeighborNode::new(
             header.node_id,
-            Ipv4Addr::from(ipv4_addr),
+            ipv4_addr,
             port,
             Some(stream_node),
             header.assigned_hashslots,

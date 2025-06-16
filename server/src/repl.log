@@ -108,3 +108,89 @@
 14/06/2025 - 13:04:11 [INFO] Mensaje MEET enviado al master
 14/06/2025 - 13:04:11 [DEBUG] Bytes leídos para el pong del master: 96
 14/06/2025 - 13:04:11 [INFO] Escuchando en el puerto de replicacion: 7378
+15/06/2025 - 10:47:34 [INFO] Server conectado. Esperando conexiones...
+15/06/2025 - 10:47:34 [INFO] Abriendo un socket para replicas en 127.0.0.1:17378
+15/06/2025 - 10:47:34 [INFO] Nodo creado con ID: 55effa3e-ba48-4234-8b51-54013bd491a6
+15/06/2025 - 11:01:43 [INFO] Server conectado. Esperando conexiones...
+15/06/2025 - 11:01:43 [INFO] Abriendo un socket para replicas en 127.0.0.1:17378
+15/06/2025 - 11:01:43 [INFO] Nodo creado con ID: 6048764b-aa4f-4079-9903-25ecb865ca13
+15/06/2025 - 11:03:46 [INFO] Server conectado. Esperando conexiones...
+15/06/2025 - 11:03:46 [INFO] Nodo creado con ID: 6b42cc74-ff01-4a8c-a6f2-9369b25a0e38
+15/06/2025 - 11:03:46 [INFO] Conectando al nodo maestro: 172.0.0.1
+15/06/2025 - 11:03:46 [ERROR] Puerto del nodo maestro inválido: 176379
+15/06/2025 - 11:12:44 [INFO] Server conectado. Esperando conexiones...
+15/06/2025 - 11:12:44 [INFO] Nodo creado con ID: 8b6a86ca-4e0c-42b6-b05e-ff52da795d83
+15/06/2025 - 11:12:44 [INFO] Conectando al nodo maestro: 172.0.0.1
+15/06/2025 - 11:12:44 [ERROR] Puerto del nodo maestro inválido: 176379
+15/06/2025 - 11:13:11 [INFO] Server conectado. Esperando conexiones...
+15/06/2025 - 11:13:11 [INFO] Nodo creado con ID: 4a6f577f-f0e4-4384-9d06-b2ae9ad9d6a5
+15/06/2025 - 11:13:11 [INFO] Conectando al nodo maestro: 172.0.0.1
+15/06/2025 - 11:13:11 [INFO] Abriendo un socket para el master en 172.0.0.1:17379
+15/06/2025 - 11:13:25 [INFO] Server conectado. Esperando conexiones...
+15/06/2025 - 11:13:25 [INFO] Nodo creado con ID: 5cf020d6-038e-430c-b64a-88784e7671dd
+15/06/2025 - 11:13:25 [INFO] Conectando al nodo maestro: 127.0.0.1
+15/06/2025 - 11:13:25 [INFO] Abriendo un socket para el master en 127.0.0.1:17379
+15/06/2025 - 11:13:25 [INFO] Mensaje MEET enviado al master
+15/06/2025 - 11:13:25 [DEBUG] Bytes leídos para el pong del master: 58
+15/06/2025 - 11:13:25 [INFO] Escuchando en el puerto de replicacion: 7378
+15/06/2025 - 11:13:55 [INFO] PING enviado a 127.0.0.1:17379
+15/06/2025 - 11:14:25 [ERROR] Error enviando PING a 127.0.0.1:17379: Broken pipe (os error 32)
+15/06/2025 - 11:14:55 [ERROR] Error enviando PING a 127.0.0.1:17379: Broken pipe (os error 32)
+15/06/2025 - 11:15:25 [ERROR] Error enviando PING a 127.0.0.1:17379: Broken pipe (os error 32)
+15/06/2025 - 11:15:55 [ERROR] Error enviando PING a 127.0.0.1:17379: Broken pipe (os error 32)
+15/06/2025 - 11:16:25 [ERROR] Error enviando PING a 127.0.0.1:17379: Broken pipe (os error 32)
+15/06/2025 - 11:16:55 [ERROR] Error enviando PING a 127.0.0.1:17379: Broken pipe (os error 32)
+15/06/2025 - 11:17:25 [ERROR] Error enviando PING a 127.0.0.1:17379: Broken pipe (os error 32)
+15/06/2025 - 11:17:55 [ERROR] Error enviando PING a 127.0.0.1:17379: Broken pipe (os error 32)
+15/06/2025 - 11:18:25 [ERROR] Error enviando PING a 127.0.0.1:17379: Broken pipe (os error 32)
+15/06/2025 - 11:18:55 [ERROR] Error enviando PING a 127.0.0.1:17379: Broken pipe (os error 32)
+15/06/2025 - 11:19:25 [ERROR] Error enviando PING a 127.0.0.1:17379: Broken pipe (os error 32)
+15/06/2025 - 11:19:55 [ERROR] Error enviando PING a 127.0.0.1:17379: Broken pipe (os error 32)
+15/06/2025 - 11:20:25 [ERROR] Error enviando PING a 127.0.0.1:17379: Broken pipe (os error 32)
+15/06/2025 - 11:20:59 [INFO] Server conectado. Esperando conexiones...
+15/06/2025 - 11:20:59 [INFO] Nodo creado con ID: c5a4e9a8-05c1-41e8-ba47-8782d047fd39
+15/06/2025 - 11:20:59 [INFO] Conectando al nodo maestro: 127.0.0.1
+15/06/2025 - 11:20:59 [INFO] Abriendo un socket para el master en 127.0.0.1:17379
+15/06/2025 - 11:20:59 [INFO] Mensaje MEET enviado al master
+15/06/2025 - 11:20:59 [DEBUG] Bytes leídos para el pong del master: 58
+15/06/2025 - 11:20:59 [INFO] Escuchando en el puerto de replicacion: 7378
+15/06/2025 - 11:21:29 [INFO] PING enviado a 127.0.0.1:17379
+15/06/2025 - 11:21:59 [ERROR] Error enviando PING a 127.0.0.1:17379: Broken pipe (os error 32)
+15/06/2025 - 11:22:29 [ERROR] Error enviando PING a 127.0.0.1:17379: Broken pipe (os error 32)
+15/06/2025 - 11:22:59 [ERROR] Error enviando PING a 127.0.0.1:17379: Broken pipe (os error 32)
+15/06/2025 - 11:23:29 [ERROR] Error enviando PING a 127.0.0.1:17379: Broken pipe (os error 32)
+15/06/2025 - 11:23:59 [ERROR] Error enviando PING a 127.0.0.1:17379: Broken pipe (os error 32)
+15/06/2025 - 11:24:29 [ERROR] Error enviando PING a 127.0.0.1:17379: Broken pipe (os error 32)
+15/06/2025 - 11:24:59 [ERROR] Error enviando PING a 127.0.0.1:17379: Broken pipe (os error 32)
+15/06/2025 - 11:25:29 [ERROR] Error enviando PING a 127.0.0.1:17379: Broken pipe (os error 32)
+15/06/2025 - 11:25:59 [ERROR] Error enviando PING a 127.0.0.1:17379: Broken pipe (os error 32)
+15/06/2025 - 11:26:29 [ERROR] Error enviando PING a 127.0.0.1:17379: Broken pipe (os error 32)
+15/06/2025 - 11:26:59 [ERROR] Error enviando PING a 127.0.0.1:17379: Broken pipe (os error 32)
+15/06/2025 - 11:27:29 [ERROR] Error enviando PING a 127.0.0.1:17379: Broken pipe (os error 32)
+15/06/2025 - 11:27:59 [ERROR] Error enviando PING a 127.0.0.1:17379: Broken pipe (os error 32)
+15/06/2025 - 11:28:23 [INFO] Server conectado. Esperando conexiones...
+15/06/2025 - 11:28:23 [INFO] Nodo creado con ID: 7bed92b1-4782-4ccf-88ec-d7435b927b98
+15/06/2025 - 11:28:23 [INFO] Conectando al nodo maestro: 127.0.0.1
+15/06/2025 - 11:28:23 [INFO] Abriendo un socket para el master en 127.0.0.1:17379
+15/06/2025 - 11:28:23 [INFO] Mensaje MEET enviado al master
+15/06/2025 - 11:28:23 [DEBUG] Bytes leídos para el pong del master: 58
+15/06/2025 - 11:28:23 [INFO] Escuchando en el puerto de replicacion: 7378
+15/06/2025 - 11:28:53 [INFO] PING enviado a 127.0.0.1:17379
+15/06/2025 - 11:29:23 [ERROR] Error enviando PING a 127.0.0.1:17379: Broken pipe (os error 32)
+15/06/2025 - 11:29:53 [ERROR] Error enviando PING a 127.0.0.1:17379: Broken pipe (os error 32)
+15/06/2025 - 11:30:23 [ERROR] Error enviando PING a 127.0.0.1:17379: Broken pipe (os error 32)
+15/06/2025 - 11:30:53 [ERROR] Error enviando PING a 127.0.0.1:17379: Broken pipe (os error 32)
+15/06/2025 - 11:31:23 [ERROR] Error enviando PING a 127.0.0.1:17379: Broken pipe (os error 32)
+15/06/2025 - 11:31:53 [ERROR] Error enviando PING a 127.0.0.1:17379: Broken pipe (os error 32)
+15/06/2025 - 11:32:23 [ERROR] Error enviando PING a 127.0.0.1:17379: Broken pipe (os error 32)
+15/06/2025 - 11:32:53 [ERROR] Error enviando PING a 127.0.0.1:17379: Broken pipe (os error 32)
+15/06/2025 - 11:33:23 [ERROR] Error enviando PING a 127.0.0.1:17379: Broken pipe (os error 32)
+15/06/2025 - 11:33:53 [ERROR] Error enviando PING a 127.0.0.1:17379: Broken pipe (os error 32)
+15/06/2025 - 11:34:23 [ERROR] Error enviando PING a 127.0.0.1:17379: Broken pipe (os error 32)
+15/06/2025 - 11:34:53 [ERROR] Error enviando PING a 127.0.0.1:17379: Broken pipe (os error 32)
+15/06/2025 - 11:35:23 [ERROR] Error enviando PING a 127.0.0.1:17379: Broken pipe (os error 32)
+15/06/2025 - 11:35:53 [ERROR] Error enviando PING a 127.0.0.1:17379: Broken pipe (os error 32)
+15/06/2025 - 11:36:23 [ERROR] Error enviando PING a 127.0.0.1:17379: Broken pipe (os error 32)
+15/06/2025 - 11:36:53 [ERROR] Error enviando PING a 127.0.0.1:17379: Broken pipe (os error 32)
+15/06/2025 - 11:37:23 [ERROR] Error enviando PING a 127.0.0.1:17379: Broken pipe (os error 32)
+15/06/2025 - 11:37:53 [ERROR] Error enviando PING a 127.0.0.1:17379: Broken pipe (os error 32)
