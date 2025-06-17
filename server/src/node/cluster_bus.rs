@@ -267,7 +267,7 @@ fn handle_meet_message(
         // Si son iguales y el nodo que envia tiene un config_epoch menor, entonces
         // lo agregamos como replica de este nodo.
         log_debug!(logger, "Vamos a enviar un PONG al nodo: {}:{}", header.ip, header.port);
-
+        neighbors_ids.push(cluster_guard.get_node_id());
         let message_data = build_pong_message(cluster_guard);
         let bytes = message_data.serialize();
         let _ = stream.write_all(&bytes);
@@ -314,6 +314,7 @@ fn handle_ping_message(
                 }
                 neighbors_id.push(neighbor.get_id());
             }
+            neighbors_id.push(guard.get_node_id());
 
             let message_data = build_pong_message(guard);
             let bytes = message_data.serialize();
@@ -360,7 +361,7 @@ fn handle_pong_message(
                 }
                 neighbors_id.push(neighbor.get_id());
             }
-            guard
+            neighbors_id.push(guard.get_node_id())
         },
         Err(_) => {
             let _ = logger.send(b"[ERR] No se pudo lockear known_nodes".to_vec());
