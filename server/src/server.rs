@@ -79,6 +79,7 @@ impl Server {
         let master_ip;
         let master_port;
         if let Some(master_addr) = replication {
+            log_debug!(log_channel, "Tenemos que conectarnos con el master: {}, en el NEW SERVER", master_addr);
             let mut parts = master_addr.split(':');
             master_ip = match parts.next() {
                 Some(ip) => Ipv4Addr::from_str(ip).ok()?,
@@ -103,7 +104,14 @@ impl Server {
                 }
             };
 
+            log_info!(
+                log_channel,
+                "A punto de conectar al nodo maestro: {}:{}",
+                master_ip,
+                master_port
+            );
             let master_instance = Master::new(master_ip, master_port);
+            log_debug!(log_channel, "Instancia de Master creada");
             master_clone = Some(master_instance.clone());
             master = Some(master_instance);
         }
@@ -141,6 +149,8 @@ impl Server {
                     return None;
                 }
             };
+
+            log_debug!(log_repl, "Lanzando thread para manejar comandos del nodo maestro...");
             thread::spawn(move || {
                 log_info!(
                     &log_repl,
@@ -277,12 +287,9 @@ impl Server {
             };
 
             log_info!(logger, "Comando recibido: {}", data[0]);
-            println!("antes del lock");
 
             if let Ok(mut node) = node.lock() {
-                println!("vamos a enviar comando");
                 node.broadcast_command(buffer.as_ref());
-                println!("antes del match_command");
                 let response = Server::match_command(&mut node, data, logger);
                 node.save_to_file();
                 send_response(stream, response, logger);

@@ -7,7 +7,7 @@ use crate::{
     logs::{log_error, log_info},
     node::{
         cluster_bus::{self, ReplicasReference},
-        cluster_info::{ClusterInfo, ClusterInfoReference, KnownNodesReference},
+        cluster_info::{ClusterInfo, ClusterInfoReference},
         master::Master,
         neighbor_node::NeighborNode,
     },
@@ -139,19 +139,15 @@ impl Node {
 
     /// Verifica si el nodo actual es master, si lo es su master_id será None.
     pub fn is_master(&self) -> bool {
-        println!("Verificando si es master");
         let cluster_info = match self.cluster_info.lock() {
             Ok(info) => {
-                println!("ok master");
                 info
             }
             Err(_) => {
                 // manejar error
-                println!("error al ver si es master");
                 return false;
             }
         };
-        println!("terminado de ver si es master");
         cluster_info.get_master_id().is_none()
     }
 
@@ -218,24 +214,24 @@ impl Node {
     // }
 
     pub fn get_replicas_reference(&mut self) -> ReplicasReference {
-        println!("clonando replicas");
         self.replicas.clone()
     }
 
     /// Envía un comando a todos los channels de las réplicas si el nodo es master.
     /// Si no es master, no hace nada.
     pub fn broadcast_command(&mut self, command: &[u8]) {
-        println!("entrando a broadcast");
         if !self.is_master() {
-            println!("no es un master");
             return;
         }
 
         let replicas = self.get_replicas_reference();
 
-        println!("por lockear replicas");
+        log_debug!(
+            self.get_logger(),
+            "Enviando comando a todas las replicas: {}",
+            String::from_utf8_lossy(command)
+        );
         if let Ok(mut replicas_guard) = replicas.lock() {
-            println!("lockeando replicas");
             for replica in replicas_guard.iter_mut() {
                 if let Err(e) = replica.tx_command(command) {
                     log_error!(
@@ -269,6 +265,8 @@ impl Node {
                 return None;
             }
         };
+
+        log_debug!(&logger, "Conexión al master establecida");
 
         let bytes: Vec<u8>;
         
@@ -321,6 +319,10 @@ impl Node {
             );
             
             cluster.add_known_node(master_neighbor);
+            log_debug!(
+                &logger,
+                "Master neighbor agregado al cluster_info"
+            );
         } else {
             log_error!(&logger, "No se pudo obtener el lock de cluster_info para agregar el master neighbor");
             return None;
@@ -650,7 +652,6 @@ impl Node {
                 match substr.find('}') {
                     Some(close_bracket) => {
                         let _ = substr.split_off(close_bracket);
-                        println!("{substr}");
                         Some(substr)
                     }
                     None => None,

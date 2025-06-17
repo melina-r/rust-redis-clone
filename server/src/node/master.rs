@@ -1,8 +1,14 @@
-use std::{net::{Ipv4Addr, TcpListener, TcpStream}, sync::{mpsc::Sender, Arc, Mutex}};
+use std::{
+    net::{Ipv4Addr, TcpListener, TcpStream},
+    sync::{Arc, Mutex, mpsc::Sender},
+};
 
 use uuid::Uuid;
 
-use crate::{logs::{log_error, log_info}, node::redis_node::Node};
+use crate::{
+    logs::{log_debug, log_error, log_info},
+    node::redis_node::Node,
+};
 
 #[derive(Clone)]
 pub struct Master {
@@ -13,7 +19,11 @@ pub struct Master {
 
 impl Master {
     pub fn new(ip: Ipv4Addr, port: u16) -> Self {
-        Master { ip, port, id: Uuid::new_v4() }
+        Master {
+            ip,
+            port,
+            id: Uuid::new_v4(),
+        }
     }
 
     pub fn get_ip(&self) -> Ipv4Addr {
@@ -50,7 +60,7 @@ impl Master {
         self_port: u16,
         node: Arc<Mutex<Node>>,
         log_channel: Sender<Vec<u8>>,
-    ) -> Option<TcpStream>{
+    ) -> Option<TcpStream> {
         log_info!(log_channel, "Conectando al nodo maestro: {}", self.ip);
 
         let mut node_ref = match node.lock() {
@@ -64,13 +74,14 @@ impl Master {
             }
         };
         let _ = Node::connect_to_master(&mut node_ref, self.ip, self.port);
+        log_debug!(log_channel, "Conexion al nodo maestro establecida.");
 
         let port_replication = self_port + 1000;
         let stream = match TcpListener::bind((self_ip, port_replication)) {
             Ok(stream) => {
                 log_info!(
                     log_channel,
-                    "Escuchando en el puerto de replicacion: {}",
+                    "Escuchando comandos del master en el puerto de replicacion: {}",
                     port_replication
                 );
                 stream
@@ -82,7 +93,13 @@ impl Master {
         };
 
         let master_stream = match stream.accept() {
-            Ok((stream, _)) => stream,
+            Ok((stream, _)) => {
+                log_info!(
+                    log_channel,
+                    "Conexion aceptada desde el nodo maestro para recibir comandos."
+                );
+                stream
+            }
             Err(_) => {
                 log_error!(
                     log_channel,

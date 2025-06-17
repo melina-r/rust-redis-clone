@@ -212,3 +212,34 @@
 16/06/2025 - 16:49:51 [INFO] Conectando al nodo 127.0.0.1:6379
 16/06/2025 - 16:49:51 [INFO] Conexión establecida con el nodo 127.0.0.1:6379
 16/06/2025 - 16:49:51 [DEBUG] Vamos a esperar un PONG del nodo 127.0.0.1:6379
+17/06/2025 - 18:22:51 [INFO] Server conectado. Esperando conexiones...
+17/06/2025 - 18:22:51 [INFO] Nodo creado con ID: 8af0038c-f07e-4c4f-9f70-8c5bc00c0821
+17/06/2025 - 18:22:51 [INFO] Conectando al nodo maestro: 127.0.0.1
+17/06/2025 - 18:22:51 [INFO] Conectando al socket del master en 127.0.0.1:17379
+17/06/2025 - 18:22:51 [INFO] Mensaje MEET enviado al master
+17/06/2025 - 18:22:51 [DEBUG] Esperando PONG del master...
+17/06/2025 - 18:22:51 [DEBUG] Bytes leídos para el pong del master: 134
+17/06/2025 - 18:22:51 [INFO] PONG recibido del master
+17/06/2025 - 18:22:51 [DEBUG] Vamos a crear el master neighbor
+17/06/2025 - 18:22:51 [DEBUG] Master neighbor creado con id: c28797ca-53f0-48af-8104-d6aafb6f026b
+17/06/2025 - 18:22:51 [INFO] Escuchando en el puerto de replicacion: 7378
+17/06/2025 - 18:22:51 [INFO] El nodo es REPLICA. No se aceptan conexiones de clientes.
+17/06/2025 - 18:50:12 [INFO] Server conectado. Esperando conexiones...
+17/06/2025 - 18:50:12 [DEBUG] Tenemos que conectarnos con el master: 127.0.0.1:17379, en el NEW SERVER
+17/06/2025 - 18:50:12 [INFO] A punto de conectar al nodo maestro: 127.0.0.1:17379
+17/06/2025 - 18:50:12 [DEBUG] Instancia de Master creada
+17/06/2025 - 18:50:12 [INFO] Nodo creado con ID: c1bd3d02-b504-489a-99a9-bd908fc65a7b
+17/06/2025 - 18:50:12 [INFO] Conectando al nodo maestro: 127.0.0.1
+17/06/2025 - 18:50:12 [INFO] Conectando al socket del master en 127.0.0.1:17379
+17/06/2025 - 18:50:12 [DEBUG] Conexión al master establecida
+17/06/2025 - 18:50:12 [INFO] Mensaje MEET enviado al master
+17/06/2025 - 18:50:12 [DEBUG] Esperando PONG del master...
+17/06/2025 - 18:50:12 [DEBUG] Bytes leídos para el pong del master: 58
+17/06/2025 - 18:50:12 [INFO] PONG recibido del master
+17/06/2025 - 18:50:12 [DEBUG] Vamos a crear el master neighbor
+17/06/2025 - 18:50:12 [DEBUG] Master neighbor creado con id: 0c874182-5a83-47b4-8550-350d9106ebd2
+17/06/2025 - 18:50:12 [DEBUG] Master neighbor agregado al cluster_info
+17/06/2025 - 18:50:12 [DEBUG] Conexion al nodo maestro establecida.
+17/06/2025 - 18:50:12 [INFO] Escuchando comandos del master en el puerto de replicacion: 7378
+17/06/2025 - 18:50:12 [INFO] Conexion aceptada desde el nodo maestro para recibir comandos.
+17/06/2025 - 18:50:12 [DEBUG] Lanzando thread para manejar comandos del nodo maestro...

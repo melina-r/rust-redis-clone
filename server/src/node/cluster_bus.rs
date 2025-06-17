@@ -698,7 +698,6 @@ pub fn send_ping(node: &mut Node) {
 
     thread::spawn(move || {
         loop {
-            println!("Enviando PING a los vecinos...");
             let mut bytes: Vec<u8> = Vec::new();
             if let Ok(cluster_guard) = cluster_ref.lock() {
                 let message_data = build_ping_message(cluster_guard);
@@ -706,7 +705,6 @@ pub fn send_ping(node: &mut Node) {
             }
 
             if let Ok(mut cluster_guard) = cluster_ref.lock() {
-                println!("Obtenido lock de neighbors");
                 for neighbor in cluster_guard.get_mut_known_nodes().iter_mut() {
                     if !neighbor.get_link_state() {
                         log_warning!(
@@ -737,7 +735,6 @@ pub fn send_ping(node: &mut Node) {
                 );
             }
 
-            println!("lock liberado");
 
             sleep(time::Duration::from_millis(30000));
         }
