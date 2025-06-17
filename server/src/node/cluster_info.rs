@@ -7,7 +7,6 @@ use uuid::Uuid;
 
 use crate::node::{master::Master, neighbor_node::NeighborNode};
 
-pub type KnownNodesReference = Arc<Mutex<Vec<NeighborNode>>>;
 pub type ClusterInfoReference = Arc<Mutex<ClusterInfo>>;
 
 pub struct ClusterInfo {

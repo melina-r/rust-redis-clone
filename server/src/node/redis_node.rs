@@ -228,8 +228,7 @@ impl Node {
 
         log_debug!(
             self.get_logger(),
-            "Enviando comando a todas las replicas: {}",
-            String::from_utf8_lossy(command)
+            "Enviando comando a todas las replicas"
         );
         if let Ok(mut replicas_guard) = replicas.lock() {
             for replica in replicas_guard.iter_mut() {

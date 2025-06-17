@@ -18,7 +18,7 @@ use uuid::Uuid;
 
 use crate::{
     commands::{errors::CommandError}, logs::{log_debug, log_error, log_info, log_warning}, node::{
-        cluster_info::{ClusterInfo, ClusterInfoReference, KnownNodesReference}, neighbor_node::NeighborNode, redis_node::Node, replica::Replica
+        cluster_info::{ClusterInfo, ClusterInfoReference}, neighbor_node::NeighborNode, redis_node::Node, replica::Replica
     }
 };
 
@@ -508,37 +508,29 @@ fn handle_failover_auth_request() {
 }
 
 fn mark_node_as_disconnected(
-    neighbors: KnownNodesReference,
     addr: SocketAddr,
     logger: &Sender<Vec<u8>>,
     cluster: ClusterInfoReference,
 ) {
-    match neighbors.lock() {
-        Ok(mut neighbors_guard) => {
+    match cluster.lock() {
+        Ok(mut cluster_info) => {
             let id;
-            if let Some(n) = neighbors_guard
-                .iter_mut()
-                .find(|n| n.get_socket_addr() == addr)
-            {
+            if let Some(n) = cluster_info.get_mut_known_nodes().iter_mut().find(|n| n.get_socket_addr() == addr) {
                 n.set_link_state(false);
                 id = n.get_id();
             } else {
                 return;
             }
 
-            if let Ok(cluster_info) = cluster.lock() {
-                if cluster_info.get_master_id() == Some(id) {
-                    log_info!(
-                        &logger,
-                        "Nodo maestro desconectado: {}. Iniciando proceso de promoción.",
-                        id
-                    );
-                    // start_failover_process();
-                } else {
-                    log_info!(&logger, "Se desconectó el nodo en la dirección: {}", addr);
-                }
+            if cluster_info.get_master_id() == Some(id) {
+                log_info!(
+                    &logger,
+                    "Nodo maestro desconectado: {}. Iniciando proceso de promoción.",
+                    id
+                );
+                // start_failover_process();
             } else {
-                log_error!(&logger, "No se pudo lockear cluster_info");
+                log_info!(&logger, "Se desconectó el nodo en la dirección: {}", addr);
             }
         }
         Err(_) => {

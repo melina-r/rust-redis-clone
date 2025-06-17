@@ -77,11 +77,13 @@ impl Master {
         log_debug!(log_channel, "Conexion al nodo maestro establecida.");
 
         let port_replication = self_port + 1000;
+        log_debug!(log_channel, "Estamos por hacer bind al puerto de replicacion: {}", port_replication);
         let stream = match TcpListener::bind((self_ip, port_replication)) {
             Ok(stream) => {
                 log_info!(
                     log_channel,
-                    "Escuchando comandos del master en el puerto de replicacion: {}",
+                    "Escuchando comandos del master en el puerto de replicacion: {}:{}",
+                    self_ip,
                     port_replication
                 );
                 stream
