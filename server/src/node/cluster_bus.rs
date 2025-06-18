@@ -566,6 +566,7 @@ pub fn handle_messages(
                     // En el caso de que el nodo que se desconectó es el master nuestro se
                     // debe iniciar el proceso de promocion.
                     // mark_node_as_disconnected(neighbors.clone(), addr, &logger, cluster.clone());
+                    log_debug!(&logger, "SE CERRÓ EL NODO EN LA DIRECCIÓN {}", addr);
                     return;
                 }
 
@@ -657,16 +658,22 @@ pub fn handle_replicas(
                             }
                         },
                         MessageData::Ping { gossip } => {
-                            // no sé si las replicas manejan PING, pero si lo hacen
-                            // deberíamos manejarlo aquí.
-                            // handle_ping_message(
-                            //     &message.header,
-                            //     &gossip,
-                            //     &stream,
-                            //     &logger.clone(),
-                            //     replicas.clone(),
-                            //     clusterinfo.clone(),
-                            // );
+                            let cluster_guard = match cluster.lock() {
+                                Ok(cluster_info) => cluster_info,
+                                Err(_) => {
+                                    log_error!(logger, "Error al lockear cluster_info");
+                                    return;
+                                }
+                            };
+
+                            let pong_message = build_pong_message(cluster_guard);
+                            let bytes = pong_message.serialize();
+
+                            if let Err(e) = stream.write_all(&bytes) {
+                                log_error!(logger, "Error enviando PONG a replica: {}", e);
+                            } else {
+                                log_info!(logger, "PONG enviado a replica");
+                            }
                         }
                         _ => {
                             log_error!(&logger, "Mensaje recibido no es un MEET");

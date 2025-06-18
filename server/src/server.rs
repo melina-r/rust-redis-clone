@@ -117,8 +117,8 @@ impl Server {
         }
 
         let node = match Node::new(
-            Server::read_usize_value(config.get_for_server("node_port".to_string()))?,
-            Server::read_ip_value(config.get_for_server("node_ip".to_string()))?,
+            Server::read_usize_value(config.get_for_server("node_port".to_string())).unwrap(),
+            Server::read_ip_value(config.get_for_server("node_ip".to_string())).unwrap(),
             Server::read_usize_value(config.get_for_server("node_starting_hashlot".to_string()))?,
             Server::read_usize_value(config.get_for_server("node_finishing_hashlot".to_string()))?,
             log_channel.clone(),
@@ -134,30 +134,44 @@ impl Server {
             }
         };
 
+        println!("DEBUG: Por entrar al if para recibir comandos del master.");
+        log_debug!(log_channel, "Por entrar al if para recibir comandos del master.");
         if let Some(master) = master_clone {
+            log_debug!(log_channel, "Tenemos un nodo maestro, vamos a recibir comandos de él.");
+            println!("DEBUG: Tenemos un nodo maestro, vamos a recibir comandos de él.");
             let log_repl = log_channel.clone();
             let node_repl = Arc::clone(&node);
             let mut master_stream = match master.start_replication(
                 ip,
                 port,
-                Arc::clone(&node),
+                node_repl.clone(),
                 log_repl.clone()
             ) {
                 Some(stream) => stream,
                 None => {
                     log_error!(log_repl, "No se pudo conectar al nodo maestro.");
+                    println!("[ERR] No se pudo conectar al nodo maestro.");
                     return None;
                 }
             };
 
             log_debug!(log_repl, "Lanzando thread para manejar comandos del nodo maestro...");
-            thread::spawn(move || {
+            println!("DEBUG: Lanzando thread para manejar comandos del nodo maestro...");
+            let handler = thread::spawn(move || {
                 log_info!(
                     &log_repl,
                     "Iniciando el thread de comandos del nodo maestro."
                 );
+                println!("DEBUG: Iniciando el thread de comandos del nodo maestro.");
                 Server::handle_commands(&mut master_stream, &log_repl, node_repl);
             });
+
+            match handler.join() {
+                Ok(_) => println!("DEBUG: Thread de comandos del nodo maestro finalizado correctamente."),
+                Err(e) => {
+                    println!("[ERR] Error al manejar comandos del nodo maestro: {:?}", e);
+                }
+            }
         }
 
         Some(Server {
@@ -287,7 +301,7 @@ impl Server {
             };
 
             log_info!(logger, "Comando recibido: {}", data[0]);
-
+            println!("DEBUG: Comando recibido: {}", data[0]);
             if let Ok(mut node) = node.lock() {
                 node.broadcast_command(buffer.as_ref());
                 let response = Server::match_command(&mut node, data, logger);

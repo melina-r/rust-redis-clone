@@ -1075,3 +1075,8 @@
 17/06/2025 - 19:39:10 [INFO] Abriendo un socket para replicas en 127.0.0.1:17399
 17/06/2025 - 19:39:10 [INFO] Nodo creado con ID: 484674c9-0c5a-42fa-977a-1d89ed6f2765
 17/06/2025 - 19:39:10 [INFO] El nodo es MASTER. Aceptando conexiones de clientes.
+17/06/2025 - 21:14:37 [INFO] Server conectado. Esperando conexiones...
+17/06/2025 - 21:14:37 [INFO] Abriendo un socket para replicas en 127.0.0.1:17399
+17/06/2025 - 21:14:37 [INFO] Nodo creado con ID: 6df6d954-e67f-4fdb-8ba9-433a1590a41f
+17/06/2025 - 21:14:37 [DEBUG] Por entrar al if para recibir comandos del master.
+17/06/2025 - 21:14:37 [INFO] El nodo es MASTER. Aceptando conexiones de clientes.
