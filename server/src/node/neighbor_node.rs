@@ -60,7 +60,10 @@ impl NeighborNode {
     pub fn get_socket_addr(&self) -> SocketAddr {
         if let Some(socket) = &self.socket {
             match socket.peer_addr() {
-                Ok(addr) => addr,
+                Ok(addr) => {
+                    println!("Socket address: {:?}", addr);
+                    addr
+                },
                 Err(_) => SocketAddr::new(std::net::IpAddr::V4(self.ip), self.port),
             } 
         } else {
@@ -198,7 +201,10 @@ impl NeighborNode {
 
     pub fn string(&self) -> String {
         format!(
-            "{} {}:{} {}-{} {} {} {}",
+            "{} {} {}:{} {}-{} {} {} {}",
+            self.master_id
+                .map(|id| format!("REPLICA OF: {}", id))
+                .unwrap_or_else(|| "MASTER".to_string()),
             self.id,
             self.ip,
             self.port,

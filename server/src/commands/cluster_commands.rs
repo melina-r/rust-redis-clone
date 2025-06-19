@@ -97,7 +97,7 @@ pub mod cluster {
         Ok(stream)
     }
 
-    fn launch_receive_thread(node: &mut Node, stream: TcpStream) {
+    pub fn launch_receive_thread(node: &mut Node, stream: TcpStream) {
         let logger = node.get_logger().clone();
         let cluster = node.get_cluster_info();
         thread::spawn(move || {

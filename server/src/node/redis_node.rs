@@ -1,7 +1,7 @@
 use crate::commands::{
     errors::CommandError, list_commands::list::*, set_commands::set::*, string_commands::string::*,
 };
-use crate::commands::cluster_commands::cluster::recv_pong;
+use crate::commands::cluster_commands::cluster::{launch_receive_thread, recv_pong};
 use crate::logs::log_debug;
 use crate::{
     logs::{log_error, log_info},
@@ -294,6 +294,8 @@ impl Node {
         };
         log_info!(&logger, "PONG recibido del master");
 
+        log_debug!(&logger, "Vamos a crear el master neighbor con el id: {}", pong_message.header.node_id);
+
         let master_neighbor = match NeighborNode::from_header(
             &pong_message.header,
             &ip.to_string(),
@@ -331,6 +333,16 @@ impl Node {
         node.set_assigned_hashslots(
             pong_message.header.assigned_hashslots,
         );
+
+        let stream_clone = match stream.try_clone() {
+            Ok(clone) => clone,
+            Err(err) => {
+                log_error!(&logger, "Error al clonar el stream: {}", err);
+                return None;
+            }
+        };
+
+        launch_receive_thread(node, stream_clone);
 
         Some(stream)
     }

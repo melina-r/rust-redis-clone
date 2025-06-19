@@ -166,12 +166,12 @@ impl Server {
                 Server::handle_commands(&mut master_stream, &log_repl, node_repl);
             });
 
-            match handler.join() {
-                Ok(_) => println!("DEBUG: Thread de comandos del nodo maestro finalizado correctamente."),
-                Err(e) => {
-                    println!("[ERR] Error al manejar comandos del nodo maestro: {:?}", e);
-                }
-            }
+            // match handler.join() {
+            //     Ok(_) => println!("DEBUG: Thread de comandos del nodo maestro finalizado correctamente."),
+            //     Err(e) => {
+            //         println!("[ERR] Error al manejar comandos del nodo maestro: {:?}", e);
+            //     }
+            // }
         }
 
         Some(Server {
@@ -217,8 +217,8 @@ impl Server {
             if node.is_master() {
                 log_info!(self.log_channel, "El nodo es MASTER. Aceptando conexiones de clientes.");
             } else {
-                log_info!(self.log_channel, "El nodo es REPLICA. No se aceptan conexiones de clientes.");
-                return;
+                log_info!(self.log_channel, "El nodo es REPLICA. No se deben aceptar conexiones de clientes.");
+                //return;
             }
         } else {
             log_error!(self.log_channel, "No se pudo bloquear el nodo para aceptar clientes.");
