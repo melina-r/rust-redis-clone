@@ -19,6 +19,7 @@ pub struct ClusterInfo {
     known_nodes: Vec<NeighborNode>, 
     last_ping: u64, //String,
     last_pong: u64, //String,
+    last_vote_epoch: u64, 
     link_state: bool,
 }
 
@@ -33,6 +34,7 @@ impl ClusterInfo {
         known_nodes: Vec<NeighborNode>,
         last_ping: u64,
         last_pong: u64,
+        last_vote_epoch: u64,
         link_state: bool,
     ) -> Self {
         ClusterInfo {
@@ -45,6 +47,7 @@ impl ClusterInfo {
             known_nodes,
             last_ping,
             last_pong,
+            last_vote_epoch,
             link_state,
         }
     }
@@ -72,6 +75,10 @@ impl ClusterInfo {
 
     pub fn get_config_epoch(&self) -> u64 {
         self.config_epoch
+    }
+
+    pub fn get_last_vote_epoch(&self) -> u64 {
+        self.last_vote_epoch
     }
 
     pub fn get_assigned_hashslots(&self) -> (u16, u16) {
@@ -114,6 +121,10 @@ impl ClusterInfo {
         self.master.as_ref().map(|master| master.get_addr())
     }
 
+    pub fn remove_master(&mut self) {
+        self.master = None;
+    }
+
     pub fn check_hashslots(&self, hashslot_position: u16) -> bool {
         hashslot_position >= self.assigned_hashslots.0
             && hashslot_position <= self.assigned_hashslots.1
@@ -122,6 +133,10 @@ impl ClusterInfo {
     // Setters
     pub fn set_config_epoch(&mut self, epoch: u64) {
         self.config_epoch = epoch;
+    }
+
+    pub fn set_last_vote_epoch(&mut self, epoch: u64) {
+        self.last_vote_epoch = epoch;
     }
 
     pub fn set_assigned_hashslots(&mut self, assigned_hashslots: (u16, u16)) {

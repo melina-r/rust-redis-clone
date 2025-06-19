@@ -215,3 +215,484 @@
 17/06/2025 - 21:19:17 [WARN] Conexión vacía desde 127.0.0.1:55688
 17/06/2025 - 21:19:17 [DEBUG] SE CERRÓ EL NODO EN LA DIRECCIÓN 127.0.0.1:55688
 17/06/2025 - 21:19:17 [ERROR] Hubo un error al leer del socket.
+18/06/2025 - 20:29:41 [INFO] Server conectado. Esperando conexiones...
+18/06/2025 - 20:29:41 [DEBUG] Tenemos que conectarnos con el master: 127.0.0.1:17379, en el NEW SERVER
+18/06/2025 - 20:29:41 [INFO] A punto de conectar al nodo maestro: 127.0.0.1:17379
+18/06/2025 - 20:29:41 [DEBUG] Instancia de Master creada
+18/06/2025 - 20:29:41 [INFO] Nodo creado con ID: f12d70a0-b85f-4fb9-8260-63b6fbe6dbe4
+18/06/2025 - 20:29:41 [DEBUG] Por entrar al if para recibir comandos del master.
+18/06/2025 - 20:29:41 [DEBUG] Tenemos un nodo maestro, vamos a recibir comandos de él.
+18/06/2025 - 20:29:41 [INFO] Conectando al nodo maestro: 127.0.0.1
+18/06/2025 - 20:29:41 [INFO] Conectando al socket del master en 127.0.0.1:17379
+18/06/2025 - 20:29:41 [DEBUG] Conexión al master establecida
+18/06/2025 - 20:29:41 [INFO] Mensaje MEET enviado al master
+18/06/2025 - 20:29:41 [DEBUG] Esperando PONG del master...
+18/06/2025 - 20:29:41 [DEBUG] Bytes leídos para el pong del master: 58
+18/06/2025 - 20:29:41 [INFO] PONG recibido del master
+18/06/2025 - 20:29:41 [DEBUG] Vamos a crear el master neighbor
+18/06/2025 - 20:29:41 [DEBUG] Master neighbor creado con id: 786d98b8-1b59-47f3-9eb9-9ffdb2cc9522
+18/06/2025 - 20:29:41 [DEBUG] Master neighbor agregado al cluster_info
+18/06/2025 - 20:29:41 [DEBUG] Conexion al nodo maestro establecida.
+18/06/2025 - 20:29:41 [DEBUG] Estamos por hacer bind al puerto de replicacion: 7378
+18/06/2025 - 20:29:41 [INFO] Escuchando comandos del master en el puerto de replicacion: 127.0.0.1:7378
+18/06/2025 - 20:29:41 [INFO] Conexion establecida con el nodo maestro: 127.0.0.1:17379
+18/06/2025 - 20:29:41 [DEBUG] Pudimos conectar al nodo master al final de start_replication.
+18/06/2025 - 20:29:41 [DEBUG] Lanzando thread para manejar comandos del nodo maestro...
+18/06/2025 - 20:29:41 [INFO] Iniciando el thread de comandos del nodo maestro.
+18/06/2025 - 20:30:11 [INFO] PING enviado a 127.0.0.1:17379
+18/06/2025 - 20:30:12 [INFO] Comando recibido: neighbors
+18/06/2025 - 20:30:12 [INFO] Comando recibido: neighbors
+18/06/2025 - 20:30:12 [DEBUG] Obteniendo vecinos del nodo
+18/06/2025 - 20:30:12 [DEBUG] Vecinos obtenidos: ["786d98b8-1b59-47f3-9eb9-9ffdb2cc9522 127.0.0.1:17379 0-5461 1750289381290 1750289381290 0"]
+18/06/2025 - 20:30:12 [DEBUG] Enviando respuesta al cliente: 100 bytes
+18/06/2025 - 20:30:12 [DEBUG] Respuesta enviada correctamente.
+18/06/2025 - 20:30:12 [DEBUG] Comando procesado y respuesta enviada al cliente en handle_commands.
+18/06/2025 - 20:30:28 [INFO] Comando recibido: meet
+18/06/2025 - 20:30:28 [INFO] Comando recibido: meet
+18/06/2025 - 20:30:28 [DEBUG] Vamos a entrar a star_conection con 127.0.0.1:16389
+18/06/2025 - 20:30:28 [INFO] Conectando al nodo 127.0.0.1:16389
+18/06/2025 - 20:30:28 [INFO] Conexión establecida con el nodo 127.0.0.1:16389
+18/06/2025 - 20:30:28 [DEBUG] Vamos a esperar un PONG del nodo 127.0.0.1:16389
+18/06/2025 - 20:30:28 [DEBUG] Bytes leídos para el pong del master: 134
+18/06/2025 - 20:30:28 [INFO] Mensaje PONG recibido correctamente
+18/06/2025 - 20:30:28 [DEBUG] Vamos a agregar el vecino
+18/06/2025 - 20:30:28 [INFO] Nodo vecino agregado: fc9e1a21-03a5-4454-90e8-07780e935d9b
+18/06/2025 - 20:30:28 [DEBUG] Vamos a lanzar el hilo de recepción de mensajes
+18/06/2025 - 20:30:28 [INFO] Hilo de recepción de mensajes iniciado
+18/06/2025 - 20:30:28 [DEBUG] Enviando respuesta al cliente: 5 bytes
+18/06/2025 - 20:30:28 [DEBUG] Respuesta enviada correctamente.
+18/06/2025 - 20:30:28 [DEBUG] Comando procesado y respuesta enviada al cliente en handle_commands.
+18/06/2025 - 20:30:30 [DEBUG] Vamos a chequear los hashslots para ver si es necesario actualizar el master
+18/06/2025 - 20:30:30 [DEBUG] Vamos a buscar el nodo vecino en known_nodes para actualizarlo y enviar un PONG
+18/06/2025 - 20:30:30 [INFO] PING actualizado para nodo: fc9e1a21-03a5-4454-90e8-07780e935d9b
+18/06/2025 - 20:30:30 [DEBUG] Vamos a enviar MEET a los nodos del gossip que no conocemos
+18/06/2025 - 20:30:30 [DEBUG] Nodo conocido: 127.0.0.1:16379, skippeamos el meet
+18/06/2025 - 20:30:30 [DEBUG] Nodo conocido: 127.0.0.1:16378, skippeamos el meet
+18/06/2025 - 20:30:30 [INFO] Conexion aceptada
+18/06/2025 - 20:30:30 [WARN] Llego un MEET de un nodo ya conocido: 786d98b8-1b59-47f3-9eb9-9ffdb2cc9522
+18/06/2025 - 20:30:38 [INFO] Comando recibido: meet
+18/06/2025 - 20:30:38 [INFO] Comando recibido: meet
+18/06/2025 - 20:30:38 [DEBUG] Vamos a entrar a star_conection con 127.0.0.1:16399
+18/06/2025 - 20:30:38 [INFO] Conectando al nodo 127.0.0.1:16399
+18/06/2025 - 20:30:38 [INFO] Conexión establecida con el nodo 127.0.0.1:16399
+18/06/2025 - 20:30:38 [DEBUG] Vamos a esperar un PONG del nodo 127.0.0.1:16399
+18/06/2025 - 20:30:38 [DEBUG] Bytes leídos para el pong del master: 134
+18/06/2025 - 20:30:38 [INFO] Mensaje PONG recibido correctamente
+18/06/2025 - 20:30:38 [DEBUG] Vamos a agregar el vecino
+18/06/2025 - 20:30:38 [INFO] Nodo vecino agregado: df54c86d-a81e-4d38-962e-46bbda6de25e
+18/06/2025 - 20:30:38 [DEBUG] Vamos a lanzar el hilo de recepción de mensajes
+18/06/2025 - 20:30:38 [INFO] Hilo de recepción de mensajes iniciado
+18/06/2025 - 20:30:38 [DEBUG] Enviando respuesta al cliente: 5 bytes
+18/06/2025 - 20:30:38 [DEBUG] Respuesta enviada correctamente.
+18/06/2025 - 20:30:38 [DEBUG] Comando procesado y respuesta enviada al cliente en handle_commands.
+18/06/2025 - 20:30:41 [INFO] PING enviado a 127.0.0.1:17379
+18/06/2025 - 20:30:41 [INFO] PING enviado a 127.0.0.1:16389
+18/06/2025 - 20:30:41 [INFO] PING enviado a 127.0.0.1:16399
+18/06/2025 - 20:30:41 [INFO] PONG recibido de nodo: fc9e1a21-03a5-4454-90e8-07780e935d9b
+18/06/2025 - 20:30:41 [DEBUG] Nodo conocido: 127.0.0.1:16379, skippeamos el meet
+18/06/2025 - 20:30:41 [DEBUG] Nodo conocido: 127.0.0.1:16378, skippeamos el meet
+18/06/2025 - 20:30:41 [DEBUG] Nodo conocido: 127.0.0.1:16399, skippeamos el meet
+18/06/2025 - 20:30:45 [DEBUG] Vamos a chequear los hashslots para ver si es necesario actualizar el master
+18/06/2025 - 20:30:45 [DEBUG] Vamos a buscar el nodo vecino en known_nodes para actualizarlo y enviar un PONG
+18/06/2025 - 20:30:45 [INFO] PING actualizado para nodo: df54c86d-a81e-4d38-962e-46bbda6de25e
+18/06/2025 - 20:30:45 [DEBUG] Vamos a enviar MEET a los nodos del gossip que no conocemos
+18/06/2025 - 20:30:45 [DEBUG] Nodo conocido: 127.0.0.1:16379, skippeamos el meet
+18/06/2025 - 20:30:45 [DEBUG] Nodo conocido: 127.0.0.1:16378, skippeamos el meet
+18/06/2025 - 20:30:45 [DEBUG] Nodo conocido: 127.0.0.1:16389, skippeamos el meet
+18/06/2025 - 20:30:45 [INFO] Conexion aceptada
+18/06/2025 - 20:30:45 [WARN] Llego un MEET de un nodo ya conocido: 786d98b8-1b59-47f3-9eb9-9ffdb2cc9522
+18/06/2025 - 20:30:56 [INFO] Comando recibido: neighbors
+18/06/2025 - 20:30:56 [INFO] Comando recibido: neighbors
+18/06/2025 - 20:30:56 [DEBUG] Obteniendo vecinos del nodo
+18/06/2025 - 20:30:56 [DEBUG] Vecinos obtenidos: ["786d98b8-1b59-47f3-9eb9-9ffdb2cc9522 127.0.0.1:17379 0-5461 1750289381290 1750289381290 0", "fc9e1a21-03a5-4454-90e8-07780e935d9b 127.0.0.1:16389 5462-10923 1750289441290 1750289441290 0", "df54c86d-a81e-4d38-962e-46bbda6de25e 127.0.0.1:16399 10924-16383 1750289445546 1750289445546 0"]
+18/06/2025 - 20:30:56 [DEBUG] Enviando respuesta al cliente: 301 bytes
+18/06/2025 - 20:30:56 [DEBUG] Respuesta enviada correctamente.
+18/06/2025 - 20:30:56 [DEBUG] Comando procesado y respuesta enviada al cliente en handle_commands.
+18/06/2025 - 20:31:00 [DEBUG] Vamos a chequear los hashslots para ver si es necesario actualizar el master
+18/06/2025 - 20:31:00 [DEBUG] Vamos a buscar el nodo vecino en known_nodes para actualizarlo y enviar un PONG
+18/06/2025 - 20:31:00 [INFO] PING actualizado para nodo: fc9e1a21-03a5-4454-90e8-07780e935d9b
+18/06/2025 - 20:31:00 [DEBUG] Vamos a enviar MEET a los nodos del gossip que no conocemos
+18/06/2025 - 20:31:00 [DEBUG] Nodo conocido: 127.0.0.1:16379, skippeamos el meet
+18/06/2025 - 20:31:00 [DEBUG] Nodo conocido: 127.0.0.1:16378, skippeamos el meet
+18/06/2025 - 20:31:00 [DEBUG] Nodo conocido: 127.0.0.1:16399, skippeamos el meet
+18/06/2025 - 20:31:11 [INFO] PING enviado a 127.0.0.1:17379
+18/06/2025 - 20:31:11 [INFO] PING enviado a 127.0.0.1:16389
+18/06/2025 - 20:31:11 [INFO] PING enviado a 127.0.0.1:16399
+18/06/2025 - 20:31:11 [INFO] PONG recibido de nodo: fc9e1a21-03a5-4454-90e8-07780e935d9b
+18/06/2025 - 20:31:11 [DEBUG] Nodo conocido: 127.0.0.1:16379, skippeamos el meet
+18/06/2025 - 20:31:11 [DEBUG] Nodo conocido: 127.0.0.1:16378, skippeamos el meet
+18/06/2025 - 20:31:11 [DEBUG] Nodo conocido: 127.0.0.1:16399, skippeamos el meet
+18/06/2025 - 20:31:15 [DEBUG] Vamos a chequear los hashslots para ver si es necesario actualizar el master
+18/06/2025 - 20:31:15 [DEBUG] Vamos a buscar el nodo vecino en known_nodes para actualizarlo y enviar un PONG
+18/06/2025 - 20:31:15 [INFO] PING actualizado para nodo: df54c86d-a81e-4d38-962e-46bbda6de25e
+18/06/2025 - 20:31:15 [DEBUG] Vamos a enviar MEET a los nodos del gossip que no conocemos
+18/06/2025 - 20:31:15 [DEBUG] Nodo conocido: 127.0.0.1:16379, skippeamos el meet
+18/06/2025 - 20:31:15 [DEBUG] Nodo conocido: 127.0.0.1:16378, skippeamos el meet
+18/06/2025 - 20:31:15 [DEBUG] Nodo conocido: 127.0.0.1:16389, skippeamos el meet
+18/06/2025 - 20:31:30 [DEBUG] Vamos a chequear los hashslots para ver si es necesario actualizar el master
+18/06/2025 - 20:31:30 [DEBUG] Vamos a buscar el nodo vecino en known_nodes para actualizarlo y enviar un PONG
+18/06/2025 - 20:31:30 [INFO] PING actualizado para nodo: fc9e1a21-03a5-4454-90e8-07780e935d9b
+18/06/2025 - 20:31:30 [DEBUG] Vamos a enviar MEET a los nodos del gossip que no conocemos
+18/06/2025 - 20:31:30 [DEBUG] Nodo conocido: 127.0.0.1:16379, skippeamos el meet
+18/06/2025 - 20:31:30 [DEBUG] Nodo conocido: 127.0.0.1:16378, skippeamos el meet
+18/06/2025 - 20:31:30 [DEBUG] Nodo conocido: 127.0.0.1:16399, skippeamos el meet
+18/06/2025 - 20:31:41 [INFO] PING enviado a 127.0.0.1:17379
+18/06/2025 - 20:31:41 [INFO] PING enviado a 127.0.0.1:16389
+18/06/2025 - 20:31:41 [INFO] PING enviado a 127.0.0.1:16399
+18/06/2025 - 20:31:41 [INFO] PONG recibido de nodo: fc9e1a21-03a5-4454-90e8-07780e935d9b
+18/06/2025 - 20:31:41 [DEBUG] Nodo conocido: 127.0.0.1:16379, skippeamos el meet
+18/06/2025 - 20:31:41 [DEBUG] Nodo conocido: 127.0.0.1:16378, skippeamos el meet
+18/06/2025 - 20:31:41 [DEBUG] Nodo conocido: 127.0.0.1:16399, skippeamos el meet
+18/06/2025 - 20:31:45 [DEBUG] Vamos a chequear los hashslots para ver si es necesario actualizar el master
+18/06/2025 - 20:31:45 [DEBUG] Vamos a buscar el nodo vecino en known_nodes para actualizarlo y enviar un PONG
+18/06/2025 - 20:31:45 [INFO] PING actualizado para nodo: df54c86d-a81e-4d38-962e-46bbda6de25e
+18/06/2025 - 20:31:45 [DEBUG] Vamos a enviar MEET a los nodos del gossip que no conocemos
+18/06/2025 - 20:31:45 [DEBUG] Nodo conocido: 127.0.0.1:16379, skippeamos el meet
+18/06/2025 - 20:31:45 [DEBUG] Nodo conocido: 127.0.0.1:16378, skippeamos el meet
+18/06/2025 - 20:31:45 [DEBUG] Nodo conocido: 127.0.0.1:16389, skippeamos el meet
+18/06/2025 - 20:32:00 [DEBUG] Vamos a chequear los hashslots para ver si es necesario actualizar el master
+18/06/2025 - 20:32:00 [DEBUG] Vamos a buscar el nodo vecino en known_nodes para actualizarlo y enviar un PONG
+18/06/2025 - 20:32:00 [INFO] PING actualizado para nodo: fc9e1a21-03a5-4454-90e8-07780e935d9b
+18/06/2025 - 20:32:00 [DEBUG] Vamos a enviar MEET a los nodos del gossip que no conocemos
+18/06/2025 - 20:32:00 [DEBUG] Nodo conocido: 127.0.0.1:16379, skippeamos el meet
+18/06/2025 - 20:32:00 [DEBUG] Nodo conocido: 127.0.0.1:16378, skippeamos el meet
+18/06/2025 - 20:32:00 [DEBUG] Nodo conocido: 127.0.0.1:16399, skippeamos el meet
+18/06/2025 - 20:32:11 [INFO] PING enviado a 127.0.0.1:17379
+18/06/2025 - 20:32:11 [INFO] PING enviado a 127.0.0.1:16389
+18/06/2025 - 20:32:11 [INFO] PING enviado a 127.0.0.1:16399
+18/06/2025 - 20:32:11 [INFO] PONG recibido de nodo: fc9e1a21-03a5-4454-90e8-07780e935d9b
+18/06/2025 - 20:32:11 [DEBUG] Nodo conocido: 127.0.0.1:16379, skippeamos el meet
+18/06/2025 - 20:32:11 [DEBUG] Nodo conocido: 127.0.0.1:16378, skippeamos el meet
+18/06/2025 - 20:32:11 [DEBUG] Nodo conocido: 127.0.0.1:16399, skippeamos el meet
+18/06/2025 - 20:32:13 [WARN] Conexión vacía desde 127.0.0.1:55596
+18/06/2025 - 20:32:13 [DEBUG] SE CERRÓ EL NODO EN LA DIRECCIÓN 127.0.0.1:55596
+18/06/2025 - 20:32:13 [WARN] Conexión vacía desde 127.0.0.1:38950
+18/06/2025 - 20:32:13 [DEBUG] SE CERRÓ EL NODO EN LA DIRECCIÓN 127.0.0.1:38950
+18/06/2025 - 20:32:13 [ERROR] Hubo un error al leer del socket.
+18/06/2025 - 20:32:13 [INFO] El nodo es REPLICA. No se aceptan conexiones de clientes.
+18/06/2025 - 20:58:51 [INFO] Server conectado. Esperando conexiones...
+18/06/2025 - 20:58:51 [DEBUG] Tenemos que conectarnos con el master: 127.0.0.1:17379, en el NEW SERVER
+18/06/2025 - 20:58:51 [INFO] A punto de conectar al nodo maestro: 127.0.0.1:17379
+18/06/2025 - 20:58:51 [DEBUG] Instancia de Master creada
+18/06/2025 - 20:58:51 [INFO] Nodo creado con ID: 350eac10-c24c-48cb-9df1-3c303b709f22
+18/06/2025 - 20:58:51 [DEBUG] Por entrar al if para recibir comandos del master.
+18/06/2025 - 20:58:51 [DEBUG] Tenemos un nodo maestro, vamos a recibir comandos de él.
+18/06/2025 - 20:58:51 [INFO] Conectando al nodo maestro: 127.0.0.1
+18/06/2025 - 20:58:51 [INFO] Conectando al socket del master en 127.0.0.1:17379
+18/06/2025 - 20:58:51 [DEBUG] Conexión al master establecida
+18/06/2025 - 20:58:51 [INFO] Mensaje MEET enviado al master
+18/06/2025 - 20:58:51 [DEBUG] Esperando PONG del master...
+18/06/2025 - 20:58:51 [DEBUG] Bytes leídos para el pong del master: 58
+18/06/2025 - 20:58:51 [INFO] PONG recibido del master
+18/06/2025 - 20:58:51 [DEBUG] Vamos a crear el master neighbor
+18/06/2025 - 20:58:51 [DEBUG] Master neighbor creado con id: c440b32b-990a-4aca-a404-01e8d8c47d7a
+18/06/2025 - 20:58:51 [DEBUG] Master neighbor agregado al cluster_info
+18/06/2025 - 20:58:51 [DEBUG] Conexion al nodo maestro establecida.
+18/06/2025 - 20:58:51 [DEBUG] Estamos por hacer bind al puerto de replicacion: 7378
+18/06/2025 - 20:58:51 [INFO] Escuchando comandos del master en el puerto de replicacion: 127.0.0.1:7378
+18/06/2025 - 20:58:51 [INFO] Conexion establecida con el nodo maestro: 127.0.0.1:17379
+18/06/2025 - 20:58:51 [DEBUG] Pudimos conectar al nodo master al final de start_replication.
+18/06/2025 - 20:58:51 [DEBUG] Lanzando thread para manejar comandos del nodo maestro...
+18/06/2025 - 20:58:51 [INFO] Iniciando el thread de comandos del nodo maestro.
+18/06/2025 - 20:59:21 [INFO] PING enviado a 127.0.0.1:17379
+18/06/2025 - 20:59:22 [INFO] Comando recibido: meet
+18/06/2025 - 20:59:22 [INFO] Comando recibido: meet
+18/06/2025 - 20:59:22 [DEBUG] Vamos a entrar a star_conection con 127.0.0.1:16389
+18/06/2025 - 20:59:22 [INFO] Conectando al nodo 127.0.0.1:16389
+18/06/2025 - 20:59:22 [INFO] Conexión establecida con el nodo 127.0.0.1:16389
+18/06/2025 - 20:59:22 [DEBUG] Vamos a esperar un PONG del nodo 127.0.0.1:16389
+18/06/2025 - 20:59:22 [DEBUG] Bytes leídos para el pong del master: 96
+18/06/2025 - 20:59:22 [INFO] Mensaje PONG recibido correctamente
+18/06/2025 - 20:59:22 [DEBUG] Vamos a agregar el vecino
+18/06/2025 - 20:59:22 [INFO] Nodo vecino agregado: c87fea95-4ea7-4ce3-86bc-b39e01922b79
+18/06/2025 - 20:59:22 [DEBUG] Vamos a lanzar el hilo de recepción de mensajes
+18/06/2025 - 20:59:22 [INFO] Hilo de recepción de mensajes iniciado
+18/06/2025 - 20:59:22 [DEBUG] Enviando respuesta al cliente: 5 bytes
+18/06/2025 - 20:59:22 [DEBUG] Respuesta enviada correctamente.
+18/06/2025 - 20:59:22 [DEBUG] Comando procesado y respuesta enviada al cliente en handle_commands.
+18/06/2025 - 20:59:30 [INFO] Comando recibido: meet
+18/06/2025 - 20:59:30 [INFO] Comando recibido: meet
+18/06/2025 - 20:59:30 [DEBUG] Vamos a entrar a star_conection con 127.0.0.1:16399
+18/06/2025 - 20:59:30 [INFO] Conectando al nodo 127.0.0.1:16399
+18/06/2025 - 20:59:30 [INFO] Conexión establecida con el nodo 127.0.0.1:16399
+18/06/2025 - 20:59:30 [DEBUG] Vamos a esperar un PONG del nodo 127.0.0.1:16399
+18/06/2025 - 20:59:30 [DEBUG] Bytes leídos para el pong del master: 134
+18/06/2025 - 20:59:30 [INFO] Mensaje PONG recibido correctamente
+18/06/2025 - 20:59:30 [DEBUG] Vamos a agregar el vecino
+18/06/2025 - 20:59:30 [INFO] Nodo vecino agregado: 0fb38828-753b-440c-83a4-1c3ea48c2321
+18/06/2025 - 20:59:30 [DEBUG] Vamos a lanzar el hilo de recepción de mensajes
+18/06/2025 - 20:59:30 [INFO] Hilo de recepción de mensajes iniciado
+18/06/2025 - 20:59:30 [DEBUG] Enviando respuesta al cliente: 5 bytes
+18/06/2025 - 20:59:30 [DEBUG] Respuesta enviada correctamente.
+18/06/2025 - 20:59:30 [DEBUG] Comando procesado y respuesta enviada al cliente en handle_commands.
+18/06/2025 - 20:59:33 [INFO] Comando recibido: neighbors
+18/06/2025 - 20:59:33 [INFO] Comando recibido: neighbors
+18/06/2025 - 20:59:33 [DEBUG] Obteniendo vecinos del nodo
+18/06/2025 - 20:59:33 [DEBUG] Vecinos obtenidos: ["c440b32b-990a-4aca-a404-01e8d8c47d7a 127.0.0.1:17379 0-5461 1750291131387 1750291131387 0", "c87fea95-4ea7-4ce3-86bc-b39e01922b79 127.0.0.1:16389 5462-10923 1750291162445 1750291162445 0", "0fb38828-753b-440c-83a4-1c3ea48c2321 127.0.0.1:16399 10924-16383 1750291170253 1750291170253 0"]
+18/06/2025 - 20:59:33 [DEBUG] Enviando respuesta al cliente: 301 bytes
+18/06/2025 - 20:59:33 [DEBUG] Respuesta enviada correctamente.
+18/06/2025 - 20:59:33 [DEBUG] Comando procesado y respuesta enviada al cliente en handle_commands.
+18/06/2025 - 20:59:37 [INFO] Comando recibido: replicas
+18/06/2025 - 20:59:37 [INFO] Comando recibido: replicas
+18/06/2025 - 20:59:37 [DEBUG] Obteniendo réplicas del nodo
+18/06/2025 - 20:59:37 [DEBUG] No hay réplicas registradas
+18/06/2025 - 20:59:37 [DEBUG] Enviando respuesta al cliente: 0 bytes
+18/06/2025 - 20:59:37 [DEBUG] Respuesta enviada correctamente.
+18/06/2025 - 20:59:37 [DEBUG] Comando procesado y respuesta enviada al cliente en handle_commands.
+18/06/2025 - 20:59:45 [INFO] Conexion aceptada
+18/06/2025 - 20:59:45 [WARN] Llego un MEET de un nodo ya conocido: c440b32b-990a-4aca-a404-01e8d8c47d7a
+18/06/2025 - 20:59:45 [INFO] Conexion aceptada
+18/06/2025 - 20:59:45 [WARN] Llego un MEET de un nodo ya conocido: c440b32b-990a-4aca-a404-01e8d8c47d7a
+18/06/2025 - 20:59:46 [DEBUG] Vamos a chequear los hashslots para ver si es necesario actualizar el master
+18/06/2025 - 20:59:46 [DEBUG] Vamos a buscar el nodo vecino en known_nodes para actualizarlo y enviar un PONG
+18/06/2025 - 20:59:46 [INFO] PING actualizado para nodo: c87fea95-4ea7-4ce3-86bc-b39e01922b79
+18/06/2025 - 20:59:46 [DEBUG] Vamos a enviar MEET a los nodos del gossip que no conocemos
+18/06/2025 - 20:59:46 [DEBUG] Nodo conocido: 127.0.0.1:16378, skippeamos el meet
+18/06/2025 - 20:59:46 [DEBUG] Nodo conocido: 127.0.0.1:16379, skippeamos el meet
+18/06/2025 - 20:59:46 [DEBUG] Nodo conocido: 127.0.0.1:17379, skippeamos el meet
+18/06/2025 - 20:59:46 [DEBUG] Nodo conocido: 127.0.0.1:16399, skippeamos el meet
+18/06/2025 - 20:59:49 [DEBUG] Vamos a chequear los hashslots para ver si es necesario actualizar el master
+18/06/2025 - 20:59:49 [DEBUG] Vamos a buscar el nodo vecino en known_nodes para actualizarlo y enviar un PONG
+18/06/2025 - 20:59:49 [INFO] PING actualizado para nodo: 0fb38828-753b-440c-83a4-1c3ea48c2321
+18/06/2025 - 20:59:49 [DEBUG] Vamos a enviar MEET a los nodos del gossip que no conocemos
+18/06/2025 - 20:59:49 [DEBUG] Nodo conocido: 127.0.0.1:16379, skippeamos el meet
+18/06/2025 - 20:59:49 [DEBUG] Nodo conocido: 127.0.0.1:16378, skippeamos el meet
+18/06/2025 - 20:59:49 [DEBUG] Nodo conocido: 127.0.0.1:16389, skippeamos el meet
+18/06/2025 - 20:59:51 [INFO] PING enviado a 127.0.0.1:17379
+18/06/2025 - 20:59:51 [INFO] PING enviado a 127.0.0.1:16389
+18/06/2025 - 20:59:51 [INFO] PING enviado a 127.0.0.1:16399
+18/06/2025 - 20:59:51 [INFO] PONG recibido de nodo: c87fea95-4ea7-4ce3-86bc-b39e01922b79
+18/06/2025 - 20:59:51 [DEBUG] Nodo conocido: 127.0.0.1:16378, skippeamos el meet
+18/06/2025 - 20:59:51 [DEBUG] Nodo conocido: 127.0.0.1:16379, skippeamos el meet
+18/06/2025 - 20:59:51 [DEBUG] Nodo conocido: 127.0.0.1:17379, skippeamos el meet
+18/06/2025 - 20:59:51 [DEBUG] Nodo conocido: 127.0.0.1:16399, skippeamos el meet
+18/06/2025 - 21:00:16 [DEBUG] Vamos a chequear los hashslots para ver si es necesario actualizar el master
+18/06/2025 - 21:00:16 [DEBUG] Vamos a buscar el nodo vecino en known_nodes para actualizarlo y enviar un PONG
+18/06/2025 - 21:00:16 [INFO] PING actualizado para nodo: c87fea95-4ea7-4ce3-86bc-b39e01922b79
+18/06/2025 - 21:00:16 [DEBUG] Vamos a enviar MEET a los nodos del gossip que no conocemos
+18/06/2025 - 21:00:16 [DEBUG] Nodo conocido: 127.0.0.1:16378, skippeamos el meet
+18/06/2025 - 21:00:16 [DEBUG] Nodo conocido: 127.0.0.1:16379, skippeamos el meet
+18/06/2025 - 21:00:16 [DEBUG] Nodo conocido: 127.0.0.1:17379, skippeamos el meet
+18/06/2025 - 21:00:16 [DEBUG] Nodo conocido: 127.0.0.1:16399, skippeamos el meet
+18/06/2025 - 21:00:19 [DEBUG] Vamos a chequear los hashslots para ver si es necesario actualizar el master
+18/06/2025 - 21:00:19 [DEBUG] Vamos a buscar el nodo vecino en known_nodes para actualizarlo y enviar un PONG
+18/06/2025 - 21:00:19 [INFO] PING actualizado para nodo: 0fb38828-753b-440c-83a4-1c3ea48c2321
+18/06/2025 - 21:00:19 [DEBUG] Vamos a enviar MEET a los nodos del gossip que no conocemos
+18/06/2025 - 21:00:19 [DEBUG] Nodo conocido: 127.0.0.1:16379, skippeamos el meet
+18/06/2025 - 21:00:19 [DEBUG] Nodo conocido: 127.0.0.1:16378, skippeamos el meet
+18/06/2025 - 21:00:19 [DEBUG] Nodo conocido: 127.0.0.1:16389, skippeamos el meet
+18/06/2025 - 21:00:21 [INFO] PING enviado a 127.0.0.1:17379
+18/06/2025 - 21:00:21 [INFO] PING enviado a 127.0.0.1:16389
+18/06/2025 - 21:00:21 [INFO] PING enviado a 127.0.0.1:16399
+18/06/2025 - 21:00:21 [INFO] PONG recibido de nodo: c87fea95-4ea7-4ce3-86bc-b39e01922b79
+18/06/2025 - 21:00:21 [DEBUG] Nodo conocido: 127.0.0.1:16378, skippeamos el meet
+18/06/2025 - 21:00:21 [DEBUG] Nodo conocido: 127.0.0.1:16379, skippeamos el meet
+18/06/2025 - 21:00:21 [DEBUG] Nodo conocido: 127.0.0.1:17379, skippeamos el meet
+18/06/2025 - 21:00:21 [DEBUG] Nodo conocido: 127.0.0.1:16399, skippeamos el meet
+18/06/2025 - 21:00:46 [DEBUG] Vamos a chequear los hashslots para ver si es necesario actualizar el master
+18/06/2025 - 21:00:46 [DEBUG] Vamos a buscar el nodo vecino en known_nodes para actualizarlo y enviar un PONG
+18/06/2025 - 21:00:46 [INFO] PING actualizado para nodo: c87fea95-4ea7-4ce3-86bc-b39e01922b79
+18/06/2025 - 21:00:46 [DEBUG] Vamos a enviar MEET a los nodos del gossip que no conocemos
+18/06/2025 - 21:00:46 [DEBUG] Nodo conocido: 127.0.0.1:16378, skippeamos el meet
+18/06/2025 - 21:00:46 [DEBUG] Nodo conocido: 127.0.0.1:16379, skippeamos el meet
+18/06/2025 - 21:00:46 [DEBUG] Nodo conocido: 127.0.0.1:17379, skippeamos el meet
+18/06/2025 - 21:00:46 [DEBUG] Nodo conocido: 127.0.0.1:16399, skippeamos el meet
+18/06/2025 - 21:00:49 [DEBUG] Vamos a chequear los hashslots para ver si es necesario actualizar el master
+18/06/2025 - 21:00:49 [DEBUG] Vamos a buscar el nodo vecino en known_nodes para actualizarlo y enviar un PONG
+18/06/2025 - 21:00:49 [INFO] PING actualizado para nodo: 0fb38828-753b-440c-83a4-1c3ea48c2321
+18/06/2025 - 21:00:49 [DEBUG] Vamos a enviar MEET a los nodos del gossip que no conocemos
+18/06/2025 - 21:00:49 [DEBUG] Nodo conocido: 127.0.0.1:16379, skippeamos el meet
+18/06/2025 - 21:00:49 [DEBUG] Nodo conocido: 127.0.0.1:16378, skippeamos el meet
+18/06/2025 - 21:00:49 [DEBUG] Nodo conocido: 127.0.0.1:16389, skippeamos el meet
+18/06/2025 - 21:00:51 [INFO] PING enviado a 127.0.0.1:17379
+18/06/2025 - 21:00:51 [INFO] PING enviado a 127.0.0.1:16389
+18/06/2025 - 21:00:51 [INFO] PING enviado a 127.0.0.1:16399
+18/06/2025 - 21:00:51 [INFO] PONG recibido de nodo: c87fea95-4ea7-4ce3-86bc-b39e01922b79
+18/06/2025 - 21:00:51 [DEBUG] Nodo conocido: 127.0.0.1:16378, skippeamos el meet
+18/06/2025 - 21:00:51 [DEBUG] Nodo conocido: 127.0.0.1:16379, skippeamos el meet
+18/06/2025 - 21:00:51 [DEBUG] Nodo conocido: 127.0.0.1:17379, skippeamos el meet
+18/06/2025 - 21:00:51 [DEBUG] Nodo conocido: 127.0.0.1:16399, skippeamos el meet
+18/06/2025 - 21:01:16 [DEBUG] Vamos a chequear los hashslots para ver si es necesario actualizar el master
+18/06/2025 - 21:01:16 [DEBUG] Vamos a buscar el nodo vecino en known_nodes para actualizarlo y enviar un PONG
+18/06/2025 - 21:01:16 [INFO] PING actualizado para nodo: c87fea95-4ea7-4ce3-86bc-b39e01922b79
+18/06/2025 - 21:01:16 [DEBUG] Vamos a enviar MEET a los nodos del gossip que no conocemos
+18/06/2025 - 21:01:16 [DEBUG] Nodo conocido: 127.0.0.1:16378, skippeamos el meet
+18/06/2025 - 21:01:16 [DEBUG] Nodo conocido: 127.0.0.1:16379, skippeamos el meet
+18/06/2025 - 21:01:16 [DEBUG] Nodo conocido: 127.0.0.1:17379, skippeamos el meet
+18/06/2025 - 21:01:16 [DEBUG] Nodo conocido: 127.0.0.1:16399, skippeamos el meet
+18/06/2025 - 21:01:19 [DEBUG] Vamos a chequear los hashslots para ver si es necesario actualizar el master
+18/06/2025 - 21:01:19 [DEBUG] Vamos a buscar el nodo vecino en known_nodes para actualizarlo y enviar un PONG
+18/06/2025 - 21:01:19 [INFO] PING actualizado para nodo: 0fb38828-753b-440c-83a4-1c3ea48c2321
+18/06/2025 - 21:01:19 [DEBUG] Vamos a enviar MEET a los nodos del gossip que no conocemos
+18/06/2025 - 21:01:19 [DEBUG] Nodo conocido: 127.0.0.1:16379, skippeamos el meet
+18/06/2025 - 21:01:19 [DEBUG] Nodo conocido: 127.0.0.1:16378, skippeamos el meet
+18/06/2025 - 21:01:19 [DEBUG] Nodo conocido: 127.0.0.1:16389, skippeamos el meet
+18/06/2025 - 21:01:21 [INFO] PING enviado a 127.0.0.1:17379
+18/06/2025 - 21:01:21 [INFO] PING enviado a 127.0.0.1:16389
+18/06/2025 - 21:01:21 [INFO] PING enviado a 127.0.0.1:16399
+18/06/2025 - 21:01:21 [INFO] PONG recibido de nodo: c87fea95-4ea7-4ce3-86bc-b39e01922b79
+18/06/2025 - 21:01:21 [DEBUG] Nodo conocido: 127.0.0.1:16378, skippeamos el meet
+18/06/2025 - 21:01:21 [DEBUG] Nodo conocido: 127.0.0.1:16379, skippeamos el meet
+18/06/2025 - 21:01:21 [DEBUG] Nodo conocido: 127.0.0.1:17379, skippeamos el meet
+18/06/2025 - 21:01:21 [DEBUG] Nodo conocido: 127.0.0.1:16399, skippeamos el meet
+18/06/2025 - 21:01:46 [DEBUG] Vamos a chequear los hashslots para ver si es necesario actualizar el master
+18/06/2025 - 21:01:46 [DEBUG] Vamos a buscar el nodo vecino en known_nodes para actualizarlo y enviar un PONG
+18/06/2025 - 21:01:46 [INFO] PING actualizado para nodo: c87fea95-4ea7-4ce3-86bc-b39e01922b79
+18/06/2025 - 21:01:46 [DEBUG] Vamos a enviar MEET a los nodos del gossip que no conocemos
+18/06/2025 - 21:01:46 [DEBUG] Nodo conocido: 127.0.0.1:16378, skippeamos el meet
+18/06/2025 - 21:01:46 [DEBUG] Nodo conocido: 127.0.0.1:16379, skippeamos el meet
+18/06/2025 - 21:01:46 [DEBUG] Nodo conocido: 127.0.0.1:17379, skippeamos el meet
+18/06/2025 - 21:01:46 [DEBUG] Nodo conocido: 127.0.0.1:16399, skippeamos el meet
+18/06/2025 - 21:01:49 [DEBUG] Vamos a chequear los hashslots para ver si es necesario actualizar el master
+18/06/2025 - 21:01:49 [DEBUG] Vamos a buscar el nodo vecino en known_nodes para actualizarlo y enviar un PONG
+18/06/2025 - 21:01:49 [INFO] PING actualizado para nodo: 0fb38828-753b-440c-83a4-1c3ea48c2321
+18/06/2025 - 21:01:49 [DEBUG] Vamos a enviar MEET a los nodos del gossip que no conocemos
+18/06/2025 - 21:01:49 [DEBUG] Nodo conocido: 127.0.0.1:16379, skippeamos el meet
+18/06/2025 - 21:01:49 [DEBUG] Nodo conocido: 127.0.0.1:16378, skippeamos el meet
+18/06/2025 - 21:01:49 [DEBUG] Nodo conocido: 127.0.0.1:16389, skippeamos el meet
+18/06/2025 - 21:01:51 [INFO] PING enviado a 127.0.0.1:17379
+18/06/2025 - 21:01:51 [INFO] PING enviado a 127.0.0.1:16389
+18/06/2025 - 21:01:51 [INFO] PING enviado a 127.0.0.1:16399
+18/06/2025 - 21:01:51 [INFO] PONG recibido de nodo: c87fea95-4ea7-4ce3-86bc-b39e01922b79
+18/06/2025 - 21:01:51 [DEBUG] Nodo conocido: 127.0.0.1:16378, skippeamos el meet
+18/06/2025 - 21:01:51 [DEBUG] Nodo conocido: 127.0.0.1:16379, skippeamos el meet
+18/06/2025 - 21:01:51 [DEBUG] Nodo conocido: 127.0.0.1:17379, skippeamos el meet
+18/06/2025 - 21:01:51 [DEBUG] Nodo conocido: 127.0.0.1:16399, skippeamos el meet
+18/06/2025 - 21:02:16 [DEBUG] Vamos a chequear los hashslots para ver si es necesario actualizar el master
+18/06/2025 - 21:02:16 [DEBUG] Vamos a buscar el nodo vecino en known_nodes para actualizarlo y enviar un PONG
+18/06/2025 - 21:02:16 [INFO] PING actualizado para nodo: c87fea95-4ea7-4ce3-86bc-b39e01922b79
+18/06/2025 - 21:02:16 [DEBUG] Vamos a enviar MEET a los nodos del gossip que no conocemos
+18/06/2025 - 21:02:16 [DEBUG] Nodo conocido: 127.0.0.1:16378, skippeamos el meet
+18/06/2025 - 21:02:16 [DEBUG] Nodo conocido: 127.0.0.1:16379, skippeamos el meet
+18/06/2025 - 21:02:16 [DEBUG] Nodo conocido: 127.0.0.1:17379, skippeamos el meet
+18/06/2025 - 21:02:16 [DEBUG] Nodo conocido: 127.0.0.1:16399, skippeamos el meet
+18/06/2025 - 21:02:19 [DEBUG] Vamos a chequear los hashslots para ver si es necesario actualizar el master
+18/06/2025 - 21:02:19 [DEBUG] Vamos a buscar el nodo vecino en known_nodes para actualizarlo y enviar un PONG
+18/06/2025 - 21:02:19 [INFO] PING actualizado para nodo: 0fb38828-753b-440c-83a4-1c3ea48c2321
+18/06/2025 - 21:02:19 [DEBUG] Vamos a enviar MEET a los nodos del gossip que no conocemos
+18/06/2025 - 21:02:19 [DEBUG] Nodo conocido: 127.0.0.1:16379, skippeamos el meet
+18/06/2025 - 21:02:19 [DEBUG] Nodo conocido: 127.0.0.1:16378, skippeamos el meet
+18/06/2025 - 21:02:19 [DEBUG] Nodo conocido: 127.0.0.1:16389, skippeamos el meet
+18/06/2025 - 21:02:21 [INFO] PING enviado a 127.0.0.1:17379
+18/06/2025 - 21:02:21 [INFO] PING enviado a 127.0.0.1:16389
+18/06/2025 - 21:02:21 [INFO] PING enviado a 127.0.0.1:16399
+18/06/2025 - 21:02:21 [INFO] PONG recibido de nodo: c87fea95-4ea7-4ce3-86bc-b39e01922b79
+18/06/2025 - 21:02:21 [DEBUG] Nodo conocido: 127.0.0.1:16378, skippeamos el meet
+18/06/2025 - 21:02:21 [DEBUG] Nodo conocido: 127.0.0.1:16379, skippeamos el meet
+18/06/2025 - 21:02:21 [DEBUG] Nodo conocido: 127.0.0.1:17379, skippeamos el meet
+18/06/2025 - 21:02:21 [DEBUG] Nodo conocido: 127.0.0.1:16399, skippeamos el meet
+18/06/2025 - 21:02:46 [DEBUG] Vamos a chequear los hashslots para ver si es necesario actualizar el master
+18/06/2025 - 21:02:46 [DEBUG] Vamos a buscar el nodo vecino en known_nodes para actualizarlo y enviar un PONG
+18/06/2025 - 21:02:46 [INFO] PING actualizado para nodo: c87fea95-4ea7-4ce3-86bc-b39e01922b79
+18/06/2025 - 21:02:46 [DEBUG] Vamos a enviar MEET a los nodos del gossip que no conocemos
+18/06/2025 - 21:02:46 [DEBUG] Nodo conocido: 127.0.0.1:16378, skippeamos el meet
+18/06/2025 - 21:02:46 [DEBUG] Nodo conocido: 127.0.0.1:16379, skippeamos el meet
+18/06/2025 - 21:02:46 [DEBUG] Nodo conocido: 127.0.0.1:17379, skippeamos el meet
+18/06/2025 - 21:02:46 [DEBUG] Nodo conocido: 127.0.0.1:16399, skippeamos el meet
+18/06/2025 - 21:02:49 [DEBUG] Vamos a chequear los hashslots para ver si es necesario actualizar el master
+18/06/2025 - 21:02:49 [DEBUG] Vamos a buscar el nodo vecino en known_nodes para actualizarlo y enviar un PONG
+18/06/2025 - 21:02:49 [INFO] PING actualizado para nodo: 0fb38828-753b-440c-83a4-1c3ea48c2321
+18/06/2025 - 21:02:49 [DEBUG] Vamos a enviar MEET a los nodos del gossip que no conocemos
+18/06/2025 - 21:02:49 [DEBUG] Nodo conocido: 127.0.0.1:16379, skippeamos el meet
+18/06/2025 - 21:02:49 [DEBUG] Nodo conocido: 127.0.0.1:16378, skippeamos el meet
+18/06/2025 - 21:02:49 [DEBUG] Nodo conocido: 127.0.0.1:16389, skippeamos el meet
+18/06/2025 - 21:02:51 [INFO] PING enviado a 127.0.0.1:17379
+18/06/2025 - 21:02:51 [INFO] PING enviado a 127.0.0.1:16389
+18/06/2025 - 21:02:51 [INFO] PING enviado a 127.0.0.1:16399
+18/06/2025 - 21:02:51 [INFO] PONG recibido de nodo: c87fea95-4ea7-4ce3-86bc-b39e01922b79
+18/06/2025 - 21:02:51 [DEBUG] Nodo conocido: 127.0.0.1:16378, skippeamos el meet
+18/06/2025 - 21:02:51 [DEBUG] Nodo conocido: 127.0.0.1:16379, skippeamos el meet
+18/06/2025 - 21:02:51 [DEBUG] Nodo conocido: 127.0.0.1:17379, skippeamos el meet
+18/06/2025 - 21:02:51 [DEBUG] Nodo conocido: 127.0.0.1:16399, skippeamos el meet
+18/06/2025 - 21:03:16 [DEBUG] Vamos a chequear los hashslots para ver si es necesario actualizar el master
+18/06/2025 - 21:03:16 [DEBUG] Vamos a buscar el nodo vecino en known_nodes para actualizarlo y enviar un PONG
+18/06/2025 - 21:03:16 [INFO] PING actualizado para nodo: c87fea95-4ea7-4ce3-86bc-b39e01922b79
+18/06/2025 - 21:03:16 [DEBUG] Vamos a enviar MEET a los nodos del gossip que no conocemos
+18/06/2025 - 21:03:16 [DEBUG] Nodo conocido: 127.0.0.1:16378, skippeamos el meet
+18/06/2025 - 21:03:16 [DEBUG] Nodo conocido: 127.0.0.1:16379, skippeamos el meet
+18/06/2025 - 21:03:16 [DEBUG] Nodo conocido: 127.0.0.1:17379, skippeamos el meet
+18/06/2025 - 21:03:16 [DEBUG] Nodo conocido: 127.0.0.1:16399, skippeamos el meet
+18/06/2025 - 21:03:19 [DEBUG] Vamos a chequear los hashslots para ver si es necesario actualizar el master
+18/06/2025 - 21:03:19 [DEBUG] Vamos a buscar el nodo vecino en known_nodes para actualizarlo y enviar un PONG
+18/06/2025 - 21:03:19 [INFO] PING actualizado para nodo: 0fb38828-753b-440c-83a4-1c3ea48c2321
+18/06/2025 - 21:03:19 [DEBUG] Vamos a enviar MEET a los nodos del gossip que no conocemos
+18/06/2025 - 21:03:19 [DEBUG] Nodo conocido: 127.0.0.1:16379, skippeamos el meet
+18/06/2025 - 21:03:19 [DEBUG] Nodo conocido: 127.0.0.1:16378, skippeamos el meet
+18/06/2025 - 21:03:19 [DEBUG] Nodo conocido: 127.0.0.1:16389, skippeamos el meet
+18/06/2025 - 21:03:21 [INFO] PING enviado a 127.0.0.1:17379
+18/06/2025 - 21:03:21 [INFO] PING enviado a 127.0.0.1:16389
+18/06/2025 - 21:03:21 [INFO] PING enviado a 127.0.0.1:16399
+18/06/2025 - 21:03:21 [INFO] PONG recibido de nodo: c87fea95-4ea7-4ce3-86bc-b39e01922b79
+18/06/2025 - 21:03:21 [DEBUG] Nodo conocido: 127.0.0.1:16378, skippeamos el meet
+18/06/2025 - 21:03:21 [DEBUG] Nodo conocido: 127.0.0.1:16379, skippeamos el meet
+18/06/2025 - 21:03:21 [DEBUG] Nodo conocido: 127.0.0.1:17379, skippeamos el meet
+18/06/2025 - 21:03:21 [DEBUG] Nodo conocido: 127.0.0.1:16399, skippeamos el meet
+18/06/2025 - 21:03:46 [DEBUG] Vamos a chequear los hashslots para ver si es necesario actualizar el master
+18/06/2025 - 21:03:46 [DEBUG] Vamos a buscar el nodo vecino en known_nodes para actualizarlo y enviar un PONG
+18/06/2025 - 21:03:46 [INFO] PING actualizado para nodo: c87fea95-4ea7-4ce3-86bc-b39e01922b79
+18/06/2025 - 21:03:46 [DEBUG] Vamos a enviar MEET a los nodos del gossip que no conocemos
+18/06/2025 - 21:03:46 [DEBUG] Nodo conocido: 127.0.0.1:16378, skippeamos el meet
+18/06/2025 - 21:03:46 [DEBUG] Nodo conocido: 127.0.0.1:16379, skippeamos el meet
+18/06/2025 - 21:03:46 [DEBUG] Nodo conocido: 127.0.0.1:17379, skippeamos el meet
+18/06/2025 - 21:03:46 [DEBUG] Nodo conocido: 127.0.0.1:16399, skippeamos el meet
+18/06/2025 - 21:03:49 [DEBUG] Vamos a chequear los hashslots para ver si es necesario actualizar el master
+18/06/2025 - 21:03:49 [DEBUG] Vamos a buscar el nodo vecino en known_nodes para actualizarlo y enviar un PONG
+18/06/2025 - 21:03:49 [INFO] PING actualizado para nodo: 0fb38828-753b-440c-83a4-1c3ea48c2321
+18/06/2025 - 21:03:49 [DEBUG] Vamos a enviar MEET a los nodos del gossip que no conocemos
+18/06/2025 - 21:03:49 [DEBUG] Nodo conocido: 127.0.0.1:16379, skippeamos el meet
+18/06/2025 - 21:03:49 [DEBUG] Nodo conocido: 127.0.0.1:16378, skippeamos el meet
+18/06/2025 - 21:03:49 [DEBUG] Nodo conocido: 127.0.0.1:16389, skippeamos el meet
+18/06/2025 - 21:03:51 [INFO] PING enviado a 127.0.0.1:17379
+18/06/2025 - 21:03:51 [INFO] PING enviado a 127.0.0.1:16389
+18/06/2025 - 21:03:51 [INFO] PING enviado a 127.0.0.1:16399
+18/06/2025 - 21:03:51 [INFO] PONG recibido de nodo: c87fea95-4ea7-4ce3-86bc-b39e01922b79
+18/06/2025 - 21:03:51 [DEBUG] Nodo conocido: 127.0.0.1:16378, skippeamos el meet
+18/06/2025 - 21:03:51 [DEBUG] Nodo conocido: 127.0.0.1:16379, skippeamos el meet
+18/06/2025 - 21:03:51 [DEBUG] Nodo conocido: 127.0.0.1:17379, skippeamos el meet
+18/06/2025 - 21:03:51 [DEBUG] Nodo conocido: 127.0.0.1:16399, skippeamos el meet
+18/06/2025 - 21:04:16 [DEBUG] Vamos a chequear los hashslots para ver si es necesario actualizar el master
+18/06/2025 - 21:04:16 [DEBUG] Vamos a buscar el nodo vecino en known_nodes para actualizarlo y enviar un PONG
+18/06/2025 - 21:04:16 [INFO] PING actualizado para nodo: c87fea95-4ea7-4ce3-86bc-b39e01922b79
+18/06/2025 - 21:04:16 [DEBUG] Vamos a enviar MEET a los nodos del gossip que no conocemos
+18/06/2025 - 21:04:16 [DEBUG] Nodo conocido: 127.0.0.1:16378, skippeamos el meet
+18/06/2025 - 21:04:16 [DEBUG] Nodo conocido: 127.0.0.1:16379, skippeamos el meet
+18/06/2025 - 21:04:16 [DEBUG] Nodo conocido: 127.0.0.1:17379, skippeamos el meet
+18/06/2025 - 21:04:16 [DEBUG] Nodo conocido: 127.0.0.1:16399, skippeamos el meet
+18/06/2025 - 21:04:19 [DEBUG] Vamos a chequear los hashslots para ver si es necesario actualizar el master
+18/06/2025 - 21:04:19 [DEBUG] Vamos a buscar el nodo vecino en known_nodes para actualizarlo y enviar un PONG
+18/06/2025 - 21:04:19 [INFO] PING actualizado para nodo: 0fb38828-753b-440c-83a4-1c3ea48c2321
+18/06/2025 - 21:04:19 [DEBUG] Vamos a enviar MEET a los nodos del gossip que no conocemos
+18/06/2025 - 21:04:19 [DEBUG] Nodo conocido: 127.0.0.1:16379, skippeamos el meet
+18/06/2025 - 21:04:19 [DEBUG] Nodo conocido: 127.0.0.1:16378, skippeamos el meet
+18/06/2025 - 21:04:19 [DEBUG] Nodo conocido: 127.0.0.1:16389, skippeamos el meet
+18/06/2025 - 21:04:21 [INFO] PING enviado a 127.0.0.1:17379
+18/06/2025 - 21:04:21 [INFO] PING enviado a 127.0.0.1:16389
+18/06/2025 - 21:04:21 [INFO] PING enviado a 127.0.0.1:16399
+18/06/2025 - 21:04:21 [INFO] PONG recibido de nodo: c87fea95-4ea7-4ce3-86bc-b39e01922b79
+18/06/2025 - 21:04:21 [DEBUG] Nodo conocido: 127.0.0.1:16378, skippeamos el meet
+18/06/2025 - 21:04:21 [DEBUG] Nodo conocido: 127.0.0.1:16379, skippeamos el meet
+18/06/2025 - 21:04:21 [DEBUG] Nodo conocido: 127.0.0.1:17379, skippeamos el meet
+18/06/2025 - 21:04:21 [DEBUG] Nodo conocido: 127.0.0.1:16399, skippeamos el meet
+18/06/2025 - 21:04:46 [DEBUG] Vamos a chequear los hashslots para ver si es necesario actualizar el master
+18/06/2025 - 21:04:46 [DEBUG] Vamos a buscar el nodo vecino en known_nodes para actualizarlo y enviar un PONG
+18/06/2025 - 21:04:46 [INFO] PING actualizado para nodo: c87fea95-4ea7-4ce3-86bc-b39e01922b79
+18/06/2025 - 21:04:46 [DEBUG] Vamos a enviar MEET a los nodos del gossip que no conocemos
+18/06/2025 - 21:04:46 [DEBUG] Nodo conocido: 127.0.0.1:16378, skippeamos el meet
+18/06/2025 - 21:04:46 [DEBUG] Nodo conocido: 127.0.0.1:16379, skippeamos el meet
+18/06/2025 - 21:04:46 [DEBUG] Nodo conocido: 127.0.0.1:17379, skippeamos el meet
+18/06/2025 - 21:04:46 [DEBUG] Nodo conocido: 127.0.0.1:16399, skippeamos el meet
+18/06/2025 - 21:04:49 [DEBUG] Vamos a chequear los hashslots para ver si es necesario actualizar el master
+18/06/2025 - 21:04:49 [DEBUG] Vamos a buscar el nodo vecino en known_nodes para actualizarlo y enviar un PONG
+18/06/2025 - 21:04:49 [INFO] PING actualizado para nodo: 0fb38828-753b-440c-83a4-1c3ea48c2321
+18/06/2025 - 21:04:49 [DEBUG] Vamos a enviar MEET a los nodos del gossip que no conocemos
+18/06/2025 - 21:04:49 [DEBUG] Nodo conocido: 127.0.0.1:16379, skippeamos el meet
+18/06/2025 - 21:04:49 [DEBUG] Nodo conocido: 127.0.0.1:16378, skippeamos el meet
+18/06/2025 - 21:04:49 [DEBUG] Nodo conocido: 127.0.0.1:16389, skippeamos el meet
+18/06/2025 - 21:04:51 [INFO] PING enviado a 127.0.0.1:17379
+18/06/2025 - 21:04:51 [INFO] PING enviado a 127.0.0.1:16389
+18/06/2025 - 21:04:51 [INFO] PING enviado a 127.0.0.1:16399
+18/06/2025 - 21:04:51 [INFO] PONG recibido de nodo: c87fea95-4ea7-4ce3-86bc-b39e01922b79
+18/06/2025 - 21:04:51 [DEBUG] Nodo conocido: 127.0.0.1:16378, skippeamos el meet
+18/06/2025 - 21:04:51 [DEBUG] Nodo conocido: 127.0.0.1:16379, skippeamos el meet
+18/06/2025 - 21:04:51 [DEBUG] Nodo conocido: 127.0.0.1:17379, skippeamos el meet
+18/06/2025 - 21:04:51 [DEBUG] Nodo conocido: 127.0.0.1:16399, skippeamos el meet

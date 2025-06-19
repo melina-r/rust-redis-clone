@@ -67,6 +67,7 @@ impl Node {
                 Vec::new(), // Inicializa known_nodes como un vector vacío
                 Utc::now().timestamp_millis() as u64, // Último ping en milisegundos
                 Utc::now().timestamp_millis() as u64, // Último pong en milisegundos
+                0,
                 false,
             ))),
             replicas: Arc::new(Mutex::new(Vec::new())),

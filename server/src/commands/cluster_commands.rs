@@ -165,12 +165,7 @@ pub mod cluster {
                     .get_known_nodes()
                     .iter()
                     .map(|neighbor| {
-                        format!(
-                            "{} {} {}",
-                            neighbor.get_addr(),
-                            neighbor.get_id(),
-                            neighbor.get_last_ping_received()
-                        )
+                        neighbor.string()
                     })
                     .collect();
                 log_debug!(node.get_logger(), "Vecinos obtenidos: {:?}", ids);

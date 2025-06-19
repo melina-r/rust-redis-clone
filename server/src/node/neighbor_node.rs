@@ -92,6 +92,14 @@ impl NeighborNode {
         self.link_state
     }
 
+    pub fn get_config_epoch(&self) -> u64 {
+        self.config_epoch
+    }
+
+    pub fn get_assigned_hashslots(&self) -> (u16, u16) {
+        self.assigned_hashslots
+    }
+
     pub fn check_hashslots(&self, hashslot_position: u16) -> bool {
         hashslot_position >= self.assigned_hashslots.0
             && hashslot_position <= self.assigned_hashslots.1
@@ -174,5 +182,31 @@ impl NeighborNode {
         );
 
         Ok(neighbor)
+    }
+
+    pub fn update_from_header(&mut self, header: &NodeHeader) {
+        self.id = header.node_id;
+        self.assigned_hashslots = header.assigned_hashslots;
+        self.config_epoch = header.config_epoch;
+        self.link_state = header.state == 1; 
+        self.master_id = header.master_id;
+        self.master_ip = header.master_ip;
+        self.master_port = header.master_port;
+        self.last_ping_received = Utc::now().timestamp_millis() as u64;
+        self.last_ping_sent = Utc::now().timestamp_millis() as u64;
+    }
+
+    pub fn string(&self) -> String {
+        format!(
+            "{} {}:{} {}-{} {} {} {}",
+            self.id,
+            self.ip,
+            self.port,
+            self.assigned_hashslots.0,
+            self.assigned_hashslots.1,
+            self.last_ping_received,
+            self.last_ping_sent,
+            self.config_epoch,
+        )
     }
 }
