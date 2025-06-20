@@ -1,0 +1,217 @@
+17/06/2025 - 20:59:45 [INFO] Server conectado. Esperando conexiones...
+17/06/2025 - 20:59:45 [DEBUG] Tenemos que conectarnos con el master: 127.0.0.1:17379, en el NEW SERVER
+17/06/2025 - 20:59:45 [INFO] A punto de conectar al nodo maestro: 127.0.0.1:17379
+17/06/2025 - 20:59:45 [DEBUG] Instancia de Master creada
+17/06/2025 - 20:59:45 [INFO] Nodo creado con ID: fda83c25-245e-44a5-998c-26a00d9c290f
+17/06/2025 - 20:59:45 [DEBUG] Por entrar al if para recibir comandos del master.
+17/06/2025 - 20:59:45 [DEBUG] Tenemos un nodo maestro, vamos a recibir comandos de él.
+17/06/2025 - 20:59:45 [INFO] Conectando al nodo maestro: 127.0.0.1
+17/06/2025 - 20:59:45 [INFO] Conectando al socket del master en 127.0.0.1:17379
+17/06/2025 - 20:59:45 [DEBUG] Conexión al master establecida
+17/06/2025 - 20:59:45 [INFO] Mensaje MEET enviado al master
+17/06/2025 - 20:59:45 [DEBUG] Esperando PONG del master...
+17/06/2025 - 20:59:45 [DEBUG] Bytes leídos para el pong del master: 58
+17/06/2025 - 20:59:45 [INFO] PONG recibido del master
+17/06/2025 - 20:59:45 [DEBUG] Vamos a crear el master neighbor
+17/06/2025 - 20:59:45 [DEBUG] Master neighbor creado con id: b5d7264b-cbb4-4d22-ac88-0150b26b513d
+17/06/2025 - 20:59:45 [DEBUG] Master neighbor agregado al cluster_info
+17/06/2025 - 20:59:45 [DEBUG] Conexion al nodo maestro establecida.
+17/06/2025 - 20:59:45 [DEBUG] Estamos por hacer bind al puerto de replicacion: 7378
+17/06/2025 - 20:59:45 [INFO] Escuchando comandos del master en el puerto de replicacion: 127.0.0.1:7378
+17/06/2025 - 20:59:45 [INFO] Conexion establecida con el nodo maestro: 127.0.0.1:17379
+17/06/2025 - 20:59:45 [DEBUG] Pudimos conectar al nodo master al final de start_replication.
+17/06/2025 - 20:59:45 [DEBUG] Lanzando thread para manejar comandos del nodo maestro...
+17/06/2025 - 21:05:30 [INFO] Server conectado. Esperando conexiones...
+17/06/2025 - 21:05:30 [DEBUG] Tenemos que conectarnos con el master: 127.0.0.1:17379, en el NEW SERVER
+17/06/2025 - 21:05:30 [INFO] A punto de conectar al nodo maestro: 127.0.0.1:17379
+17/06/2025 - 21:05:30 [DEBUG] Instancia de Master creada
+17/06/2025 - 21:05:30 [INFO] Nodo creado con ID: 06dd3875-6cc4-4fc8-a2b5-309c6ff5edf8
+17/06/2025 - 21:05:30 [DEBUG] Por entrar al if para recibir comandos del master.
+17/06/2025 - 21:05:30 [DEBUG] Tenemos un nodo maestro, vamos a recibir comandos de él.
+17/06/2025 - 21:05:30 [INFO] Conectando al nodo maestro: 127.0.0.1
+17/06/2025 - 21:05:30 [INFO] Conectando al socket del master en 127.0.0.1:17379
+17/06/2025 - 21:05:30 [DEBUG] Conexión al master establecida
+17/06/2025 - 21:05:30 [INFO] Mensaje MEET enviado al master
+17/06/2025 - 21:05:30 [DEBUG] Esperando PONG del master...
+17/06/2025 - 21:05:30 [DEBUG] Bytes leídos para el pong del master: 58
+17/06/2025 - 21:05:30 [INFO] PONG recibido del master
+17/06/2025 - 21:05:30 [DEBUG] Vamos a crear el master neighbor
+17/06/2025 - 21:05:30 [DEBUG] Master neighbor creado con id: eb9d7d31-8d96-478d-be7b-40da95c82e9d
+17/06/2025 - 21:05:30 [DEBUG] Master neighbor agregado al cluster_info
+17/06/2025 - 21:05:30 [DEBUG] Conexion al nodo maestro establecida.
+17/06/2025 - 21:05:30 [DEBUG] Estamos por hacer bind al puerto de replicacion: 7378
+17/06/2025 - 21:05:30 [INFO] Escuchando comandos del master en el puerto de replicacion: 127.0.0.1:7378
+17/06/2025 - 21:05:31 [INFO] Conexion establecida con el nodo maestro: 127.0.0.1:17379
+17/06/2025 - 21:05:31 [DEBUG] Pudimos conectar al nodo master al final de start_replication.
+17/06/2025 - 21:05:31 [DEBUG] Lanzando thread para manejar comandos del nodo maestro...
+17/06/2025 - 21:05:31 [INFO] Iniciando el thread de comandos del nodo maestro.
+17/06/2025 - 21:05:59 [INFO] Comando recibido: neighbors
+17/06/2025 - 21:05:59 [INFO] Comando recibido: neighbors
+17/06/2025 - 21:05:59 [DEBUG] Obteniendo vecinos del nodo
+17/06/2025 - 21:05:59 [DEBUG] Vecinos obtenidos: ["127.0.0.1:17379 eb9d7d31-8d96-478d-be7b-40da95c82e9d 1750205130648"]
+17/06/2025 - 21:05:59 [DEBUG] Enviando respuesta al cliente: 77 bytes
+17/06/2025 - 21:05:59 [DEBUG] Respuesta enviada correctamente.
+17/06/2025 - 21:05:59 [DEBUG] Comando procesado y respuesta enviada al cliente en handle_commands.
+17/06/2025 - 21:06:00 [INFO] PING enviado a 127.0.0.1:17379
+17/06/2025 - 21:06:30 [INFO] PING enviado a 127.0.0.1:17379
+17/06/2025 - 21:07:00 [INFO] PING enviado a 127.0.0.1:17379
+17/06/2025 - 21:07:30 [INFO] PING enviado a 127.0.0.1:17379
+17/06/2025 - 21:07:49 [INFO] Comando recibido: meet
+17/06/2025 - 21:07:49 [INFO] Comando recibido: meet
+17/06/2025 - 21:07:49 [DEBUG] Vamos a entrar a star_conection con 127.0.0.1:16389
+17/06/2025 - 21:07:49 [INFO] Conectando al nodo 127.0.0.1:16389
+17/06/2025 - 21:07:49 [INFO] Conexión establecida con el nodo 127.0.0.1:16389
+17/06/2025 - 21:07:49 [DEBUG] Vamos a esperar un PONG del nodo 127.0.0.1:16389
+17/06/2025 - 21:07:49 [DEBUG] Bytes leídos para el pong del master: 134
+17/06/2025 - 21:07:49 [INFO] Mensaje PONG recibido correctamente
+17/06/2025 - 21:07:49 [DEBUG] Vamos a agregar el vecino
+17/06/2025 - 21:07:49 [INFO] Nodo vecino agregado: 2648b4fe-d1c4-4df6-b009-8d7a4c506f42
+17/06/2025 - 21:07:49 [DEBUG] Vamos a lanzar el hilo de recepción de mensajes
+17/06/2025 - 21:07:49 [DEBUG] Enviando respuesta al cliente: 5 bytes
+17/06/2025 - 21:07:49 [DEBUG] Respuesta enviada correctamente.
+17/06/2025 - 21:07:49 [DEBUG] Comando procesado y respuesta enviada al cliente en handle_commands.
+17/06/2025 - 21:07:49 [INFO] Hilo de recepción de mensajes iniciado
+17/06/2025 - 21:07:59 [INFO] Conexion aceptada
+17/06/2025 - 21:07:59 [WARN] Llego un MEET de un nodo ya conocido: eb9d7d31-8d96-478d-be7b-40da95c82e9d
+17/06/2025 - 21:08:00 [INFO] PING enviado a 127.0.0.1:17379
+17/06/2025 - 21:08:00 [INFO] PING enviado a 127.0.0.1:16389
+17/06/2025 - 21:08:00 [INFO] PONG recibido de nodo: 2648b4fe-d1c4-4df6-b009-8d7a4c506f42
+17/06/2025 - 21:08:00 [DEBUG] Nodo conocido: 127.0.0.1:16379, skippeamos el meet
+17/06/2025 - 21:08:00 [DEBUG] Nodo conocido: 127.0.0.1:16378, skippeamos el meet
+17/06/2025 - 21:08:07 [INFO] PING actualizado para nodo: 2648b4fe-d1c4-4df6-b009-8d7a4c506f42
+17/06/2025 - 21:08:07 [DEBUG] Nodo conocido: 127.0.0.1:16379, skippeamos el meet
+17/06/2025 - 21:08:07 [DEBUG] Nodo conocido: 127.0.0.1:16378, skippeamos el meet
+17/06/2025 - 21:08:30 [INFO] PING enviado a 127.0.0.1:17379
+17/06/2025 - 21:08:30 [INFO] PING enviado a 127.0.0.1:16389
+17/06/2025 - 21:08:30 [INFO] PONG recibido de nodo: 2648b4fe-d1c4-4df6-b009-8d7a4c506f42
+17/06/2025 - 21:08:30 [DEBUG] Nodo conocido: 127.0.0.1:16379, skippeamos el meet
+17/06/2025 - 21:08:30 [DEBUG] Nodo conocido: 127.0.0.1:16378, skippeamos el meet
+17/06/2025 - 21:08:37 [INFO] PING actualizado para nodo: 2648b4fe-d1c4-4df6-b009-8d7a4c506f42
+17/06/2025 - 21:08:37 [DEBUG] Nodo conocido: 127.0.0.1:16379, skippeamos el meet
+17/06/2025 - 21:08:37 [DEBUG] Nodo conocido: 127.0.0.1:16378, skippeamos el meet
+17/06/2025 - 21:09:00 [INFO] PING enviado a 127.0.0.1:17379
+17/06/2025 - 21:09:00 [INFO] PING enviado a 127.0.0.1:16389
+17/06/2025 - 21:09:00 [INFO] PONG recibido de nodo: 2648b4fe-d1c4-4df6-b009-8d7a4c506f42
+17/06/2025 - 21:09:00 [DEBUG] Nodo conocido: 127.0.0.1:16379, skippeamos el meet
+17/06/2025 - 21:09:00 [DEBUG] Nodo conocido: 127.0.0.1:16378, skippeamos el meet
+17/06/2025 - 21:09:07 [INFO] PING actualizado para nodo: 2648b4fe-d1c4-4df6-b009-8d7a4c506f42
+17/06/2025 - 21:09:07 [DEBUG] Nodo conocido: 127.0.0.1:16379, skippeamos el meet
+17/06/2025 - 21:09:07 [DEBUG] Nodo conocido: 127.0.0.1:16378, skippeamos el meet
+17/06/2025 - 21:09:30 [INFO] PING enviado a 127.0.0.1:17379
+17/06/2025 - 21:09:30 [INFO] PING enviado a 127.0.0.1:16389
+17/06/2025 - 21:09:30 [INFO] PONG recibido de nodo: 2648b4fe-d1c4-4df6-b009-8d7a4c506f42
+17/06/2025 - 21:09:30 [DEBUG] Nodo conocido: 127.0.0.1:16379, skippeamos el meet
+17/06/2025 - 21:09:30 [DEBUG] Nodo conocido: 127.0.0.1:16378, skippeamos el meet
+17/06/2025 - 21:09:37 [INFO] PING actualizado para nodo: 2648b4fe-d1c4-4df6-b009-8d7a4c506f42
+17/06/2025 - 21:09:37 [DEBUG] Nodo conocido: 127.0.0.1:16379, skippeamos el meet
+17/06/2025 - 21:09:37 [DEBUG] Nodo conocido: 127.0.0.1:16378, skippeamos el meet
+17/06/2025 - 21:09:45 [INFO] Comando recibido: neighbors
+17/06/2025 - 21:09:45 [INFO] Comando recibido: neighbors
+17/06/2025 - 21:09:45 [DEBUG] Obteniendo vecinos del nodo
+17/06/2025 - 21:09:45 [DEBUG] Vecinos obtenidos: ["127.0.0.1:17379 eb9d7d31-8d96-478d-be7b-40da95c82e9d 1750205130648", "127.0.0.1:16389 2648b4fe-d1c4-4df6-b009-8d7a4c506f42 1750205377588"]
+17/06/2025 - 21:09:45 [DEBUG] Enviando respuesta al cliente: 150 bytes
+17/06/2025 - 21:09:45 [DEBUG] Respuesta enviada correctamente.
+17/06/2025 - 21:09:45 [DEBUG] Comando procesado y respuesta enviada al cliente en handle_commands.
+17/06/2025 - 21:10:00 [INFO] PING enviado a 127.0.0.1:17379
+17/06/2025 - 21:10:00 [INFO] PING enviado a 127.0.0.1:16389
+17/06/2025 - 21:10:00 [INFO] PONG recibido de nodo: 2648b4fe-d1c4-4df6-b009-8d7a4c506f42
+17/06/2025 - 21:10:00 [DEBUG] Nodo conocido: 127.0.0.1:16379, skippeamos el meet
+17/06/2025 - 21:10:00 [DEBUG] Nodo conocido: 127.0.0.1:16378, skippeamos el meet
+17/06/2025 - 21:10:07 [INFO] PING actualizado para nodo: 2648b4fe-d1c4-4df6-b009-8d7a4c506f42
+17/06/2025 - 21:10:07 [DEBUG] Nodo conocido: 127.0.0.1:16379, skippeamos el meet
+17/06/2025 - 21:10:07 [DEBUG] Nodo conocido: 127.0.0.1:16378, skippeamos el meet
+17/06/2025 - 21:10:30 [INFO] PING enviado a 127.0.0.1:17379
+17/06/2025 - 21:10:30 [INFO] PING enviado a 127.0.0.1:16389
+17/06/2025 - 21:10:30 [INFO] PONG recibido de nodo: 2648b4fe-d1c4-4df6-b009-8d7a4c506f42
+17/06/2025 - 21:10:30 [DEBUG] Nodo conocido: 127.0.0.1:16379, skippeamos el meet
+17/06/2025 - 21:10:30 [DEBUG] Nodo conocido: 127.0.0.1:16378, skippeamos el meet
+17/06/2025 - 21:10:37 [INFO] PING actualizado para nodo: 2648b4fe-d1c4-4df6-b009-8d7a4c506f42
+17/06/2025 - 21:10:37 [DEBUG] Nodo conocido: 127.0.0.1:16379, skippeamos el meet
+17/06/2025 - 21:10:37 [DEBUG] Nodo conocido: 127.0.0.1:16378, skippeamos el meet
+17/06/2025 - 21:10:51 [WARN] Conexión vacía desde 127.0.0.1:42020
+17/06/2025 - 21:10:51 [ERROR] Hubo un error al leer del socket.
+17/06/2025 - 21:10:51 [INFO] El nodo es REPLICA. No se aceptan conexiones de clientes.
+17/06/2025 - 21:14:28 [INFO] Server conectado. Esperando conexiones...
+17/06/2025 - 21:14:28 [DEBUG] Tenemos que conectarnos con el master: 127.0.0.1:17379, en el NEW SERVER
+17/06/2025 - 21:14:28 [INFO] A punto de conectar al nodo maestro: 127.0.0.1:17379
+17/06/2025 - 21:14:28 [DEBUG] Instancia de Master creada
+17/06/2025 - 21:14:28 [INFO] Nodo creado con ID: 6ef1e78a-8fb4-4313-bf7e-54b3137f9e19
+17/06/2025 - 21:14:28 [DEBUG] Por entrar al if para recibir comandos del master.
+17/06/2025 - 21:14:28 [DEBUG] Tenemos un nodo maestro, vamos a recibir comandos de él.
+17/06/2025 - 21:14:28 [INFO] Conectando al nodo maestro: 127.0.0.1
+17/06/2025 - 21:14:28 [INFO] Conectando al socket del master en 127.0.0.1:17379
+17/06/2025 - 21:14:28 [DEBUG] Conexión al master establecida
+17/06/2025 - 21:14:28 [INFO] Mensaje MEET enviado al master
+17/06/2025 - 21:14:28 [DEBUG] Esperando PONG del master...
+17/06/2025 - 21:14:28 [DEBUG] Bytes leídos para el pong del master: 58
+17/06/2025 - 21:14:28 [INFO] PONG recibido del master
+17/06/2025 - 21:14:28 [DEBUG] Vamos a crear el master neighbor
+17/06/2025 - 21:14:28 [DEBUG] Master neighbor creado con id: a1a706b4-a0e2-4527-bfd3-6e1c2eba754c
+17/06/2025 - 21:14:28 [DEBUG] Master neighbor agregado al cluster_info
+17/06/2025 - 21:14:28 [DEBUG] Conexion al nodo maestro establecida.
+17/06/2025 - 21:14:28 [DEBUG] Estamos por hacer bind al puerto de replicacion: 7378
+17/06/2025 - 21:14:28 [INFO] Escuchando comandos del master en el puerto de replicacion: 127.0.0.1:7378
+17/06/2025 - 21:14:28 [INFO] Conexion establecida con el nodo maestro: 127.0.0.1:17379
+17/06/2025 - 21:14:28 [DEBUG] Pudimos conectar al nodo master al final de start_replication.
+17/06/2025 - 21:14:28 [DEBUG] Lanzando thread para manejar comandos del nodo maestro...
+17/06/2025 - 21:14:28 [INFO] Iniciando el thread de comandos del nodo maestro.
+17/06/2025 - 21:14:58 [INFO] PING enviado a 127.0.0.1:17379
+17/06/2025 - 21:15:28 [INFO] PING enviado a 127.0.0.1:17379
+17/06/2025 - 21:15:58 [INFO] PING enviado a 127.0.0.1:17379
+17/06/2025 - 21:16:28 [INFO] PING enviado a 127.0.0.1:17379
+17/06/2025 - 21:16:58 [INFO] PING enviado a 127.0.0.1:17379
+17/06/2025 - 21:17:28 [INFO] PING enviado a 127.0.0.1:17379
+17/06/2025 - 21:17:58 [INFO] PING enviado a 127.0.0.1:17379
+17/06/2025 - 21:18:12 [INFO] Server conectado. Esperando conexiones...
+17/06/2025 - 21:18:12 [DEBUG] Tenemos que conectarnos con el master: 127.0.0.1:17379, en el NEW SERVER
+17/06/2025 - 21:18:12 [INFO] A punto de conectar al nodo maestro: 127.0.0.1:17379
+17/06/2025 - 21:18:12 [DEBUG] Instancia de Master creada
+17/06/2025 - 21:18:12 [INFO] Nodo creado con ID: 085282ad-388f-4fa7-8318-b55805253704
+17/06/2025 - 21:18:12 [DEBUG] Por entrar al if para recibir comandos del master.
+17/06/2025 - 21:18:12 [DEBUG] Tenemos un nodo maestro, vamos a recibir comandos de él.
+17/06/2025 - 21:18:12 [INFO] Conectando al nodo maestro: 127.0.0.1
+17/06/2025 - 21:18:12 [INFO] Conectando al socket del master en 127.0.0.1:17379
+17/06/2025 - 21:18:12 [DEBUG] Conexión al master establecida
+17/06/2025 - 21:18:12 [INFO] Mensaje MEET enviado al master
+17/06/2025 - 21:18:12 [DEBUG] Esperando PONG del master...
+17/06/2025 - 21:18:12 [DEBUG] Bytes leídos para el pong del master: 58
+17/06/2025 - 21:18:12 [INFO] PONG recibido del master
+17/06/2025 - 21:18:12 [DEBUG] Vamos a crear el master neighbor
+17/06/2025 - 21:18:12 [DEBUG] Master neighbor creado con id: fbf2ae47-e7b6-433c-af3c-d0e7686e3746
+17/06/2025 - 21:18:12 [DEBUG] Master neighbor agregado al cluster_info
+17/06/2025 - 21:18:12 [DEBUG] Conexion al nodo maestro establecida.
+17/06/2025 - 21:18:12 [DEBUG] Estamos por hacer bind al puerto de replicacion: 7378
+17/06/2025 - 21:18:12 [INFO] Escuchando comandos del master en el puerto de replicacion: 127.0.0.1:7378
+17/06/2025 - 21:18:13 [INFO] Conexion establecida con el nodo maestro: 127.0.0.1:17379
+17/06/2025 - 21:18:13 [DEBUG] Pudimos conectar al nodo master al final de start_replication.
+17/06/2025 - 21:18:13 [DEBUG] Lanzando thread para manejar comandos del nodo maestro...
+17/06/2025 - 21:18:13 [INFO] Iniciando el thread de comandos del nodo maestro.
+17/06/2025 - 21:18:42 [INFO] PING enviado a 127.0.0.1:17379
+17/06/2025 - 21:19:08 [INFO] Comando recibido: meet
+17/06/2025 - 21:19:08 [INFO] Comando recibido: meet
+17/06/2025 - 21:19:08 [DEBUG] Vamos a entrar a star_conection con 127.0.0.1:16389
+17/06/2025 - 21:19:08 [INFO] Conectando al nodo 127.0.0.1:16389
+17/06/2025 - 21:19:08 [INFO] Conexión establecida con el nodo 127.0.0.1:16389
+17/06/2025 - 21:19:08 [DEBUG] Vamos a esperar un PONG del nodo 127.0.0.1:16389
+17/06/2025 - 21:19:08 [DEBUG] Bytes leídos para el pong del master: 134
+17/06/2025 - 21:19:08 [INFO] Mensaje PONG recibido correctamente
+17/06/2025 - 21:19:08 [DEBUG] Vamos a agregar el vecino
+17/06/2025 - 21:19:08 [INFO] Nodo vecino agregado: 819f0ad0-e7e5-4c65-9d01-cc74014ddff1
+17/06/2025 - 21:19:08 [DEBUG] Vamos a lanzar el hilo de recepción de mensajes
+17/06/2025 - 21:19:08 [INFO] Hilo de recepción de mensajes iniciado
+17/06/2025 - 21:19:08 [DEBUG] Enviando respuesta al cliente: 5 bytes
+17/06/2025 - 21:19:08 [DEBUG] Respuesta enviada correctamente.
+17/06/2025 - 21:19:08 [DEBUG] Comando procesado y respuesta enviada al cliente en handle_commands.
+17/06/2025 - 21:19:10 [INFO] Conexion aceptada
+17/06/2025 - 21:19:10 [WARN] Llego un MEET de un nodo ya conocido: fbf2ae47-e7b6-433c-af3c-d0e7686e3746
+17/06/2025 - 21:19:12 [INFO] PING enviado a 127.0.0.1:17379
+17/06/2025 - 21:19:12 [INFO] PING enviado a 127.0.0.1:16389
+17/06/2025 - 21:19:12 [INFO] PONG recibido de nodo: 819f0ad0-e7e5-4c65-9d01-cc74014ddff1
+17/06/2025 - 21:19:12 [DEBUG] Nodo conocido: 127.0.0.1:16379, skippeamos el meet
+17/06/2025 - 21:19:12 [DEBUG] Nodo conocido: 127.0.0.1:16378, skippeamos el meet
+17/06/2025 - 21:19:16 [INFO] PING actualizado para nodo: 819f0ad0-e7e5-4c65-9d01-cc74014ddff1
+17/06/2025 - 21:19:16 [DEBUG] Nodo conocido: 127.0.0.1:16379, skippeamos el meet
+17/06/2025 - 21:19:16 [DEBUG] Nodo conocido: 127.0.0.1:16378, skippeamos el meet
+17/06/2025 - 21:19:17 [WARN] Conexión vacía desde 127.0.0.1:55688
+17/06/2025 - 21:19:17 [DEBUG] SE CERRÓ EL NODO EN LA DIRECCIÓN 127.0.0.1:55688
+17/06/2025 - 21:19:17 [ERROR] Hubo un error al leer del socket.

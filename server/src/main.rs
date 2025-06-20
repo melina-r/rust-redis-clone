@@ -23,4 +23,5 @@ fn main() {
     };
 
     server.accept_clients();
+    println!("Llegando al final del main, el servidor se ha detenido.");
 }

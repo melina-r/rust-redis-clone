@@ -1,5 +1,5 @@
 use std::{
-    io::{self, Cursor, Error, ErrorKind},
+    io::{self, Error, ErrorKind},
     net::Ipv4Addr,
 };
 
