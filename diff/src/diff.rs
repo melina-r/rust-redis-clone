@@ -141,13 +141,19 @@ pub fn parse_vec_diff_ops_to_string(ops: &[DiffOp]) -> String{
     let mut string = String::new();
     for op in ops{
         match op {
-            DiffOp::Delete{pos, len} => {string.push_str(&pos.to_string());
+            DiffOp::Delete{pos, len} => {string.push_str("DELETE");
+                string.push(':');
+                string.push_str(&pos.to_string());
                 string.push(':');
                 string.push_str(&len.to_string())},
-            DiffOp::Insert{pos, text} => {string.push_str(&pos.to_string());
+            DiffOp::Insert{pos, text} => {string.push_str("INSERT");
+                string.push(':');
+                string.push_str(&pos.to_string());
                 string.push(':');
                 string.push_str(text)},
-            DiffOp::Replace{pos,old,new} => {string.push_str(&pos.to_string());
+            DiffOp::Replace{pos,old,new} => {string.push_str("REPLACE");
+                string.push(':');
+                string.push_str(&pos.to_string());
                 string.push(':');
                 string.push_str(old);
                 string.push(':');

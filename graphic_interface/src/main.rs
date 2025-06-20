@@ -1,8 +1,11 @@
-use eframe::egui;
+use eframe::egui::{self, Vec2};
 use graphic_interface::egui_client_commands::EguiClientCommand;
 use graphic_interface::egui_client_document::EguiClientDocument;
+use::graphic_interface::spreadsheet_view::SpreadsheetApp;
+use graphic_interface::document_view::DocumentEditor;
 
-fn main() {
+fn main() -> Result<(), eframe::Error> {
+    /*
     let native_options = eframe::NativeOptions::default();
     let mut value = String::new();
 
@@ -80,5 +83,32 @@ impl eframe::App for EguiChoose<'_> {
                 }
             });
         });
-    }
+    } */
+
+   /*
+    let options = eframe::NativeOptions {
+        viewport: egui::ViewportBuilder::default()
+            .with_inner_size(Vec2::new(800.0, 600.0)),
+        ..Default::default()
+    };
+
+    eframe::run_native(
+        "Hoja de Cálculo",
+        options,
+        Box::new(|_cc| Ok(Box::new(SpreadsheetApp::default()))),
+    )*/
+
+    let options = eframe::NativeOptions {
+        viewport: egui::ViewportBuilder::default()
+            .with_inner_size(Vec2::new(800.0, 600.0))
+            .with_title("Editor de Documentos"),
+        ..Default::default()
+    };
+
+    eframe::run_native(
+        "Editor de Documentos", // nombre de la app (solo por convención)
+        options,
+        Box::new(|_cc| Ok(Box::new(DocumentEditor::default()))),
+    )
+
 }
