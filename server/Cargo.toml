@@ -8,3 +8,12 @@ writer = { path = "../writer" }
 protocol = { path = "../protocol" }
 hashdata = { path = "../hashdata"}
 channels = { path = "../channels" }
+cluster_protocol = { path = "../cluster_protocol" }
+chrono = "0.4.41"
+crc16 = "0.4.0"
+
+[dependencies.uuid]
+version = "1.17.0"
+features = [
+    "v4",
+]

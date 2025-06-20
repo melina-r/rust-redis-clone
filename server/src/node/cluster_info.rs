@@ -1,0 +1,171 @@
+use std::{
+    net::Ipv4Addr,
+    sync::{Arc, Mutex},
+};
+
+use uuid::Uuid;
+
+use crate::node::{master::Master, neighbor_node::NeighborNode};
+
+pub type KnownNodesReference = Arc<Mutex<Vec<NeighborNode>>>;
+pub type ClusterInfoReference = Arc<Mutex<ClusterInfo>>;
+
+pub struct ClusterInfo {
+    node_id: Uuid,
+    ip: Ipv4Addr,
+    port: u16,
+    config_epoch: u64,
+    assigned_hashslots: (u16, u16),
+    master: Option<Master>,
+    known_nodes: KnownNodesReference,
+    last_ping: u64, //String,
+    last_pong: u64, //String,
+    link_state: bool,
+}
+
+impl ClusterInfo {
+    pub fn new(
+        node_id: Uuid,
+        ip: Ipv4Addr,
+        port: u16,
+        config_epoch: u64,
+        assigned_hashslots: (u16, u16),
+        master: Option<Master>,
+        known_nodes: KnownNodesReference,
+        last_ping: u64,
+        last_pong: u64,
+        link_state: bool,
+    ) -> Self {
+        ClusterInfo {
+            node_id,
+            ip,
+            port,
+            config_epoch,
+            assigned_hashslots,
+            master,
+            known_nodes,
+            last_ping,
+            last_pong,
+            link_state,
+        }
+    }
+
+    // Getters
+    pub fn get_node_id(&self) -> Uuid {
+        self.node_id
+    }
+
+    pub fn get_self_id(&self) -> Uuid {
+        self.node_id
+    }
+
+    pub fn get_ip(&self) -> Ipv4Addr {
+        self.ip
+    }
+
+    pub fn get_port(&self) -> u16 {
+        self.port
+    }
+
+    pub fn get_addr(&self) -> String {
+        format!("{}:{}", self.ip, self.port)
+    }
+
+    pub fn get_config_epoch(&self) -> u64 {
+        self.config_epoch
+    }
+
+    pub fn get_assigned_hashslots(&self) -> (u16, u16) {
+        self.assigned_hashslots
+    }
+
+    pub fn get_known_nodes(&self) -> KnownNodesReference {
+        Arc::clone(&self.known_nodes)
+    }
+
+    pub fn get_last_ping(&self) -> u64 {
+        self.last_ping
+    }
+
+    pub fn get_last_pong(&self) -> u64 {
+        self.last_pong
+    }
+
+    pub fn is_linked(&self) -> bool {
+        self.link_state
+    }
+
+    pub fn get_master_id(&self) -> Option<Uuid> {
+        self.master.as_ref().map(|master| master.get_id())
+    }
+
+    pub fn get_master_ip(&self) -> Option<Ipv4Addr> {
+        self.master.as_ref().map(|master| master.get_ip())
+    }
+
+    pub fn get_master_port(&self) -> Option<u16> {
+        self.master.as_ref().map(|master| master.get_port())
+    }
+
+    pub fn get_master_addr(&self) -> Option<String> {
+        self.master.as_ref().map(|master| master.get_addr())
+    }
+
+    pub fn check_hashslots(&self, hashslot_position: u16) -> bool {
+        hashslot_position >= self.assigned_hashslots.0
+            && hashslot_position <= self.assigned_hashslots.1
+    }
+
+    // Setters
+    pub fn set_config_epoch(&mut self, epoch: u64) {
+        self.config_epoch = epoch;
+    }
+
+    pub fn set_assigned_hashslots(&mut self, assigned_hashslots: (u16, u16)) {
+        self.assigned_hashslots = assigned_hashslots;
+    }
+
+    pub fn set_last_ping(&mut self, timestamp: u64) {
+        self.last_ping = timestamp;
+    }
+
+    pub fn set_last_pong(&mut self, timestamp: u64) {
+        self.last_pong = timestamp;
+    }
+
+    pub fn set_link_state(&mut self, state: bool) {
+        self.link_state = state;
+    }
+
+    pub fn set_master_id(&mut self, master_id: Uuid) {
+        if let Some(master) = &mut self.master {
+            master.set_id(master_id);
+        } else {
+            self.master = Some(Master::new(Ipv4Addr::UNSPECIFIED, 0, master_id));
+        }
+    }
+
+    pub fn set_master_ip(&mut self, master_ip: Ipv4Addr) {
+        if let Some(master) = &mut self.master {
+            master.set_ip(master_ip);
+        } else {
+            self.master = Some(Master::new(master_ip, 0, Uuid::new_v4()));
+        }
+    }
+
+    pub fn set_master_port(&mut self, master_port: u16) {
+        if let Some(master) = &mut self.master {
+            master.set_port(master_port);
+        } else {
+            self.master = Some(Master::new(
+                Ipv4Addr::UNSPECIFIED,
+                master_port,
+                Uuid::new_v4(),
+            ));
+        }
+    }
+
+    pub fn set_master(&mut self, master: Master) {
+        self.master = Some(master);
+    }
+}

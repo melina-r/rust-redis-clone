@@ -1,16 +1,26 @@
+use std::env::args;
+
 use server::Server;
 
-mod server;
-mod node;
 mod commands;
-// use writer::writer::*;
+mod config;
+mod logs;
+mod node;
+mod server;
 
 fn main() {
-    let server = match Server::new() {
+    // cargo run <config_file> replicaof=NO_ONE
+    // cargo run <config_file> replicaof=127.0.0.1:8080
+    let args: Vec<String> = args().collect();
+    let mut replication: Option<&str> = None;
+    if args.len() > 2 {
+        replication = args[2].split("=").last();
+    }
+
+    let server = match Server::new(&args[1], replication) {
         Some(svr) => svr,
-        None => return
+        None => return,
     };
-    
+
     server.accept_clients();
 }
-

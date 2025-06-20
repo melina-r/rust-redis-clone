@@ -1,5 +1,11 @@
 pub struct Serializer;
 
+impl Default for Serializer {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
 impl Serializer {
     pub fn new() -> Serializer {
         Serializer
@@ -30,7 +36,7 @@ impl Serializer {
     pub fn serialize_integer_from_i16(&self, data: &i16) -> Vec<u8> {
         format!(":{}\r\n", data).into_bytes()
     }
-     
+
     pub fn serialize_integer_from_i64(&self, data: &i64) -> Vec<u8> {
         format!(":{}\r\n", data).into_bytes()
     }
@@ -39,11 +45,12 @@ impl Serializer {
         let mut buf = Vec::new();
         buf.extend_from_slice(format!("*{}\r\n", elements.len()).as_bytes());
         for el in elements {
-            if *el == "$-1\r\n"{
+            if *el == "$-1\r\n" {
                 buf.extend_from_slice(el.as_bytes());
-            }else{
-            buf.extend_from_slice(&self.serialize_bulk_string(el));
-            }        }
+            } else {
+                buf.extend_from_slice(&self.serialize_bulk_string(el));
+            }
+        }
         buf
     }
 
@@ -51,10 +58,10 @@ impl Serializer {
         let mut buf = Vec::new();
         buf.extend_from_slice(format!("*{}\r\n", elements.len()).as_bytes());
         for el in elements {
-            if *el == "$-1\r\n"{
+            if *el == "$-1\r\n" {
                 buf.extend_from_slice(el.as_bytes());
-            }else{
-            buf.extend_from_slice(&self.serialize_bulk_string(el));
+            } else {
+                buf.extend_from_slice(&self.serialize_bulk_string(el));
             }
         }
         buf
@@ -65,11 +72,10 @@ impl Serializer {
         buf.extend_from_slice(b"*-1\r\n");
         buf
     }
-    
+
     pub fn serialize_null_bulk_string_value(&self) -> Vec<u8> {
         let mut buf = Vec::new();
         buf.extend_from_slice(b"$-1\r\n");
         buf
     }
 }
-

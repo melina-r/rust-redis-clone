@@ -4,15 +4,15 @@ use std::fmt;
 pub enum ChannelError {
     InvalidSubId,
     InvalidChannel,
-    SubscriptionNotFound
+    SubscriptionNotFound,
 }
 
-impl fmt::Display for ChannelError { 
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { 
+impl fmt::Display for ChannelError {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         let message = match self {
             ChannelError::InvalidSubId => "Could not get client ID",
             ChannelError::InvalidChannel => "Channel not found",
-            ChannelError::SubscriptionNotFound => "No subscription was found."
+            ChannelError::SubscriptionNotFound => "No subscription was found.",
         };
         write!(f, "{}", message)
     }

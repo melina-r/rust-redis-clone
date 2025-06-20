@@ -4,5 +4,5 @@ use std::collections::{HashSet, VecDeque};
 pub enum HashData {
     Text(String),
     List(VecDeque<String>),
-    Set(HashSet<String>)
+    Set(HashSet<String>),
 }
