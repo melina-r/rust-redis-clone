@@ -319,7 +319,8 @@ impl Node {
                 "Master neighbor creado con id: {}",
                 master_neighbor.get_id()
             );
-            
+            cluster.set_master_id(master_neighbor.get_id());
+
             cluster.add_known_node(master_neighbor);
             log_debug!(
                 &logger,

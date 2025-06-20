@@ -130,7 +130,7 @@ pub fn meet(ip: &str, port: u16, cluster: ClusterInfoReference, logger: &Sender<
                 CommandError::NoValueAssociated
             })?;
         
-        log_debug!(logger, "agregando nodo vecino: {}", neighbor.get_addr());
+        log_debug!(logger, "agregando nodo vecino: {} - {}", neighbor.get_id(), neighbor.get_addr());
         if let Ok(mut cluster_guard) = cluster.lock() {
             cluster_guard.add_known_node(neighbor);
         } else {
@@ -566,6 +566,9 @@ fn start_failover_process(cluster: ClusterInfoReference, logger: &Sender<Vec<u8>
         log_error!(logger, "Error al lockear cluster_info para iniciar el proceso de failover");
         return;
     }
+
+    log_info!(logger, "Esperamos un NODE_TIME_OUT para que todos los nodos se enteren que el master está caído.");
+    sleep(Duration::from_millis(35000));
     
     log_info!(logger, "Enviando FAILOVER_AUTH_REQUEST a todos los nodos maestros");
     if let Ok(mut guard) = cluster.lock() {
@@ -780,7 +783,7 @@ fn mark_node_as_disconnected(
             if let Some(n) = neighbors.iter_mut().find(|n| n.get_socket_addr() == addr) {
                 log_debug!(&logger, "Nodo encontrado: {}", n.get_addr());
                 n.set_link_state(false);
-                let id = n.get_id();
+
                 log_debug!(&logger, "Nodo {} marcado como desconectado. Nodo master: {}", n.get_addr(), cluster_info.get_master_addr().unwrap_or("N/A".to_string()));
                 if cluster_info.get_master_addr() == Some(addr.to_string()) {
                     log_info!(&logger, "El nodo master se ha desconectado, iniciando proceso de promoción");
