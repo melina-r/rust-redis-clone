@@ -1,5 +1,4 @@
 use eframe::egui::{self, Vec2};
-use graphic_interface::egui_client_commands::EguiClientCommand;
 use graphic_interface::egui_client_document::EguiClientDocument;
 use::graphic_interface::spreadsheet_view::SpreadsheetApp;
 use graphic_interface::document_view::DocumentEditor;
