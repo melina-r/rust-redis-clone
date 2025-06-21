@@ -21,6 +21,8 @@ pub struct ClusterInfo {
     last_pong: u64, //String,
     last_vote_epoch: u64, 
     link_state: bool,
+    failover_auth_count: u8,
+    failover_auth_epoch: u64
 }
 
 impl ClusterInfo {
@@ -36,6 +38,8 @@ impl ClusterInfo {
         last_pong: u64,
         last_vote_epoch: u64,
         link_state: bool,
+        failover_auth_count: u8,
+        failover_auth_epoch: u64,
     ) -> Self {
         ClusterInfo {
             node_id,
@@ -49,6 +53,8 @@ impl ClusterInfo {
             last_pong,
             last_vote_epoch,
             link_state,
+            failover_auth_count,
+            failover_auth_epoch,
         }
     }
 
@@ -101,6 +107,14 @@ impl ClusterInfo {
         self.last_pong
     }
 
+    pub fn get_failover_auth_count(&self) -> u8 {
+        self.failover_auth_count
+    }
+
+    pub fn get_failover_auth_epoch(&self) -> u64 {
+        self.failover_auth_epoch
+    }
+
     pub fn is_linked(&self) -> bool {
         self.link_state
     }
@@ -133,6 +147,18 @@ impl ClusterInfo {
     // Setters
     pub fn set_config_epoch(&mut self, epoch: u64) {
         self.config_epoch = epoch;
+    }
+
+    pub fn set_failover_auth_epoch(&mut self, epoch: u64) {
+        self.failover_auth_epoch = epoch;
+    }
+
+    pub fn reset_failover_auth_count(&mut self) {
+        self.failover_auth_count = 0;
+    }
+
+    pub fn increment_failover_auth_count(&mut self) {
+        self.failover_auth_count += 1;
     }
 
     pub fn set_last_vote_epoch(&mut self, epoch: u64) {

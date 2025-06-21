@@ -91,6 +91,7 @@ impl Client {
         match stream.read(&mut data) {
             Ok(value) => {
                 if value == 0 {
+                    println!("Se leyerón 0 bytes");
                     return String::new();
                 }
 

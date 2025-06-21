@@ -13,7 +13,7 @@ pub struct NeighborNode {
     port: u16,
     socket: Option<TcpStream>,
     assigned_hashslots: (u16, u16),
-    last_ping_received: u64,
+    last_msg_received: u64,
     last_ping_sent: u64,
     config_epoch: u64,
     link_state: bool,
@@ -29,7 +29,7 @@ impl NeighborNode {
         port: u16,
         socket: Option<TcpStream>,
         assigned_hashslots: (u16, u16),
-        last_ping_received: u64,
+        last_msg_received: u64,
         last_ping_sent: u64,
         config_epoch: u64,
         link_state: bool,
@@ -43,7 +43,7 @@ impl NeighborNode {
             port,
             socket,
             assigned_hashslots,
-            last_ping_received,
+            last_msg_received,
             last_ping_sent,
             config_epoch,
             link_state,
@@ -87,8 +87,12 @@ impl NeighborNode {
         self.port
     }
 
-    pub fn get_last_ping_received(&self) -> u64 {
-        self.last_ping_received
+    pub fn get_last_msg_received(&self) -> u64 {
+        self.last_msg_received
+    }
+
+    pub fn get_last_ping_sent(&self) -> u64 {
+        self.last_ping_sent
     }
     
     pub fn get_link_state(&self) -> bool {
@@ -119,8 +123,12 @@ impl NeighborNode {
         }
     }
 
-    pub fn set_last_ping_received(&mut self, timestamp: u64) {
-        self.last_ping_received = timestamp;
+    pub fn set_last_msg_received(&mut self, timestamp: u64) {
+        self.last_msg_received = timestamp;
+    }
+
+    pub fn set_last_ping_sent(&mut self, timestamp: u64) {
+        self.last_ping_sent = timestamp;
     }
 
     pub fn set_config_epoch(&mut self, epoch: u64) {
@@ -195,8 +203,7 @@ impl NeighborNode {
         self.master_id = header.master_id;
         self.master_ip = header.master_ip;
         self.master_port = header.master_port;
-        self.last_ping_received = Utc::now().timestamp_millis() as u64;
-        self.last_ping_sent = Utc::now().timestamp_millis() as u64;
+        self.last_msg_received = Utc::now().timestamp_millis() as u64;
     }
 
     pub fn string(&self) -> String {
@@ -210,7 +217,7 @@ impl NeighborNode {
             self.port,
             self.assigned_hashslots.0,
             self.assigned_hashslots.1,
-            self.last_ping_received,
+            self.last_msg_received,
             self.last_ping_sent,
             self.config_epoch,
         )

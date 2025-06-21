@@ -69,6 +69,8 @@ impl Node {
                 Utc::now().timestamp_millis() as u64, // Último pong en milisegundos
                 0,
                 false,
+                0,
+                0
             ))),
             replicas: Arc::new(Mutex::new(Vec::new())),
         };

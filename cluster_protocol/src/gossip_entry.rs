@@ -12,6 +12,7 @@ pub struct GossipEntry {
     pub port: u16,
     pub last_ping_sent: u64,
     pub last_ping_received: u64,
+    pub link_state: u8
 }
 
 impl GossipEntry {
@@ -21,6 +22,7 @@ impl GossipEntry {
         port: u16,
         last_ping_sent: u64,
         last_ping_received: u64,
+        link_state: u8,
     ) -> GossipEntry {
         GossipEntry {
             node_id,
@@ -28,6 +30,7 @@ impl GossipEntry {
             port,
             last_ping_sent,
             last_ping_received,
+            link_state,
         }
     }
 
@@ -39,6 +42,7 @@ impl GossipEntry {
         buf.extend_from_slice(&self.port.to_be_bytes());
         buf.extend_from_slice(&self.last_ping_sent.to_be_bytes());
         buf.extend_from_slice(&self.last_ping_received.to_be_bytes());
+        buf.push(self.link_state);
 
         buf
     }
@@ -48,7 +52,8 @@ impl GossipEntry {
         4 +  // IP
         2 +  // Port
         8 +  // Last ping sent
-        8 // Last ping received
+        8 +  // Last ping received
+        1 // Link state
     }
 
     pub fn from_bytes(buf: &[u8]) -> io::Result<Self> {
@@ -84,12 +89,16 @@ impl GossipEntry {
         let last_ping_received = u64::from_be_bytes(buf[cursor..cursor + 8].try_into().unwrap());
         cursor += 8;
 
+        let link_state = buf[cursor];
+        cursor += 1;
+
         Ok(GossipEntry {
             node_id,
             ip,
             port,
             last_ping_sent,
             last_ping_received,
+            link_state
         })
     }
 }

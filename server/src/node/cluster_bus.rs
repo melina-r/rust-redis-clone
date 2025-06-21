@@ -6,6 +6,7 @@ use std::{
     time::{self, Duration},
 };
 
+use chrono::Utc;
 use cluster_protocol::{
     Message,
     gossip_entry::GossipEntry,
@@ -176,8 +177,9 @@ fn build_gossip_entry(clusterinfo: &MutexGuard<ClusterInfo>) -> Vec<GossipEntry>
             neighbor.get_id(),
             neighbor.get_ip(),
             neighbor.get_port(),
-            neighbor.get_last_ping_received(),
-            neighbor.get_last_ping_received(),
+            neighbor.get_last_ping_sent(),
+            neighbor.get_last_msg_received(),
+            neighbor.get_link_state() as u8,
         );
         neighbors_data.push(gossip_entry);
     }
@@ -294,6 +296,8 @@ fn handle_meet_message(
 
     log_debug!(logger, "Vamos a agregar a los nodos que no conocemos del gossip");
     for gossip_entry in gossip {
+        
+
         if neighbors_ids.contains(&gossip_entry.node_id) {
             log_debug!(logger, "Nodo conocido: {}:{}, skippeamos el meet", gossip_entry.ip, gossip_entry.port);
             continue;
@@ -363,6 +367,7 @@ fn handle_ping_message(
             for neighbor in guard.get_mut_known_nodes().iter_mut() {
                 if neighbor.get_id() == header.node_id {
                     neighbor.update_from_header(header);
+                    
                     log_info!(
                         logger,
                         "PING actualizado para nodo: {:?}",
@@ -482,12 +487,9 @@ fn match_message_data(
             handle_failover_auth_request(&cluster, &message.header, logger, stream);
         }
 
-        _ => {
-            log_warning!(
-                logger,
-                "Mensaje desconocido recibido {:?}",
-                message.header.node_id
-            );
+        MessageData::FailoverAuthAck { .. } => {
+            log_info!(logger, "Recibido FAILOVER_AUTH_ACK de {:?}", message.header.node_id);
+            handle_failover_auth_ack(&cluster, &message.header, logger);
         }
     };
 }
@@ -542,6 +544,7 @@ fn ignore_message(
 }
 
 fn start_failover_process(cluster: ClusterInfoReference, logger: &Sender<Vec<u8>>) {
+    // FALTAN CHEQUEOS DE QUE OTRA REPLICA HAYA SIDO PROMOVIDA A MASTER
     /*
     1. Incrementar el currentEpoch
     2. Enviar un FAILOVER_AUTH_REQUEST a todos los master del cluster
@@ -553,8 +556,8 @@ fn start_failover_process(cluster: ClusterInfoReference, logger: &Sender<Vec<u8>
      */
     const NODE_TIME_OUT: u64 = 2000; // 2 segundos
     const MIN_VOTES: u8 = 2; // Necesitamos al menos 2 votos para promovernos a master
-    let mut votes: u8 = 0;
     let msg: Message;
+    let mut promote = false;
 
     log_debug!(logger, "Vamos a aumentar el currentEpoch del cluster_info y enviar FAILOVER_AUTH_REQUEST a todos los nodos maestros");
     if let Ok(mut guard) = cluster.lock() {
@@ -569,6 +572,14 @@ fn start_failover_process(cluster: ClusterInfoReference, logger: &Sender<Vec<u8>
 
     log_info!(logger, "Esperamos un NODE_TIME_OUT para que todos los nodos se enteren que el master está caído.");
     sleep(Duration::from_millis(35000));
+    if let Ok(mut guard) = cluster.lock() {
+        log_debug!(logger, "Vamos a setear el failover_auth_epoch al currentEpoch");
+        let epoch = guard.get_config_epoch();
+        guard.set_failover_auth_epoch(epoch);
+    } else {
+        log_error!(logger, "Error al lockear cluster_info para setear failover_auth_epoch");
+        return;
+    }
     
     log_info!(logger, "Enviando FAILOVER_AUTH_REQUEST a todos los nodos maestros");
     if let Ok(mut guard) = cluster.lock() {
@@ -597,68 +608,45 @@ fn start_failover_process(cluster: ClusterInfoReference, logger: &Sender<Vec<u8>
             } else {
                 log_info!(logger, "FAILOVER_AUTH_REQUEST enviado a {}", neighbor_node.get_addr());
             }
-
-            log_debug!(logger, "VOY A ESPERAR LA RESPUESTA DEL NODO MASTER, ESTO PUEDE LLEGAR A BLOQUEAR TODO");
-            // if stream.set_read_timeout(Some(Duration::from_secs(NODE_TIME_OUT))).is_ok() {
-            //     log_debug!(logger, "Timeout de lectura establecido a {} segundos", NODE_TIME_OUT);
-            // } else {
-            //     log_error!(logger, "Error estableciendo timeout de lectura para {}", neighbor_node.get_addr());
-            // };
-
-            loop {
-                log_debug!(logger, "Esperando respuesta de {}", neighbor_node.get_addr());
-                let mut buf = [0u8; 1024];
-                if let Ok(bytes) = stream.read(&mut buf) {
-                    if stream.set_read_timeout(None).is_ok() {
-                        //log_debug!(logger, "Timeout de lectura desactivado");
-                    } else {
-                        log_error!(logger, "Error desactivando timeout de lectura para {}", neighbor_node.get_addr());
-                    };
-
-                    if bytes == 0 {
-                        log_warning!(logger, "Conexión vacía desde {}", neighbor_node.get_addr());
-                        continue;
-                    }
-
-                    match Message::from_bytes(&buf[..bytes]) {
-                        Ok(message) => {
-                            if let MessageData::FailoverAuthAck { .. } = message.data {
-                                //  acá podríamos validar que el currentEpoch del mensaje sea mayor al nuestro
-                                log_info!(logger, "Recibido FAILOVER_AUTH_ACK de {}", neighbor_node.get_addr());
-                                votes += 1;
-                                break;
-                            } else {
-                                log_warning!(logger, "Mensaje recibido no es un FAILOVER_AUTH_ACK");
-                            }
-                        }
-                        Err(e) => {
-                            log_error!(logger, "Error parseando mensaje de {}: {}", neighbor_node.get_addr(), e);
-                        }
-                    }
-                } else {
-                    log_error!(logger, "Error leyendo del stream de {}", neighbor_node.get_addr());
-                    break;
-                }
-            }
-            
-        }
+        }   
     } else {
         log_error!(logger, "Error al lockear known_nodes para enviar FAILOVER_AUTH_REQUEST");
         return;
     }
 
-    if votes >= MIN_VOTES {
-        log_info!(logger, "Votos recibidos: {}. Promoviendo a master.", votes);
-        self_promote_to_master(cluster, logger);
-    } else {
-        log_info!(logger, "Votos recibidos: {}. No se alcanza el mínimo requerido.", votes);
-        // Esperar NODE_TIME_OUT * 4 y volver a intentarlo
-        // Acá creo que tenemos que chequear si la otra replica no se convirtió en master 
-        // antes de volver a intentarlo. Según entiendo en otro hilo se siguen procesando
-        // los ping-pong y si una replica se convierte en master, entonces si hay otro 
-        // master se nos va a setear y ya no va a estar caido el master.
+    log_debug!(logger, "VOY A ESPERAR EL ACK o QUE PASE EL TIMEOUT");
+    let start_time = std::time::Instant::now();
+    /*
+        Acá lo que tendría que hacer es chequear que timelapse sea menor al node_time_out
+        y que ademas ya no haya un nuevo master
+    */
+
+    loop {
+        if start_time.elapsed() >= Duration::from_millis(NODE_TIME_OUT * 2) {
+            log_info!(logger, "Tiempo de espera excedido, saliendo del bucle de espera");
+            break;
+        }
+
+        if let Ok(guard) = cluster.lock() {
+            if guard.get_failover_auth_count() >= MIN_VOTES {
+                log_info!(logger, "Ganamos la elección, tenemos suficientes votos. Promoviendo a master.");
+                promote = true;
+                break;
+            }
+        } else {
+            log_error!(logger, "Error al lockear cluster_info para manejar FAILOVER_AUTH_ACK");
+        }
     }
 
+    if promote {
+        log_info!(logger, "Promoviendo nodo a master");
+        self_promote_to_master(cluster, &logger);
+    } else {
+        log_info!(logger, "No se logró promover el nodo a master, esperando NODE_TIME_OUT * 4 para reintentar");
+        sleep(Duration::from_millis(NODE_TIME_OUT * 4));
+        start_failover_process(cluster, logger);
+    }
+    
 }
 
 fn self_promote_to_master(cluster: ClusterInfoReference, logger: &Sender<Vec<u8>>) {
@@ -767,6 +755,28 @@ fn handle_failover_auth_request(cluster: &ClusterInfoReference, header: &NodeHea
 
     }
 
+}
+
+fn handle_failover_auth_ack(
+    cluster: &ClusterInfoReference,
+    header: &NodeHeader,
+    logger: &Sender<Vec<u8>>,
+) {
+    log_info!(logger, "Recibido FAILOVER_AUTH_ACK de {:?}", header.node_id);
+    if let Ok(mut guard) = cluster.lock() {
+        // este chequeo quizas es necesario pero me está complicando la lógica
+        // if guard.get_failover_auth_epoch() == header.config_epoch {
+        //     log_info!(logger, "Voto recibido de {:?}, incrementando failover_auth_count", header.node_id);
+        //     guard.increment_failover_auth_count();
+        //     log_debug!(logger, "Nuevo failover_auth_count: {}", guard.get_failover_auth_count());
+        // } else {
+        //     log_warning!(logger, "FAILOVER_AUTH_ACK de {:?} con epoch {} no coincide con el esperado {}", header.node_id, header.config_epoch, guard.get_failover_auth_epoch());
+        // }
+        log_info!(logger, "Voto recibido de {:?}, incrementando failover_auth_count", header.node_id);
+        guard.increment_failover_auth_count();
+    } else {
+        log_error!(logger, "Error al lockear cluster_info para manejar FAILOVER_AUTH_ACK");
+    }
 }
 
 fn mark_node_as_disconnected(
@@ -998,6 +1008,8 @@ pub fn send_ping(node: &mut Node) {
                     } else {
                         log_info!(&logger_reference, "PING enviado a {}", neighbor.get_addr());
                     }
+
+                    neighbor.set_last_ping_sent(Utc::now().timestamp_millis() as u64);
                 }
             } else {
                 log_error!(
