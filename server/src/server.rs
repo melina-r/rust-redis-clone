@@ -1,9 +1,11 @@
 use crate::commands::channels::channel::{publish_message, subscribe, unsubscribe};
 use crate::commands::cluster_commands::cluster::*;
 use crate::commands::errors::CommandError;
-use crate::logs::{log_error, log_info};
+use crate::logs::{log_debug, log_error, log_info};
+use crate::node::{self};
 use crate::node::redis_node::Node;
 use channels::channel_controller::ChannelController;
+use node::master::Master;
 use core::str;
 use protocol::parser::Parser;
 use protocol::resp_value::RespValue;
@@ -28,13 +30,13 @@ const ALLOWED_COMMANDS: &str =
                                 sadd scard sdiff sinter sismember smembers smove spop srem sunion
                                 append get getdel getrange getset set strlen mget mset incr decr";
 
+
+
 pub struct Server {
     listener: TcpListener,
     node: Arc<Mutex<Node>>,
     channel_controller: Arc<Mutex<ChannelController>>,
     log_channel: Sender<Vec<u8>>,
-    config: Config,
-    is_master: bool,
 }
 
 impl Server {
@@ -72,12 +74,15 @@ impl Server {
 
         let channel_controller = Arc::new(Mutex::new(ChannelController::new()));
 
-        let mut master_ip = "";
-        let mut master_port = "";
+        let mut master = None;
+        let mut master_clone = None;
+        let master_ip;
+        let master_port;
         if let Some(master_addr) = replication {
+            log_debug!(log_channel, "Tenemos que conectarnos con el master: {}, en el NEW SERVER", master_addr);
             let mut parts = master_addr.split(':');
             master_ip = match parts.next() {
-                Some(ip) => ip,
+                Some(ip) => Ipv4Addr::from_str(ip).ok()?,
                 None => {
                     log_error!(
                         log_channel,
@@ -88,7 +93,7 @@ impl Server {
                 }
             };
             master_port = match parts.next() {
-                Some(port_str) => port_str,
+                Some(port_str) => port_str.parse::<u16>().ok()?,
                 None => {
                     log_error!(
                         log_channel,
@@ -98,16 +103,26 @@ impl Server {
                     return None;
                 }
             };
+
+            log_info!(
+                log_channel,
+                "A punto de conectar al nodo maestro: {}:{}",
+                master_ip,
+                master_port
+            );
+            let master_instance = Master::new(master_ip, master_port);
+            log_debug!(log_channel, "Instancia de Master creada");
+            master_clone = Some(master_instance.clone());
+            master = Some(master_instance);
         }
 
         let node = match Node::new(
-            Server::read_usize_value(config.get_for_server("node_port".to_string()))?,
-            Server::read_ip_value(config.get_for_server("node_ip".to_string()))?,
+            Server::read_usize_value(config.get_for_server("node_port".to_string())).unwrap(),
+            Server::read_ip_value(config.get_for_server("node_ip".to_string())).unwrap(),
             Server::read_usize_value(config.get_for_server("node_starting_hashlot".to_string()))?,
             Server::read_usize_value(config.get_for_server("node_finishing_hashlot".to_string()))?,
             log_channel.clone(),
-            Ipv4Addr::from_str(master_ip).ok(),
-            master_port.parse::<u16>().ok(),
+            master,
         ) {
             Some(node) => {
                 log_info!(log_channel, "Nodo creado con ID: {}", node.get_id());
@@ -119,15 +134,44 @@ impl Server {
             }
         };
 
-        if replication.is_some() {
-            Server::start_replication(
+        println!("DEBUG: Por entrar al if para recibir comandos del master.");
+        log_debug!(log_channel, "Por entrar al if para recibir comandos del master.");
+        if let Some(master) = master_clone {
+            log_debug!(log_channel, "Tenemos un nodo maestro, vamos a recibir comandos de él.");
+            println!("DEBUG: Tenemos un nodo maestro, vamos a recibir comandos de él.");
+            let log_repl = log_channel.clone();
+            let node_repl = Arc::clone(&node);
+            let mut master_stream = match master.start_replication(
                 ip,
                 port,
-                master_ip,
-                master_port,
-                Arc::clone(&node),
-                log_node.clone(),
-            );
+                node_repl.clone(),
+                log_repl.clone()
+            ) {
+                Some(stream) => stream,
+                None => {
+                    log_error!(log_repl, "No se pudo conectar al nodo maestro.");
+                    println!("[ERR] No se pudo conectar al nodo maestro.");
+                    return None;
+                }
+            };
+
+            log_debug!(log_repl, "Lanzando thread para manejar comandos del nodo maestro...");
+            println!("DEBUG: Lanzando thread para manejar comandos del nodo maestro...");
+            let handler = thread::spawn(move || {
+                log_info!(
+                    &log_repl,
+                    "Iniciando el thread de comandos del nodo maestro."
+                );
+                println!("DEBUG: Iniciando el thread de comandos del nodo maestro.");
+                Server::handle_commands(&mut master_stream, &log_repl, node_repl);
+            });
+
+            match handler.join() {
+                Ok(_) => println!("DEBUG: Thread de comandos del nodo maestro finalizado correctamente."),
+                Err(e) => {
+                    println!("[ERR] Error al manejar comandos del nodo maestro: {:?}", e);
+                }
+            }
         }
 
         Some(Server {
@@ -135,88 +179,7 @@ impl Server {
             node,
             channel_controller,
             log_channel: log_node,
-            config,
-            is_master: replication.is_none(),
         })
-    }
-
-    fn start_replication(
-        self_ip: Ipv4Addr,
-        self_port: u16,
-        master_ip: &str,
-        master_port: &str,
-        node: Arc<Mutex<Node>>,
-        log_channel: Sender<Vec<u8>>,
-    ) {
-        log_info!(log_channel, "Conectando al nodo maestro: {}", master_ip);
-
-        let mut node_ref = match node.lock() {
-            Ok(node) => node,
-            Err(_) => {
-                log_error!(
-                    log_channel,
-                    "No se pudo bloquear el nodo para la replicacion."
-                );
-                return;
-            }
-        };
-
-        let master_ip = match Ipv4Addr::from_str(master_ip) {
-            Ok(ip) => ip,
-            Err(_) => {
-                log_error!(log_channel, "IP del nodo maestro inválida: {}", master_ip);
-                return;
-            }
-        };
-        let master_port = match master_port.parse::<u16>() {
-            Ok(port) => port,
-            Err(_) => {
-                log_error!(
-                    log_channel,
-                    "Puerto del nodo maestro inválido: {}",
-                    master_port
-                );
-                return;
-            }
-        };
-        let _ = Node::connect_to_master(&mut node_ref, master_ip, master_port);
-
-        let port_replication = self_port + 1000;
-        let stream = match TcpListener::bind((self_ip, port_replication)) {
-            Ok(stream) => {
-                log_info!(
-                    log_channel,
-                    "Escuchando en el puerto de replicacion: {}",
-                    port_replication
-                );
-                stream
-            }
-            Err(_) => {
-                log_error!(log_channel, "No se pudo levantar el puerto de replicacion.");
-                return;
-            }
-        };
-
-        let mut master_stream = match stream.accept() {
-            Ok((stream, _)) => stream,
-            Err(_) => {
-                log_error!(
-                    log_channel,
-                    "No se pudo aceptar la conexion del nodo maestro."
-                );
-                return;
-            }
-        };
-
-        let log_repl = log_channel.clone();
-        let node_repl = Arc::clone(&node);
-        thread::spawn(move || {
-            log_info!(
-                &log_repl,
-                "Iniciando el thread de comandos del nodo maestro."
-            );
-            Server::handle_commands(&mut master_stream, &log_repl, node_repl);
-        });
     }
 
     fn read_ip_value(mut values: Vec<ConfigParameter>) -> Option<Ipv4Addr> {
@@ -250,6 +213,18 @@ impl Server {
     }
 
     pub fn accept_clients(&self) {
+        if let Ok(node) =self.node.lock() {
+            if node.is_master() {
+                log_info!(self.log_channel, "El nodo es MASTER. Aceptando conexiones de clientes.");
+            } else {
+                log_info!(self.log_channel, "El nodo es REPLICA. No se aceptan conexiones de clientes.");
+                return;
+            }
+        } else {
+            log_error!(self.log_channel, "No se pudo bloquear el nodo para aceptar clientes.");
+            return;
+        }
+
         for stream in self.listener.incoming() {
             match stream {
                 Ok(val) => {
@@ -326,12 +301,16 @@ impl Server {
             };
 
             log_info!(logger, "Comando recibido: {}", data[0]);
-
+            println!("DEBUG: Comando recibido: {}", data[0]);
             if let Ok(mut node) = node.lock() {
                 node.broadcast_command(buffer.as_ref());
                 let response = Server::match_command(&mut node, data, logger);
                 node.save_to_file();
                 send_response(stream, response, logger);
+                log_debug!(
+                    logger,
+                    "Comando procesado y respuesta enviada al cliente en handle_commands."
+                );
             }
             bytes_read = read_from_stream(stream, &mut buffer, logger);
         }
@@ -470,9 +449,11 @@ impl Server {
                 Err(e) => serializer.serialize_error(e.to_string().as_str()),
             },
             _ => match ALLOWED_COMMANDS.contains(&command) {
-                true => match node.execute_command(command, msg) {
-                    Ok(response) => response,
-                    Err(e) => serializer.serialize_error(e.to_string().as_str()),
+                true => {
+                    match node.execute_command(command, msg) {
+                        Ok(response) => response,
+                        Err(e) => serializer.serialize_error(e.to_string().as_str()),
+                    }
                 },
                 false => {
                     serializer.serialize_error(CommandError::InvalidCommand.to_string().as_str())
@@ -542,6 +523,11 @@ fn read_from_stream(
 }
 
 fn send_response(stream: &mut TcpStream, response: Vec<u8>, logger: &Sender<Vec<u8>>) {
+    log_debug!(
+        logger,
+        "Enviando respuesta al cliente: {} bytes",
+        response.len()
+    );
     if stream.write_all(&response /* .as_bytes() */).is_err() {
         log_error!(logger, "Error al enviar la respuesta: {:?}", response);
         return;
@@ -550,4 +536,6 @@ fn send_response(stream: &mut TcpStream, response: Vec<u8>, logger: &Sender<Vec<
     if stream.flush().is_err() {
         log_error!(logger, "Error al enviar la respuesta: {:?}", response);
     }
+
+    log_debug!(logger, "Respuesta enviada correctamente.");
 }

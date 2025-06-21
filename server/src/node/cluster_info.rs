@@ -7,7 +7,6 @@ use uuid::Uuid;
 
 use crate::node::{master::Master, neighbor_node::NeighborNode};
 
-pub type KnownNodesReference = Arc<Mutex<Vec<NeighborNode>>>;
 pub type ClusterInfoReference = Arc<Mutex<ClusterInfo>>;
 
 pub struct ClusterInfo {
@@ -17,7 +16,7 @@ pub struct ClusterInfo {
     config_epoch: u64,
     assigned_hashslots: (u16, u16),
     master: Option<Master>,
-    known_nodes: KnownNodesReference,
+    known_nodes: Vec<NeighborNode>, 
     last_ping: u64, //String,
     last_pong: u64, //String,
     link_state: bool,
@@ -31,7 +30,7 @@ impl ClusterInfo {
         config_epoch: u64,
         assigned_hashslots: (u16, u16),
         master: Option<Master>,
-        known_nodes: KnownNodesReference,
+        known_nodes: Vec<NeighborNode>,
         last_ping: u64,
         last_pong: u64,
         link_state: bool,
@@ -79,8 +78,12 @@ impl ClusterInfo {
         self.assigned_hashslots
     }
 
-    pub fn get_known_nodes(&self) -> KnownNodesReference {
-        Arc::clone(&self.known_nodes)
+    pub fn get_known_nodes(&self) -> &Vec<NeighborNode> {
+        &self.known_nodes
+    }
+
+    pub fn get_mut_known_nodes(&mut self) -> &mut Vec<NeighborNode> {
+        &mut self.known_nodes
     }
 
     pub fn get_last_ping(&self) -> u64 {
@@ -141,7 +144,9 @@ impl ClusterInfo {
         if let Some(master) = &mut self.master {
             master.set_id(master_id);
         } else {
-            self.master = Some(Master::new(Ipv4Addr::UNSPECIFIED, 0, master_id));
+            let mut new_master = Master::new(Ipv4Addr::UNSPECIFIED, 0);
+            new_master.set_id(master_id);
+            self.master = Some(new_master);
         }
     }
 
@@ -149,7 +154,7 @@ impl ClusterInfo {
         if let Some(master) = &mut self.master {
             master.set_ip(master_ip);
         } else {
-            self.master = Some(Master::new(master_ip, 0, Uuid::new_v4()));
+            self.master = Some(Master::new(master_ip, 0));
         }
     }
 
@@ -160,12 +165,15 @@ impl ClusterInfo {
             self.master = Some(Master::new(
                 Ipv4Addr::UNSPECIFIED,
                 master_port,
-                Uuid::new_v4(),
             ));
         }
     }
 
     pub fn set_master(&mut self, master: Master) {
         self.master = Some(master);
+    }
+
+    pub fn add_known_node(&mut self, node: NeighborNode) {
+        self.known_nodes.push(node);
     }
 }

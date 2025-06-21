@@ -1,0 +1,19 @@
+14/06/2025 - 11:56:44 [INFO] Server conectado. Esperando conexiones...
+14/06/2025 - 11:56:44 [INFO] Nodo creado con ID: 4e546677-96f5-4cb9-bfeb-cd7223278182
+14/06/2025 - 11:56:44 [INFO] Conectando al nodo maestro: 127.0.0.1
+14/06/2025 - 11:56:44 [INFO] Abriendo un socket para el master en 127.0.0.1:16389
+14/06/2025 - 11:56:44 [INFO] Escuchando en el puerto de replicacion: 7388
+14/06/2025 - 11:58:56 [INFO] Server conectado. Esperando conexiones...
+14/06/2025 - 11:58:56 [INFO] Nodo creado con ID: 8e31a871-08e6-43ed-8d7e-5e3edb823b87
+14/06/2025 - 11:58:56 [INFO] Conectando al nodo maestro: 127.0.0.1
+14/06/2025 - 11:58:56 [INFO] Abriendo un socket para el master en 127.0.0.1:17389
+14/06/2025 - 11:58:56 [ERROR] Error parseando PONG: Incomplete message - Contenido crudo: 
+14/06/2025 - 11:58:56 [ERROR] Error recibiendo PONG del master: Invalid Message received from node
+14/06/2025 - 11:58:56 [INFO] Escuchando en el puerto de replicacion: 7388
+14/06/2025 - 13:06:26 [INFO] Server conectado. Esperando conexiones...
+14/06/2025 - 13:06:26 [INFO] Nodo creado con ID: 547ddf40-e30b-4d24-b37a-62ac718b9109
+14/06/2025 - 13:06:26 [INFO] Conectando al nodo maestro: 127.0.0.1
+14/06/2025 - 13:06:26 [INFO] Abriendo un socket para el master en 127.0.0.1:17389
+14/06/2025 - 13:06:26 [INFO] Mensaje MEET enviado al master
+14/06/2025 - 13:06:26 [DEBUG] Bytes leídos para el pong del master: 96
+14/06/2025 - 13:06:26 [INFO] Escuchando en el puerto de replicacion: 7388
