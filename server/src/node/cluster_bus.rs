@@ -595,19 +595,12 @@ fn start_failover_process(cluster: ClusterInfoReference, logger: &Sender<Vec<u8>
                 continue;
             }
 
-            let mut stream = match neighbor_node.get_stream_clone() {
-                Ok(stream) => stream,
-                Err(e) => {
-                    log_error!(logger, "Error al clonar el stream del nodo {}: {}", neighbor_node.get_addr(), e);
-                    continue;
-                }
-            }; 
-
-            if let Err(e) = stream.write_all(&bytes) {
-                log_error!(logger, "Error enviando FAILOVER_AUTH_REQUEST a {}: {}", neighbor_node.get_addr(), e);
-            } else {
-                log_info!(logger, "FAILOVER_AUTH_REQUEST enviado a {}", neighbor_node.get_addr());
-            }
+            neighbor_node.send_message(bytes.as_slice())
+                .map_err(|e| {
+                    log_error!(logger, "Error al enviar FAILOVER_AUTH_REQUEST a {}: {}", neighbor_node.get_addr(), e);
+                })
+                .ok();
+            log_info!(logger, "Enviado FAILOVER_AUTH_REQUEST a nodo vecino: {}", neighbor_node.get_addr());
         }   
     } else {
         log_error!(logger, "Error al lockear known_nodes para enviar FAILOVER_AUTH_REQUEST");
@@ -616,13 +609,9 @@ fn start_failover_process(cluster: ClusterInfoReference, logger: &Sender<Vec<u8>
 
     log_debug!(logger, "VOY A ESPERAR EL ACK o QUE PASE EL TIMEOUT");
     let start_time = std::time::Instant::now();
-    /*
-        Acá lo que tendría que hacer es chequear que timelapse sea menor al node_time_out
-        y que ademas ya no haya un nuevo master
-    */
 
     loop {
-        if start_time.elapsed() >= Duration::from_millis(NODE_TIME_OUT * 2) {
+        if start_time.elapsed() >= Duration::from_millis(NODE_TIME_OUT * 20) { // exagero esto para que espere mas tiempo y ver si asi funciona
             log_info!(logger, "Tiempo de espera excedido, saliendo del bucle de espera");
             break;
         }
@@ -644,7 +633,7 @@ fn start_failover_process(cluster: ClusterInfoReference, logger: &Sender<Vec<u8>
     } else {
         log_info!(logger, "No se logró promover el nodo a master, esperando NODE_TIME_OUT * 4 para reintentar");
         sleep(Duration::from_millis(NODE_TIME_OUT * 4));
-        start_failover_process(cluster, logger);
+        start_failover_process(cluster, logger); // acá hay peligro de recursión infinita si no se maneja bien el estado del cluster
     }
     
 }

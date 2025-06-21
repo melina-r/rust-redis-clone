@@ -96,3 +96,100 @@
 21/06/2025 - 13:56:54 [INFO] PING enviado a 127.0.0.1:16389
 21/06/2025 - 13:56:54 [INFO] PING enviado a 127.0.0.1:16399
 21/06/2025 - 13:57:09 [INFO] Cliente 1750524932442305890 desconectado. Direccion: 127.0.0.1:48336
+21/06/2025 - 14:58:01 [INFO] Server conectado. Esperando conexiones...
+21/06/2025 - 14:58:01 [INFO] Abriendo un socket para replicas en 127.0.0.1:17379
+21/06/2025 - 14:58:01 [INFO] Nodo creado con ID: 5203e44a-9b0a-411e-ae4f-05cde0884b51
+21/06/2025 - 14:58:01 [DEBUG] Por entrar al if para recibir comandos del master.
+21/06/2025 - 14:58:01 [INFO] El nodo es MASTER. Aceptando conexiones de clientes.
+21/06/2025 - 14:58:08 [DEBUG] Nueva conexión de replica recibida
+21/06/2025 - 14:58:08 [DEBUG] Lanzando hilo para manejar replica
+21/06/2025 - 14:58:08 [INFO] Conexion aceptada para replica nueva
+21/06/2025 - 14:58:08 [INFO] Intentando conectarnos a la replica en 127.0.0.1:7378
+21/06/2025 - 14:58:08 [INFO] Nueva replica agregada: c469f8d3-91d7-4d5e-867c-6cac4bc9e60d
+21/06/2025 - 14:58:08 [INFO] PONG enviado a replica
+21/06/2025 - 14:58:08 [DEBUG] Hilo de envio de comandos a la replica iniciado. ESPERAMOS 500 ms
+21/06/2025 - 14:58:09 [INFO] Conectado a la replica en 127.0.0.1:7378
+21/06/2025 - 14:58:22 [INFO] Conexión establecida
+21/06/2025 - 14:58:22 [INFO] A punto de lanzar el thread del cliente: 1750528702347124599
+21/06/2025 - 14:58:24 [DEBUG] Enviando respuesta al cliente: 44 bytes
+21/06/2025 - 14:58:24 [DEBUG] Respuesta enviada correctamente.
+21/06/2025 - 14:58:32 [INFO] Comando recibido: meet
+21/06/2025 - 14:58:32 [DEBUG] Enviando comando a todas las replicas
+21/06/2025 - 14:58:32 [INFO] Comando enviado a la replica
+21/06/2025 - 14:58:32 [INFO] Comando enviado a replica c469f8d3-91d7-4d5e-867c-6cac4bc9e60d
+21/06/2025 - 14:58:32 [INFO] Comando recibido: meet
+21/06/2025 - 14:58:32 [DEBUG] Vamos a entrar a star_conection con 127.0.0.1:16389
+21/06/2025 - 14:58:32 [INFO] Conectando al nodo 127.0.0.1:16389
+21/06/2025 - 14:58:32 [INFO] Conexión establecida con el nodo 127.0.0.1:16389
+21/06/2025 - 14:58:32 [DEBUG] Vamos a esperar un PONG del nodo 127.0.0.1:16389
+21/06/2025 - 14:58:32 [DEBUG] Recibido comando para enviar a la replica en SEND COMMANDS
+21/06/2025 - 14:58:32 [INFO] Comando enviado a la replica
+21/06/2025 - 14:58:32 [DEBUG] Bytes leídos para el pong del master: 97
+21/06/2025 - 14:58:32 [INFO] Mensaje PONG recibido correctamente
+21/06/2025 - 14:58:32 [DEBUG] Vamos a agregar el vecino
+21/06/2025 - 14:58:32 [INFO] Nodo vecino agregado: 7564d9cf-be8d-4de6-b5e2-80ac7f1723d2
+21/06/2025 - 14:58:32 [DEBUG] Vamos a lanzar el hilo de recepción de mensajes
+21/06/2025 - 14:58:32 [DEBUG] Enviando respuesta al cliente: 5 bytes
+21/06/2025 - 14:58:32 [DEBUG] Respuesta enviada correctamente.
+21/06/2025 - 14:58:32 [DEBUG] Comando procesado y respuesta enviada al cliente en handle_commands.
+21/06/2025 - 14:58:32 [INFO] Hilo de recepción de mensajes iniciado
+21/06/2025 - 14:58:33 [DEBUG] Vamos a chequear los hashslots para ver si es necesario actualizar el master
+21/06/2025 - 14:58:33 [DEBUG] Vamos a buscar el nodo vecino en known_nodes para actualizarlo y enviar un PONG
+21/06/2025 - 14:58:33 [INFO] PING actualizado para nodo: 7564d9cf-be8d-4de6-b5e2-80ac7f1723d2
+21/06/2025 - 14:58:33 [DEBUG] Nodo vecino: 7564d9cf-be8d-4de6-b5e2-80ac7f1723d2 127.0.0.1:16389
+21/06/2025 - 14:58:33 [DEBUG] Vamos a enviar MEET a los nodos del gossip que no conocemos
+21/06/2025 - 14:58:33 [DEBUG] Nodo conocido: 127.0.0.1:16379, skippeamos el meet
+21/06/2025 - 14:58:33 [DEBUG] Enviando MEET a uno del gossip entry: 127.0.0.1:16378
+21/06/2025 - 14:58:33 [DEBUG] Intentando conectar con el nodo 127.0.0.1:16378
+21/06/2025 - 14:58:33 [INFO] Conectando al nodo 127.0.0.1:16378
+21/06/2025 - 14:58:33 [INFO] Conexión establecida con el nodo 127.0.0.1:16378
+21/06/2025 - 14:58:33 [DEBUG] Vamos a esperar un PONG del nodo 127.0.0.1:16378
+21/06/2025 - 14:58:38 [INFO] PONG enviado a replica
+21/06/2025 - 14:58:55 [INFO] Comando recibido: meet
+21/06/2025 - 14:58:55 [DEBUG] Enviando comando a todas las replicas
+21/06/2025 - 14:58:55 [DEBUG] Recibido comando para enviar a la replica en SEND COMMANDS
+21/06/2025 - 14:58:55 [INFO] Comando enviado a la replica
+21/06/2025 - 14:58:55 [INFO] Comando enviado a la replica
+21/06/2025 - 14:58:55 [INFO] Comando enviado a replica c469f8d3-91d7-4d5e-867c-6cac4bc9e60d
+21/06/2025 - 14:58:55 [INFO] Comando recibido: meet
+21/06/2025 - 14:58:55 [DEBUG] Vamos a entrar a star_conection con 127.0.0.1:16399
+21/06/2025 - 14:58:55 [INFO] Conectando al nodo 127.0.0.1:16399
+21/06/2025 - 14:58:55 [INFO] Conexión establecida con el nodo 127.0.0.1:16399
+21/06/2025 - 14:58:55 [DEBUG] Vamos a esperar un PONG del nodo 127.0.0.1:16399
+21/06/2025 - 14:58:55 [DEBUG] Bytes leídos para el pong del master: 97
+21/06/2025 - 14:58:55 [INFO] Mensaje PONG recibido correctamente
+21/06/2025 - 14:58:55 [DEBUG] Vamos a agregar el vecino
+21/06/2025 - 14:58:55 [INFO] Nodo vecino agregado: f041c729-da17-4c69-8fe6-16d75a60ed6c
+21/06/2025 - 14:58:55 [DEBUG] Vamos a lanzar el hilo de recepción de mensajes
+21/06/2025 - 14:58:55 [DEBUG] Enviando respuesta al cliente: 5 bytes
+21/06/2025 - 14:58:55 [DEBUG] Respuesta enviada correctamente.
+21/06/2025 - 14:58:55 [DEBUG] Comando procesado y respuesta enviada al cliente en handle_commands.
+21/06/2025 - 14:58:55 [INFO] Hilo de recepción de mensajes iniciado
+21/06/2025 - 14:58:58 [INFO] Comando recibido: neighbors
+21/06/2025 - 14:58:58 [DEBUG] Enviando comando a todas las replicas
+21/06/2025 - 14:58:58 [DEBUG] Recibido comando para enviar a la replica en SEND COMMANDS
+21/06/2025 - 14:58:58 [INFO] Comando enviado a la replica
+21/06/2025 - 14:58:58 [INFO] Comando enviado a la replica
+21/06/2025 - 14:58:58 [INFO] Comando enviado a replica c469f8d3-91d7-4d5e-867c-6cac4bc9e60d
+21/06/2025 - 14:58:58 [INFO] Comando recibido: neighbors
+21/06/2025 - 14:58:58 [DEBUG] Obteniendo vecinos del nodo
+21/06/2025 - 14:58:58 [DEBUG] Vecinos obtenidos: ["REPLICA OF: 00000000-0000-0000-0000-000000000000 7564d9cf-be8d-4de6-b5e2-80ac7f1723d2 127.0.0.1:16389 5462-10923 1750528713512 1750528712470 0", "REPLICA OF: 00000000-0000-0000-0000-000000000000 f041c729-da17-4c69-8fe6-16d75a60ed6c 127.0.0.1:16399 10924-16383 1750528735668 1750528735668 0"]
+21/06/2025 - 14:58:58 [DEBUG] Enviando respuesta al cliente: 305 bytes
+21/06/2025 - 14:58:58 [DEBUG] Respuesta enviada correctamente.
+21/06/2025 - 14:58:58 [DEBUG] Comando procesado y respuesta enviada al cliente en handle_commands.
+21/06/2025 - 14:59:01 [INFO] PING enviado a 127.0.0.1:16389
+21/06/2025 - 14:59:01 [INFO] PING enviado a 127.0.0.1:16399
+21/06/2025 - 14:59:01 [DEBUG] Nodo vecino: 7564d9cf-be8d-4de6-b5e2-80ac7f1723d2 127.0.0.1:16389
+21/06/2025 - 14:59:01 [INFO] PONG recibido de nodo: f041c729-da17-4c69-8fe6-16d75a60ed6c
+21/06/2025 - 14:59:01 [DEBUG] Nodo vecino: f041c729-da17-4c69-8fe6-16d75a60ed6c 127.0.0.1:16399
+21/06/2025 - 14:59:01 [DEBUG] Nodo conocido: 127.0.0.1:16379, skippeamos el meet
+21/06/2025 - 14:59:01 [DEBUG] Nodo conocido: 127.0.0.1:16389, skippeamos el meet
+21/06/2025 - 14:59:01 [DEBUG] Enviando MEET a uno del gossip entry: 127.0.0.1:16378
+21/06/2025 - 14:59:01 [DEBUG] Intentando conectar con el nodo 127.0.0.1:16378
+21/06/2025 - 14:59:01 [INFO] Conectando al nodo 127.0.0.1:16378
+21/06/2025 - 14:59:01 [INFO] Conexión establecida con el nodo 127.0.0.1:16378
+21/06/2025 - 14:59:01 [DEBUG] Vamos a esperar un PONG del nodo 127.0.0.1:16378
+21/06/2025 - 14:59:08 [INFO] PONG enviado a replica
+21/06/2025 - 14:59:31 [INFO] PING enviado a 127.0.0.1:16389
+21/06/2025 - 14:59:31 [INFO] PING enviado a 127.0.0.1:16399
+21/06/2025 - 14:59:32 [INFO] Cliente 1750528702347124599 desconectado. Direccion: 127.0.0.1:48318
