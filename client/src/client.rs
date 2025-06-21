@@ -15,6 +15,7 @@ pub struct Client {
     serializer: Serializer,
 }
 
+#[derive(Debug)]
 pub enum ClientError {
     SocketReadError,
     ParserError(ParserError),
