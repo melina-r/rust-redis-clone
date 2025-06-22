@@ -7,3 +7,4 @@ pub mod pubsub_handlers;
 pub mod utils;
 pub mod cluster_node;
 pub mod redis_router_error;
+pub mod spreadsheet;

@@ -4,6 +4,7 @@ use std::{
 
 use client::client::Client;
 use protocol::resp_value::RespValue;
+use diff::diff::*;
 
 use crate::{errors::MicroserviceError, redis_router::RedisRouter};
 use crate::utils::{get_key_for_document, DOCUMENTS_REDIS_KEY, PROP_USERS_NAME, DocumentsHashmap};
@@ -32,8 +33,10 @@ impl Document {
 
     }
 
-    pub fn update_content(&mut self, content: &str) {
-        self.content = content.to_string();
+    pub fn update_content(&mut self, diff_op: &str) {
+        let vec_diff = parse_string_to_vec_diff_ops(diff_op);
+        let new_content = apply_diff_ops_lcs(&self.content, &vec_diff);
+        self.content = new_content;
     }
 
     pub fn add_user(&mut self, username: &str) {
