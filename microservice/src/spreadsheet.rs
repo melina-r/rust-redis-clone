@@ -1,0 +1,193 @@
+use std::{
+    io::{Read, Write}, net::{Shutdown, TcpStream}, sync::{Arc, Mutex}, thread
+};
+use std::collections::HashMap;
+
+use client::client::Client;
+use protocol::resp_value::{self, RespValue};
+use diff::diff::*;
+
+use crate::{redis_router::RedisRouter};
+use crate::utils::{get_key_for_document, SPREADSHEETS_REDIS_KEY, PROP_USERS_NAME, DocumentsHashmap, SpreadSheetsHashmap};
+
+pub struct SpreadSheet {
+    pub name: String,
+    pub users: Vec<String>,
+    pub cell_map: HashMap<String, String>,
+}
+
+impl SpreadSheet {
+    pub fn new(name: &str, username: &str) -> SpreadSheet {
+
+        let mut users = Vec::new();
+        users.push(username.to_string());
+
+        let spreed_sheet = SpreadSheet {
+            name: name.to_string(),
+            cell_map: HashMap::new(),
+            users: users,
+        };
+
+        return spreed_sheet;
+
+    }
+
+    pub fn update_cell_content(&mut self, cell: &str, diff_op: &str) {
+        let vec_diff = parse_string_to_vec_diff_ops(diff_op);
+        let cell_current_content = self.cell_map.get(cell).unwrap_or(&String::new()).clone();
+        let new_content = apply_diff_ops_lcs(&cell_current_content, &vec_diff);
+        if (new_content == "") {
+            self.cell_map.remove(cell);
+            return;
+        }
+        self.cell_map.insert(cell.to_string(), new_content);
+    }
+
+    pub fn add_user(&mut self, username: &str) {
+        if !self.users.contains(&username.to_string()) {
+            self.users.push(username.to_string());
+        }
+    }
+
+    pub fn get_users_joined(&self) -> String {
+        self.users.join(",")
+    }
+
+    pub fn is_user_joined(&self, username: &str) -> bool {
+        self.users.contains(&username.to_string())
+    }
+
+
+    pub fn get_serialized_content(&self) -> String {
+        let mut content = String::new();
+        for (cell, value) in &self.cell_map {
+            content.push_str(&format!("{},<{}>,", cell, value));
+        }
+        content
+    }
+
+}
+
+pub fn save_new_spreadsheet(router: &mut RedisRouter, spread_sheets: &mut SpreadSheetsHashmap, name: &str, username: &str) -> Result<(), String> {
+    //Primero guardamos el nombre del documento en la lista de documentos
+    let message = format!("LPUSH {} {}", SPREADSHEETS_REDIS_KEY, name);
+    let local_spread_sheet = SpreadSheet::new(name, username);
+    match router.send_command_message(&message) {
+        Ok(value) => {
+            match value {
+                RespValue::Integer(_) => {
+                    // Luego, guardamos el documento con su contenido vacío
+                    match save_state(router, &local_spread_sheet) {
+                        Ok(_) => {
+                            spread_sheets.insert(name.to_string(), local_spread_sheet);
+                            Ok(())
+                        },
+                        Err(e) => Err(format!("Error al guardar la nueva hoja de calculo: {}", e)),
+                    }
+                },
+                RespValue::Error(e) => Err(format!("Error al guardar la nueva hoja de calculo: {}", e)),
+                _ => Err("Respuesta inesperada al guardar la nueva hoja de calculo".to_string()),
+            }
+        },
+        Err(e) => Err(format!("Error al guardar la nueva hoja de calculo: {}", e)),
+    }
+}
+
+pub fn save_state(router: &mut RedisRouter, spread_sheet: &SpreadSheet) -> Result<(), String> {
+    match update_spreadsheet_cells_keys_in_redis(router, spread_sheet) {
+        Ok(_) => {
+           match update_spreadsheet_users_in_redis(router, spread_sheet) {
+                Ok(_) => {
+                    // Luego, actualizamos las celdas del documento
+                    match update_spreadsheet_cells_in_redis(router, spread_sheet) {
+                        Ok(_) => Ok(()),
+                        Err(e) => Err(format!("Error al actualizar las celdas del documento: {}", e)),
+                    }
+                },
+                Err(e) => Err(format!("Error al actualizar los usuarios del documento: {}", e)),
+            } 
+        },
+        Err(e) => return Err(format!("Error al actualizar las celdas usadas: {}", e)),
+    }
+}
+
+
+pub fn update_spreadsheet_cells_keys_in_redis(
+    router: &mut RedisRouter,
+    spread_sheet: &SpreadSheet,
+) -> Result<(), String> {
+    let name = &spread_sheet.name;
+    let used_cells: Vec<_> = spread_sheet.cell_map.keys().cloned().collect();
+    let key_used_cells = get_key_for_document(name, "used_cells");
+    
+    // Primero, eliminamos las celdas usadas anteriormente
+    let message_remove = format!("LTRIM {} 0 -1", key_used_cells);
+    match router.send_command_message(&message_remove) {
+        Ok(_) => {
+            // Luego, agregamos las nuevas celdas usadas
+            if (used_cells.is_empty()) {
+                return Ok(());
+            }
+            let mut message = format!("LPUSH {}", key_used_cells);
+            for key in used_cells {
+                message.push_str(&format!(" {}", key));
+            }
+            match router.send_command_message(&message) {
+                Ok(_) => Ok(()),
+                Err(e) => Err(format!("Error al agregar celdas usadas: {}", e)),
+            }
+        },
+        Err(e) => Err(format!("Error al eliminar celdas usadas: {}", e)),
+    }
+}
+
+
+pub fn update_spreadsheet_cells_in_redis(
+    router: &mut RedisRouter,
+    spread_sheet: &SpreadSheet,
+) -> Result<(), String> {
+    if (spread_sheet.cell_map.is_empty()) {
+        return Ok(()); // No hay celdas que actualizar
+    }
+    let message = get_mset_cells_message(spread_sheet);
+    match router.send_command_message(message.as_str()) {
+        Ok(value) => {
+            match value {
+                RespValue::SimpleString(_) => {
+                    Ok(())
+                },
+                RespValue::Error(e) => return Err(format!("Error en Redis al actualizar las celdas: {}", e)),
+                _ => return Err("Respuesta inesperada de Redis al actualizar las celdas".to_string()),
+            }
+        },
+        Err(e) => return Err(format!("Error al enviar el mensaje de actualizacion de celdas: {}", e)),
+    }
+
+}
+
+pub fn get_mset_cells_message(spread_sheet: &SpreadSheet) -> String {
+    let mut message = String::from("MSET ");
+    for (cell, content) in &spread_sheet.cell_map {
+        let cell_slot = format!("{}:{}", spread_sheet.name, cell);
+        message.push_str(&format!("{} {} ", cell_slot, content));
+    }
+    message.trim_end().to_string()
+}
+
+pub fn update_spreadsheet_users_in_redis(
+    router: &mut RedisRouter,
+    spread_sheet: &SpreadSheet,
+) -> Result<(), String> {
+    let users: String = spread_sheet.get_users_joined();
+    let name = &spread_sheet.name;
+    let add_users_message = get_key_for_document(name, PROP_USERS_NAME);
+    let message = format!("SADD {} {}", add_users_message, users);
+    match router.send_command_message(&message) {
+        Ok(_) => {
+            Ok(())
+
+        },
+        Err(e) => Err(format!("Error al actualizar usuarios de la hoja de calculo: {}", e)),
+    }
+}
+

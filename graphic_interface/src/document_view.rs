@@ -21,8 +21,8 @@ impl Default for DocumentEditor {
         let mut router = RedisRouter::new().unwrap();
         let document_name = "3".to_string();
         let _ = router.subscribe_to_channel(&document_name);
-        router.publish_to_channel(&document_name, "join|TEST").unwrap();
         let receiver = router.start_reading_responses();
+        router.publish_to_channel(&document_name, "join|TEST").unwrap();
         Self {
             response_receiver: receiver,
             last_response: String::new(),
@@ -55,8 +55,6 @@ impl DocumentEditor {
 
     fn parse_messsage(&self, msg: String) -> Option<Vec<String>>{
         let mut parser = Parser::new();
-        println!("LLEGUE");
-        println!("{msg}");
         let parse_message =  match parser.parse(msg.as_bytes()){
             Ok((parse,_)) => parse,
             Err(_) => return None,
@@ -83,7 +81,7 @@ impl DocumentEditor {
             Some(ins) =>  ins,
             None => return None,
         };
-        let instruction_vec = instruction.split('|').collect::<Vec<&str>>();
+        let instruction_vec = instruction.splitn(3, '|').collect::<Vec<&str>>();
         println!("{instruction}");
         match instruction_vec[0]{
             "update" => if instruction_vec[1] != self.user{
@@ -102,7 +100,7 @@ impl App for DocumentEditor {
     fn update(&mut self, ctx: &egui::Context, _frame: &mut Frame) {
         while let Ok(msg) = self.response_receiver.try_recv() {
             match self.parse_messsage(msg.clone()){
-                Some(value) => {println!("ENTRE"); self.apply_diff(value);},
+                Some(value) => {self.apply_diff(value);},
                 None => (),
             }
             self.last_response = msg;

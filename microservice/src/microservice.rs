@@ -4,17 +4,20 @@ use protocol::{
     parser::Parser, resp_value::RespValue,
 };
 
-use crate::{document::{self, Document}, logs::{log_error, log_info, log_warning, logger::{self, Logger}}, redis_router::RedisRouter};
+use crate::{document::{self, Document}, spreadsheet::{self, SpreadSheet}, logs::{log_error, log_info, log_warning, logger::{self, Logger}}, redis_router::RedisRouter};
 use crate::utils::{CONTROL_CHANNEL_NAME, LOG_PUBSUB_FILE, LOG_PERSISTENCE_FILE};
 use crate::pubsub_handlers::control_channel_handler;
 use crate::pubsub_handlers::documents_channel_handler;
 
 type DocumentsHashmap = HashMap<String, Document>;
+type SpreadSheetsHashmap = HashMap<String, SpreadSheet>;
 type ArcMutexDocumentsHashmap = Arc<Mutex<DocumentsHashmap>>;
+type ArcMutexSpreadSheetsHashmap = Arc<Mutex<SpreadSheetsHashmap>>;
 type ArcMutexRedisRouter = Arc<Mutex<RedisRouter>>;
 pub struct Microservice {
     router: ArcMutexRedisRouter,
     documents: ArcMutexDocumentsHashmap,
+    spread_sheets: ArcMutexSpreadSheetsHashmap,
 }
 
 impl Microservice {
@@ -24,6 +27,8 @@ impl Microservice {
         let mut router = RedisRouter::new()?; // devuelve None si falla
 
         let documents = HashMap::new();
+        let spread_sheets = HashMap::new();
+
         router.subscribe_to_channel(CONTROL_CHANNEL_NAME)
             .map_err(|e| format!("Error al suscribirse al canal de control: {}", e))?;
 
@@ -38,6 +43,7 @@ impl Microservice {
         let ms = Microservice {
             router: Arc::new(Mutex::new(router)),
             documents: Arc::new(Mutex::new(documents)),
+            spread_sheets: Arc::new(Mutex::new(spread_sheets)),
         };
 
 
@@ -80,6 +86,7 @@ impl Microservice {
 
         
         let documents = self.documents.clone();
+        let spread_sheets = self.spread_sheets.clone();
         let router = self.router.clone();
         let mut stream_clone = {
             let mut router_guard = router.lock().unwrap();
@@ -117,7 +124,7 @@ impl Microservice {
                                                 if channel == CONTROL_CHANNEL_NAME {
                                                     log_info!(logger, "[MENSAJE DE CANAL DE CONTROL] {}", msg);
                                                     // Si es un mensaje de control, se maneja de forma especial
-                                                    control_channel_handler::handle_control_message(logger.clone(), documents.clone(), router.clone(),&msg);
+                                                    control_channel_handler::handle_control_message(logger.clone(), documents.clone(), spread_sheets.clone(), router.clone(),&msg);
                                                 } else {
                                                     // Si es un mensaje de documento, se actualiza el documento correspondiente
                                                     log_info!(logger, "[MENSAJE DE DOCUMENTO] Canal: {}, Contenido: {}", channel, msg);
@@ -147,6 +154,7 @@ impl Microservice {
         // Aquí se puede implementar la lógica para persistir los documentos en Redis periódicamente
         // Por ejemplo, cada cierto tiempo o al recibir un mensaje de control específico
         let documents = self.documents.clone();
+        let spread_sheets = self.spread_sheets.clone();
         let router = self.router.clone();
         log_info!(logger, "Iniciando hilo de persistencia de documentos...");
         thread::spawn(move || {
@@ -163,6 +171,17 @@ impl Microservice {
                         println!("Error al actualizar el documento {}: {}", doc_name, e);
                     } else {
                         println!("Documento '{}' persistido correctamente.", doc_name);
+                    }
+                }
+
+                let spread_sheets_locked = spread_sheets.lock().unwrap();
+                for sheet_name in spread_sheets_locked.keys() {
+                    let sheet = spread_sheets_locked.get(sheet_name).unwrap();
+                    let mut router_locked = router.lock().unwrap();
+                    if let Err(e) = spreadsheet::save_state(&mut *router_locked, &sheet) {
+                        println!("Error al actualizar la hoja de cálculo {}: {}", sheet_name, e);
+                    } else {
+                        println!("Hoja de cálculo '{}' persistida correctamente.", sheet_name);
                     }
                 }
             }

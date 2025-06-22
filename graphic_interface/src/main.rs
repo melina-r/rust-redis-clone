@@ -1,8 +1,7 @@
 use std::sync::mpsc;
 
 use eframe::egui::{self, Vec2};
-use graphic_interface::egui_client_document::EguiClientDocument;
-use::graphic_interface::spreadsheet_view::SpreadsheetApp;
+use graphic_interface::spreadsheet_view::SpreadsheetApp;
 use graphic_interface::document_view::DocumentEditor;
 use graphic_interface::username_view::UsernameApp;
 
@@ -19,17 +18,17 @@ fn main() -> Result<(), eframe::Error> {
 
     if let Ok(username) = rx.recv() {
         println!("Usuario confirmado: {}", username);
+        
         let options = eframe::NativeOptions {
-        viewport: egui::ViewportBuilder::default()
-            .with_inner_size(Vec2::new(800.0, 600.0))
-            .with_title("Editor de Documentos"),
-        ..Default::default()
+            viewport: egui::ViewportBuilder::default()
+                .with_inner_size(Vec2::new(800.0, 600.0)),
+            ..Default::default()
         };
 
         eframe::run_native(
-            "Editor de Documentos", // nombre de la app (solo por convención)
+            "Hoja de Cálculo",
             options,
-            Box::new(|_cc| Ok(Box::new(DocumentEditor::new(username, "3".to_string())))),
+            Box::new(|_cc| Ok(Box::new(SpreadsheetApp::new(username, "3.csv".to_string())))),
         )?;
     };
 
@@ -41,13 +40,16 @@ fn main() -> Result<(), eframe::Error> {
    /*
     let options = eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()
-            .with_inner_size(Vec2::new(800.0, 600.0)),
+            .with_inner_size(Vec2::new(800.0, 600.0))
+            .with_title("Editor de Documentos"),
         ..Default::default()
-    };
+        };
 
-    eframe::run_native(
-        "Hoja de Cálculo",
-        options,
-        Box::new(|_cc| Ok(Box::new(SpreadsheetApp::default()))),
-    )*/
+        eframe::run_native(
+            "Editor de Documentos", // nombre de la app (solo por convención)
+            options,
+            Box::new(|_cc| Ok(Box::new(DocumentEditor::new(username, "3".to_string())))),
+        )?;
+
+    */
 

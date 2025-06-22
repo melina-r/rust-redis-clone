@@ -1,7 +1,9 @@
 use std::{collections::HashMap, sync::{Arc, Mutex}};
 use crate::{document::Document, redis_router::RedisRouter};
+use crate::spreadsheet::SpreadSheet;
 
 pub const DOCUMENTS_REDIS_KEY: &str = "documents";
+pub const SPREADSHEETS_REDIS_KEY: &str = "spreadsheets";
 pub const CONTROL_CHANNEL_NAME: &str = "control_channel";
 pub const PROP_USERS_NAME: &str = "users";
 pub const TYPE_JOIN: &str = "join";
@@ -11,9 +13,13 @@ pub const TYPE_CREATE: &str = "create";
 pub const TYPE_DELETE: &str = "delete";
 pub const LOG_PUBSUB_FILE: &str = "src/logs/microservice_pubsub.log";
 pub const LOG_PERSISTENCE_FILE: &str = "src/logs/microservice_persistence.log";
+pub const CSV_EXTENSION: &str = "csv";
+pub const DOC_EXTENSION: &str = "docx";
 
 pub type DocumentsHashmap = HashMap<String, Document>;
+pub type SpreadSheetsHashmap = HashMap<String, SpreadSheet>;
 pub type ArcMutexDocumentsHashmap = Arc<Mutex<DocumentsHashmap>>;
+pub type ArcMutexSpreadSheetsHashmap = Arc<Mutex<SpreadSheetsHashmap>>;
 pub type ArcMutexRedisRouter = Arc<Mutex<RedisRouter>>;
 
 pub fn get_key_for_document(name: &str, prop: &str) -> String {
