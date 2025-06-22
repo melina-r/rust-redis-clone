@@ -407,6 +407,7 @@ fn handle_ping_message(
     for gossip_entry in gossip {
         if neighbors_id.contains(&gossip_entry.node_id){
             log_debug!(logger, "Nodo conocido: {}:{}, skippeamos el meet", gossip_entry.ip, gossip_entry.port);
+            remove_duplicate_masters(cluster.clone(), logger);
             continue;
         }
 
@@ -678,16 +679,46 @@ fn self_promote_to_master(cluster: ClusterInfoReference, logger: &Sender<Vec<u8>
     */
     let ping_message: Message;
     log_info!(logger, "Promoviendo nodo a master");
+    let mut old_master_id = None;
+    let mut my_slots = (0u16, 0u16);
+    let mut my_id = Uuid::from_u128(0);
+
     if let Ok(mut guard) = cluster.lock() {
+        // Guardar info para remover master luego
+        old_master_id = guard.get_master_id();
+        my_slots = guard.get_assigned_hashslots();
+        my_id = guard.get_node_id();
+
         guard.remove_master();
         let config_epoch = guard.get_config_epoch();
         guard.set_config_epoch(config_epoch + 1);
         ping_message = build_ping_message(guard);
-        
+
         log_info!(logger, "Nodo promovido a master:");
     } else {
         log_error!(logger, "Error al lockear cluster_info para promover a master");
         return;
+    }
+
+    // Remover antigua master de nodos conocidos si corresponde
+    if let Some(master_id) = old_master_id {
+        if master_id != Uuid::from_u128(0) {
+            if let Ok(mut guard) = cluster.lock() {
+                let nodes = guard.get_mut_known_nodes();
+                let before = nodes.len();
+                nodes.retain(|n| {
+                    // Remover solo si es master, tiene los mismos slots y es el antiguo master
+                    !(n.get_id() == master_id
+                        && n.get_master_id() == Some(Uuid::from_u128(0))
+                        && n.get_assigned_hashslots() == my_slots
+                        && n.get_id() != my_id)
+                });
+                let after = nodes.len();
+                if before != after {
+                    log_info!(logger, "Antigua master removida de nodos conocidos tras promoción");
+                }
+            }
+        }
     }
 
     log_info!(logger, "Enviando PING a todos los nodos conocidos");
@@ -1043,4 +1074,53 @@ pub fn send_ping(node: &mut Node) {
             sleep(time::Duration::from_millis(30000));
         }
     });
+}
+
+fn remove_duplicate_masters(cluster: ClusterInfoReference, logger: &Sender<Vec<u8>>) {
+    use std::collections::HashMap;
+
+    // Mapea slots a (índice, link_state) SOLO para masters
+    let mut slots_to_master: HashMap<(u16, u16), (usize, bool)> = HashMap::new();
+    if let Ok(mut guard) = cluster.lock() {
+        let nodes = guard.get_mut_known_nodes();
+        let mut indices_to_remove = Vec::new();
+
+        for (idx, node) in nodes.iter().enumerate() {
+            let slots = node.get_assigned_hashslots();
+            let is_master = node.get_master_id() == Some(Uuid::from_u128(0));
+            let link_state = node.get_link_state();
+
+            if is_master {
+                if let Some(&(existing_idx, existing_link_state)) = slots_to_master.get(&slots) {
+                    // Si ya hay un master para estos slots
+                    if link_state && !existing_link_state {
+                        // Preferimos el actual (activo), marcamos el anterior para eliminar
+                        indices_to_remove.push(existing_idx);
+                        slots_to_master.insert(slots, (idx, link_state));
+                        log_info!(logger, "Reemplazando master inactivo por uno activo para slots {:?}", slots);
+                    } else if !link_state && existing_link_state {
+                        // Preferimos el anterior (activo), marcamos el actual para eliminar
+                        indices_to_remove.push(idx);
+                        log_info!(logger, "Descartando master inactivo para slots {:?}", slots);
+                    } else {
+                        // Ambos activos o ambos inactivos, descartamos el actual
+                        indices_to_remove.push(idx);
+                        log_info!(logger, "Descartando master duplicado para slots {:?}", slots);
+                    }
+                } else {
+                    slots_to_master.insert(slots, (idx, link_state));
+                }
+            }
+            // Si no es master, no se elimina aunque tenga los mismos slots
+        }
+
+        // Eliminar duplicados en orden inverso para no invalidar los índices
+        indices_to_remove.sort_unstable_by(|a, b| b.cmp(a));
+        for idx in indices_to_remove {
+            let removed = nodes.remove(idx);
+            log_info!(logger, "Nodo master duplicado removido: {} para slots {:?}", removed.get_id(), removed.get_assigned_hashslots());
+        }
+    } else {
+        log_error!(logger, "No se pudo lockear known_nodes para eliminar masters duplicados");
+    }
 }
