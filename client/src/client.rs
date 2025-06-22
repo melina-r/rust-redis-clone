@@ -2,6 +2,7 @@ use std::{
     io::{Read, Write},
     net::{Shutdown, TcpStream},
     thread,
+    sync::mpsc::{self, Sender, Receiver}
 };
 
 use protocol::{
@@ -113,6 +114,26 @@ impl Client {
         }
     }
 
+    pub fn get_raw_response(stream: &mut TcpStream) -> String {
+        let mut data = [0; 1024];
+        match stream.read(&mut data) {
+            Ok(value) => {
+                if value == 0 {
+                    return String::new();
+                }
+
+                let mut parser = Parser::new();
+
+                println!("read() devolvió value = {}", value);
+                String::from_utf8_lossy(&data[..value]).to_string()
+            }
+            Err(_) => {
+                println!("Hubo un error al leer del socket.");
+                String::new()
+            }
+        }
+    }
+
     pub fn get_response_resp_value(
         stream: &mut TcpStream,
     ) -> Result<Option<RespValue>, ClientError> {
@@ -140,6 +161,8 @@ impl Client {
             }
         }
     }
+
+
 
     fn format_resp_value(result: RespValue) -> String {
         match result {
@@ -178,4 +201,28 @@ impl Client {
             let _ = stream.shutdown(Shutdown::Both);
         });
     }
+
+    
+pub fn read_responses_with_receiver(&self) -> Receiver<String> {
+    let mut stream = match self.stream.try_clone() {
+        Ok(tcp) => tcp,
+        Err(_) => return mpsc::channel().1, // Devolvemos un receiver vacío si falla
+    };
+
+    let (tx, rx): (Sender<String>, Receiver<String>) = mpsc::channel();
+
+    thread::spawn(move || {
+        let mut response = Client::get_raw_response(&mut stream);
+        while !response.is_empty() {
+            // Enviamos la respuesta por el canal
+            if tx.send(response.clone()).is_err() {
+                break; // Si el receiver fue descartado, salimos
+            }
+            response = Client::get_raw_response(&mut stream);
+        }
+        let _ = stream.shutdown(Shutdown::Both);
+    });
+
+    rx
+}
 }
