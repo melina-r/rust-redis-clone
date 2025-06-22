@@ -137,31 +137,74 @@ pub fn apply_diff_ops_lcs(base: &str, ops: &[DiffOp]) -> String {
     chars.into_iter().collect()
 }
 
-pub fn parse_vec_diff_ops_to_string(ops: &[DiffOp]) -> String{
-    let mut string = String::new();
-    for op in ops{
-        match op {
-            DiffOp::Delete{pos, len} => {string.push_str("DELETE");
-                string.push(':');
-                string.push_str(&pos.to_string());
-                string.push(':');
-                string.push_str(&len.to_string())},
-            DiffOp::Insert{pos, text} => {string.push_str("INSERT");
-                string.push(':');
-                string.push_str(&pos.to_string());
-                string.push(':');
-                string.push_str(text)},
-            DiffOp::Replace{pos,old,new} => {string.push_str("REPLACE");
-                string.push(':');
-                string.push_str(&pos.to_string());
-                string.push(':');
-                string.push_str(old);
-                string.push(':');
-                string.push_str(new)},
+    pub fn parse_vec_diff_ops_to_string(ops: &[DiffOp]) -> String{
+        let mut string = String::new();
+        for op in ops{
+            match op {
+                DiffOp::Delete{pos, len} => {string.push_str("DELETE");
+                    string.push(':');
+                    string.push_str(&pos.to_string());
+                    string.push(':');
+                    string.push_str(&len.to_string())},
+                DiffOp::Insert{pos, text} => {string.push_str("INSERT");
+                    string.push(':');
+                    string.push_str(&pos.to_string());
+                    string.push(':');
+                    string.push_str(text)},
+                DiffOp::Replace{pos,old,new} => {string.push_str("REPLACE");
+                    string.push(':');
+                    string.push_str(&pos.to_string());
+                    string.push(':');
+                    string.push_str(old);
+                    string.push(':');
+                    string.push_str(new)},
+            }
+            string.push('-')
         }
-        string.push('-')
+        string
     }
-    string
+
+    pub fn parse_string_to_vec_diff_ops(input: &str) -> Vec<DiffOp> {
+    let mut ops = Vec::new();
+
+    for part in input.split('-') {
+        if part.is_empty() {
+            continue;
+        }
+
+        let segments: Vec<&str> = part.split(':').collect();
+
+        match segments.as_slice() {
+            ["DELETE", pos, len] => {
+                if let (Ok(pos), Ok(len)) = (pos.parse::<usize>(), len.parse::<usize>()) {
+                    ops.push(DiffOp::Delete { pos, len });
+                }
+            }
+            ["INSERT", pos, text] => {
+                if let Ok(pos) = pos.parse::<usize>() {
+                    ops.push(DiffOp::Insert {
+                        pos,
+                        text: text.to_string(),
+                    });
+                }
+            }
+            ["REPLACE", pos, old, new] => {
+                if let Ok(pos) = pos.parse::<usize>() {
+                    ops.push(DiffOp::Replace {
+                        pos,
+                        old: old.to_string(),
+                        new: new.to_string(),
+                    });
+                }
+            }
+            _ => {
+                // Podés loggear o ignorar entradas inválidas
+                eprintln!("Entrada inválida: {part}");
+            }
+        }
+    }
+
+    ops
 }
 
 #[cfg(test)]

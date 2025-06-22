@@ -1,4 +1,4 @@
-use std::{collections::HashMap, hash::Hash};
+use std::{collections::HashMap, hash::Hash, sync::mpsc::Receiver};
 
 use client::client::Client;
 
@@ -123,9 +123,18 @@ impl RedisRouter {
             .map_err(|e| format!("Error al enviar SUBSCRIBE: {}", e)) */
     }
 
+    pub fn start_reading_responses(&self) -> Receiver<String>{
+        self.channels_client.read_responses_with_receiver()
+    }
+
     pub fn publish_to_channel(&mut self, channel: &str, message: &str) -> Result<RespValue, String> {
         println!("{}", format!("publish {} {}", channel, message));
         send_message(&mut self.channels_client, &format!("publish {} {}", channel, message))
+    }
+    
+    pub fn publish_to_channel_without_response(&mut self, channel: &str, message: &str) -> Result<(), String> {
+        println!("{}", format!("publish {} {}", channel, message));
+        send_message_without_response(&mut self.channels_client, &format!("publish {} {}", channel, message))
     }
 
     pub fn get_channels_stream(&mut self) -> std::net::TcpStream {
@@ -227,6 +236,14 @@ fn send_message(client: &mut Client, message: &str) -> Result<RespValue, String>
         Ok(None) => Err("Conexión cerrada".to_string()),
         Err(e) => Err(format!("Error al obtener respuesta: {:?}", e)),
     }
+}
+
+fn send_message_without_response(client: &mut Client, message: &str) -> Result<(), String> {
+    // Enviar el mensaje
+    println!("Enviando mensaje: {}", message);
+    client.send_message(message)
+        .map_err(|e| format!("Error al enviar mensaje: {}", e))?;
+    Ok(())
 }
 
 
