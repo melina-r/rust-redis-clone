@@ -12,16 +12,16 @@ pub struct DocumentEditor {
     content: String,
     diff_text: String,
     router: RedisRouter,
-    name: String,
+    document_name: String,
     user: String,
 }
 
 impl Default for DocumentEditor {
     fn default() -> Self {
         let mut router = RedisRouter::new().unwrap();
-        let name = "3".to_string();
-        let _ = router.subscribe_to_channel(&name);
-        router.publish_to_channel(&name, "join|TEST").unwrap();
+        let document_name = "3".to_string();
+        let _ = router.subscribe_to_channel(&document_name);
+        router.publish_to_channel(&document_name, "join|TEST").unwrap();
         let receiver = router.start_reading_responses();
         Self {
             response_receiver: receiver,
@@ -29,7 +29,7 @@ impl Default for DocumentEditor {
             content: String::new(),
             diff_text: String::new(),
             user: "TEST".to_string(),
-            name: name.clone(),
+            document_name: document_name.clone(),
             router: router
         }
     }
@@ -39,8 +39,8 @@ impl DocumentEditor {
     pub fn new(user: String, name: String) -> Self{
         let mut router = RedisRouter::new().unwrap();
         let _ = router.subscribe_to_channel(&name);
-        let message = format!("join|{}", name);
-        router.publish_to_channel(&name, "join|3").unwrap();
+        let message = format!("join|{}", user);
+        router.publish_to_channel(&name, &message).unwrap();
         let receiver = router.start_reading_responses();
         Self {
             response_receiver: receiver,
@@ -48,7 +48,7 @@ impl DocumentEditor {
             content: String::new(),
             diff_text: String::new(),
             user: user,
-            name: name.clone(),
+            document_name: name.clone(),
             router: router
         }
     }
@@ -123,7 +123,7 @@ impl App for DocumentEditor {
                 let vec_diff = lcs_diff(&old_content, self.content.as_str());
                 self.diff_text = parse_vec_diff_ops_to_string(&vec_diff);
                 self.router.publish_to_channel_without_response(
-                    &self.name,
+                    &self.document_name,
                     &format!("update|{}|{}", self.user, self.diff_text),
                 ).unwrap();
             }
