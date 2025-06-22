@@ -294,6 +294,11 @@ fn handle_meet_message(
         let _ = stream.write_all(&bytes);
     }
 
+    if header.master_id != Some(Uuid::from_u128(0)) {
+       log_debug!(logger, "No vamos a revisar los vecinos de una replica"); 
+       return Ok(());
+    }
+
     log_debug!(logger, "Vamos a agregar a los nodos que no conocemos del gossip");
     for gossip_entry in gossip {
         
@@ -393,6 +398,11 @@ fn handle_ping_message(
         }
     };
 
+    if header.master_id != Some(Uuid::from_u128(0)) {
+       log_debug!(logger, "No vamos a revisar los vecinos de una replica"); 
+       return;
+    }
+
     log_debug!(logger, "Vamos a enviar MEET a los nodos del gossip que no conocemos");
     for gossip_entry in gossip {
         if neighbors_id.contains(&gossip_entry.node_id){
@@ -432,6 +442,11 @@ fn handle_pong_message(
             return;
         }
     };
+
+    if header.master_id != Some(Uuid::from_u128(0)) {
+       log_debug!(logger, "No vamos a revisar los vecinos de una replica"); 
+       return;
+    }
     
     for gossip_entry in gossip {
         if neighbors_id.contains(&gossip_entry.node_id) {
@@ -571,7 +586,9 @@ fn start_failover_process(cluster: ClusterInfoReference, logger: &Sender<Vec<u8>
     }
 
     log_info!(logger, "Esperamos un NODE_TIME_OUT para que todos los nodos se enteren que el master está caído.");
-    sleep(Duration::from_millis(35000));
+    
+    sleep(Duration::from_millis(1000));
+
     if let Ok(mut guard) = cluster.lock() {
         log_debug!(logger, "Vamos a setear el failover_auth_epoch al currentEpoch");
         let epoch = guard.get_config_epoch();
@@ -631,6 +648,12 @@ fn start_failover_process(cluster: ClusterInfoReference, logger: &Sender<Vec<u8>
         log_info!(logger, "Promoviendo nodo a master");
         self_promote_to_master(cluster, &logger);
     } else {
+        if let Ok(mut guard) = cluster.lock() {
+            log_info!(logger, "No se logró promover el nodo a master, reiniciando failover_auth_count y failover_auth_epoch");
+            guard.reset_failover_auth_count();
+        } else {
+            log_error!(logger, "Error al lockear cluster_info para reiniciar failover_auth_count y failover_auth_epoch");
+        }
         log_info!(logger, "No se logró promover el nodo a master, esperando NODE_TIME_OUT * 4 para reintentar");
         sleep(Duration::from_millis(NODE_TIME_OUT * 4));
         start_failover_process(cluster, logger); // acá hay peligro de recursión infinita si no se maneja bien el estado del cluster
@@ -695,7 +718,15 @@ fn handle_failover_auth_request(cluster: &ClusterInfoReference, header: &NodeHea
     if let Ok(cluster_guard) = cluster.lock() {
         // Chequear que el lastVoteEpoch sea menor al currentEpoch del mensaje
         log_debug!(logger, "Checando condiciones para FAILOVER_AUTH_REQUEST");
-        if cluster_guard.get_last_vote_epoch() < header.config_epoch && cluster_guard.get_config_epoch() < header.config_epoch {
+        if cluster_guard.get_last_vote_epoch() >= header.config_epoch {
+            log_debug!(logger, "lastVoteEpoch: {} es menor que el currentEpoch del mensaje {} ", cluster_guard.get_last_vote_epoch(), header.config_epoch);
+        } 
+
+        if cluster_guard.get_config_epoch() > header.config_epoch {
+            log_debug!(logger, "currentEpoch: {} del mensaje es mayor que el del nodo {}", cluster_guard.get_config_epoch(), header.config_epoch);
+        } 
+
+        if cluster_guard.get_last_vote_epoch() < header.config_epoch && cluster_guard.get_config_epoch() <= header.config_epoch {            
             log_debug!(logger, "Condiciones para FAILOVER_AUTH_REQUEST cumplidas, falta ver si el master está caído");
             log_debug!(logger, "Tenemos que buscar al nodo con id: {} en known_nodes", header.master_id.unwrap_or(Uuid::from_u128(0)));
             let master_fail = cluster_guard.get_known_nodes()
@@ -824,6 +855,7 @@ pub fn handle_messages(
 
     let mut buf = [0u8; 1024];
     loop {
+        log_debug!(&logger, "Esperando mensaje del nodo {}", addr);
         match stream.read(&mut buf) {
             Ok(bytes_read) => {
                 if bytes_read == 0 {

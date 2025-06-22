@@ -61,7 +61,6 @@ impl NeighborNode {
         if let Some(socket) = &self.socket {
             match socket.peer_addr() {
                 Ok(addr) => {
-                    println!("Socket address: {:?}", addr);
                     addr
                 },
                 Err(_) => SocketAddr::new(std::net::IpAddr::V4(self.ip), self.port),
