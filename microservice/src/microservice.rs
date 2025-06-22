@@ -4,7 +4,7 @@ use protocol::{
     parser::Parser, resp_value::RespValue,
 };
 
-use crate::{document::{self, Document}, spreadsheet::{self, SpreadSheet}, logs::{log_error, log_info, log_warning, logger::{self, Logger}}, redis_router::RedisRouter};
+use crate::{document::{self, Document}, logs::{log_error, log_info, log_warning, logger::{self, Logger}}, pubsub_handlers::spreadsheet_channel_handler, redis_router::RedisRouter, spreadsheet::{self, SpreadSheet}, utils::{CSV_EXTENSION, DOC_EXTENSION}};
 use crate::utils::{CONTROL_CHANNEL_NAME, LOG_PUBSUB_FILE, LOG_PERSISTENCE_FILE};
 use crate::pubsub_handlers::control_channel_handler;
 use crate::pubsub_handlers::documents_channel_handler;
@@ -120,15 +120,21 @@ impl Microservice {
                                         if let (RespValue::BulkString(Some(cmd)), RespValue::BulkString(Some(channel)), RespValue::BulkString(Some(msg))) = (&items[0], &items[1], &items[2]) {
                                             if cmd == "message" {
                                                 // Aquí se maneja el mensaje recibido
-                                                
+                                                let file_extension = channel.split('.').last().unwrap_or("");
+
                                                 if channel == CONTROL_CHANNEL_NAME {
                                                     log_info!(logger, "[MENSAJE DE CANAL DE CONTROL] {}", msg);
                                                     // Si es un mensaje de control, se maneja de forma especial
                                                     control_channel_handler::handle_control_message(logger.clone(), documents.clone(), spread_sheets.clone(), router.clone(),&msg);
-                                                } else {
+                                                } else if (file_extension == DOC_EXTENSION) {
                                                     // Si es un mensaje de documento, se actualiza el documento correspondiente
                                                     log_info!(logger, "[MENSAJE DE DOCUMENTO] Canal: {}, Contenido: {}", channel, msg);
                                                     documents_channel_handler::handle_documents_message(logger.clone(), documents.clone(), router.clone(), channel, &msg);
+                                                } else if (file_extension == CSV_EXTENSION) {
+                                                    // Si es un mensaje de hoja de cálculo, se actualiza la hoja de cálculo correspondiente
+                                                    spreadsheet_channel_handler::handle_spreadsheet_message(logger.clone(), spread_sheets.clone(), router.clone(), channel, &msg);
+                                                } else {
+                                                    log_warning!(logger, "Tipo de mensaje no reconocido en canal '{}': {}", channel, msg);
                                                 }
                                             }
                                         }
