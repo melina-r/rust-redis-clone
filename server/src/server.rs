@@ -120,7 +120,7 @@ impl Server {
             Server::read_usize_value(config.get_for_server("node_starting_hashlot".to_string()))?,
             Server::read_usize_value(config.get_for_server("node_finishing_hashlot".to_string()))?,
             log_channel.clone(),
-            master,
+            master, Server::read_string_value(config.get_for_server("persistencia".to_string()))?,
         ) {
             Some(node) => {
                 log_info!(log_channel, "Nodo creado con ID: {}", node.get_id());
@@ -296,7 +296,7 @@ impl Server {
             println!("DEBUG: Comando recibido: {}", data[0]);
             if let Ok(mut node) = node.lock() {
                 node.broadcast_command(buffer.as_ref());
-                let response = Server::match_command(&mut node, data, logger);
+                let response = Server::match_command(&mut node, data, logger);      
                 node.save_to_file();
                 send_response(stream, response, logger);
             }

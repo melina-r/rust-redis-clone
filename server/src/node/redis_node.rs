@@ -39,6 +39,7 @@ pub struct Node {
     hashslots: HashMap<String, HashData>,
     logger: Sender<Vec<u8>>,
     cluster_info: ClusterInfoReference,
+    json_file: String,
 }
 
 #[allow(dead_code)]
@@ -50,6 +51,7 @@ impl Node {
         finishing_hashlot: u16,
         logger: Sender<Vec<u8>>,
         master: Option<Master>, 
+        json_file: String,
     ) -> Option<Node> {
         let hashslots: HashMap<String, HashData> = HashMap::new();
         let is_master = master.is_none();
@@ -72,7 +74,8 @@ impl Node {
                 false,
                 0,
                 0
-            )))
+            ))),
+            json_file,
         };
 
         Self::connect_nodes(&mut node, ip, port);
@@ -356,9 +359,14 @@ impl Node {
                         let logger_clone = logger.clone();
                         let cluster_clone = cluster_info.clone();
 
-                        thread::spawn(move || {                            
+                        let handle = thread::spawn(move || {                            
                             cluster_bus::handle_replicas(&logger_clone.clone(), stream, cluster_clone);
                         });  
+                        log_info!(
+                            &logger.clone(),
+                            "Termino el handle de la conexion a la replica: {:?}",
+                            handle.thread()
+                        );
                     }
                     Err(err) => {
                         let logger_clone = logger.clone();
@@ -429,7 +437,7 @@ impl Node {
 
     /// Guarda en un archivo toda la informacion de los Hashlots
     pub fn save_to_file(&self) {
-        match write_node_hashmap_to_file(&self.hashslots) {
+        match write_node_hashmap_to_file(&self.hashslots, &self.json_file) {
             Ok(_) => {
                 // println!("Data saved to file successfully");
             }
@@ -441,7 +449,7 @@ impl Node {
 
     /// Carga desde un archivo la informacion de los Hashlots
     pub fn load_from_file(&mut self) {
-        match read_from_file_to_node_hashmap() {
+        match read_from_file_to_node_hashmap(&self.json_file) {
             Ok(data) => {
                 self.hashslots = data;
             }
