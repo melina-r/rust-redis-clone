@@ -197,7 +197,9 @@ impl NeighborNode {
     pub fn update_from_header(&mut self, header: &NodeHeader) {
         self.id = header.node_id;
         self.assigned_hashslots = header.assigned_hashslots;
-        self.config_epoch = header.config_epoch;
+        if header.config_epoch > self.config_epoch {
+            self.config_epoch = header.config_epoch;
+        }
         self.link_state = header.state == 1; 
         self.master_id = header.master_id;
         self.master_ip = header.master_ip;

@@ -79,7 +79,6 @@ impl Server {
         let master_ip;
         let master_port;
         if let Some(master_addr) = replication {
-            log_debug!(log_channel, "Tenemos que conectarnos con el master: {}, en el NEW SERVER", master_addr);
             let mut parts = master_addr.split(':');
             master_ip = match parts.next() {
                 Some(ip) => Ipv4Addr::from_str(ip).ok()?,
@@ -111,7 +110,6 @@ impl Server {
                 master_port
             );
             let master_instance = Master::new(master_ip, master_port);
-            log_debug!(log_channel, "Instancia de Master creada");
             master_clone = Some(master_instance.clone());
             master = Some(master_instance);
         }
@@ -134,11 +132,7 @@ impl Server {
             }
         };
 
-        println!("DEBUG: Por entrar al if para recibir comandos del master.");
-        log_debug!(log_channel, "Por entrar al if para recibir comandos del master.");
         if let Some(master) = master_clone {
-            log_debug!(log_channel, "Tenemos un nodo maestro, vamos a recibir comandos de él.");
-            println!("DEBUG: Tenemos un nodo maestro, vamos a recibir comandos de él.");
             let log_repl = log_channel.clone();
             let node_repl = Arc::clone(&node);
             let mut master_stream = match master.start_replication(
@@ -155,23 +149,13 @@ impl Server {
                 }
             };
 
-            log_debug!(log_repl, "Lanzando thread para manejar comandos del nodo maestro...");
-            println!("DEBUG: Lanzando thread para manejar comandos del nodo maestro...");
             let handler = thread::spawn(move || {
                 log_info!(
                     &log_repl,
                     "Iniciando el thread de comandos del nodo maestro."
                 );
-                println!("DEBUG: Iniciando el thread de comandos del nodo maestro.");
                 Server::handle_commands(&mut master_stream, &log_repl, node_repl);
             });
-
-            // match handler.join() {
-            //     Ok(_) => println!("DEBUG: Thread de comandos del nodo maestro finalizado correctamente."),
-            //     Err(e) => {
-            //         println!("[ERR] Error al manejar comandos del nodo maestro: {:?}", e);
-            //     }
-            // }
         }
 
         Some(Server {
@@ -307,10 +291,6 @@ impl Server {
                 let response = Server::match_command(&mut node, data, logger);
                 node.save_to_file();
                 send_response(stream, response, logger);
-                log_debug!(
-                    logger,
-                    "Comando procesado y respuesta enviada al cliente en handle_commands."
-                );
             }
             bytes_read = read_from_stream(stream, &mut buffer, logger);
         }
@@ -523,11 +503,6 @@ fn read_from_stream(
 }
 
 fn send_response(stream: &mut TcpStream, response: Vec<u8>, logger: &Sender<Vec<u8>>) {
-    log_debug!(
-        logger,
-        "Enviando respuesta al cliente: {} bytes",
-        response.len()
-    );
     if stream.write_all(&response /* .as_bytes() */).is_err() {
         log_error!(logger, "Error al enviar la respuesta: {:?}", response);
         return;
@@ -536,6 +511,4 @@ fn send_response(stream: &mut TcpStream, response: Vec<u8>, logger: &Sender<Vec<
     if stream.flush().is_err() {
         log_error!(logger, "Error al enviar la respuesta: {:?}", response);
     }
-
-    log_debug!(logger, "Respuesta enviada correctamente.");
 }

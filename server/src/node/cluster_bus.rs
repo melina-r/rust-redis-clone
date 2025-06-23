@@ -1,25 +1,27 @@
 use std::{
     io::{Read, Write},
     net::{SocketAddr, TcpStream},
-    sync::{mpsc::Sender, Arc, Mutex, MutexGuard},
+    sync::{Arc, Mutex, MutexGuard, mpsc::Sender},
     thread::{self, sleep},
     time::{self, Duration},
 };
 
 use chrono::Utc;
 use cluster_protocol::{
-    Message,
-    gossip_entry::GossipEntry,
-    message_data::MessageData,
-    node_header::NodeHeader,
+    Message, gossip_entry::GossipEntry, message_data::MessageData, node_header::NodeHeader,
 };
 use protocol::serializer::Serializer;
 use uuid::Uuid;
 
 use crate::{
-    commands::errors::CommandError, logs::{log_debug, log_error, log_info, log_warning}, node::{
-        cluster_info::{ClusterInfo, ClusterInfoReference}, neighbor_node::NeighborNode, redis_node::Node, replica::Replica
-    }
+    commands::errors::CommandError,
+    logs::{log_debug, log_error, log_info, log_warning},
+    node::{
+        cluster_info::{ClusterInfo, ClusterInfoReference},
+        neighbor_node::NeighborNode,
+        redis_node::Node,
+        replica::Replica,
+    },
 };
 
 use rand::Rng;
@@ -40,7 +42,6 @@ pub fn recv_pong(
     let bytes = stream
         .read(&mut buffer)
         .map_err(|_| CommandError::NoValueAssociated)?;
-    log_debug!(logger, "Bytes leídos para el pong del master: {}", bytes);
 
     match Message::from_bytes(&buffer[..bytes]) {
         Ok(msg) => Ok(msg),
@@ -79,7 +80,11 @@ fn start_conection(
     logger: &Sender<Vec<u8>>,
 ) -> Result<TcpStream, CommandError> {
     if let Ok(cluster_guard) = cluster.lock() {
-        if cluster_guard.get_known_nodes().iter().any(|n| n.get_addr() == format!("{}:{}", ip, port)) {
+        if cluster_guard
+            .get_known_nodes()
+            .iter()
+            .any(|n| n.get_addr() == format!("{}:{}", ip, port))
+        {
             log_error!(logger, "Ya somos vecinos de {}:{}", ip, port);
             return Err(CommandError::InvalidCommand);
         }
@@ -89,8 +94,7 @@ fn start_conection(
     }
 
     // Creamos una conexión TCP al nodo especificado
-    let mut stream =
-        connect_to_node(ip, port, logger).map_err(|_| CommandError::InvalidAdress)?;
+    let mut stream = connect_to_node(ip, port, logger).map_err(|_| CommandError::InvalidAdress)?;
 
     // Enviamos un mensaje MEET al nodo
     let cluster_ref = cluster;
@@ -98,42 +102,52 @@ fn start_conection(
         .lock()
         .map_err(|_| CommandError::NoValueAssociated)?;
 
-    
     send_meet(&mut stream, cluster_info);
 
     log_info!(logger, "Conexión establecida con el nodo {}:{}", ip, port);
     Ok(stream)
 }
 
-fn launch_receive_thread(stream: TcpStream, logger: Sender<Vec<u8>>, cluster: ClusterInfoReference) {
+fn launch_receive_thread(
+    stream: TcpStream,
+    logger: Sender<Vec<u8>>,
+    cluster: ClusterInfoReference,
+) {
     thread::spawn(move || {
         log_info!(logger, "Hilo de recepción de mensajes iniciado");
         handle_messages(stream, logger.clone(), cluster.clone());
     });
 }
 
-pub fn meet(ip: &str, port: u16, cluster: ClusterInfoReference, logger: &Sender<Vec<u8>>) -> Result<Vec<u8>, CommandError> {
+pub fn meet(
+    ip: &str,
+    port: u16,
+    cluster: ClusterInfoReference,
+    logger: &Sender<Vec<u8>>,
+) -> Result<Vec<u8>, CommandError> {
     let logger = logger.clone();
 
-    log_debug!(logger, "Intentando conectar con el nodo {}:{}", ip, port);
     // Iniciar conexión con el nodo
     let mut stream = start_conection(ip, port, &cluster, &logger)?;
 
-    log_debug!(logger, "Vamos a esperar un PONG del nodo {}:{}", ip, port);
     // Esperamos un PONG del nodo
     let pong_msg = recv_pong(&mut stream, &logger)?;
-    log_info!(logger, "Mensaje PONG recibido correctamente");
+    log_info!(
+        logger,
+        "Mensaje PONG recibido correctamente de {}:{}",
+        ip,
+        port
+    );
 
     // Validar que sea un PONG
     if let MessageData::Pong { .. } = pong_msg.data {
         // Crear y guardar el NeighborNode
-        let neighbor = NeighborNode::from_header(&pong_msg.header, ip, port, &stream)
-            .map_err(|e| {
+        let neighbor =
+            NeighborNode::from_header(&pong_msg.header, ip, port, &stream).map_err(|e| {
                 log_error!(logger, "Error creando NeighborNode: {}", e);
                 CommandError::NoValueAssociated
             })?;
-        
-        log_debug!(logger, "agregando nodo vecino: {} - {}", neighbor.get_id(), neighbor.get_addr());
+
         if let Ok(mut cluster_guard) = cluster.lock() {
             cluster_guard.add_known_node(neighbor);
         } else {
@@ -143,7 +157,6 @@ pub fn meet(ip: &str, port: u16, cluster: ClusterInfoReference, logger: &Sender<
 
         log_info!(logger, "Nodo vecino agregado: {}", pong_msg.header.node_id);
 
-        log_debug!(logger, "Abriendo hilo de recepción de mensajes para el nodo {}:{}", ip, port);
         // Crear hilo para recibir mensajes
         launch_receive_thread(stream, logger, cluster);
 
@@ -202,7 +215,7 @@ pub fn build_pong_message(clusterinfo: MutexGuard<ClusterInfo>) -> Message {
     let header = build_header(&clusterinfo);
 
     let gossip_entry = build_gossip_entry(&clusterinfo);
-    
+
     let data = MessageData::new_pong(gossip_entry);
 
     Message { header, data }
@@ -277,7 +290,6 @@ fn handle_meet_message(
     )?;
 
     let mut neighbors_ids = Vec::new();
-    log_debug!(logger, "Agregando nodo vecino: {}", neighbor.get_addr());
     // Lo siguiente agrega la replica y le manda un pong
     if let Ok(mut cluster_guard) = cluster.lock() {
         cluster_guard.add_known_node(neighbor);
@@ -289,7 +301,6 @@ fn handle_meet_message(
         // Acá deberíamos chequear si los hashslots del nodo son los mismos que los nuestros
         // Si son iguales y el nodo que envia tiene un config_epoch menor, entonces
         // lo agregamos como replica de este nodo.
-        log_debug!(logger, "Vamos a enviar un PONG al nodo: {}:{}", header.ip, header.port);
         neighbors_ids.push(cluster_guard.get_node_id());
         let message_data = build_pong_message(cluster_guard);
         let bytes = message_data.serialize();
@@ -297,32 +308,44 @@ fn handle_meet_message(
     }
 
     if header.master_id != Some(Uuid::from_u128(0)) {
-       log_debug!(logger, "No vamos a revisar los vecinos de una replica"); 
-       return Ok(());
+        return Ok(());
     }
 
-    log_debug!(logger, "Vamos a agregar a los nodos que no conocemos del gossip");
     for gossip_entry in gossip {
-        
-
         if neighbors_ids.contains(&gossip_entry.node_id) {
-            log_debug!(logger, "Nodo conocido: {}:{}, skippeamos el meet", gossip_entry.ip, gossip_entry.port);
             continue;
         }
-        log_debug!(logger, "Enviando MEET a uno del gossip entry: {}:{}", gossip_entry.ip, gossip_entry.port);
 
-        let _ = meet(&gossip_entry.ip.to_string(), gossip_entry.port, cluster.clone(), logger);
+        log_debug!(
+            logger,
+            "Enviando MEET a uno del gossip entry: {}:{}",
+            gossip_entry.ip,
+            gossip_entry.port
+        );
+
+        let _ = meet(
+            &gossip_entry.ip.to_string(),
+            gossip_entry.port,
+            cluster.clone(),
+            logger,
+        );
     }
 
     Ok(())
 }
 
-fn update_master(mut cluster: MutexGuard<ClusterInfo>, neighbor: &NeighborNode, logger: &Sender<Vec<u8>>) {
+fn update_master(
+    mut cluster: MutexGuard<ClusterInfo>,
+    neighbor: &NeighborNode,
+    logger: &Sender<Vec<u8>>,
+) {
     // Si un nodo vecino tiene nuestros mismos slots asignados y un config_epoch mayor,
     // entonces debemos convertirnos en su replica.
 
-    if cluster.get_assigned_hashslots() == neighbor.get_assigned_hashslots() &&
-       cluster.get_config_epoch() < neighbor.get_config_epoch() {
+    if cluster.get_master_id() != Some(neighbor.get_id())
+     && cluster.get_assigned_hashslots() == neighbor.get_assigned_hashslots()
+     && cluster.get_config_epoch() < neighbor.get_config_epoch()
+    {
         log_info!(
             &logger,
             "Nodo vecino {:?} tiene un config_epoch mayor, convirtiéndonos en replica",
@@ -345,11 +368,12 @@ fn handle_ping_message(
     logger: &Sender<Vec<u8>>,
     cluster: ClusterInfoReference,
 ) {
-    log_debug!(logger, "Vamos a chequear los hashslots para ver si es necesario actualizar el master");
     match cluster.lock() {
         Ok(mut cluster_guard) => {
-            if cluster_guard.get_assigned_hashslots() == header.assigned_hashslots &&
-               cluster_guard.get_config_epoch() < header.config_epoch {
+            if cluster_guard.get_master_id() != Some(header.node_id)
+                && cluster_guard.get_assigned_hashslots() == header.assigned_hashslots
+                && cluster_guard.get_config_epoch() < header.config_epoch
+            {
                 log_info!(
                     logger,
                     "Nodo vecino {:?} tiene un config_epoch mayor y nuestros mismos slots, convirtiéndonos en replica",
@@ -360,21 +384,20 @@ fn handle_ping_message(
                 cluster_guard.set_master_ip(header.ip);
                 cluster_guard.set_master_port(header.port);
             }
-        },
+        }
         Err(_) => {
             log_error!(logger, "Error al lockear known_nodes para manejar el PING");
             return;
         }
     };
 
-    log_debug!(logger, "Vamos a buscar el nodo vecino en known_nodes para actualizarlo y enviar un PONG");
     let mut neighbors_id = Vec::new();
     match cluster.lock() {
         Ok(mut guard) => {
             for neighbor in guard.get_mut_known_nodes().iter_mut() {
                 if neighbor.get_id() == header.node_id {
                     neighbor.update_from_header(header);
-                    
+
                     log_info!(
                         logger,
                         "PING actualizado para nodo: {:?}",
@@ -382,7 +405,6 @@ fn handle_ping_message(
                     );
                 }
 
-                log_debug!(logger, "Nodo vecino: {} {}:{}", neighbor.get_id(), neighbor.get_ip(), neighbor.get_port());
                 neighbors_id.push(neighbor.get_id());
             }
             neighbors_id.push(guard.get_node_id());
@@ -390,7 +412,7 @@ fn handle_ping_message(
             let message_data = build_pong_message(guard);
             let bytes = message_data.serialize();
             let _ = stream.write_all(&bytes);
-        },
+        }
         Err(_) => {
             log_error!(
                 logger,
@@ -401,20 +423,27 @@ fn handle_ping_message(
     };
 
     if header.master_id != Some(Uuid::from_u128(0)) {
-       log_debug!(logger, "No vamos a revisar los vecinos de una replica"); 
-       return;
+        return;
     }
 
-    log_debug!(logger, "Vamos a enviar MEET a los nodos del gossip que no conocemos");
     for gossip_entry in gossip {
-        if neighbors_id.contains(&gossip_entry.node_id){
-            log_debug!(logger, "Nodo conocido: {}:{}, skippeamos el meet", gossip_entry.ip, gossip_entry.port);
+        if neighbors_id.contains(&gossip_entry.node_id) {
             remove_duplicate_masters(cluster.clone(), logger); // se revisa que no haya 2 master con los mismos slots, si los hay nos quedamos con el que tenga linkstate true
             continue;
         }
 
-        log_debug!(logger, "Enviando MEET a uno del gossip entry: {}:{}", gossip_entry.ip, gossip_entry.port);
-        let _ = meet(&gossip_entry.ip.to_string(), gossip_entry.port, cluster.clone(), logger);
+        log_debug!(
+            logger,
+            "Enviando MEET a uno del gossip entry: {}:{}",
+            gossip_entry.ip,
+            gossip_entry.port
+        );
+        let _ = meet(
+            &gossip_entry.ip.to_string(),
+            gossip_entry.port,
+            cluster.clone(),
+            logger,
+        );
     }
 }
 
@@ -424,7 +453,7 @@ fn handle_pong_message(
     header: &NodeHeader,
     gossip: &Vec<GossipEntry>,
     logger: &Sender<Vec<u8>>,
-    cluster_info: &ClusterInfoReference
+    cluster_info: &ClusterInfoReference,
 ) {
     let mut neighbors_id = Vec::new();
     match cluster_info.lock() {
@@ -435,29 +464,37 @@ fn handle_pong_message(
 
                     log_info!(logger, "PONG recibido de nodo: {:?}", neighbor.get_id());
                 }
-                log_debug!(logger, "Nodo vecino: {} {}:{}", neighbor.get_id(), neighbor.get_ip(), neighbor.get_port());
+
                 neighbors_id.push(neighbor.get_id());
             }
             neighbors_id.push(guard.get_node_id())
-        },
+        }
         Err(_) => {
-            let _ = logger.send(b"[ERR] No se pudo lockear known_nodes".to_vec());
+            log_error!(logger, "No se pudo lockear known_nodes para manejar el PONG");
             return;
         }
     };
 
     if header.master_id != Some(Uuid::from_u128(0)) {
-       log_debug!(logger, "No vamos a revisar los vecinos de una replica"); 
-       return;
+        return;
     }
-    
+
     for gossip_entry in gossip {
         if neighbors_id.contains(&gossip_entry.node_id) {
-            log_debug!(logger, "Nodo conocido: {}:{}, skippeamos el meet", gossip_entry.ip, gossip_entry.port);
             continue;
         }
-        log_debug!(logger, "Enviando MEET a uno del gossip entry: {}:{}", gossip_entry.ip, gossip_entry.port);
-        let _ = meet(&gossip_entry.ip.to_string(), gossip_entry.port, cluster_info.clone(), logger);
+        log_debug!(
+            logger,
+            "Enviando MEET a uno del gossip entry: {}:{}",
+            gossip_entry.ip,
+            gossip_entry.port
+        );
+        let _ = meet(
+            &gossip_entry.ip.to_string(),
+            gossip_entry.port,
+            cluster_info.clone(),
+            logger,
+        );
     }
 }
 
@@ -469,14 +506,8 @@ fn match_message_data(
 ) {
     match &message.data {
         MessageData::Meet { gossip } => {
-            if handle_meet_message(
-                &message.header,
-                gossip,
-                logger,
-                stream,
-                cluster.clone()
-            )
-            .is_err()
+            if handle_meet_message(&message.header, gossip, logger, stream, cluster.clone())
+                .is_err()
             {
                 log_error!(
                     logger,
@@ -487,13 +518,7 @@ fn match_message_data(
         }
 
         MessageData::Ping { gossip } => {
-            handle_ping_message(
-                &message.header,
-                gossip,
-                stream,
-                logger,
-                cluster.clone(),
-            );
+            handle_ping_message(&message.header, gossip, stream, logger, cluster.clone());
         }
 
         MessageData::Pong { gossip } => {
@@ -501,12 +526,20 @@ fn match_message_data(
         }
 
         MessageData::FailoverAuthRequest { .. } => {
-            log_info!(logger, "Recibido FAILOVER_AUTH_REQUEST de {:?}", message.header.node_id);
+            log_info!(
+                logger,
+                "Recibido FAILOVER_AUTH_REQUEST de {:?}",
+                message.header.node_id
+            );
             handle_failover_auth_request(&cluster, &message.header, logger, stream);
         }
 
         MessageData::FailoverAuthAck { .. } => {
-            log_info!(logger, "Recibido FAILOVER_AUTH_ACK de {:?}", message.header.node_id);
+            log_info!(
+                logger,
+                "Recibido FAILOVER_AUTH_ACK de {:?}",
+                message.header.node_id
+            );
             handle_failover_auth_ack(&cluster, &message.header, logger);
         }
     };
@@ -567,7 +600,10 @@ fn start_failover_process(cluster: ClusterInfoReference, logger: &Sender<Vec<u8>
         if let Ok(guard) = cluster.lock() {
             guard.get_master_id()
         } else {
-            log_error!(logger, "Error al lockear cluster_info para obtener master_id");
+            log_error!(
+                logger,
+                "Error al lockear cluster_info para obtener master_id"
+            );
             return;
         }
     };
@@ -586,59 +622,82 @@ fn start_failover_process(cluster: ClusterInfoReference, logger: &Sender<Vec<u8>
     let msg: Message;
     let mut promote = false;
 
-    log_debug!(logger, "Vamos a aumentar el currentEpoch del cluster_info y enviar FAILOVER_AUTH_REQUEST a todos los nodos maestros");
     if let Ok(mut guard) = cluster.lock() {
         let current_epoch = guard.get_config_epoch();
         guard.set_config_epoch(current_epoch + 1);
-        log_debug!(logger, "Nuevo currentEpoch: {}", guard.get_config_epoch());
+        log_info!(logger, "Aumentamos el config_epoch para iniciar la elección: {}", guard.get_config_epoch());
         msg = build_failover_auth_request_message(guard);
     } else {
-        log_error!(logger, "Error al lockear cluster_info para iniciar el proceso de failover");
+        log_error!(
+            logger,
+            "Error al lockear cluster_info para iniciar el proceso de failover"
+        );
         return;
     }
 
-    log_info!(logger, "Esperamos un NODE_TIME_OUT para que todos los nodos se enteren que el master está caído.");
+    log_info!(
+        logger,
+        "Esperamos un NODE_TIME_OUT para que todos los nodos se enteren que el master está caído."
+    );
 
     let mut rng = rand::thread_rng();
     let sleep_rand: i32 = rng.gen_range(500..1000);
     sleep(Duration::from_millis(sleep_rand as u64));
 
     if let Ok(mut guard) = cluster.lock() {
-        log_debug!(logger, "Vamos a setear el failover_auth_epoch al currentEpoch");
         let epoch = guard.get_config_epoch();
         guard.set_failover_auth_epoch(epoch);
     } else {
-        log_error!(logger, "Error al lockear cluster_info para setear failover_auth_epoch");
+        log_error!(
+            logger,
+            "Error al lockear cluster_info para setear failover_auth_epoch"
+        );
         return;
     }
-    
-    log_info!(logger, "Enviando FAILOVER_AUTH_REQUEST a todos los nodos maestros");
+
+    log_info!(
+        logger,
+        "Enviando FAILOVER_AUTH_REQUEST a todos los nodos maestros"
+    );
     if let Ok(mut guard) = cluster.lock() {
         let bytes = msg.serialize();
         for neighbor_node in guard.get_mut_known_nodes().iter_mut() {
             if !neighbor_node.get_link_state() {
-                log_debug!(logger, "Nodo vecino {} no está activo, no se envía FAILOVER_AUTH_REQUEST", neighbor_node.get_addr());
                 continue;
             }
 
-            if neighbor_node.get_master_id().is_some() && neighbor_node.get_master_id() != Some(Uuid::from_u128(0)) {
-                log_debug!(logger, "Nodo vecino {} no es un master, no se envía FAILOVER_AUTH_REQUEST", neighbor_node.get_addr());
+            if neighbor_node.get_master_id().is_some()
+                && neighbor_node.get_master_id() != Some(Uuid::from_u128(0))
+            {
                 continue;
             }
 
-            neighbor_node.send_message(bytes.as_slice())
+            neighbor_node
+                .send_message(bytes.as_slice())
                 .map_err(|e| {
-                    log_error!(logger, "Error al enviar FAILOVER_AUTH_REQUEST a {}: {}", neighbor_node.get_addr(), e);
+                    log_error!(
+                        logger,
+                        "Error al enviar FAILOVER_AUTH_REQUEST a {}: {}",
+                        neighbor_node.get_addr(),
+                        e
+                    );
                 })
                 .ok();
-            log_info!(logger, "Enviado FAILOVER_AUTH_REQUEST a nodo vecino: {}", neighbor_node.get_addr());
-        }   
+            log_info!(
+                logger,
+                "Enviado FAILOVER_AUTH_REQUEST a nodo vecino: {}",
+                neighbor_node.get_addr()
+            );
+        }
     } else {
-        log_error!(logger, "Error al lockear known_nodes para enviar FAILOVER_AUTH_REQUEST");
+        log_error!(
+            logger,
+            "Error al lockear known_nodes para enviar FAILOVER_AUTH_REQUEST"
+        );
         return;
     }
 
-    log_debug!(logger, "VOY A ESPERAR EL ACK o QUE PASE EL TIMEOUT");
+    log_info!(logger, "VOY A ESPERAR EL ACK o QUE PASE EL TIMEOUT");
     let start_time = std::time::Instant::now();
 
     loop {
@@ -646,29 +705,45 @@ fn start_failover_process(cluster: ClusterInfoReference, logger: &Sender<Vec<u8>
             if let Ok(guard) = cluster.lock() {
                 guard.get_master_id()
             } else {
-                log_error!(logger, "Error al lockear cluster_info para manejar FAILOVER_AUTH_ACK");
+                log_error!(
+                    logger,
+                    "Error al lockear cluster_info para manejar FAILOVER_AUTH_ACK"
+                );
                 return;
             }
         };
 
         if old_master_id != actual_master {
-            log_info!(logger, "El master ha cambiado, saliendo del bucle de espera");
+            log_info!(
+                logger,
+                "El master ha cambiado, saliendo del bucle de espera"
+            );
             return;
         }
 
-        if start_time.elapsed() >= Duration::from_millis(NODE_TIME_OUT * 20) { // exagero esto para que espere mas tiempo y ver si asi funciona
-            log_info!(logger, "Tiempo de espera excedido, saliendo del bucle de espera");
+        if start_time.elapsed() >= Duration::from_millis(NODE_TIME_OUT * 20) {
+            // exagero esto para que espere mas tiempo y ver si asi funciona
+            log_info!(
+                logger,
+                "Tiempo de espera excedido, saliendo del bucle de espera"
+            );
             break;
         }
 
         if let Ok(guard) = cluster.lock() {
             if guard.get_failover_auth_count() >= MIN_VOTES {
-                log_info!(logger, "Ganamos la elección, tenemos suficientes votos. Promoviendo a master.");
+                log_info!(
+                    logger,
+                    "Ganamos la elección, tenemos suficientes votos. Promoviendo a master."
+                );
                 promote = true;
                 break;
             }
         } else {
-            log_error!(logger, "Error al lockear cluster_info para manejar FAILOVER_AUTH_ACK");
+            log_error!(
+                logger,
+                "Error al lockear cluster_info para manejar FAILOVER_AUTH_ACK"
+            );
         }
     }
 
@@ -677,16 +752,24 @@ fn start_failover_process(cluster: ClusterInfoReference, logger: &Sender<Vec<u8>
         self_promote_to_master(cluster, &logger);
     } else {
         if let Ok(mut guard) = cluster.lock() {
-            log_info!(logger, "No se logró promover el nodo a master, reiniciando failover_auth_count y failover_auth_epoch");
+            log_info!(
+                logger,
+                "No se logró promover el nodo a master, reiniciando failover_auth_count y failover_auth_epoch"
+            );
             guard.reset_failover_auth_count();
         } else {
-            log_error!(logger, "Error al lockear cluster_info para reiniciar failover_auth_count y failover_auth_epoch");
+            log_error!(
+                logger,
+                "Error al lockear cluster_info para reiniciar failover_auth_count y failover_auth_epoch"
+            );
         }
-        log_info!(logger, "No se logró promover el nodo a master, esperando NODE_TIME_OUT * 4 para reintentar");
-        sleep(Duration::from_millis(NODE_TIME_OUT * 4));
+        log_info!(
+            logger,
+            "No se logró promover el nodo a master, esperando NODE_TIME_OUT * 4 para reintentar"
+        );
+        sleep(Duration::from_millis(NODE_TIME_OUT * 16)); // espero a que pase un pingpong completo
         start_failover_process(cluster, logger); // acá hay peligro de recursión infinita si no se maneja bien el estado del cluster
     }
-    
 }
 
 fn self_promote_to_master(cluster: ClusterInfoReference, logger: &Sender<Vec<u8>>) {
@@ -707,7 +790,7 @@ fn self_promote_to_master(cluster: ClusterInfoReference, logger: &Sender<Vec<u8>
     let ping_message: Message;
     log_info!(logger, "Promoviendo nodo a master");
     let mut old_master_id = None;
-    let mut my_slots: (u16, u16);
+    let my_slots: (u16, u16);
     let mut my_id = Uuid::from_u128(0);
 
     if let Ok(mut guard) = cluster.lock() {
@@ -723,7 +806,10 @@ fn self_promote_to_master(cluster: ClusterInfoReference, logger: &Sender<Vec<u8>
 
         log_info!(logger, "Nodo promovido a master:");
     } else {
-        log_error!(logger, "Error al lockear cluster_info para promover a master");
+        log_error!(
+            logger,
+            "Error al lockear cluster_info para promover a master"
+        );
         return;
     }
 
@@ -742,7 +828,10 @@ fn self_promote_to_master(cluster: ClusterInfoReference, logger: &Sender<Vec<u8>
                 });
                 let after = nodes.len();
                 if before != after {
-                    log_info!(logger, "Antigua master removida de nodos conocidos tras promoción");
+                    log_info!(
+                        logger,
+                        "Antigua master removida de nodos conocidos tras promoción"
+                    );
                 }
             }
         }
@@ -752,13 +841,22 @@ fn self_promote_to_master(cluster: ClusterInfoReference, logger: &Sender<Vec<u8>
     if let Ok(mut guard) = cluster.lock() {
         let bytes = ping_message.serialize();
         for neighbor_node in guard.get_mut_known_nodes().iter_mut() {
-            log_debug!(logger, "Enviando PING a nodo vecino: {}", neighbor_node.get_addr());
+            log_debug!(
+                logger,
+                "Enviando PING a nodo vecino: {}",
+                neighbor_node.get_addr()
+            );
             let _ = neighbor_node.send_message(&bytes);
         }
     }
 }
 
-fn handle_failover_auth_request(cluster: &ClusterInfoReference, header: &NodeHeader, logger: &Sender<Vec<u8>>, mut stream: &TcpStream) {
+fn handle_failover_auth_request(
+    cluster: &ClusterInfoReference,
+    header: &NodeHeader,
+    logger: &Sender<Vec<u8>>,
+    mut stream: &TcpStream,
+) {
     /*
     El nodo debe tener un lastVoteEpoch
 
@@ -771,42 +869,74 @@ fn handle_failover_auth_request(cluster: &ClusterInfoReference, header: &NodeHea
     3. Enviar un FAILOVER_AUTH_ACK
     */
 
-    log_info!(logger, "Recibido FAILOVER_AUTH_REQUEST de {:?}", header.node_id);
+    log_info!(
+        logger,
+        "Recibido FAILOVER_AUTH_REQUEST de {:?}",
+        header.node_id
+    );
     let mut accept_request = false;
     if let Ok(cluster_guard) = cluster.lock() {
         // Chequear que el lastVoteEpoch sea menor al currentEpoch del mensaje
-        log_debug!(logger, "Checando condiciones para FAILOVER_AUTH_REQUEST");
         if cluster_guard.get_last_vote_epoch() >= header.config_epoch {
-            log_debug!(logger, "lastVoteEpoch: {} es menor que el currentEpoch del mensaje {} ", cluster_guard.get_last_vote_epoch(), header.config_epoch);
-        } 
+            log_debug!(
+                logger,
+                "lastVoteEpoch: {} es mayor o igual que el currentEpoch del mensaje {} ",
+                cluster_guard.get_last_vote_epoch(),
+                header.config_epoch
+            );
+        }
 
         if cluster_guard.get_config_epoch() > header.config_epoch {
-            log_debug!(logger, "currentEpoch: {} del mensaje es mayor que el del nodo {}", cluster_guard.get_config_epoch(), header.config_epoch);
-        } 
+            log_debug!(
+                logger,
+                "currentEpoch: {} del mensaje es mayor que el del nodo {}",
+                cluster_guard.get_config_epoch(),
+                header.config_epoch
+            );
+        }
 
-        if cluster_guard.get_last_vote_epoch() < header.config_epoch && cluster_guard.get_config_epoch() <= header.config_epoch {            
-            log_debug!(logger, "Condiciones para FAILOVER_AUTH_REQUEST cumplidas, falta ver si el master está caído");
-            log_debug!(logger, "Tenemos que buscar al nodo con id: {} en known_nodes", header.master_id.unwrap_or(Uuid::from_u128(0)));
-            let master_fail = cluster_guard.get_known_nodes()
+        if cluster_guard.get_last_vote_epoch() < header.config_epoch
+            && cluster_guard.get_config_epoch() <= header.config_epoch
+        {
+            log_debug!(
+                logger,
+                "Condiciones para FAILOVER_AUTH_REQUEST cumplidas, falta ver si el master está caído"
+            );
+            let master_fail = cluster_guard
+                .get_known_nodes()
                 .iter()
                 .find(|n| Some(n.get_id()) == header.master_id);
 
             if let Some(old_master) = master_fail {
-                log_debug!(logger, "Nodo master encontrado: {} con link_state: {}", old_master.get_addr(), old_master.get_link_state());
                 if !old_master.get_link_state() {
-                    log_info!(logger, "El nodo master está caído, procesando FAILOVER_AUTH_REQUEST");
+                    log_info!(
+                        logger,
+                        "El nodo master está caído, procesando FAILOVER_AUTH_REQUEST"
+                    );
                     accept_request = true;
                 } else {
-                    log_warning!(logger, "El nodo master no está caído, no se envía FAILOVER_AUTH_ACK");
+                    log_warning!(
+                        logger,
+                        "El nodo master no está caído, no se envía FAILOVER_AUTH_ACK"
+                    );
                 }
             } else {
-                log_warning!(logger, "No se encontró el nodo master en known_nodes, no se envía FAILOVER_AUTH_ACK");
+                log_warning!(
+                    logger,
+                    "No se encontró el nodo master en known_nodes, no se envía FAILOVER_AUTH_ACK"
+                );
             }
         } else {
-            log_warning!(logger, "No se cumplen las condiciones para enviar FAILOVER_AUTH_ACK");
+            log_warning!(
+                logger,
+                "No se cumplen las condiciones para enviar FAILOVER_AUTH_ACK"
+            );
         }
     } else {
-        log_error!(logger, "Error al lockear cluster_info para manejar FAILOVER_AUTH_REQUEST");
+        log_error!(
+            logger,
+            "Error al lockear cluster_info para manejar FAILOVER_AUTH_REQUEST"
+        );
     }
 
     if accept_request {
@@ -815,24 +945,33 @@ fn handle_failover_auth_request(cluster: &ClusterInfoReference, header: &NodeHea
         match cluster.lock() {
             Ok(mut guard) => {
                 guard.set_last_vote_epoch(header.config_epoch + 1);
-                log_debug!(logger, "Nuevo lastVoteEpoch: {}", guard.get_last_vote_epoch());
+                log_info!(
+                    logger,
+                    "Incrementando last_vote_epoch a {}",
+                    guard.get_last_vote_epoch()
+                );
                 let message = build_failover_auth_ack_message(guard);
                 bytes = message.serialize();
-            },
+            }
             Err(_) => {
-                log_error!(logger, "Error al lockear cluster_info para enviar FAILOVER_AUTH_ACK");
+                log_error!(
+                    logger,
+                    "Error al lockear cluster_info para enviar FAILOVER_AUTH_ACK"
+                );
                 return;
             }
         };
-        
+
         if stream.write_all(&bytes).is_err() {
-            log_error!(logger, "Error enviando FAILOVER_AUTH_ACK a {:?}", header.node_id);
+            log_error!(
+                logger,
+                "Error enviando FAILOVER_AUTH_ACK a {:?}",
+                header.node_id
+            );
         } else {
             log_info!(logger, "FAILOVER_AUTH_ACK enviado a {:?}", header.node_id);
         }
-
     }
-
 }
 
 fn handle_failover_auth_ack(
@@ -850,10 +989,17 @@ fn handle_failover_auth_ack(
         // } else {
         //     log_warning!(logger, "FAILOVER_AUTH_ACK de {:?} con epoch {} no coincide con el esperado {}", header.node_id, header.config_epoch, guard.get_failover_auth_epoch());
         // }
-        log_info!(logger, "Voto recibido de {:?}, incrementando failover_auth_count", header.node_id);
+        log_info!(
+            logger,
+            "Voto recibido de {:?}, incrementando failover_auth_count",
+            header.node_id
+        );
         guard.increment_failover_auth_count();
     } else {
-        log_error!(logger, "Error al lockear cluster_info para manejar FAILOVER_AUTH_ACK");
+        log_error!(
+            logger,
+            "Error al lockear cluster_info para manejar FAILOVER_AUTH_ACK"
+        );
     }
 }
 
@@ -862,22 +1008,23 @@ fn mark_node_as_disconnected(
     logger: &Sender<Vec<u8>>,
     cluster: ClusterInfoReference,
 ) {
-    log_debug!(&logger, "Marcando nodo {} como desconectado", addr);
     let mut master_failed = false;
     match cluster.lock() {
         Ok(mut cluster_info) => {
-            log_debug!(&logger, "Vamos a buscar el nodo vecino con addr {} en known_nodes", addr);
             let neighbors = cluster_info.get_mut_known_nodes();
             if let Some(n) = neighbors.iter_mut().find(|n| n.get_socket_addr() == addr) {
-                log_debug!(&logger, "Nodo encontrado: {}", n.get_addr());
                 n.set_link_state(false);
-
-                log_debug!(&logger, "Nodo {} marcado como desconectado. Nodo master: {}", n.get_addr(), cluster_info.get_master_addr().unwrap_or("N/A".to_string()));
                 if cluster_info.get_master_addr() == Some(addr.to_string()) {
-                    log_info!(&logger, "El nodo master se ha desconectado, iniciando proceso de promoción");
+                    log_info!(
+                        &logger,
+                        "El nodo master se ha desconectado, iniciando proceso de promoción"
+                    );
                     master_failed = true;
                 } else {
-                    log_debug!(&logger, "El nodo desconectado NO es el master, no se inicia promoción");
+                    log_debug!(
+                        &logger,
+                        "El nodo desconectado NO es el master, no se inicia promoción"
+                    );
                 }
             }
         }
@@ -889,10 +1036,7 @@ fn mark_node_as_disconnected(
     if master_failed {
         log_info!(&logger, "Iniciando proceso de failover");
         start_failover_process(cluster, logger);
-    } else {
-        log_debug!(&logger, "Nodo {} marcado como desconectado dentro de mark_node_as_disconnected", addr);
-    }
-    
+    } 
 }
 
 /// Mantiene un loop infinito leyendo mensajes del stream de un nodo
@@ -913,7 +1057,6 @@ pub fn handle_messages(
 
     let mut buf = [0u8; 1024];
     loop {
-        log_debug!(&logger, "Esperando mensaje del nodo {}", addr);
         match stream.read(&mut buf) {
             Ok(bytes_read) => {
                 if bytes_read == 0 {
@@ -922,7 +1065,11 @@ pub fn handle_messages(
                     // Tenemos que marcar el stream como cerrado y el nodo como desconectado
                     // En el caso de que el nodo que se desconectó es el master nuestro se
                     // debe iniciar el proceso de promocion.
-                    log_debug!(&logger, "Leimos 0 bytes vamos a cerrar la conexión con {}", addr);
+                    log_debug!(
+                        &logger,
+                        "Leimos 0 bytes vamos a cerrar la conexión con {}",
+                        addr
+                    );
                     mark_node_as_disconnected(addr, &logger, cluster);
                     log_debug!(&logger, "SE CERRÓ EL NODO EN LA DIRECCIÓN {}", addr);
                     return;
@@ -936,20 +1083,10 @@ pub fn handle_messages(
                             continue;
                         }
 
-                        match_message_data(
-                            &message,
-                            &stream,
-                            cluster.clone(),
-                            &logger,
-                        );
+                        match_message_data(&message, &stream, cluster.clone(), &logger);
                     }
                     Err(e) => {
-                        log_error!(
-                            &logger,
-                            "Error parseando mensaje de {}: {}",
-                            addr,
-                            e
-                        );
+                        log_error!(&logger, "Error parseando mensaje de {}: {}", addr, e);
                     }
                 }
             }
@@ -1016,29 +1153,34 @@ pub fn handle_replicas(
                             } else {
                                 log_info!(logger, "PONG enviado a replica");
                             }
-                        },
+                        }
                         MessageData::Ping { .. } => {
                             let cluster_guard = match cluster.lock() {
                                 Ok(mut cluster_info) => {
-
                                     let known_nodes = cluster_info.get_mut_known_nodes();
 
-                                    if !known_nodes.iter().any(|n| n.get_id() == message.header.node_id) {
-                                            let new_neighbor = NeighborNode::from_header(
-                                                &message.header,
-                                                &message.header.ip.to_string(),
-                                                message.header.port,
-                                                &stream,
+                                    if !known_nodes
+                                        .iter()
+                                        .any(|n| n.get_id() == message.header.node_id)
+                                    {
+                                        let new_neighbor = NeighborNode::from_header(
+                                            &message.header,
+                                            &message.header.ip.to_string(),
+                                            message.header.port,
+                                            &stream,
+                                        );
+                                        if let Ok(neighbor) = new_neighbor {
+                                            known_nodes.push(neighbor);
+                                            log_info!(logger, "Replica agregada a NeighborNode");
+                                        } else {
+                                            log_error!(
+                                                logger,
+                                                "Error creando NeighborNode desde header"
                                             );
-                                            if let Ok(neighbor) = new_neighbor {
-                                                known_nodes.push(neighbor);
-                                                log_info!(logger, "Replica agregada a NeighborNode");
-                                            } else {
-                                                log_error!(logger, "Error creando NeighborNode desde header");
-                                            }
+                                        }
                                     }
                                     cluster_info
-                                },
+                                }
                                 Err(_) => {
                                     log_error!(logger, "Error al lockear cluster_info");
                                     return;
@@ -1116,7 +1258,6 @@ pub fn send_ping(node: &mut Node) {
                 );
             }
 
-
             sleep(time::Duration::from_millis(30000));
         }
     });
@@ -1143,7 +1284,11 @@ fn remove_duplicate_masters(cluster: ClusterInfoReference, logger: &Sender<Vec<u
                         // Preferimos el actual (activo), marcamos el anterior para eliminar
                         indices_to_remove.push(existing_idx);
                         slots_to_master.insert(slots, (idx, link_state));
-                        log_info!(logger, "Reemplazando master inactivo por uno activo para slots {:?}", slots);
+                        log_info!(
+                            logger,
+                            "Reemplazando master inactivo por uno activo para slots {:?}",
+                            slots
+                        );
                     } else if !link_state && existing_link_state {
                         // Preferimos el anterior (activo), marcamos el actual para eliminar
                         indices_to_remove.push(idx);
@@ -1151,7 +1296,11 @@ fn remove_duplicate_masters(cluster: ClusterInfoReference, logger: &Sender<Vec<u
                     } else {
                         // Ambos activos o ambos inactivos, descartamos el actual
                         indices_to_remove.push(idx);
-                        log_info!(logger, "Descartando master duplicado para slots {:?}", slots);
+                        log_info!(
+                            logger,
+                            "Descartando master duplicado para slots {:?}",
+                            slots
+                        );
                     }
                 } else {
                     slots_to_master.insert(slots, (idx, link_state));
@@ -1164,9 +1313,17 @@ fn remove_duplicate_masters(cluster: ClusterInfoReference, logger: &Sender<Vec<u
         indices_to_remove.sort_unstable_by(|a, b| b.cmp(a));
         for idx in indices_to_remove {
             let removed = nodes.remove(idx);
-            log_info!(logger, "Nodo master duplicado removido: {} para slots {:?}", removed.get_id(), removed.get_assigned_hashslots());
+            log_info!(
+                logger,
+                "Nodo master duplicado removido: {} para slots {:?}",
+                removed.get_id(),
+                removed.get_assigned_hashslots()
+            );
         }
     } else {
-        log_error!(logger, "No se pudo lockear known_nodes para eliminar masters duplicados");
+        log_error!(
+            logger,
+            "No se pudo lockear known_nodes para eliminar masters duplicados"
+        );
     }
 }

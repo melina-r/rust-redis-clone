@@ -215,6 +215,9 @@ impl ClusterInfo {
     }
 
     pub fn add_known_node(&mut self, node: NeighborNode) {
+        if self.known_nodes.iter().any(|n| n.get_id() == node.get_id()) {
+            return;
+        }
         self.known_nodes.push(node);
     }
 }
