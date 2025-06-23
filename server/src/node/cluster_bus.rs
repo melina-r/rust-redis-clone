@@ -22,6 +22,8 @@ use crate::{
     }
 };
 
+use rand::Rng;
+
 pub type ReplicasReference = Arc<Mutex<Vec<Replica>>>;
 
 fn send_meet(stream: &mut TcpStream, cluster_info: MutexGuard<ClusterInfo>) {
@@ -407,7 +409,7 @@ fn handle_ping_message(
     for gossip_entry in gossip {
         if neighbors_id.contains(&gossip_entry.node_id){
             log_debug!(logger, "Nodo conocido: {}:{}, skippeamos el meet", gossip_entry.ip, gossip_entry.port);
-            remove_duplicate_masters(cluster.clone(), logger);
+            remove_duplicate_masters(cluster.clone(), logger); // se revisa que no haya 2 master con los mismos slots, si los hay nos quedamos con el que tenga linkstate true
             continue;
         }
 
@@ -561,6 +563,15 @@ fn ignore_message(
 
 fn start_failover_process(cluster: ClusterInfoReference, logger: &Sender<Vec<u8>>) {
     // FALTAN CHEQUEOS DE QUE OTRA REPLICA HAYA SIDO PROMOVIDA A MASTER
+    let old_master_id = {
+        if let Ok(guard) = cluster.lock() {
+            guard.get_master_id()
+        } else {
+            log_error!(logger, "Error al lockear cluster_info para obtener master_id");
+            return;
+        }
+    };
+
     /*
     1. Incrementar el currentEpoch
     2. Enviar un FAILOVER_AUTH_REQUEST a todos los master del cluster
@@ -587,8 +598,10 @@ fn start_failover_process(cluster: ClusterInfoReference, logger: &Sender<Vec<u8>
     }
 
     log_info!(logger, "Esperamos un NODE_TIME_OUT para que todos los nodos se enteren que el master está caído.");
-    
-    sleep(Duration::from_millis(1000));
+
+    let mut rng = rand::thread_rng();
+    let sleep_rand: i32 = rng.gen_range(500..1000);
+    sleep(Duration::from_millis(sleep_rand as u64));
 
     if let Ok(mut guard) = cluster.lock() {
         log_debug!(logger, "Vamos a setear el failover_auth_epoch al currentEpoch");
@@ -629,6 +642,21 @@ fn start_failover_process(cluster: ClusterInfoReference, logger: &Sender<Vec<u8>
     let start_time = std::time::Instant::now();
 
     loop {
+        let actual_master = {
+            if let Ok(guard) = cluster.lock() {
+                guard.get_master_id()
+            } else {
+                log_error!(logger, "Error al lockear cluster_info para manejar FAILOVER_AUTH_ACK");
+                return;
+            }
+        };
+        if old_master_id == actual_master {
+            log_info!(logger, "El master no ha cambiado, seguimos esperando FAILOVER_AUTH_ACK");
+        } else {
+            log_info!(logger, "El master ha cambiado, saliendo del bucle de espera");
+            return;
+        }
+
         if start_time.elapsed() >= Duration::from_millis(NODE_TIME_OUT * 20) { // exagero esto para que espere mas tiempo y ver si asi funciona
             log_info!(logger, "Tiempo de espera excedido, saliendo del bucle de espera");
             break;
@@ -680,7 +708,7 @@ fn self_promote_to_master(cluster: ClusterInfoReference, logger: &Sender<Vec<u8>
     let ping_message: Message;
     log_info!(logger, "Promoviendo nodo a master");
     let mut old_master_id = None;
-    let mut my_slots = (0u16, 0u16);
+    let mut my_slots: (u16, u16);
     let mut my_id = Uuid::from_u128(0);
 
     if let Ok(mut guard) = cluster.lock() {
@@ -992,7 +1020,26 @@ pub fn handle_replicas(
                         },
                         MessageData::Ping { .. } => {
                             let cluster_guard = match cluster.lock() {
-                                Ok(cluster_info) => cluster_info,
+                                Ok(mut cluster_info) => {
+
+                                    let known_nodes = cluster_info.get_mut_known_nodes();
+
+                                    if !known_nodes.iter().any(|n| n.get_id() == message.header.node_id) {
+                                            let new_neighbor = NeighborNode::from_header(
+                                                &message.header,
+                                                &message.header.ip.to_string(),
+                                                message.header.port,
+                                                &stream,
+                                            );
+                                            if let Ok(neighbor) = new_neighbor {
+                                                known_nodes.push(neighbor);
+                                                log_info!(logger, "Replica agregada a NeighborNode");
+                                            } else {
+                                                log_error!(logger, "Error creando NeighborNode desde header");
+                                            }
+                                    }
+                                    cluster_info
+                                },
                                 Err(_) => {
                                     log_error!(logger, "Error al lockear cluster_info");
                                     return;

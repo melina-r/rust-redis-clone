@@ -90,7 +90,7 @@ impl GossipEntry {
         cursor += 8;
 
         let link_state = buf[cursor];
-        cursor += 1;
+        // cursor += 1;
 
         Ok(GossipEntry {
             node_id,
