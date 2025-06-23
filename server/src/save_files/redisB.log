@@ -1190,3 +1190,1936 @@
 22/06/2025 - 22:00:03 [DEBUG] El nodo desconectado NO es el master, no se inicia promoción
 22/06/2025 - 22:00:03 [DEBUG] Nodo 127.0.0.1:46510 marcado como desconectado dentro de mark_node_as_disconnected
 22/06/2025 - 22:00:03 [DEBUG] SE CERRÓ EL NODO EN LA DIRECCIÓN 127.0.0.1:46510
+22/06/2025 - 23:56:22 [INFO] Server conectado. Esperando conexiones...
+22/06/2025 - 23:56:22 [INFO] Abriendo un socket para replicas en 127.0.0.1:17389
+22/06/2025 - 23:56:22 [INFO] Nodo creado con ID: 0858a5da-613d-4eb3-bbae-c92bb2c7e78f
+22/06/2025 - 23:56:22 [DEBUG] Por entrar al if para recibir comandos del master.
+22/06/2025 - 23:56:22 [INFO] El nodo es MASTER. Aceptando conexiones de clientes.
+22/06/2025 - 23:56:34 [DEBUG] Nueva conexión de replica recibida
+22/06/2025 - 23:56:34 [DEBUG] Lanzando hilo para manejar replica
+22/06/2025 - 23:56:34 [INFO] Conexion aceptada para replica nueva
+22/06/2025 - 23:56:34 [INFO] Intentando conectarnos a la replica en 127.0.0.1:7388
+22/06/2025 - 23:56:34 [INFO] Nueva replica agregada: 6b6a2e0f-9420-415a-823d-ad241b936e72
+22/06/2025 - 23:56:34 [INFO] PONG enviado a replica
+22/06/2025 - 23:56:34 [DEBUG] Hilo de envio de comandos a la replica iniciado. ESPERAMOS 500 ms
+22/06/2025 - 23:56:34 [INFO] Conectado a la replica en 127.0.0.1:7388
+22/06/2025 - 23:56:45 [DEBUG] Nueva conexión de replica recibida
+22/06/2025 - 23:56:45 [DEBUG] Lanzando hilo para manejar replica
+22/06/2025 - 23:56:45 [INFO] Conexion aceptada para replica nueva
+22/06/2025 - 23:56:45 [INFO] Intentando conectarnos a la replica en 127.0.0.1:7387
+22/06/2025 - 23:56:45 [INFO] Nueva replica agregada: c03b130b-1945-484a-84f0-04c56c6ba86e
+22/06/2025 - 23:56:45 [INFO] PONG enviado a replica
+22/06/2025 - 23:56:45 [DEBUG] Hilo de envio de comandos a la replica iniciado. ESPERAMOS 500 ms
+22/06/2025 - 23:56:45 [INFO] Conectado a la replica en 127.0.0.1:7387
+22/06/2025 - 23:57:04 [INFO] Replica agregada a NeighborNode
+22/06/2025 - 23:57:04 [INFO] PONG enviado a replica
+22/06/2025 - 23:57:15 [INFO] Replica agregada a NeighborNode
+22/06/2025 - 23:57:15 [INFO] PONG enviado a replica
+22/06/2025 - 23:57:22 [INFO] PING enviado a 127.0.0.1:16388
+22/06/2025 - 23:57:22 [INFO] PING enviado a 127.0.0.1:16387
+22/06/2025 - 23:57:22 [ERROR] Mensaje recibido no es un MEET
+22/06/2025 - 23:57:22 [ERROR] Mensaje recibido no es un MEET
+22/06/2025 - 23:57:23 [INFO] Conexión establecida
+22/06/2025 - 23:57:23 [INFO] A punto de lanzar el thread del cliente: 1750647443370566759
+22/06/2025 - 23:57:25 [DEBUG] Enviando respuesta al cliente: 44 bytes
+22/06/2025 - 23:57:25 [DEBUG] Respuesta enviada correctamente.
+22/06/2025 - 23:57:34 [INFO] PONG enviado a replica
+22/06/2025 - 23:57:45 [INFO] PONG enviado a replica
+22/06/2025 - 23:57:52 [INFO] PING enviado a 127.0.0.1:16388
+22/06/2025 - 23:57:52 [INFO] PING enviado a 127.0.0.1:16387
+22/06/2025 - 23:57:52 [ERROR] Mensaje recibido no es un MEET
+22/06/2025 - 23:57:52 [ERROR] Mensaje recibido no es un MEET
+22/06/2025 - 23:58:04 [INFO] PONG enviado a replica
+22/06/2025 - 23:58:15 [INFO] PONG enviado a replica
+22/06/2025 - 23:58:22 [INFO] PING enviado a 127.0.0.1:16388
+22/06/2025 - 23:58:22 [INFO] PING enviado a 127.0.0.1:16387
+22/06/2025 - 23:58:22 [ERROR] Mensaje recibido no es un MEET
+22/06/2025 - 23:58:22 [ERROR] Mensaje recibido no es un MEET
+22/06/2025 - 23:58:34 [INFO] PONG enviado a replica
+22/06/2025 - 23:58:45 [INFO] PONG enviado a replica
+22/06/2025 - 23:58:52 [INFO] PING enviado a 127.0.0.1:16388
+22/06/2025 - 23:58:52 [INFO] PING enviado a 127.0.0.1:16387
+22/06/2025 - 23:58:52 [ERROR] Mensaje recibido no es un MEET
+22/06/2025 - 23:58:52 [ERROR] Mensaje recibido no es un MEET
+22/06/2025 - 23:59:04 [INFO] PONG enviado a replica
+22/06/2025 - 23:59:15 [INFO] PONG enviado a replica
+22/06/2025 - 23:59:22 [INFO] PING enviado a 127.0.0.1:16388
+22/06/2025 - 23:59:22 [INFO] PING enviado a 127.0.0.1:16387
+22/06/2025 - 23:59:22 [ERROR] Mensaje recibido no es un MEET
+22/06/2025 - 23:59:22 [ERROR] Mensaje recibido no es un MEET
+22/06/2025 - 23:59:34 [INFO] PONG enviado a replica
+22/06/2025 - 23:59:44 [INFO] Comando recibido: replicas
+22/06/2025 - 23:59:44 [DEBUG] Enviando comando a todas las replicas
+22/06/2025 - 23:59:44 [INFO] Comando enviado a la replica
+22/06/2025 - 23:59:44 [INFO] Comando enviado a replica 6b6a2e0f-9420-415a-823d-ad241b936e72
+22/06/2025 - 23:59:44 [INFO] Comando enviado a la replica
+22/06/2025 - 23:59:44 [INFO] Comando enviado a replica c03b130b-1945-484a-84f0-04c56c6ba86e
+22/06/2025 - 23:59:44 [INFO] Comando recibido: replicas
+22/06/2025 - 23:59:44 [DEBUG] Obteniendo réplicas del nodo
+22/06/2025 - 23:59:44 [DEBUG] Réplicas obtenidas: ["6b6a2e0f-9420-415a-823d-ad241b936e72", "c03b130b-1945-484a-84f0-04c56c6ba86e"]
+22/06/2025 - 23:59:44 [DEBUG] Recibido comando para enviar a la replica en SEND COMMANDS
+22/06/2025 - 23:59:44 [DEBUG] Enviando respuesta al cliente: 90 bytes
+22/06/2025 - 23:59:44 [INFO] Comando enviado a la replica
+22/06/2025 - 23:59:44 [DEBUG] Respuesta enviada correctamente.
+22/06/2025 - 23:59:44 [DEBUG] Comando procesado y respuesta enviada al cliente en handle_commands.
+22/06/2025 - 23:59:44 [DEBUG] Recibido comando para enviar a la replica en SEND COMMANDS
+22/06/2025 - 23:59:44 [INFO] Comando enviado a la replica
+22/06/2025 - 23:59:45 [INFO] PONG enviado a replica
+22/06/2025 - 23:59:52 [INFO] PING enviado a 127.0.0.1:16388
+22/06/2025 - 23:59:52 [INFO] PING enviado a 127.0.0.1:16387
+22/06/2025 - 23:59:52 [ERROR] Mensaje recibido no es un MEET
+22/06/2025 - 23:59:52 [ERROR] Mensaje recibido no es un MEET
+22/06/2025 - 23:59:56 [INFO] Comando recibido: neighbors
+22/06/2025 - 23:59:56 [DEBUG] Enviando comando a todas las replicas
+22/06/2025 - 23:59:56 [INFO] Comando enviado a la replica
+22/06/2025 - 23:59:56 [INFO] Comando enviado a replica 6b6a2e0f-9420-415a-823d-ad241b936e72
+22/06/2025 - 23:59:56 [DEBUG] Recibido comando para enviar a la replica en SEND COMMANDS
+22/06/2025 - 23:59:56 [DEBUG] Recibido comando para enviar a la replica en SEND COMMANDS
+22/06/2025 - 23:59:56 [INFO] Comando enviado a la replica
+22/06/2025 - 23:59:56 [INFO] Comando enviado a la replica
+22/06/2025 - 23:59:56 [INFO] Comando enviado a la replica
+22/06/2025 - 23:59:56 [INFO] Comando enviado a replica c03b130b-1945-484a-84f0-04c56c6ba86e
+22/06/2025 - 23:59:56 [INFO] Comando recibido: neighbors
+22/06/2025 - 23:59:56 [DEBUG] Obteniendo vecinos del nodo
+22/06/2025 - 23:59:56 [DEBUG] Vecinos obtenidos: ["REPLICA OF: 0858a5da-613d-4eb3-bbae-c92bb2c7e78f 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388 5462-10923 1750647424496 1750647592242 0", "REPLICA OF: 0858a5da-613d-4eb3-bbae-c92bb2c7e78f c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387 5462-10923 1750647435350 1750647592242 0"]
+22/06/2025 - 23:59:56 [DEBUG] Enviando respuesta al cliente: 304 bytes
+22/06/2025 - 23:59:56 [DEBUG] Respuesta enviada correctamente.
+22/06/2025 - 23:59:56 [DEBUG] Comando procesado y respuesta enviada al cliente en handle_commands.
+23/06/2025 - 00:00:04 [INFO] PONG enviado a replica
+23/06/2025 - 00:00:15 [INFO] PONG enviado a replica
+23/06/2025 - 00:00:22 [INFO] PING enviado a 127.0.0.1:16388
+23/06/2025 - 00:00:22 [ERROR] Mensaje recibido no es un MEET
+23/06/2025 - 00:00:22 [ERROR] Mensaje recibido no es un MEET
+23/06/2025 - 00:00:22 [INFO] PING enviado a 127.0.0.1:16387
+23/06/2025 - 00:00:34 [INFO] PONG enviado a replica
+23/06/2025 - 00:00:45 [INFO] PONG enviado a replica
+23/06/2025 - 00:00:52 [INFO] PING enviado a 127.0.0.1:16388
+23/06/2025 - 00:00:52 [INFO] PING enviado a 127.0.0.1:16387
+23/06/2025 - 00:00:52 [ERROR] Mensaje recibido no es un MEET
+23/06/2025 - 00:00:52 [ERROR] Mensaje recibido no es un MEET
+23/06/2025 - 00:01:04 [INFO] PONG enviado a replica
+23/06/2025 - 00:01:15 [INFO] PONG enviado a replica
+23/06/2025 - 00:01:22 [INFO] PING enviado a 127.0.0.1:16388
+23/06/2025 - 00:01:22 [INFO] PING enviado a 127.0.0.1:16387
+23/06/2025 - 00:01:22 [ERROR] Mensaje recibido no es un MEET
+23/06/2025 - 00:01:22 [ERROR] Mensaje recibido no es un MEET
+23/06/2025 - 00:01:34 [INFO] PONG enviado a replica
+23/06/2025 - 00:01:45 [INFO] PONG enviado a replica
+23/06/2025 - 00:01:52 [INFO] PING enviado a 127.0.0.1:16388
+23/06/2025 - 00:01:52 [INFO] PING enviado a 127.0.0.1:16387
+23/06/2025 - 00:01:52 [ERROR] Mensaje recibido no es un MEET
+23/06/2025 - 00:01:52 [ERROR] Mensaje recibido no es un MEET
+23/06/2025 - 00:02:04 [INFO] PONG enviado a replica
+23/06/2025 - 00:02:15 [INFO] PONG enviado a replica
+23/06/2025 - 00:02:22 [INFO] PING enviado a 127.0.0.1:16388
+23/06/2025 - 00:02:22 [INFO] PING enviado a 127.0.0.1:16387
+23/06/2025 - 00:02:22 [ERROR] Mensaje recibido no es un MEET
+23/06/2025 - 00:02:22 [ERROR] Mensaje recibido no es un MEET
+23/06/2025 - 00:02:34 [INFO] PONG enviado a replica
+23/06/2025 - 00:02:45 [INFO] PONG enviado a replica
+23/06/2025 - 00:02:52 [INFO] PING enviado a 127.0.0.1:16388
+23/06/2025 - 00:02:52 [INFO] PING enviado a 127.0.0.1:16387
+23/06/2025 - 00:02:52 [ERROR] Mensaje recibido no es un MEET
+23/06/2025 - 00:02:52 [ERROR] Mensaje recibido no es un MEET
+23/06/2025 - 00:03:04 [INFO] PONG enviado a replica
+23/06/2025 - 00:03:15 [INFO] PONG enviado a replica
+23/06/2025 - 00:03:22 [INFO] PING enviado a 127.0.0.1:16388
+23/06/2025 - 00:03:22 [INFO] PING enviado a 127.0.0.1:16387
+23/06/2025 - 00:03:22 [ERROR] Mensaje recibido no es un MEET
+23/06/2025 - 00:03:22 [ERROR] Mensaje recibido no es un MEET
+23/06/2025 - 00:03:34 [INFO] PONG enviado a replica
+23/06/2025 - 00:03:45 [INFO] PONG enviado a replica
+23/06/2025 - 00:03:52 [INFO] PING enviado a 127.0.0.1:16388
+23/06/2025 - 00:03:52 [INFO] PING enviado a 127.0.0.1:16387
+23/06/2025 - 00:03:52 [ERROR] Mensaje recibido no es un MEET
+23/06/2025 - 00:03:52 [ERROR] Mensaje recibido no es un MEET
+23/06/2025 - 00:04:04 [INFO] PONG enviado a replica
+23/06/2025 - 00:04:15 [INFO] PONG enviado a replica
+23/06/2025 - 00:04:22 [INFO] PING enviado a 127.0.0.1:16388
+23/06/2025 - 00:04:22 [INFO] PING enviado a 127.0.0.1:16387
+23/06/2025 - 00:04:22 [ERROR] Mensaje recibido no es un MEET
+23/06/2025 - 00:04:22 [ERROR] Mensaje recibido no es un MEET
+23/06/2025 - 00:04:34 [INFO] PONG enviado a replica
+23/06/2025 - 00:04:45 [INFO] PONG enviado a replica
+23/06/2025 - 00:04:52 [INFO] PING enviado a 127.0.0.1:16388
+23/06/2025 - 00:04:52 [INFO] PING enviado a 127.0.0.1:16387
+23/06/2025 - 00:04:52 [ERROR] Mensaje recibido no es un MEET
+23/06/2025 - 00:04:52 [ERROR] Mensaje recibido no es un MEET
+23/06/2025 - 00:04:54 [INFO] Conexion aceptada
+23/06/2025 - 00:04:54 [DEBUG] Esperando mensaje del nodo 127.0.0.1:35148
+23/06/2025 - 00:04:54 [DEBUG] Agregando nodo vecino: 127.0.0.1:16379
+23/06/2025 - 00:04:54 [INFO] Nodo agregado: ba6e97ca-6154-48c6-ab8f-6cded7a44d4a
+23/06/2025 - 00:04:54 [DEBUG] Vamos a enviar un PONG al nodo: 127.0.0.1:16379
+23/06/2025 - 00:04:54 [DEBUG] Vamos a agregar a los nodos que no conocemos del gossip
+23/06/2025 - 00:04:54 [DEBUG] Enviando MEET a uno del gossip entry: 127.0.0.1:16378
+23/06/2025 - 00:04:54 [DEBUG] Intentando conectar con el nodo 127.0.0.1:16378
+23/06/2025 - 00:04:54 [INFO] Conectando al nodo 127.0.0.1:16378
+23/06/2025 - 00:04:54 [INFO] Conexion aceptada
+23/06/2025 - 00:04:54 [DEBUG] Esperando mensaje del nodo 127.0.0.1:35152
+23/06/2025 - 00:04:54 [INFO] Conexión establecida con el nodo 127.0.0.1:16378
+23/06/2025 - 00:04:54 [DEBUG] Vamos a esperar un PONG del nodo 127.0.0.1:16378
+23/06/2025 - 00:04:54 [DEBUG] Agregando nodo vecino: 127.0.0.1:16377
+23/06/2025 - 00:04:54 [INFO] Nodo agregado: 6cff4e72-7a25-4621-9a38-75a2d37310eb
+23/06/2025 - 00:04:54 [DEBUG] Vamos a enviar un PONG al nodo: 127.0.0.1:16377
+23/06/2025 - 00:04:54 [DEBUG] No vamos a revisar los vecinos de una replica
+23/06/2025 - 00:04:54 [DEBUG] Esperando mensaje del nodo 127.0.0.1:35152
+23/06/2025 - 00:04:54 [INFO] Conexion aceptada
+23/06/2025 - 00:04:54 [DEBUG] Esperando mensaje del nodo 127.0.0.1:35162
+23/06/2025 - 00:04:54 [DEBUG] Agregando nodo vecino: 127.0.0.1:16378
+23/06/2025 - 00:04:54 [INFO] Nodo agregado: 8f691f41-775e-4eab-ab39-30d4cdc19651
+23/06/2025 - 00:04:54 [DEBUG] Vamos a enviar un PONG al nodo: 127.0.0.1:16378
+23/06/2025 - 00:04:54 [DEBUG] Bytes leídos para el pong del master: 175
+23/06/2025 - 00:04:54 [INFO] Mensaje PONG recibido correctamente
+23/06/2025 - 00:04:54 [DEBUG] agregando nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 - 127.0.0.1:16378
+23/06/2025 - 00:04:54 [INFO] Nodo vecino agregado: 8f691f41-775e-4eab-ab39-30d4cdc19651
+23/06/2025 - 00:04:54 [DEBUG] Abriendo hilo de recepción de mensajes para el nodo 127.0.0.1:16378
+23/06/2025 - 00:04:54 [DEBUG] Enviando MEET a uno del gossip entry: 127.0.0.1:16377
+23/06/2025 - 00:04:54 [DEBUG] Intentando conectar con el nodo 127.0.0.1:16377
+23/06/2025 - 00:04:54 [ERROR] Ya somos vecinos de 127.0.0.1:16377
+23/06/2025 - 00:04:54 [DEBUG] Esperando mensaje del nodo 127.0.0.1:35148
+23/06/2025 - 00:04:54 [DEBUG] No vamos a revisar los vecinos de una replica
+23/06/2025 - 00:04:54 [DEBUG] Esperando mensaje del nodo 127.0.0.1:35162
+23/06/2025 - 00:04:54 [INFO] Hilo de recepción de mensajes iniciado
+23/06/2025 - 00:04:54 [DEBUG] Esperando mensaje del nodo 127.0.0.1:16378
+23/06/2025 - 00:04:54 [DEBUG] Vamos a chequear los hashslots para ver si es necesario actualizar el master
+23/06/2025 - 00:04:54 [DEBUG] Vamos a buscar el nodo vecino en known_nodes para actualizarlo y enviar un PONG
+23/06/2025 - 00:04:54 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:04:54 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:04:54 [DEBUG] Nodo vecino: ba6e97ca-6154-48c6-ab8f-6cded7a44d4a 127.0.0.1:16379
+23/06/2025 - 00:04:54 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:04:54 [INFO] PING actualizado para nodo: 8f691f41-775e-4eab-ab39-30d4cdc19651
+23/06/2025 - 00:04:54 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:04:54 [INFO] PING actualizado para nodo: 8f691f41-775e-4eab-ab39-30d4cdc19651
+23/06/2025 - 00:04:54 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:04:54 [DEBUG] No vamos a revisar los vecinos de una replica
+23/06/2025 - 00:04:54 [DEBUG] Esperando mensaje del nodo 127.0.0.1:16378
+23/06/2025 - 00:04:54 [DEBUG] Vamos a chequear los hashslots para ver si es necesario actualizar el master
+23/06/2025 - 00:04:54 [DEBUG] Vamos a buscar el nodo vecino en known_nodes para actualizarlo y enviar un PONG
+23/06/2025 - 00:04:54 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:04:54 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:04:54 [DEBUG] Nodo vecino: ba6e97ca-6154-48c6-ab8f-6cded7a44d4a 127.0.0.1:16379
+23/06/2025 - 00:04:54 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:04:54 [INFO] PING actualizado para nodo: 8f691f41-775e-4eab-ab39-30d4cdc19651
+23/06/2025 - 00:04:54 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:04:54 [INFO] PING actualizado para nodo: 8f691f41-775e-4eab-ab39-30d4cdc19651
+23/06/2025 - 00:04:54 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:04:54 [DEBUG] No vamos a revisar los vecinos de una replica
+23/06/2025 - 00:04:54 [DEBUG] Esperando mensaje del nodo 127.0.0.1:35162
+23/06/2025 - 00:05:04 [INFO] PONG enviado a replica
+23/06/2025 - 00:05:13 [DEBUG] Vamos a chequear los hashslots para ver si es necesario actualizar el master
+23/06/2025 - 00:05:13 [DEBUG] Vamos a buscar el nodo vecino en known_nodes para actualizarlo y enviar un PONG
+23/06/2025 - 00:05:13 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:05:13 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:05:13 [INFO] PING actualizado para nodo: ba6e97ca-6154-48c6-ab8f-6cded7a44d4a
+23/06/2025 - 00:05:13 [DEBUG] Nodo vecino: ba6e97ca-6154-48c6-ab8f-6cded7a44d4a 127.0.0.1:16379
+23/06/2025 - 00:05:13 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:05:13 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:05:13 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:05:13 [DEBUG] Vamos a enviar MEET a los nodos del gossip que no conocemos
+23/06/2025 - 00:05:13 [DEBUG] Nodo conocido: 127.0.0.1:16378, skippeamos el meet
+23/06/2025 - 00:05:13 [DEBUG] Nodo conocido: 127.0.0.1:16377, skippeamos el meet
+23/06/2025 - 00:05:13 [DEBUG] Nodo conocido: 127.0.0.1:16389, skippeamos el meet
+23/06/2025 - 00:05:13 [DEBUG] Nodo conocido: 127.0.0.1:16388, skippeamos el meet
+23/06/2025 - 00:05:13 [DEBUG] Esperando mensaje del nodo 127.0.0.1:35148
+23/06/2025 - 00:05:15 [INFO] PONG enviado a replica
+23/06/2025 - 00:05:19 [DEBUG] Vamos a chequear los hashslots para ver si es necesario actualizar el master
+23/06/2025 - 00:05:19 [DEBUG] Vamos a buscar el nodo vecino en known_nodes para actualizarlo y enviar un PONG
+23/06/2025 - 00:05:19 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:05:19 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:05:19 [DEBUG] Nodo vecino: ba6e97ca-6154-48c6-ab8f-6cded7a44d4a 127.0.0.1:16379
+23/06/2025 - 00:05:19 [INFO] PING actualizado para nodo: 6cff4e72-7a25-4621-9a38-75a2d37310eb
+23/06/2025 - 00:05:19 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:05:19 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:05:19 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:05:19 [DEBUG] No vamos a revisar los vecinos de una replica
+23/06/2025 - 00:05:19 [DEBUG] Esperando mensaje del nodo 127.0.0.1:35152
+23/06/2025 - 00:05:22 [INFO] PING enviado a 127.0.0.1:16388
+23/06/2025 - 00:05:22 [INFO] PING enviado a 127.0.0.1:16387
+23/06/2025 - 00:05:22 [INFO] PING enviado a 127.0.0.1:16379
+23/06/2025 - 00:05:22 [INFO] PING enviado a 127.0.0.1:16377
+23/06/2025 - 00:05:22 [INFO] PING enviado a 127.0.0.1:16378
+23/06/2025 - 00:05:22 [INFO] PING enviado a 127.0.0.1:16378
+23/06/2025 - 00:05:22 [ERROR] Mensaje recibido no es un MEET
+23/06/2025 - 00:05:22 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:05:22 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:05:22 [INFO] PONG recibido de nodo: ba6e97ca-6154-48c6-ab8f-6cded7a44d4a
+23/06/2025 - 00:05:22 [DEBUG] Nodo vecino: ba6e97ca-6154-48c6-ab8f-6cded7a44d4a 127.0.0.1:16379
+23/06/2025 - 00:05:22 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:05:22 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:05:22 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:05:22 [DEBUG] Nodo conocido: 127.0.0.1:16378, skippeamos el meet
+23/06/2025 - 00:05:22 [DEBUG] Nodo conocido: 127.0.0.1:16377, skippeamos el meet
+23/06/2025 - 00:05:22 [DEBUG] Nodo conocido: 127.0.0.1:16389, skippeamos el meet
+23/06/2025 - 00:05:22 [DEBUG] Nodo conocido: 127.0.0.1:16388, skippeamos el meet
+23/06/2025 - 00:05:22 [DEBUG] Nodo conocido: 127.0.0.1:16387, skippeamos el meet
+23/06/2025 - 00:05:22 [DEBUG] Esperando mensaje del nodo 127.0.0.1:35148
+23/06/2025 - 00:05:22 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:05:22 [ERROR] Mensaje recibido no es un MEET
+23/06/2025 - 00:05:22 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:05:22 [DEBUG] Nodo vecino: ba6e97ca-6154-48c6-ab8f-6cded7a44d4a 127.0.0.1:16379
+23/06/2025 - 00:05:22 [INFO] PONG recibido de nodo: 6cff4e72-7a25-4621-9a38-75a2d37310eb
+23/06/2025 - 00:05:22 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:05:22 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:05:22 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:05:22 [DEBUG] No vamos a revisar los vecinos de una replica
+23/06/2025 - 00:05:22 [DEBUG] Esperando mensaje del nodo 127.0.0.1:35152
+23/06/2025 - 00:05:22 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:05:22 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:05:22 [DEBUG] Nodo vecino: ba6e97ca-6154-48c6-ab8f-6cded7a44d4a 127.0.0.1:16379
+23/06/2025 - 00:05:22 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:05:22 [INFO] PONG recibido de nodo: 8f691f41-775e-4eab-ab39-30d4cdc19651
+23/06/2025 - 00:05:22 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:05:22 [INFO] PONG recibido de nodo: 8f691f41-775e-4eab-ab39-30d4cdc19651
+23/06/2025 - 00:05:22 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:05:22 [DEBUG] No vamos a revisar los vecinos de una replica
+23/06/2025 - 00:05:22 [DEBUG] Esperando mensaje del nodo 127.0.0.1:16378
+23/06/2025 - 00:05:22 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:05:22 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:05:22 [DEBUG] Nodo vecino: ba6e97ca-6154-48c6-ab8f-6cded7a44d4a 127.0.0.1:16379
+23/06/2025 - 00:05:22 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:05:22 [INFO] PONG recibido de nodo: 8f691f41-775e-4eab-ab39-30d4cdc19651
+23/06/2025 - 00:05:22 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:05:22 [INFO] PONG recibido de nodo: 8f691f41-775e-4eab-ab39-30d4cdc19651
+23/06/2025 - 00:05:22 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:05:22 [DEBUG] No vamos a revisar los vecinos de una replica
+23/06/2025 - 00:05:22 [DEBUG] Esperando mensaje del nodo 127.0.0.1:35162
+23/06/2025 - 00:05:24 [DEBUG] Vamos a chequear los hashslots para ver si es necesario actualizar el master
+23/06/2025 - 00:05:24 [DEBUG] Vamos a buscar el nodo vecino en known_nodes para actualizarlo y enviar un PONG
+23/06/2025 - 00:05:24 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:05:24 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:05:24 [DEBUG] Nodo vecino: ba6e97ca-6154-48c6-ab8f-6cded7a44d4a 127.0.0.1:16379
+23/06/2025 - 00:05:24 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:05:24 [INFO] PING actualizado para nodo: 8f691f41-775e-4eab-ab39-30d4cdc19651
+23/06/2025 - 00:05:24 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:05:24 [INFO] PING actualizado para nodo: 8f691f41-775e-4eab-ab39-30d4cdc19651
+23/06/2025 - 00:05:24 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:05:24 [DEBUG] No vamos a revisar los vecinos de una replica
+23/06/2025 - 00:05:24 [DEBUG] Esperando mensaje del nodo 127.0.0.1:16378
+23/06/2025 - 00:05:34 [INFO] PONG enviado a replica
+23/06/2025 - 00:05:43 [DEBUG] Vamos a chequear los hashslots para ver si es necesario actualizar el master
+23/06/2025 - 00:05:43 [DEBUG] Vamos a buscar el nodo vecino en known_nodes para actualizarlo y enviar un PONG
+23/06/2025 - 00:05:43 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:05:43 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:05:43 [INFO] PING actualizado para nodo: ba6e97ca-6154-48c6-ab8f-6cded7a44d4a
+23/06/2025 - 00:05:43 [DEBUG] Nodo vecino: ba6e97ca-6154-48c6-ab8f-6cded7a44d4a 127.0.0.1:16379
+23/06/2025 - 00:05:43 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:05:43 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:05:43 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:05:43 [DEBUG] Vamos a enviar MEET a los nodos del gossip que no conocemos
+23/06/2025 - 00:05:43 [DEBUG] Nodo conocido: 127.0.0.1:16378, skippeamos el meet
+23/06/2025 - 00:05:43 [DEBUG] Nodo conocido: 127.0.0.1:16377, skippeamos el meet
+23/06/2025 - 00:05:43 [DEBUG] Nodo conocido: 127.0.0.1:16389, skippeamos el meet
+23/06/2025 - 00:05:43 [DEBUG] Nodo conocido: 127.0.0.1:16388, skippeamos el meet
+23/06/2025 - 00:05:43 [DEBUG] Nodo conocido: 127.0.0.1:16387, skippeamos el meet
+23/06/2025 - 00:05:43 [DEBUG] Esperando mensaje del nodo 127.0.0.1:35148
+23/06/2025 - 00:05:45 [INFO] PONG enviado a replica
+23/06/2025 - 00:05:49 [DEBUG] Vamos a chequear los hashslots para ver si es necesario actualizar el master
+23/06/2025 - 00:05:49 [DEBUG] Vamos a buscar el nodo vecino en known_nodes para actualizarlo y enviar un PONG
+23/06/2025 - 00:05:49 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:05:49 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:05:49 [DEBUG] Nodo vecino: ba6e97ca-6154-48c6-ab8f-6cded7a44d4a 127.0.0.1:16379
+23/06/2025 - 00:05:49 [INFO] PING actualizado para nodo: 6cff4e72-7a25-4621-9a38-75a2d37310eb
+23/06/2025 - 00:05:49 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:05:49 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:05:49 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:05:49 [DEBUG] No vamos a revisar los vecinos de una replica
+23/06/2025 - 00:05:49 [DEBUG] Esperando mensaje del nodo 127.0.0.1:35152
+23/06/2025 - 00:05:50 [INFO] Conexion aceptada
+23/06/2025 - 00:05:50 [DEBUG] Esperando mensaje del nodo 127.0.0.1:35366
+23/06/2025 - 00:05:50 [DEBUG] Agregando nodo vecino: 127.0.0.1:16399
+23/06/2025 - 00:05:50 [INFO] Nodo agregado: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed
+23/06/2025 - 00:05:50 [DEBUG] Vamos a enviar un PONG al nodo: 127.0.0.1:16399
+23/06/2025 - 00:05:50 [DEBUG] Vamos a agregar a los nodos que no conocemos del gossip
+23/06/2025 - 00:05:50 [DEBUG] Enviando MEET a uno del gossip entry: 127.0.0.1:16398
+23/06/2025 - 00:05:50 [DEBUG] Intentando conectar con el nodo 127.0.0.1:16398
+23/06/2025 - 00:05:50 [INFO] Conectando al nodo 127.0.0.1:16398
+23/06/2025 - 00:05:50 [INFO] Conexión establecida con el nodo 127.0.0.1:16398
+23/06/2025 - 00:05:50 [DEBUG] Vamos a esperar un PONG del nodo 127.0.0.1:16398
+23/06/2025 - 00:05:50 [DEBUG] Bytes leídos para el pong del master: 214
+23/06/2025 - 00:05:50 [INFO] Mensaje PONG recibido correctamente
+23/06/2025 - 00:05:50 [DEBUG] agregando nodo vecino: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5 - 127.0.0.1:16398
+23/06/2025 - 00:05:50 [INFO] Nodo vecino agregado: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5
+23/06/2025 - 00:05:50 [DEBUG] Abriendo hilo de recepción de mensajes para el nodo 127.0.0.1:16398
+23/06/2025 - 00:05:50 [DEBUG] Enviando MEET a uno del gossip entry: 127.0.0.1:16397
+23/06/2025 - 00:05:50 [DEBUG] Intentando conectar con el nodo 127.0.0.1:16397
+23/06/2025 - 00:05:50 [INFO] Conectando al nodo 127.0.0.1:16397
+23/06/2025 - 00:05:50 [INFO] Hilo de recepción de mensajes iniciado
+23/06/2025 - 00:05:50 [DEBUG] Esperando mensaje del nodo 127.0.0.1:16398
+23/06/2025 - 00:05:50 [INFO] Conexión establecida con el nodo 127.0.0.1:16397
+23/06/2025 - 00:05:50 [DEBUG] Vamos a esperar un PONG del nodo 127.0.0.1:16397
+23/06/2025 - 00:05:50 [DEBUG] Bytes leídos para el pong del master: 214
+23/06/2025 - 00:05:50 [INFO] Mensaje PONG recibido correctamente
+23/06/2025 - 00:05:50 [DEBUG] agregando nodo vecino: e5d21402-5345-490e-8686-48bb916243eb - 127.0.0.1:16397
+23/06/2025 - 00:05:50 [INFO] Nodo vecino agregado: e5d21402-5345-490e-8686-48bb916243eb
+23/06/2025 - 00:05:50 [DEBUG] Abriendo hilo de recepción de mensajes para el nodo 127.0.0.1:16397
+23/06/2025 - 00:05:50 [DEBUG] Nodo conocido: 127.0.0.1:16379, skippeamos el meet
+23/06/2025 - 00:05:50 [DEBUG] Nodo conocido: 127.0.0.1:16378, skippeamos el meet
+23/06/2025 - 00:05:50 [DEBUG] Nodo conocido: 127.0.0.1:16377, skippeamos el meet
+23/06/2025 - 00:05:50 [DEBUG] Nodo conocido: 127.0.0.1:16378, skippeamos el meet
+23/06/2025 - 00:05:50 [DEBUG] Esperando mensaje del nodo 127.0.0.1:35366
+23/06/2025 - 00:05:50 [INFO] Hilo de recepción de mensajes iniciado
+23/06/2025 - 00:05:50 [DEBUG] Esperando mensaje del nodo 127.0.0.1:16397
+23/06/2025 - 00:05:52 [INFO] PING enviado a 127.0.0.1:16388
+23/06/2025 - 00:05:52 [INFO] PING enviado a 127.0.0.1:16387
+23/06/2025 - 00:05:52 [ERROR] Mensaje recibido no es un MEET
+23/06/2025 - 00:05:52 [INFO] PING enviado a 127.0.0.1:16379
+23/06/2025 - 00:05:52 [INFO] PING enviado a 127.0.0.1:16377
+23/06/2025 - 00:05:52 [INFO] PING enviado a 127.0.0.1:16378
+23/06/2025 - 00:05:52 [INFO] PING enviado a 127.0.0.1:16378
+23/06/2025 - 00:05:52 [INFO] PING enviado a 127.0.0.1:16399
+23/06/2025 - 00:05:52 [INFO] PING enviado a 127.0.0.1:16398
+23/06/2025 - 00:05:52 [INFO] PING enviado a 127.0.0.1:16397
+23/06/2025 - 00:05:52 [ERROR] Mensaje recibido no es un MEET
+23/06/2025 - 00:05:52 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:05:52 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:05:52 [DEBUG] Nodo vecino: ba6e97ca-6154-48c6-ab8f-6cded7a44d4a 127.0.0.1:16379
+23/06/2025 - 00:05:52 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:05:52 [INFO] PONG recibido de nodo: 8f691f41-775e-4eab-ab39-30d4cdc19651
+23/06/2025 - 00:05:52 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:05:52 [INFO] PONG recibido de nodo: 8f691f41-775e-4eab-ab39-30d4cdc19651
+23/06/2025 - 00:05:52 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:05:52 [DEBUG] Nodo vecino: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed 127.0.0.1:16399
+23/06/2025 - 00:05:52 [DEBUG] Nodo vecino: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5 127.0.0.1:16398
+23/06/2025 - 00:05:52 [DEBUG] Nodo vecino: e5d21402-5345-490e-8686-48bb916243eb 127.0.0.1:16397
+23/06/2025 - 00:05:52 [DEBUG] No vamos a revisar los vecinos de una replica
+23/06/2025 - 00:05:52 [DEBUG] Esperando mensaje del nodo 127.0.0.1:16378
+23/06/2025 - 00:05:52 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:05:52 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:05:52 [INFO] PONG recibido de nodo: ba6e97ca-6154-48c6-ab8f-6cded7a44d4a
+23/06/2025 - 00:05:52 [DEBUG] Nodo vecino: ba6e97ca-6154-48c6-ab8f-6cded7a44d4a 127.0.0.1:16379
+23/06/2025 - 00:05:52 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:05:52 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:05:52 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:05:52 [DEBUG] Nodo vecino: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed 127.0.0.1:16399
+23/06/2025 - 00:05:52 [DEBUG] Nodo vecino: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5 127.0.0.1:16398
+23/06/2025 - 00:05:52 [DEBUG] Nodo vecino: e5d21402-5345-490e-8686-48bb916243eb 127.0.0.1:16397
+23/06/2025 - 00:05:52 [DEBUG] Nodo conocido: 127.0.0.1:16378, skippeamos el meet
+23/06/2025 - 00:05:52 [DEBUG] Nodo conocido: 127.0.0.1:16377, skippeamos el meet
+23/06/2025 - 00:05:52 [DEBUG] Nodo conocido: 127.0.0.1:16389, skippeamos el meet
+23/06/2025 - 00:05:52 [DEBUG] Nodo conocido: 127.0.0.1:16388, skippeamos el meet
+23/06/2025 - 00:05:52 [DEBUG] Nodo conocido: 127.0.0.1:16387, skippeamos el meet
+23/06/2025 - 00:05:52 [DEBUG] Nodo conocido: 127.0.0.1:16399, skippeamos el meet
+23/06/2025 - 00:05:52 [DEBUG] Nodo conocido: 127.0.0.1:16398, skippeamos el meet
+23/06/2025 - 00:05:52 [DEBUG] Nodo conocido: 127.0.0.1:16397, skippeamos el meet
+23/06/2025 - 00:05:52 [DEBUG] Esperando mensaje del nodo 127.0.0.1:35148
+23/06/2025 - 00:05:52 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:05:52 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:05:52 [DEBUG] Nodo vecino: ba6e97ca-6154-48c6-ab8f-6cded7a44d4a 127.0.0.1:16379
+23/06/2025 - 00:05:52 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:05:52 [INFO] PONG recibido de nodo: 8f691f41-775e-4eab-ab39-30d4cdc19651
+23/06/2025 - 00:05:52 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:05:52 [INFO] PONG recibido de nodo: 8f691f41-775e-4eab-ab39-30d4cdc19651
+23/06/2025 - 00:05:52 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:05:52 [DEBUG] Nodo vecino: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed 127.0.0.1:16399
+23/06/2025 - 00:05:52 [DEBUG] Nodo vecino: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5 127.0.0.1:16398
+23/06/2025 - 00:05:52 [DEBUG] Nodo vecino: e5d21402-5345-490e-8686-48bb916243eb 127.0.0.1:16397
+23/06/2025 - 00:05:52 [DEBUG] No vamos a revisar los vecinos de una replica
+23/06/2025 - 00:05:52 [DEBUG] Esperando mensaje del nodo 127.0.0.1:35162
+23/06/2025 - 00:05:52 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:05:52 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:05:52 [DEBUG] Nodo vecino: ba6e97ca-6154-48c6-ab8f-6cded7a44d4a 127.0.0.1:16379
+23/06/2025 - 00:05:52 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:05:52 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:05:52 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:05:52 [DEBUG] Nodo vecino: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed 127.0.0.1:16399
+23/06/2025 - 00:05:52 [INFO] PONG recibido de nodo: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5
+23/06/2025 - 00:05:52 [DEBUG] Nodo vecino: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5 127.0.0.1:16398
+23/06/2025 - 00:05:52 [DEBUG] Nodo vecino: e5d21402-5345-490e-8686-48bb916243eb 127.0.0.1:16397
+23/06/2025 - 00:05:52 [DEBUG] No vamos a revisar los vecinos de una replica
+23/06/2025 - 00:05:52 [DEBUG] Esperando mensaje del nodo 127.0.0.1:16398
+23/06/2025 - 00:05:52 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:05:52 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:05:52 [DEBUG] Nodo vecino: ba6e97ca-6154-48c6-ab8f-6cded7a44d4a 127.0.0.1:16379
+23/06/2025 - 00:05:52 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:05:52 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:05:52 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:05:52 [INFO] PONG recibido de nodo: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed
+23/06/2025 - 00:05:52 [DEBUG] Nodo vecino: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed 127.0.0.1:16399
+23/06/2025 - 00:05:52 [DEBUG] Nodo vecino: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5 127.0.0.1:16398
+23/06/2025 - 00:05:52 [DEBUG] Nodo vecino: e5d21402-5345-490e-8686-48bb916243eb 127.0.0.1:16397
+23/06/2025 - 00:05:52 [DEBUG] Nodo conocido: 127.0.0.1:16398, skippeamos el meet
+23/06/2025 - 00:05:52 [DEBUG] Nodo conocido: 127.0.0.1:16397, skippeamos el meet
+23/06/2025 - 00:05:52 [DEBUG] Nodo conocido: 127.0.0.1:16379, skippeamos el meet
+23/06/2025 - 00:05:52 [DEBUG] Nodo conocido: 127.0.0.1:16378, skippeamos el meet
+23/06/2025 - 00:05:52 [DEBUG] Nodo conocido: 127.0.0.1:16377, skippeamos el meet
+23/06/2025 - 00:05:52 [DEBUG] Nodo conocido: 127.0.0.1:16378, skippeamos el meet
+23/06/2025 - 00:05:52 [DEBUG] Nodo conocido: 127.0.0.1:16389, skippeamos el meet
+23/06/2025 - 00:05:52 [DEBUG] Nodo conocido: 127.0.0.1:16388, skippeamos el meet
+23/06/2025 - 00:05:52 [DEBUG] Nodo conocido: 127.0.0.1:16387, skippeamos el meet
+23/06/2025 - 00:05:52 [DEBUG] Esperando mensaje del nodo 127.0.0.1:35366
+23/06/2025 - 00:05:52 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:05:52 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:05:52 [DEBUG] Nodo vecino: ba6e97ca-6154-48c6-ab8f-6cded7a44d4a 127.0.0.1:16379
+23/06/2025 - 00:05:52 [INFO] PONG recibido de nodo: 6cff4e72-7a25-4621-9a38-75a2d37310eb
+23/06/2025 - 00:05:52 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:05:52 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:05:52 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:05:52 [DEBUG] Nodo vecino: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed 127.0.0.1:16399
+23/06/2025 - 00:05:52 [DEBUG] Nodo vecino: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5 127.0.0.1:16398
+23/06/2025 - 00:05:52 [DEBUG] Nodo vecino: e5d21402-5345-490e-8686-48bb916243eb 127.0.0.1:16397
+23/06/2025 - 00:05:52 [DEBUG] No vamos a revisar los vecinos de una replica
+23/06/2025 - 00:05:52 [DEBUG] Esperando mensaje del nodo 127.0.0.1:35152
+23/06/2025 - 00:05:52 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:05:52 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:05:52 [DEBUG] Nodo vecino: ba6e97ca-6154-48c6-ab8f-6cded7a44d4a 127.0.0.1:16379
+23/06/2025 - 00:05:52 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:05:52 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:05:52 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:05:52 [DEBUG] Nodo vecino: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed 127.0.0.1:16399
+23/06/2025 - 00:05:52 [DEBUG] Nodo vecino: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5 127.0.0.1:16398
+23/06/2025 - 00:05:52 [INFO] PONG recibido de nodo: e5d21402-5345-490e-8686-48bb916243eb
+23/06/2025 - 00:05:52 [DEBUG] Nodo vecino: e5d21402-5345-490e-8686-48bb916243eb 127.0.0.1:16397
+23/06/2025 - 00:05:52 [DEBUG] No vamos a revisar los vecinos de una replica
+23/06/2025 - 00:05:52 [DEBUG] Esperando mensaje del nodo 127.0.0.1:16397
+23/06/2025 - 00:05:54 [DEBUG] Vamos a chequear los hashslots para ver si es necesario actualizar el master
+23/06/2025 - 00:05:54 [DEBUG] Vamos a buscar el nodo vecino en known_nodes para actualizarlo y enviar un PONG
+23/06/2025 - 00:05:54 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:05:54 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:05:54 [DEBUG] Nodo vecino: ba6e97ca-6154-48c6-ab8f-6cded7a44d4a 127.0.0.1:16379
+23/06/2025 - 00:05:54 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:05:54 [INFO] PING actualizado para nodo: 8f691f41-775e-4eab-ab39-30d4cdc19651
+23/06/2025 - 00:05:54 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:05:54 [INFO] PING actualizado para nodo: 8f691f41-775e-4eab-ab39-30d4cdc19651
+23/06/2025 - 00:05:54 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:05:54 [DEBUG] Nodo vecino: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed 127.0.0.1:16399
+23/06/2025 - 00:05:54 [DEBUG] Nodo vecino: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5 127.0.0.1:16398
+23/06/2025 - 00:05:54 [DEBUG] Nodo vecino: e5d21402-5345-490e-8686-48bb916243eb 127.0.0.1:16397
+23/06/2025 - 00:05:54 [DEBUG] No vamos a revisar los vecinos de una replica
+23/06/2025 - 00:05:54 [DEBUG] Esperando mensaje del nodo 127.0.0.1:16378
+23/06/2025 - 00:05:55 [DEBUG] Vamos a chequear los hashslots para ver si es necesario actualizar el master
+23/06/2025 - 00:05:55 [DEBUG] Vamos a buscar el nodo vecino en known_nodes para actualizarlo y enviar un PONG
+23/06/2025 - 00:05:55 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:05:55 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:05:55 [DEBUG] Nodo vecino: ba6e97ca-6154-48c6-ab8f-6cded7a44d4a 127.0.0.1:16379
+23/06/2025 - 00:05:55 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:05:55 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:05:55 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:05:55 [DEBUG] Nodo vecino: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed 127.0.0.1:16399
+23/06/2025 - 00:05:55 [DEBUG] Nodo vecino: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5 127.0.0.1:16398
+23/06/2025 - 00:05:55 [INFO] PING actualizado para nodo: e5d21402-5345-490e-8686-48bb916243eb
+23/06/2025 - 00:05:55 [DEBUG] Nodo vecino: e5d21402-5345-490e-8686-48bb916243eb 127.0.0.1:16397
+23/06/2025 - 00:05:55 [DEBUG] No vamos a revisar los vecinos de una replica
+23/06/2025 - 00:05:55 [DEBUG] Esperando mensaje del nodo 127.0.0.1:16397
+23/06/2025 - 00:05:55 [DEBUG] Vamos a chequear los hashslots para ver si es necesario actualizar el master
+23/06/2025 - 00:05:55 [DEBUG] Vamos a buscar el nodo vecino en known_nodes para actualizarlo y enviar un PONG
+23/06/2025 - 00:05:55 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:05:55 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:05:55 [DEBUG] Nodo vecino: ba6e97ca-6154-48c6-ab8f-6cded7a44d4a 127.0.0.1:16379
+23/06/2025 - 00:05:55 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:05:55 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:05:55 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:05:55 [INFO] PING actualizado para nodo: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed
+23/06/2025 - 00:05:55 [DEBUG] Nodo vecino: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed 127.0.0.1:16399
+23/06/2025 - 00:05:55 [DEBUG] Nodo vecino: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5 127.0.0.1:16398
+23/06/2025 - 00:05:55 [DEBUG] Nodo vecino: e5d21402-5345-490e-8686-48bb916243eb 127.0.0.1:16397
+23/06/2025 - 00:05:55 [DEBUG] Vamos a enviar MEET a los nodos del gossip que no conocemos
+23/06/2025 - 00:05:55 [DEBUG] Nodo conocido: 127.0.0.1:16398, skippeamos el meet
+23/06/2025 - 00:05:55 [DEBUG] Nodo conocido: 127.0.0.1:16397, skippeamos el meet
+23/06/2025 - 00:05:55 [DEBUG] Nodo conocido: 127.0.0.1:16379, skippeamos el meet
+23/06/2025 - 00:05:55 [DEBUG] Nodo conocido: 127.0.0.1:16378, skippeamos el meet
+23/06/2025 - 00:05:55 [DEBUG] Nodo conocido: 127.0.0.1:16377, skippeamos el meet
+23/06/2025 - 00:05:55 [DEBUG] Nodo conocido: 127.0.0.1:16378, skippeamos el meet
+23/06/2025 - 00:05:55 [DEBUG] Nodo conocido: 127.0.0.1:16389, skippeamos el meet
+23/06/2025 - 00:05:55 [DEBUG] Nodo conocido: 127.0.0.1:16388, skippeamos el meet
+23/06/2025 - 00:05:55 [DEBUG] Nodo conocido: 127.0.0.1:16387, skippeamos el meet
+23/06/2025 - 00:05:55 [DEBUG] Esperando mensaje del nodo 127.0.0.1:35366
+23/06/2025 - 00:06:04 [INFO] PONG enviado a replica
+23/06/2025 - 00:06:11 [WARN] Conexión vacía desde 127.0.0.1:35148
+23/06/2025 - 00:06:11 [DEBUG] Leimos 0 bytes vamos a cerrar la conexión con 127.0.0.1:35148
+23/06/2025 - 00:06:11 [DEBUG] Marcando nodo 127.0.0.1:35148 como desconectado
+23/06/2025 - 00:06:11 [DEBUG] Vamos a buscar el nodo vecino con addr 127.0.0.1:35148 en known_nodes
+23/06/2025 - 00:06:11 [DEBUG] Nodo encontrado: 127.0.0.1:16379
+23/06/2025 - 00:06:11 [DEBUG] Nodo 127.0.0.1:16379 marcado como desconectado. Nodo master: N/A
+23/06/2025 - 00:06:11 [DEBUG] El nodo desconectado NO es el master, no se inicia promoción
+23/06/2025 - 00:06:11 [DEBUG] Nodo 127.0.0.1:35148 marcado como desconectado dentro de mark_node_as_disconnected
+23/06/2025 - 00:06:11 [DEBUG] SE CERRÓ EL NODO EN LA DIRECCIÓN 127.0.0.1:35148
+23/06/2025 - 00:06:12 [INFO] Recibido FAILOVER_AUTH_REQUEST de 8f691f41-775e-4eab-ab39-30d4cdc19651
+23/06/2025 - 00:06:12 [INFO] Recibido FAILOVER_AUTH_REQUEST de 8f691f41-775e-4eab-ab39-30d4cdc19651
+23/06/2025 - 00:06:12 [DEBUG] Checando condiciones para FAILOVER_AUTH_REQUEST
+23/06/2025 - 00:06:12 [DEBUG] Condiciones para FAILOVER_AUTH_REQUEST cumplidas, falta ver si el master está caído
+23/06/2025 - 00:06:12 [DEBUG] Tenemos que buscar al nodo con id: ba6e97ca-6154-48c6-ab8f-6cded7a44d4a en known_nodes
+23/06/2025 - 00:06:12 [DEBUG] Nodo master encontrado: 127.0.0.1:16379 con link_state: false
+23/06/2025 - 00:06:12 [INFO] El nodo master está caído, procesando FAILOVER_AUTH_REQUEST
+23/06/2025 - 00:06:12 [INFO] Enviando FAILOVER_AUTH_ACK a 8f691f41-775e-4eab-ab39-30d4cdc19651
+23/06/2025 - 00:06:12 [DEBUG] Nuevo lastVoteEpoch: 2
+23/06/2025 - 00:06:12 [INFO] FAILOVER_AUTH_ACK enviado a 8f691f41-775e-4eab-ab39-30d4cdc19651
+23/06/2025 - 00:06:12 [DEBUG] Esperando mensaje del nodo 127.0.0.1:16378
+23/06/2025 - 00:06:12 [DEBUG] Vamos a chequear los hashslots para ver si es necesario actualizar el master
+23/06/2025 - 00:06:12 [DEBUG] Vamos a buscar el nodo vecino en known_nodes para actualizarlo y enviar un PONG
+23/06/2025 - 00:06:12 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:06:12 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:06:12 [DEBUG] Nodo vecino: ba6e97ca-6154-48c6-ab8f-6cded7a44d4a 127.0.0.1:16379
+23/06/2025 - 00:06:12 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:06:12 [INFO] PING actualizado para nodo: 8f691f41-775e-4eab-ab39-30d4cdc19651
+23/06/2025 - 00:06:12 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:06:12 [INFO] PING actualizado para nodo: 8f691f41-775e-4eab-ab39-30d4cdc19651
+23/06/2025 - 00:06:12 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:06:12 [DEBUG] Nodo vecino: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed 127.0.0.1:16399
+23/06/2025 - 00:06:12 [DEBUG] Nodo vecino: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5 127.0.0.1:16398
+23/06/2025 - 00:06:12 [DEBUG] Nodo vecino: e5d21402-5345-490e-8686-48bb916243eb 127.0.0.1:16397
+23/06/2025 - 00:06:12 [DEBUG] Vamos a enviar MEET a los nodos del gossip que no conocemos
+23/06/2025 - 00:06:12 [DEBUG] Nodo conocido: 127.0.0.1:17379, skippeamos el meet
+23/06/2025 - 00:06:12 [INFO] Reemplazando master inactivo por uno activo para slots (0, 5461)
+23/06/2025 - 00:06:12 [INFO] Descartando master duplicado para slots (0, 5461)
+23/06/2025 - 00:06:12 [INFO] Nodo master duplicado removido: 8f691f41-775e-4eab-ab39-30d4cdc19651 para slots (0, 5461)
+23/06/2025 - 00:06:12 [INFO] Nodo master duplicado removido: ba6e97ca-6154-48c6-ab8f-6cded7a44d4a para slots (0, 5461)
+23/06/2025 - 00:06:12 [DEBUG] Nodo conocido: 127.0.0.1:16377, skippeamos el meet
+23/06/2025 - 00:06:12 [DEBUG] Nodo conocido: 127.0.0.1:16389, skippeamos el meet
+23/06/2025 - 00:06:12 [DEBUG] Nodo conocido: 127.0.0.1:16388, skippeamos el meet
+23/06/2025 - 00:06:12 [DEBUG] Nodo conocido: 127.0.0.1:16387, skippeamos el meet
+23/06/2025 - 00:06:12 [DEBUG] Nodo conocido: 127.0.0.1:16399, skippeamos el meet
+23/06/2025 - 00:06:12 [DEBUG] Nodo conocido: 127.0.0.1:16398, skippeamos el meet
+23/06/2025 - 00:06:12 [DEBUG] Nodo conocido: 127.0.0.1:16397, skippeamos el meet
+23/06/2025 - 00:06:12 [DEBUG] Esperando mensaje del nodo 127.0.0.1:16378
+23/06/2025 - 00:06:12 [INFO] Recibido FAILOVER_AUTH_REQUEST de 6cff4e72-7a25-4621-9a38-75a2d37310eb
+23/06/2025 - 00:06:12 [INFO] Recibido FAILOVER_AUTH_REQUEST de 6cff4e72-7a25-4621-9a38-75a2d37310eb
+23/06/2025 - 00:06:12 [DEBUG] Checando condiciones para FAILOVER_AUTH_REQUEST
+23/06/2025 - 00:06:12 [DEBUG] lastVoteEpoch: 2 es menor que el currentEpoch del mensaje 1 
+23/06/2025 - 00:06:12 [WARN] No se cumplen las condiciones para enviar FAILOVER_AUTH_ACK
+23/06/2025 - 00:06:12 [DEBUG] Esperando mensaje del nodo 127.0.0.1:35152
+23/06/2025 - 00:06:15 [INFO] PONG enviado a replica
+23/06/2025 - 00:06:19 [DEBUG] Vamos a chequear los hashslots para ver si es necesario actualizar el master
+23/06/2025 - 00:06:19 [DEBUG] Vamos a buscar el nodo vecino en known_nodes para actualizarlo y enviar un PONG
+23/06/2025 - 00:06:19 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:06:19 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:06:19 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:06:19 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:06:19 [DEBUG] Nodo vecino: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed 127.0.0.1:16399
+23/06/2025 - 00:06:19 [INFO] PING actualizado para nodo: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5
+23/06/2025 - 00:06:19 [DEBUG] Nodo vecino: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5 127.0.0.1:16398
+23/06/2025 - 00:06:19 [DEBUG] Nodo vecino: e5d21402-5345-490e-8686-48bb916243eb 127.0.0.1:16397
+23/06/2025 - 00:06:19 [DEBUG] No vamos a revisar los vecinos de una replica
+23/06/2025 - 00:06:19 [DEBUG] Esperando mensaje del nodo 127.0.0.1:16398
+23/06/2025 - 00:06:19 [DEBUG] Vamos a chequear los hashslots para ver si es necesario actualizar el master
+23/06/2025 - 00:06:19 [DEBUG] Vamos a buscar el nodo vecino en known_nodes para actualizarlo y enviar un PONG
+23/06/2025 - 00:06:19 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:06:19 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:06:19 [INFO] PING actualizado para nodo: 6cff4e72-7a25-4621-9a38-75a2d37310eb
+23/06/2025 - 00:06:19 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:06:19 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:06:19 [DEBUG] Nodo vecino: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed 127.0.0.1:16399
+23/06/2025 - 00:06:19 [DEBUG] Nodo vecino: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5 127.0.0.1:16398
+23/06/2025 - 00:06:19 [DEBUG] Nodo vecino: e5d21402-5345-490e-8686-48bb916243eb 127.0.0.1:16397
+23/06/2025 - 00:06:19 [DEBUG] No vamos a revisar los vecinos de una replica
+23/06/2025 - 00:06:19 [DEBUG] Esperando mensaje del nodo 127.0.0.1:35152
+23/06/2025 - 00:06:22 [INFO] PING enviado a 127.0.0.1:16388
+23/06/2025 - 00:06:22 [INFO] PING enviado a 127.0.0.1:16387
+23/06/2025 - 00:06:22 [INFO] PING enviado a 127.0.0.1:16377
+23/06/2025 - 00:06:22 [INFO] PING enviado a 127.0.0.1:16378
+23/06/2025 - 00:06:22 [INFO] PING enviado a 127.0.0.1:16399
+23/06/2025 - 00:06:22 [ERROR] Mensaje recibido no es un MEET
+23/06/2025 - 00:06:22 [ERROR] Mensaje recibido no es un MEET
+23/06/2025 - 00:06:22 [INFO] PING enviado a 127.0.0.1:16398
+23/06/2025 - 00:06:22 [INFO] PING enviado a 127.0.0.1:16397
+23/06/2025 - 00:06:22 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:06:22 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:06:22 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:06:22 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:06:22 [DEBUG] Nodo vecino: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed 127.0.0.1:16399
+23/06/2025 - 00:06:22 [INFO] PONG recibido de nodo: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5
+23/06/2025 - 00:06:22 [DEBUG] Nodo vecino: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5 127.0.0.1:16398
+23/06/2025 - 00:06:22 [DEBUG] Nodo vecino: e5d21402-5345-490e-8686-48bb916243eb 127.0.0.1:16397
+23/06/2025 - 00:06:22 [DEBUG] No vamos a revisar los vecinos de una replica
+23/06/2025 - 00:06:22 [DEBUG] Esperando mensaje del nodo 127.0.0.1:16398
+23/06/2025 - 00:06:22 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:06:22 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:06:22 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:06:22 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:06:22 [INFO] PONG recibido de nodo: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed
+23/06/2025 - 00:06:22 [DEBUG] Nodo vecino: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed 127.0.0.1:16399
+23/06/2025 - 00:06:22 [DEBUG] Nodo vecino: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5 127.0.0.1:16398
+23/06/2025 - 00:06:22 [DEBUG] Nodo vecino: e5d21402-5345-490e-8686-48bb916243eb 127.0.0.1:16397
+23/06/2025 - 00:06:22 [DEBUG] Nodo conocido: 127.0.0.1:16398, skippeamos el meet
+23/06/2025 - 00:06:22 [DEBUG] Nodo conocido: 127.0.0.1:16397, skippeamos el meet
+23/06/2025 - 00:06:22 [DEBUG] Nodo conocido: 127.0.0.1:16378, skippeamos el meet
+23/06/2025 - 00:06:22 [DEBUG] Nodo conocido: 127.0.0.1:16377, skippeamos el meet
+23/06/2025 - 00:06:22 [DEBUG] Nodo conocido: 127.0.0.1:16389, skippeamos el meet
+23/06/2025 - 00:06:22 [DEBUG] Nodo conocido: 127.0.0.1:16388, skippeamos el meet
+23/06/2025 - 00:06:22 [DEBUG] Nodo conocido: 127.0.0.1:16387, skippeamos el meet
+23/06/2025 - 00:06:22 [DEBUG] Esperando mensaje del nodo 127.0.0.1:35366
+23/06/2025 - 00:06:22 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:06:22 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:06:22 [INFO] PONG recibido de nodo: 6cff4e72-7a25-4621-9a38-75a2d37310eb
+23/06/2025 - 00:06:22 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:06:22 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:06:22 [DEBUG] Nodo vecino: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed 127.0.0.1:16399
+23/06/2025 - 00:06:22 [DEBUG] Nodo vecino: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5 127.0.0.1:16398
+23/06/2025 - 00:06:22 [DEBUG] Nodo vecino: e5d21402-5345-490e-8686-48bb916243eb 127.0.0.1:16397
+23/06/2025 - 00:06:22 [DEBUG] No vamos a revisar los vecinos de una replica
+23/06/2025 - 00:06:22 [DEBUG] Esperando mensaje del nodo 127.0.0.1:35152
+23/06/2025 - 00:06:22 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:06:22 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:06:22 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:06:22 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:06:22 [DEBUG] Nodo vecino: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed 127.0.0.1:16399
+23/06/2025 - 00:06:22 [DEBUG] Nodo vecino: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5 127.0.0.1:16398
+23/06/2025 - 00:06:22 [INFO] PONG recibido de nodo: e5d21402-5345-490e-8686-48bb916243eb
+23/06/2025 - 00:06:22 [DEBUG] Nodo vecino: e5d21402-5345-490e-8686-48bb916243eb 127.0.0.1:16397
+23/06/2025 - 00:06:22 [DEBUG] No vamos a revisar los vecinos de una replica
+23/06/2025 - 00:06:22 [DEBUG] Esperando mensaje del nodo 127.0.0.1:16397
+23/06/2025 - 00:06:22 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:06:22 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:06:22 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:06:22 [INFO] PONG recibido de nodo: 8f691f41-775e-4eab-ab39-30d4cdc19651
+23/06/2025 - 00:06:22 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:06:22 [DEBUG] Nodo vecino: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed 127.0.0.1:16399
+23/06/2025 - 00:06:22 [DEBUG] Nodo vecino: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5 127.0.0.1:16398
+23/06/2025 - 00:06:22 [DEBUG] Nodo vecino: e5d21402-5345-490e-8686-48bb916243eb 127.0.0.1:16397
+23/06/2025 - 00:06:22 [DEBUG] Nodo conocido: 127.0.0.1:16377, skippeamos el meet
+23/06/2025 - 00:06:22 [DEBUG] Nodo conocido: 127.0.0.1:16389, skippeamos el meet
+23/06/2025 - 00:06:22 [DEBUG] Nodo conocido: 127.0.0.1:16388, skippeamos el meet
+23/06/2025 - 00:06:22 [DEBUG] Nodo conocido: 127.0.0.1:16387, skippeamos el meet
+23/06/2025 - 00:06:22 [DEBUG] Nodo conocido: 127.0.0.1:16399, skippeamos el meet
+23/06/2025 - 00:06:22 [DEBUG] Nodo conocido: 127.0.0.1:16398, skippeamos el meet
+23/06/2025 - 00:06:22 [DEBUG] Nodo conocido: 127.0.0.1:16397, skippeamos el meet
+23/06/2025 - 00:06:22 [DEBUG] Esperando mensaje del nodo 127.0.0.1:35162
+23/06/2025 - 00:06:24 [DEBUG] Vamos a chequear los hashslots para ver si es necesario actualizar el master
+23/06/2025 - 00:06:24 [DEBUG] Vamos a buscar el nodo vecino en known_nodes para actualizarlo y enviar un PONG
+23/06/2025 - 00:06:24 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:06:24 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:06:24 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:06:24 [INFO] PING actualizado para nodo: 8f691f41-775e-4eab-ab39-30d4cdc19651
+23/06/2025 - 00:06:24 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:06:24 [DEBUG] Nodo vecino: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed 127.0.0.1:16399
+23/06/2025 - 00:06:24 [DEBUG] Nodo vecino: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5 127.0.0.1:16398
+23/06/2025 - 00:06:24 [DEBUG] Nodo vecino: e5d21402-5345-490e-8686-48bb916243eb 127.0.0.1:16397
+23/06/2025 - 00:06:24 [DEBUG] Vamos a enviar MEET a los nodos del gossip que no conocemos
+23/06/2025 - 00:06:24 [DEBUG] Nodo conocido: 127.0.0.1:16377, skippeamos el meet
+23/06/2025 - 00:06:24 [DEBUG] Nodo conocido: 127.0.0.1:16389, skippeamos el meet
+23/06/2025 - 00:06:24 [DEBUG] Nodo conocido: 127.0.0.1:16388, skippeamos el meet
+23/06/2025 - 00:06:24 [DEBUG] Nodo conocido: 127.0.0.1:16387, skippeamos el meet
+23/06/2025 - 00:06:24 [DEBUG] Nodo conocido: 127.0.0.1:16399, skippeamos el meet
+23/06/2025 - 00:06:24 [DEBUG] Nodo conocido: 127.0.0.1:16398, skippeamos el meet
+23/06/2025 - 00:06:24 [DEBUG] Nodo conocido: 127.0.0.1:16397, skippeamos el meet
+23/06/2025 - 00:06:24 [DEBUG] Esperando mensaje del nodo 127.0.0.1:16378
+23/06/2025 - 00:06:25 [DEBUG] Vamos a chequear los hashslots para ver si es necesario actualizar el master
+23/06/2025 - 00:06:25 [DEBUG] Vamos a buscar el nodo vecino en known_nodes para actualizarlo y enviar un PONG
+23/06/2025 - 00:06:25 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:06:25 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:06:25 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:06:25 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:06:25 [DEBUG] Nodo vecino: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed 127.0.0.1:16399
+23/06/2025 - 00:06:25 [DEBUG] Nodo vecino: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5 127.0.0.1:16398
+23/06/2025 - 00:06:25 [INFO] PING actualizado para nodo: e5d21402-5345-490e-8686-48bb916243eb
+23/06/2025 - 00:06:25 [DEBUG] Nodo vecino: e5d21402-5345-490e-8686-48bb916243eb 127.0.0.1:16397
+23/06/2025 - 00:06:25 [DEBUG] No vamos a revisar los vecinos de una replica
+23/06/2025 - 00:06:25 [DEBUG] Esperando mensaje del nodo 127.0.0.1:16397
+23/06/2025 - 00:06:25 [DEBUG] Vamos a chequear los hashslots para ver si es necesario actualizar el master
+23/06/2025 - 00:06:25 [DEBUG] Vamos a buscar el nodo vecino en known_nodes para actualizarlo y enviar un PONG
+23/06/2025 - 00:06:25 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:06:25 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:06:25 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:06:25 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:06:25 [INFO] PING actualizado para nodo: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed
+23/06/2025 - 00:06:25 [DEBUG] Nodo vecino: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed 127.0.0.1:16399
+23/06/2025 - 00:06:25 [DEBUG] Nodo vecino: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5 127.0.0.1:16398
+23/06/2025 - 00:06:25 [DEBUG] Nodo vecino: e5d21402-5345-490e-8686-48bb916243eb 127.0.0.1:16397
+23/06/2025 - 00:06:25 [DEBUG] Vamos a enviar MEET a los nodos del gossip que no conocemos
+23/06/2025 - 00:06:25 [DEBUG] Nodo conocido: 127.0.0.1:16398, skippeamos el meet
+23/06/2025 - 00:06:25 [DEBUG] Nodo conocido: 127.0.0.1:16397, skippeamos el meet
+23/06/2025 - 00:06:25 [DEBUG] Nodo conocido: 127.0.0.1:16378, skippeamos el meet
+23/06/2025 - 00:06:25 [DEBUG] Nodo conocido: 127.0.0.1:16377, skippeamos el meet
+23/06/2025 - 00:06:25 [DEBUG] Nodo conocido: 127.0.0.1:16389, skippeamos el meet
+23/06/2025 - 00:06:25 [DEBUG] Nodo conocido: 127.0.0.1:16388, skippeamos el meet
+23/06/2025 - 00:06:25 [DEBUG] Nodo conocido: 127.0.0.1:16387, skippeamos el meet
+23/06/2025 - 00:06:25 [DEBUG] Esperando mensaje del nodo 127.0.0.1:35366
+23/06/2025 - 00:06:34 [INFO] PONG enviado a replica
+23/06/2025 - 00:06:45 [INFO] PONG enviado a replica
+23/06/2025 - 00:06:49 [DEBUG] Vamos a chequear los hashslots para ver si es necesario actualizar el master
+23/06/2025 - 00:06:49 [DEBUG] Vamos a buscar el nodo vecino en known_nodes para actualizarlo y enviar un PONG
+23/06/2025 - 00:06:49 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:06:49 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:06:49 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:06:49 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:06:49 [DEBUG] Nodo vecino: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed 127.0.0.1:16399
+23/06/2025 - 00:06:49 [INFO] PING actualizado para nodo: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5
+23/06/2025 - 00:06:49 [DEBUG] Nodo vecino: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5 127.0.0.1:16398
+23/06/2025 - 00:06:49 [DEBUG] Nodo vecino: e5d21402-5345-490e-8686-48bb916243eb 127.0.0.1:16397
+23/06/2025 - 00:06:49 [DEBUG] No vamos a revisar los vecinos de una replica
+23/06/2025 - 00:06:49 [DEBUG] Esperando mensaje del nodo 127.0.0.1:16398
+23/06/2025 - 00:06:49 [DEBUG] Vamos a chequear los hashslots para ver si es necesario actualizar el master
+23/06/2025 - 00:06:49 [DEBUG] Vamos a buscar el nodo vecino en known_nodes para actualizarlo y enviar un PONG
+23/06/2025 - 00:06:49 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:06:49 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:06:49 [INFO] PING actualizado para nodo: 6cff4e72-7a25-4621-9a38-75a2d37310eb
+23/06/2025 - 00:06:49 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:06:49 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:06:49 [DEBUG] Nodo vecino: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed 127.0.0.1:16399
+23/06/2025 - 00:06:49 [DEBUG] Nodo vecino: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5 127.0.0.1:16398
+23/06/2025 - 00:06:49 [DEBUG] Nodo vecino: e5d21402-5345-490e-8686-48bb916243eb 127.0.0.1:16397
+23/06/2025 - 00:06:49 [DEBUG] No vamos a revisar los vecinos de una replica
+23/06/2025 - 00:06:49 [DEBUG] Esperando mensaje del nodo 127.0.0.1:35152
+23/06/2025 - 00:06:52 [INFO] PING enviado a 127.0.0.1:16388
+23/06/2025 - 00:06:52 [INFO] PING enviado a 127.0.0.1:16387
+23/06/2025 - 00:06:52 [INFO] PING enviado a 127.0.0.1:16377
+23/06/2025 - 00:06:52 [INFO] PING enviado a 127.0.0.1:16378
+23/06/2025 - 00:06:52 [INFO] PING enviado a 127.0.0.1:16399
+23/06/2025 - 00:06:52 [INFO] PING enviado a 127.0.0.1:16398
+23/06/2025 - 00:06:52 [ERROR] Mensaje recibido no es un MEET
+23/06/2025 - 00:06:52 [INFO] PING enviado a 127.0.0.1:16397
+23/06/2025 - 00:06:52 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:06:52 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:06:52 [INFO] PONG recibido de nodo: 6cff4e72-7a25-4621-9a38-75a2d37310eb
+23/06/2025 - 00:06:52 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:06:52 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:06:52 [DEBUG] Nodo vecino: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed 127.0.0.1:16399
+23/06/2025 - 00:06:52 [DEBUG] Nodo vecino: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5 127.0.0.1:16398
+23/06/2025 - 00:06:52 [DEBUG] Nodo vecino: e5d21402-5345-490e-8686-48bb916243eb 127.0.0.1:16397
+23/06/2025 - 00:06:52 [DEBUG] No vamos a revisar los vecinos de una replica
+23/06/2025 - 00:06:52 [DEBUG] Esperando mensaje del nodo 127.0.0.1:35152
+23/06/2025 - 00:06:52 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:06:52 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:06:52 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:06:52 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:06:52 [DEBUG] Nodo vecino: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed 127.0.0.1:16399
+23/06/2025 - 00:06:52 [DEBUG] Nodo vecino: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5 127.0.0.1:16398
+23/06/2025 - 00:06:52 [INFO] PONG recibido de nodo: e5d21402-5345-490e-8686-48bb916243eb
+23/06/2025 - 00:06:52 [DEBUG] Nodo vecino: e5d21402-5345-490e-8686-48bb916243eb 127.0.0.1:16397
+23/06/2025 - 00:06:52 [DEBUG] No vamos a revisar los vecinos de una replica
+23/06/2025 - 00:06:52 [DEBUG] Esperando mensaje del nodo 127.0.0.1:16397
+23/06/2025 - 00:06:52 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:06:52 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:06:52 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:06:52 [INFO] PONG recibido de nodo: 8f691f41-775e-4eab-ab39-30d4cdc19651
+23/06/2025 - 00:06:52 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:06:52 [DEBUG] Nodo vecino: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed 127.0.0.1:16399
+23/06/2025 - 00:06:52 [DEBUG] Nodo vecino: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5 127.0.0.1:16398
+23/06/2025 - 00:06:52 [DEBUG] Nodo vecino: e5d21402-5345-490e-8686-48bb916243eb 127.0.0.1:16397
+23/06/2025 - 00:06:52 [DEBUG] Nodo conocido: 127.0.0.1:16377, skippeamos el meet
+23/06/2025 - 00:06:52 [DEBUG] Nodo conocido: 127.0.0.1:16389, skippeamos el meet
+23/06/2025 - 00:06:52 [DEBUG] Nodo conocido: 127.0.0.1:16388, skippeamos el meet
+23/06/2025 - 00:06:52 [DEBUG] Nodo conocido: 127.0.0.1:16387, skippeamos el meet
+23/06/2025 - 00:06:52 [DEBUG] Nodo conocido: 127.0.0.1:16399, skippeamos el meet
+23/06/2025 - 00:06:52 [DEBUG] Nodo conocido: 127.0.0.1:16398, skippeamos el meet
+23/06/2025 - 00:06:52 [DEBUG] Nodo conocido: 127.0.0.1:16397, skippeamos el meet
+23/06/2025 - 00:06:52 [DEBUG] Esperando mensaje del nodo 127.0.0.1:35162
+23/06/2025 - 00:06:52 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:06:52 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:06:52 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:06:52 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:06:52 [INFO] PONG recibido de nodo: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed
+23/06/2025 - 00:06:52 [DEBUG] Nodo vecino: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed 127.0.0.1:16399
+23/06/2025 - 00:06:52 [DEBUG] Nodo vecino: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5 127.0.0.1:16398
+23/06/2025 - 00:06:52 [DEBUG] Nodo vecino: e5d21402-5345-490e-8686-48bb916243eb 127.0.0.1:16397
+23/06/2025 - 00:06:52 [DEBUG] Nodo conocido: 127.0.0.1:16398, skippeamos el meet
+23/06/2025 - 00:06:52 [DEBUG] Nodo conocido: 127.0.0.1:16397, skippeamos el meet
+23/06/2025 - 00:06:52 [DEBUG] Nodo conocido: 127.0.0.1:16378, skippeamos el meet
+23/06/2025 - 00:06:52 [DEBUG] Nodo conocido: 127.0.0.1:16377, skippeamos el meet
+23/06/2025 - 00:06:52 [DEBUG] Nodo conocido: 127.0.0.1:16389, skippeamos el meet
+23/06/2025 - 00:06:52 [DEBUG] Nodo conocido: 127.0.0.1:16388, skippeamos el meet
+23/06/2025 - 00:06:52 [DEBUG] Nodo conocido: 127.0.0.1:16387, skippeamos el meet
+23/06/2025 - 00:06:52 [DEBUG] Esperando mensaje del nodo 127.0.0.1:35366
+23/06/2025 - 00:06:52 [ERROR] Mensaje recibido no es un MEET
+23/06/2025 - 00:06:52 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:06:52 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:06:52 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:06:52 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:06:52 [DEBUG] Nodo vecino: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed 127.0.0.1:16399
+23/06/2025 - 00:06:52 [INFO] PONG recibido de nodo: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5
+23/06/2025 - 00:06:52 [DEBUG] Nodo vecino: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5 127.0.0.1:16398
+23/06/2025 - 00:06:52 [DEBUG] Nodo vecino: e5d21402-5345-490e-8686-48bb916243eb 127.0.0.1:16397
+23/06/2025 - 00:06:52 [DEBUG] No vamos a revisar los vecinos de una replica
+23/06/2025 - 00:06:52 [DEBUG] Esperando mensaje del nodo 127.0.0.1:16398
+23/06/2025 - 00:06:54 [DEBUG] Vamos a chequear los hashslots para ver si es necesario actualizar el master
+23/06/2025 - 00:06:54 [DEBUG] Vamos a buscar el nodo vecino en known_nodes para actualizarlo y enviar un PONG
+23/06/2025 - 00:06:54 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:06:54 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:06:54 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:06:54 [INFO] PING actualizado para nodo: 8f691f41-775e-4eab-ab39-30d4cdc19651
+23/06/2025 - 00:06:54 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:06:54 [DEBUG] Nodo vecino: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed 127.0.0.1:16399
+23/06/2025 - 00:06:54 [DEBUG] Nodo vecino: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5 127.0.0.1:16398
+23/06/2025 - 00:06:54 [DEBUG] Nodo vecino: e5d21402-5345-490e-8686-48bb916243eb 127.0.0.1:16397
+23/06/2025 - 00:06:54 [DEBUG] Vamos a enviar MEET a los nodos del gossip que no conocemos
+23/06/2025 - 00:06:54 [DEBUG] Nodo conocido: 127.0.0.1:16377, skippeamos el meet
+23/06/2025 - 00:06:54 [DEBUG] Nodo conocido: 127.0.0.1:16389, skippeamos el meet
+23/06/2025 - 00:06:54 [DEBUG] Nodo conocido: 127.0.0.1:16388, skippeamos el meet
+23/06/2025 - 00:06:54 [DEBUG] Nodo conocido: 127.0.0.1:16387, skippeamos el meet
+23/06/2025 - 00:06:54 [DEBUG] Nodo conocido: 127.0.0.1:16399, skippeamos el meet
+23/06/2025 - 00:06:54 [DEBUG] Nodo conocido: 127.0.0.1:16398, skippeamos el meet
+23/06/2025 - 00:06:54 [DEBUG] Nodo conocido: 127.0.0.1:16397, skippeamos el meet
+23/06/2025 - 00:06:54 [DEBUG] Esperando mensaje del nodo 127.0.0.1:16378
+23/06/2025 - 00:06:55 [DEBUG] Vamos a chequear los hashslots para ver si es necesario actualizar el master
+23/06/2025 - 00:06:55 [DEBUG] Vamos a buscar el nodo vecino en known_nodes para actualizarlo y enviar un PONG
+23/06/2025 - 00:06:55 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:06:55 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:06:55 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:06:55 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:06:55 [DEBUG] Nodo vecino: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed 127.0.0.1:16399
+23/06/2025 - 00:06:55 [DEBUG] Nodo vecino: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5 127.0.0.1:16398
+23/06/2025 - 00:06:55 [INFO] PING actualizado para nodo: e5d21402-5345-490e-8686-48bb916243eb
+23/06/2025 - 00:06:55 [DEBUG] Nodo vecino: e5d21402-5345-490e-8686-48bb916243eb 127.0.0.1:16397
+23/06/2025 - 00:06:55 [DEBUG] No vamos a revisar los vecinos de una replica
+23/06/2025 - 00:06:55 [DEBUG] Esperando mensaje del nodo 127.0.0.1:16397
+23/06/2025 - 00:06:55 [DEBUG] Vamos a chequear los hashslots para ver si es necesario actualizar el master
+23/06/2025 - 00:06:55 [DEBUG] Vamos a buscar el nodo vecino en known_nodes para actualizarlo y enviar un PONG
+23/06/2025 - 00:06:55 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:06:55 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:06:55 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:06:55 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:06:55 [INFO] PING actualizado para nodo: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed
+23/06/2025 - 00:06:55 [DEBUG] Nodo vecino: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed 127.0.0.1:16399
+23/06/2025 - 00:06:55 [DEBUG] Nodo vecino: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5 127.0.0.1:16398
+23/06/2025 - 00:06:55 [DEBUG] Nodo vecino: e5d21402-5345-490e-8686-48bb916243eb 127.0.0.1:16397
+23/06/2025 - 00:06:55 [DEBUG] Vamos a enviar MEET a los nodos del gossip que no conocemos
+23/06/2025 - 00:06:55 [DEBUG] Nodo conocido: 127.0.0.1:16398, skippeamos el meet
+23/06/2025 - 00:06:55 [DEBUG] Nodo conocido: 127.0.0.1:16397, skippeamos el meet
+23/06/2025 - 00:06:55 [DEBUG] Nodo conocido: 127.0.0.1:16378, skippeamos el meet
+23/06/2025 - 00:06:55 [DEBUG] Nodo conocido: 127.0.0.1:16377, skippeamos el meet
+23/06/2025 - 00:06:55 [DEBUG] Nodo conocido: 127.0.0.1:16389, skippeamos el meet
+23/06/2025 - 00:06:55 [DEBUG] Nodo conocido: 127.0.0.1:16388, skippeamos el meet
+23/06/2025 - 00:06:55 [DEBUG] Nodo conocido: 127.0.0.1:16387, skippeamos el meet
+23/06/2025 - 00:06:55 [DEBUG] Esperando mensaje del nodo 127.0.0.1:35366
+23/06/2025 - 00:07:04 [INFO] PONG enviado a replica
+23/06/2025 - 00:07:13 [INFO] Comando recibido: neighbors
+23/06/2025 - 00:07:13 [DEBUG] Enviando comando a todas las replicas
+23/06/2025 - 00:07:13 [INFO] Comando enviado a la replica
+23/06/2025 - 00:07:13 [INFO] Comando enviado a replica 6b6a2e0f-9420-415a-823d-ad241b936e72
+23/06/2025 - 00:07:13 [INFO] Comando enviado a la replica
+23/06/2025 - 00:07:13 [INFO] Comando enviado a replica c03b130b-1945-484a-84f0-04c56c6ba86e
+23/06/2025 - 00:07:13 [INFO] Comando recibido: neighbors
+23/06/2025 - 00:07:13 [DEBUG] Obteniendo vecinos del nodo
+23/06/2025 - 00:07:13 [DEBUG] Vecinos obtenidos: ["REPLICA OF: 0858a5da-613d-4eb3-bbae-c92bb2c7e78f 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388 5462-10923 1750647424496 1750648012253 0", "REPLICA OF: 0858a5da-613d-4eb3-bbae-c92bb2c7e78f c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387 5462-10923 1750647435350 1750648012253 0", "REPLICA OF: 8f691f41-775e-4eab-ab39-30d4cdc19651 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377 0-5461 1750648012255 1750648012253 1", "REPLICA OF: 00000000-0000-0000-0000-000000000000 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378 0-5461 1750648014743 1750648012253 2", "REPLICA OF: 00000000-0000-0000-0000-000000000000 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed 127.0.0.1:16399 10924-16383 1750648015550 1750648012253 0", "REPLICA OF: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed 7f115bb0-49e6-42cb-a8d3-a906abdac2b5 127.0.0.1:16398 10924-16383 1750648012256 1750648012253 0", "REPLICA OF: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed e5d21402-5345-490e-8686-48bb916243eb 127.0.0.1:16397 10924-16383 1750648015467 1750648012254 0"]
+23/06/2025 - 00:07:13 [DEBUG] Recibido comando para enviar a la replica en SEND COMMANDS
+23/06/2025 - 00:07:13 [INFO] Comando enviado a la replica
+23/06/2025 - 00:07:13 [DEBUG] Enviando respuesta al cliente: 1049 bytes
+23/06/2025 - 00:07:13 [DEBUG] Respuesta enviada correctamente.
+23/06/2025 - 00:07:13 [DEBUG] Comando procesado y respuesta enviada al cliente en handle_commands.
+23/06/2025 - 00:07:13 [DEBUG] Recibido comando para enviar a la replica en SEND COMMANDS
+23/06/2025 - 00:07:13 [INFO] Comando enviado a la replica
+23/06/2025 - 00:07:15 [INFO] PONG enviado a replica
+23/06/2025 - 00:07:19 [DEBUG] Vamos a chequear los hashslots para ver si es necesario actualizar el master
+23/06/2025 - 00:07:19 [DEBUG] Vamos a buscar el nodo vecino en known_nodes para actualizarlo y enviar un PONG
+23/06/2025 - 00:07:19 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:07:19 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:07:19 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:07:19 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:07:19 [DEBUG] Nodo vecino: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed 127.0.0.1:16399
+23/06/2025 - 00:07:19 [INFO] PING actualizado para nodo: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5
+23/06/2025 - 00:07:19 [DEBUG] Nodo vecino: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5 127.0.0.1:16398
+23/06/2025 - 00:07:19 [DEBUG] Nodo vecino: e5d21402-5345-490e-8686-48bb916243eb 127.0.0.1:16397
+23/06/2025 - 00:07:19 [DEBUG] No vamos a revisar los vecinos de una replica
+23/06/2025 - 00:07:19 [DEBUG] Esperando mensaje del nodo 127.0.0.1:16398
+23/06/2025 - 00:07:19 [DEBUG] Vamos a chequear los hashslots para ver si es necesario actualizar el master
+23/06/2025 - 00:07:19 [DEBUG] Vamos a buscar el nodo vecino en known_nodes para actualizarlo y enviar un PONG
+23/06/2025 - 00:07:19 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:07:19 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:07:19 [INFO] PING actualizado para nodo: 6cff4e72-7a25-4621-9a38-75a2d37310eb
+23/06/2025 - 00:07:19 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:07:19 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:07:19 [DEBUG] Nodo vecino: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed 127.0.0.1:16399
+23/06/2025 - 00:07:19 [DEBUG] Nodo vecino: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5 127.0.0.1:16398
+23/06/2025 - 00:07:19 [DEBUG] Nodo vecino: e5d21402-5345-490e-8686-48bb916243eb 127.0.0.1:16397
+23/06/2025 - 00:07:19 [DEBUG] No vamos a revisar los vecinos de una replica
+23/06/2025 - 00:07:19 [DEBUG] Esperando mensaje del nodo 127.0.0.1:35152
+23/06/2025 - 00:07:22 [INFO] PING enviado a 127.0.0.1:16388
+23/06/2025 - 00:07:22 [ERROR] Mensaje recibido no es un MEET
+23/06/2025 - 00:07:22 [INFO] PING enviado a 127.0.0.1:16387
+23/06/2025 - 00:07:22 [ERROR] Mensaje recibido no es un MEET
+23/06/2025 - 00:07:22 [INFO] PING enviado a 127.0.0.1:16377
+23/06/2025 - 00:07:22 [INFO] PING enviado a 127.0.0.1:16378
+23/06/2025 - 00:07:22 [INFO] PING enviado a 127.0.0.1:16399
+23/06/2025 - 00:07:22 [INFO] PING enviado a 127.0.0.1:16398
+23/06/2025 - 00:07:22 [INFO] PING enviado a 127.0.0.1:16397
+23/06/2025 - 00:07:22 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:07:22 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:07:22 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:07:22 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:07:22 [DEBUG] Nodo vecino: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed 127.0.0.1:16399
+23/06/2025 - 00:07:22 [DEBUG] Nodo vecino: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5 127.0.0.1:16398
+23/06/2025 - 00:07:22 [INFO] PONG recibido de nodo: e5d21402-5345-490e-8686-48bb916243eb
+23/06/2025 - 00:07:22 [DEBUG] Nodo vecino: e5d21402-5345-490e-8686-48bb916243eb 127.0.0.1:16397
+23/06/2025 - 00:07:22 [DEBUG] No vamos a revisar los vecinos de una replica
+23/06/2025 - 00:07:22 [DEBUG] Esperando mensaje del nodo 127.0.0.1:16397
+23/06/2025 - 00:07:22 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:07:22 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:07:22 [INFO] PONG recibido de nodo: 6cff4e72-7a25-4621-9a38-75a2d37310eb
+23/06/2025 - 00:07:22 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:07:22 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:07:22 [DEBUG] Nodo vecino: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed 127.0.0.1:16399
+23/06/2025 - 00:07:22 [DEBUG] Nodo vecino: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5 127.0.0.1:16398
+23/06/2025 - 00:07:22 [DEBUG] Nodo vecino: e5d21402-5345-490e-8686-48bb916243eb 127.0.0.1:16397
+23/06/2025 - 00:07:22 [DEBUG] No vamos a revisar los vecinos de una replica
+23/06/2025 - 00:07:22 [DEBUG] Esperando mensaje del nodo 127.0.0.1:35152
+23/06/2025 - 00:07:22 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:07:22 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:07:22 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:07:22 [INFO] PONG recibido de nodo: 8f691f41-775e-4eab-ab39-30d4cdc19651
+23/06/2025 - 00:07:22 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:07:22 [DEBUG] Nodo vecino: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed 127.0.0.1:16399
+23/06/2025 - 00:07:22 [DEBUG] Nodo vecino: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5 127.0.0.1:16398
+23/06/2025 - 00:07:22 [DEBUG] Nodo vecino: e5d21402-5345-490e-8686-48bb916243eb 127.0.0.1:16397
+23/06/2025 - 00:07:22 [DEBUG] Nodo conocido: 127.0.0.1:16377, skippeamos el meet
+23/06/2025 - 00:07:22 [DEBUG] Nodo conocido: 127.0.0.1:16389, skippeamos el meet
+23/06/2025 - 00:07:22 [DEBUG] Nodo conocido: 127.0.0.1:16388, skippeamos el meet
+23/06/2025 - 00:07:22 [DEBUG] Nodo conocido: 127.0.0.1:16387, skippeamos el meet
+23/06/2025 - 00:07:22 [DEBUG] Nodo conocido: 127.0.0.1:16399, skippeamos el meet
+23/06/2025 - 00:07:22 [DEBUG] Nodo conocido: 127.0.0.1:16398, skippeamos el meet
+23/06/2025 - 00:07:22 [DEBUG] Nodo conocido: 127.0.0.1:16397, skippeamos el meet
+23/06/2025 - 00:07:22 [DEBUG] Esperando mensaje del nodo 127.0.0.1:35162
+23/06/2025 - 00:07:22 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:07:22 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:07:22 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:07:22 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:07:22 [DEBUG] Nodo vecino: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed 127.0.0.1:16399
+23/06/2025 - 00:07:22 [INFO] PONG recibido de nodo: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5
+23/06/2025 - 00:07:22 [DEBUG] Nodo vecino: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5 127.0.0.1:16398
+23/06/2025 - 00:07:22 [DEBUG] Nodo vecino: e5d21402-5345-490e-8686-48bb916243eb 127.0.0.1:16397
+23/06/2025 - 00:07:22 [DEBUG] No vamos a revisar los vecinos de una replica
+23/06/2025 - 00:07:22 [DEBUG] Esperando mensaje del nodo 127.0.0.1:16398
+23/06/2025 - 00:07:22 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:07:22 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:07:22 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:07:22 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:07:22 [INFO] PONG recibido de nodo: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed
+23/06/2025 - 00:07:22 [DEBUG] Nodo vecino: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed 127.0.0.1:16399
+23/06/2025 - 00:07:22 [DEBUG] Nodo vecino: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5 127.0.0.1:16398
+23/06/2025 - 00:07:22 [DEBUG] Nodo vecino: e5d21402-5345-490e-8686-48bb916243eb 127.0.0.1:16397
+23/06/2025 - 00:07:22 [DEBUG] Nodo conocido: 127.0.0.1:16398, skippeamos el meet
+23/06/2025 - 00:07:22 [DEBUG] Nodo conocido: 127.0.0.1:16397, skippeamos el meet
+23/06/2025 - 00:07:22 [DEBUG] Nodo conocido: 127.0.0.1:16378, skippeamos el meet
+23/06/2025 - 00:07:22 [DEBUG] Nodo conocido: 127.0.0.1:16377, skippeamos el meet
+23/06/2025 - 00:07:22 [DEBUG] Nodo conocido: 127.0.0.1:16389, skippeamos el meet
+23/06/2025 - 00:07:22 [DEBUG] Nodo conocido: 127.0.0.1:16388, skippeamos el meet
+23/06/2025 - 00:07:22 [DEBUG] Nodo conocido: 127.0.0.1:16387, skippeamos el meet
+23/06/2025 - 00:07:22 [DEBUG] Esperando mensaje del nodo 127.0.0.1:35366
+23/06/2025 - 00:07:24 [DEBUG] Vamos a chequear los hashslots para ver si es necesario actualizar el master
+23/06/2025 - 00:07:24 [DEBUG] Vamos a buscar el nodo vecino en known_nodes para actualizarlo y enviar un PONG
+23/06/2025 - 00:07:24 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:07:24 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:07:24 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:07:24 [INFO] PING actualizado para nodo: 8f691f41-775e-4eab-ab39-30d4cdc19651
+23/06/2025 - 00:07:24 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:07:24 [DEBUG] Nodo vecino: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed 127.0.0.1:16399
+23/06/2025 - 00:07:24 [DEBUG] Nodo vecino: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5 127.0.0.1:16398
+23/06/2025 - 00:07:24 [DEBUG] Nodo vecino: e5d21402-5345-490e-8686-48bb916243eb 127.0.0.1:16397
+23/06/2025 - 00:07:24 [DEBUG] Vamos a enviar MEET a los nodos del gossip que no conocemos
+23/06/2025 - 00:07:24 [DEBUG] Nodo conocido: 127.0.0.1:16377, skippeamos el meet
+23/06/2025 - 00:07:24 [DEBUG] Nodo conocido: 127.0.0.1:16389, skippeamos el meet
+23/06/2025 - 00:07:24 [DEBUG] Nodo conocido: 127.0.0.1:16388, skippeamos el meet
+23/06/2025 - 00:07:24 [DEBUG] Nodo conocido: 127.0.0.1:16387, skippeamos el meet
+23/06/2025 - 00:07:24 [DEBUG] Nodo conocido: 127.0.0.1:16399, skippeamos el meet
+23/06/2025 - 00:07:24 [DEBUG] Nodo conocido: 127.0.0.1:16398, skippeamos el meet
+23/06/2025 - 00:07:24 [DEBUG] Nodo conocido: 127.0.0.1:16397, skippeamos el meet
+23/06/2025 - 00:07:24 [DEBUG] Esperando mensaje del nodo 127.0.0.1:16378
+23/06/2025 - 00:07:25 [DEBUG] Vamos a chequear los hashslots para ver si es necesario actualizar el master
+23/06/2025 - 00:07:25 [DEBUG] Vamos a buscar el nodo vecino en known_nodes para actualizarlo y enviar un PONG
+23/06/2025 - 00:07:25 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:07:25 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:07:25 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:07:25 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:07:25 [DEBUG] Nodo vecino: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed 127.0.0.1:16399
+23/06/2025 - 00:07:25 [DEBUG] Nodo vecino: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5 127.0.0.1:16398
+23/06/2025 - 00:07:25 [INFO] PING actualizado para nodo: e5d21402-5345-490e-8686-48bb916243eb
+23/06/2025 - 00:07:25 [DEBUG] Nodo vecino: e5d21402-5345-490e-8686-48bb916243eb 127.0.0.1:16397
+23/06/2025 - 00:07:25 [DEBUG] No vamos a revisar los vecinos de una replica
+23/06/2025 - 00:07:25 [DEBUG] Esperando mensaje del nodo 127.0.0.1:16397
+23/06/2025 - 00:07:25 [DEBUG] Vamos a chequear los hashslots para ver si es necesario actualizar el master
+23/06/2025 - 00:07:25 [DEBUG] Vamos a buscar el nodo vecino en known_nodes para actualizarlo y enviar un PONG
+23/06/2025 - 00:07:25 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:07:25 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:07:25 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:07:25 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:07:25 [INFO] PING actualizado para nodo: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed
+23/06/2025 - 00:07:25 [DEBUG] Nodo vecino: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed 127.0.0.1:16399
+23/06/2025 - 00:07:25 [DEBUG] Nodo vecino: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5 127.0.0.1:16398
+23/06/2025 - 00:07:25 [DEBUG] Nodo vecino: e5d21402-5345-490e-8686-48bb916243eb 127.0.0.1:16397
+23/06/2025 - 00:07:25 [DEBUG] Vamos a enviar MEET a los nodos del gossip que no conocemos
+23/06/2025 - 00:07:25 [DEBUG] Nodo conocido: 127.0.0.1:16398, skippeamos el meet
+23/06/2025 - 00:07:25 [DEBUG] Nodo conocido: 127.0.0.1:16397, skippeamos el meet
+23/06/2025 - 00:07:25 [DEBUG] Nodo conocido: 127.0.0.1:16378, skippeamos el meet
+23/06/2025 - 00:07:25 [DEBUG] Nodo conocido: 127.0.0.1:16377, skippeamos el meet
+23/06/2025 - 00:07:25 [DEBUG] Nodo conocido: 127.0.0.1:16389, skippeamos el meet
+23/06/2025 - 00:07:25 [DEBUG] Nodo conocido: 127.0.0.1:16388, skippeamos el meet
+23/06/2025 - 00:07:25 [DEBUG] Nodo conocido: 127.0.0.1:16387, skippeamos el meet
+23/06/2025 - 00:07:25 [DEBUG] Esperando mensaje del nodo 127.0.0.1:35366
+23/06/2025 - 00:07:34 [INFO] PONG enviado a replica
+23/06/2025 - 00:07:45 [INFO] PONG enviado a replica
+23/06/2025 - 00:07:49 [DEBUG] Vamos a chequear los hashslots para ver si es necesario actualizar el master
+23/06/2025 - 00:07:49 [DEBUG] Vamos a buscar el nodo vecino en known_nodes para actualizarlo y enviar un PONG
+23/06/2025 - 00:07:49 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:07:49 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:07:49 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:07:49 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:07:49 [DEBUG] Nodo vecino: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed 127.0.0.1:16399
+23/06/2025 - 00:07:49 [INFO] PING actualizado para nodo: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5
+23/06/2025 - 00:07:49 [DEBUG] Nodo vecino: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5 127.0.0.1:16398
+23/06/2025 - 00:07:49 [DEBUG] Nodo vecino: e5d21402-5345-490e-8686-48bb916243eb 127.0.0.1:16397
+23/06/2025 - 00:07:49 [DEBUG] No vamos a revisar los vecinos de una replica
+23/06/2025 - 00:07:49 [DEBUG] Esperando mensaje del nodo 127.0.0.1:16398
+23/06/2025 - 00:07:49 [DEBUG] Vamos a chequear los hashslots para ver si es necesario actualizar el master
+23/06/2025 - 00:07:49 [DEBUG] Vamos a buscar el nodo vecino en known_nodes para actualizarlo y enviar un PONG
+23/06/2025 - 00:07:49 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:07:49 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:07:49 [INFO] PING actualizado para nodo: 6cff4e72-7a25-4621-9a38-75a2d37310eb
+23/06/2025 - 00:07:49 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:07:49 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:07:49 [DEBUG] Nodo vecino: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed 127.0.0.1:16399
+23/06/2025 - 00:07:49 [DEBUG] Nodo vecino: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5 127.0.0.1:16398
+23/06/2025 - 00:07:49 [DEBUG] Nodo vecino: e5d21402-5345-490e-8686-48bb916243eb 127.0.0.1:16397
+23/06/2025 - 00:07:49 [DEBUG] No vamos a revisar los vecinos de una replica
+23/06/2025 - 00:07:49 [DEBUG] Esperando mensaje del nodo 127.0.0.1:35152
+23/06/2025 - 00:07:52 [INFO] PING enviado a 127.0.0.1:16388
+23/06/2025 - 00:07:52 [INFO] PING enviado a 127.0.0.1:16387
+23/06/2025 - 00:07:52 [INFO] PING enviado a 127.0.0.1:16377
+23/06/2025 - 00:07:52 [INFO] PING enviado a 127.0.0.1:16378
+23/06/2025 - 00:07:52 [INFO] PING enviado a 127.0.0.1:16399
+23/06/2025 - 00:07:52 [INFO] PING enviado a 127.0.0.1:16398
+23/06/2025 - 00:07:52 [INFO] PING enviado a 127.0.0.1:16397
+23/06/2025 - 00:07:52 [ERROR] Mensaje recibido no es un MEET
+23/06/2025 - 00:07:52 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:07:52 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:07:52 [INFO] PONG recibido de nodo: 6cff4e72-7a25-4621-9a38-75a2d37310eb
+23/06/2025 - 00:07:52 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:07:52 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:07:52 [DEBUG] Nodo vecino: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed 127.0.0.1:16399
+23/06/2025 - 00:07:52 [DEBUG] Nodo vecino: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5 127.0.0.1:16398
+23/06/2025 - 00:07:52 [DEBUG] Nodo vecino: e5d21402-5345-490e-8686-48bb916243eb 127.0.0.1:16397
+23/06/2025 - 00:07:52 [DEBUG] No vamos a revisar los vecinos de una replica
+23/06/2025 - 00:07:52 [DEBUG] Esperando mensaje del nodo 127.0.0.1:35152
+23/06/2025 - 00:07:52 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:07:52 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:07:52 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:07:52 [INFO] PONG recibido de nodo: 8f691f41-775e-4eab-ab39-30d4cdc19651
+23/06/2025 - 00:07:52 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:07:52 [DEBUG] Nodo vecino: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed 127.0.0.1:16399
+23/06/2025 - 00:07:52 [DEBUG] Nodo vecino: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5 127.0.0.1:16398
+23/06/2025 - 00:07:52 [DEBUG] Nodo vecino: e5d21402-5345-490e-8686-48bb916243eb 127.0.0.1:16397
+23/06/2025 - 00:07:52 [DEBUG] Nodo conocido: 127.0.0.1:16377, skippeamos el meet
+23/06/2025 - 00:07:52 [DEBUG] Nodo conocido: 127.0.0.1:16389, skippeamos el meet
+23/06/2025 - 00:07:52 [DEBUG] Nodo conocido: 127.0.0.1:16388, skippeamos el meet
+23/06/2025 - 00:07:52 [DEBUG] Nodo conocido: 127.0.0.1:16387, skippeamos el meet
+23/06/2025 - 00:07:52 [DEBUG] Nodo conocido: 127.0.0.1:16399, skippeamos el meet
+23/06/2025 - 00:07:52 [DEBUG] Nodo conocido: 127.0.0.1:16398, skippeamos el meet
+23/06/2025 - 00:07:52 [DEBUG] Nodo conocido: 127.0.0.1:16397, skippeamos el meet
+23/06/2025 - 00:07:52 [DEBUG] Esperando mensaje del nodo 127.0.0.1:35162
+23/06/2025 - 00:07:52 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:07:52 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:07:52 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:07:52 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:07:52 [DEBUG] Nodo vecino: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed 127.0.0.1:16399
+23/06/2025 - 00:07:52 [INFO] PONG recibido de nodo: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5
+23/06/2025 - 00:07:52 [DEBUG] Nodo vecino: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5 127.0.0.1:16398
+23/06/2025 - 00:07:52 [DEBUG] Nodo vecino: e5d21402-5345-490e-8686-48bb916243eb 127.0.0.1:16397
+23/06/2025 - 00:07:52 [DEBUG] No vamos a revisar los vecinos de una replica
+23/06/2025 - 00:07:52 [DEBUG] Esperando mensaje del nodo 127.0.0.1:16398
+23/06/2025 - 00:07:52 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:07:52 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:07:52 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:07:52 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:07:52 [DEBUG] Nodo vecino: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed 127.0.0.1:16399
+23/06/2025 - 00:07:52 [DEBUG] Nodo vecino: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5 127.0.0.1:16398
+23/06/2025 - 00:07:52 [INFO] PONG recibido de nodo: e5d21402-5345-490e-8686-48bb916243eb
+23/06/2025 - 00:07:52 [DEBUG] Nodo vecino: e5d21402-5345-490e-8686-48bb916243eb 127.0.0.1:16397
+23/06/2025 - 00:07:52 [DEBUG] No vamos a revisar los vecinos de una replica
+23/06/2025 - 00:07:52 [DEBUG] Esperando mensaje del nodo 127.0.0.1:16397
+23/06/2025 - 00:07:52 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:07:52 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:07:52 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:07:52 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:07:52 [INFO] PONG recibido de nodo: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed
+23/06/2025 - 00:07:52 [DEBUG] Nodo vecino: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed 127.0.0.1:16399
+23/06/2025 - 00:07:52 [DEBUG] Nodo vecino: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5 127.0.0.1:16398
+23/06/2025 - 00:07:52 [DEBUG] Nodo vecino: e5d21402-5345-490e-8686-48bb916243eb 127.0.0.1:16397
+23/06/2025 - 00:07:52 [DEBUG] Nodo conocido: 127.0.0.1:16398, skippeamos el meet
+23/06/2025 - 00:07:52 [DEBUG] Nodo conocido: 127.0.0.1:16397, skippeamos el meet
+23/06/2025 - 00:07:52 [DEBUG] Nodo conocido: 127.0.0.1:16378, skippeamos el meet
+23/06/2025 - 00:07:52 [DEBUG] Nodo conocido: 127.0.0.1:16377, skippeamos el meet
+23/06/2025 - 00:07:52 [DEBUG] Nodo conocido: 127.0.0.1:16389, skippeamos el meet
+23/06/2025 - 00:07:52 [DEBUG] Nodo conocido: 127.0.0.1:16388, skippeamos el meet
+23/06/2025 - 00:07:52 [DEBUG] Nodo conocido: 127.0.0.1:16387, skippeamos el meet
+23/06/2025 - 00:07:52 [DEBUG] Esperando mensaje del nodo 127.0.0.1:35366
+23/06/2025 - 00:07:52 [ERROR] Mensaje recibido no es un MEET
+23/06/2025 - 00:07:54 [DEBUG] Vamos a chequear los hashslots para ver si es necesario actualizar el master
+23/06/2025 - 00:07:54 [DEBUG] Vamos a buscar el nodo vecino en known_nodes para actualizarlo y enviar un PONG
+23/06/2025 - 00:07:54 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:07:54 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:07:54 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:07:54 [INFO] PING actualizado para nodo: 8f691f41-775e-4eab-ab39-30d4cdc19651
+23/06/2025 - 00:07:54 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:07:54 [DEBUG] Nodo vecino: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed 127.0.0.1:16399
+23/06/2025 - 00:07:54 [DEBUG] Nodo vecino: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5 127.0.0.1:16398
+23/06/2025 - 00:07:54 [DEBUG] Nodo vecino: e5d21402-5345-490e-8686-48bb916243eb 127.0.0.1:16397
+23/06/2025 - 00:07:54 [DEBUG] Vamos a enviar MEET a los nodos del gossip que no conocemos
+23/06/2025 - 00:07:54 [DEBUG] Nodo conocido: 127.0.0.1:16377, skippeamos el meet
+23/06/2025 - 00:07:54 [DEBUG] Nodo conocido: 127.0.0.1:16389, skippeamos el meet
+23/06/2025 - 00:07:54 [DEBUG] Nodo conocido: 127.0.0.1:16388, skippeamos el meet
+23/06/2025 - 00:07:54 [DEBUG] Nodo conocido: 127.0.0.1:16387, skippeamos el meet
+23/06/2025 - 00:07:54 [DEBUG] Nodo conocido: 127.0.0.1:16399, skippeamos el meet
+23/06/2025 - 00:07:54 [DEBUG] Nodo conocido: 127.0.0.1:16398, skippeamos el meet
+23/06/2025 - 00:07:54 [DEBUG] Nodo conocido: 127.0.0.1:16397, skippeamos el meet
+23/06/2025 - 00:07:54 [DEBUG] Esperando mensaje del nodo 127.0.0.1:16378
+23/06/2025 - 00:07:55 [DEBUG] Vamos a chequear los hashslots para ver si es necesario actualizar el master
+23/06/2025 - 00:07:55 [DEBUG] Vamos a buscar el nodo vecino en known_nodes para actualizarlo y enviar un PONG
+23/06/2025 - 00:07:55 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:07:55 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:07:55 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:07:55 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:07:55 [DEBUG] Nodo vecino: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed 127.0.0.1:16399
+23/06/2025 - 00:07:55 [DEBUG] Nodo vecino: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5 127.0.0.1:16398
+23/06/2025 - 00:07:55 [INFO] PING actualizado para nodo: e5d21402-5345-490e-8686-48bb916243eb
+23/06/2025 - 00:07:55 [DEBUG] Nodo vecino: e5d21402-5345-490e-8686-48bb916243eb 127.0.0.1:16397
+23/06/2025 - 00:07:55 [DEBUG] No vamos a revisar los vecinos de una replica
+23/06/2025 - 00:07:55 [DEBUG] Esperando mensaje del nodo 127.0.0.1:16397
+23/06/2025 - 00:07:55 [DEBUG] Vamos a chequear los hashslots para ver si es necesario actualizar el master
+23/06/2025 - 00:07:55 [DEBUG] Vamos a buscar el nodo vecino en known_nodes para actualizarlo y enviar un PONG
+23/06/2025 - 00:07:55 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:07:55 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:07:55 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:07:55 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:07:55 [INFO] PING actualizado para nodo: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed
+23/06/2025 - 00:07:55 [DEBUG] Nodo vecino: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed 127.0.0.1:16399
+23/06/2025 - 00:07:55 [DEBUG] Nodo vecino: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5 127.0.0.1:16398
+23/06/2025 - 00:07:55 [DEBUG] Nodo vecino: e5d21402-5345-490e-8686-48bb916243eb 127.0.0.1:16397
+23/06/2025 - 00:07:55 [DEBUG] Vamos a enviar MEET a los nodos del gossip que no conocemos
+23/06/2025 - 00:07:55 [DEBUG] Nodo conocido: 127.0.0.1:16398, skippeamos el meet
+23/06/2025 - 00:07:55 [DEBUG] Nodo conocido: 127.0.0.1:16397, skippeamos el meet
+23/06/2025 - 00:07:55 [DEBUG] Nodo conocido: 127.0.0.1:16378, skippeamos el meet
+23/06/2025 - 00:07:55 [DEBUG] Nodo conocido: 127.0.0.1:16377, skippeamos el meet
+23/06/2025 - 00:07:55 [DEBUG] Nodo conocido: 127.0.0.1:16389, skippeamos el meet
+23/06/2025 - 00:07:55 [DEBUG] Nodo conocido: 127.0.0.1:16388, skippeamos el meet
+23/06/2025 - 00:07:55 [DEBUG] Nodo conocido: 127.0.0.1:16387, skippeamos el meet
+23/06/2025 - 00:07:55 [DEBUG] Esperando mensaje del nodo 127.0.0.1:35366
+23/06/2025 - 00:08:04 [INFO] PONG enviado a replica
+23/06/2025 - 00:08:15 [INFO] PONG enviado a replica
+23/06/2025 - 00:08:19 [DEBUG] Vamos a chequear los hashslots para ver si es necesario actualizar el master
+23/06/2025 - 00:08:19 [DEBUG] Vamos a buscar el nodo vecino en known_nodes para actualizarlo y enviar un PONG
+23/06/2025 - 00:08:19 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:08:19 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:08:19 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:08:19 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:08:19 [DEBUG] Nodo vecino: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed 127.0.0.1:16399
+23/06/2025 - 00:08:19 [INFO] PING actualizado para nodo: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5
+23/06/2025 - 00:08:19 [DEBUG] Nodo vecino: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5 127.0.0.1:16398
+23/06/2025 - 00:08:19 [DEBUG] Nodo vecino: e5d21402-5345-490e-8686-48bb916243eb 127.0.0.1:16397
+23/06/2025 - 00:08:19 [DEBUG] No vamos a revisar los vecinos de una replica
+23/06/2025 - 00:08:19 [DEBUG] Esperando mensaje del nodo 127.0.0.1:16398
+23/06/2025 - 00:08:19 [DEBUG] Vamos a chequear los hashslots para ver si es necesario actualizar el master
+23/06/2025 - 00:08:19 [DEBUG] Vamos a buscar el nodo vecino en known_nodes para actualizarlo y enviar un PONG
+23/06/2025 - 00:08:19 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:08:19 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:08:19 [INFO] PING actualizado para nodo: 6cff4e72-7a25-4621-9a38-75a2d37310eb
+23/06/2025 - 00:08:19 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:08:19 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:08:19 [DEBUG] Nodo vecino: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed 127.0.0.1:16399
+23/06/2025 - 00:08:19 [DEBUG] Nodo vecino: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5 127.0.0.1:16398
+23/06/2025 - 00:08:19 [DEBUG] Nodo vecino: e5d21402-5345-490e-8686-48bb916243eb 127.0.0.1:16397
+23/06/2025 - 00:08:19 [DEBUG] No vamos a revisar los vecinos de una replica
+23/06/2025 - 00:08:19 [DEBUG] Esperando mensaje del nodo 127.0.0.1:35152
+23/06/2025 - 00:08:22 [INFO] PING enviado a 127.0.0.1:16388
+23/06/2025 - 00:08:22 [INFO] PING enviado a 127.0.0.1:16387
+23/06/2025 - 00:08:22 [INFO] PING enviado a 127.0.0.1:16377
+23/06/2025 - 00:08:22 [ERROR] Mensaje recibido no es un MEET
+23/06/2025 - 00:08:22 [INFO] PING enviado a 127.0.0.1:16378
+23/06/2025 - 00:08:22 [ERROR] Mensaje recibido no es un MEET
+23/06/2025 - 00:08:22 [INFO] PING enviado a 127.0.0.1:16399
+23/06/2025 - 00:08:22 [INFO] PING enviado a 127.0.0.1:16398
+23/06/2025 - 00:08:22 [INFO] PING enviado a 127.0.0.1:16397
+23/06/2025 - 00:08:22 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:08:22 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:08:22 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:08:22 [INFO] PONG recibido de nodo: 8f691f41-775e-4eab-ab39-30d4cdc19651
+23/06/2025 - 00:08:22 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:08:22 [DEBUG] Nodo vecino: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed 127.0.0.1:16399
+23/06/2025 - 00:08:22 [DEBUG] Nodo vecino: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5 127.0.0.1:16398
+23/06/2025 - 00:08:22 [DEBUG] Nodo vecino: e5d21402-5345-490e-8686-48bb916243eb 127.0.0.1:16397
+23/06/2025 - 00:08:22 [DEBUG] Nodo conocido: 127.0.0.1:16377, skippeamos el meet
+23/06/2025 - 00:08:22 [DEBUG] Nodo conocido: 127.0.0.1:16389, skippeamos el meet
+23/06/2025 - 00:08:22 [DEBUG] Nodo conocido: 127.0.0.1:16388, skippeamos el meet
+23/06/2025 - 00:08:22 [DEBUG] Nodo conocido: 127.0.0.1:16387, skippeamos el meet
+23/06/2025 - 00:08:22 [DEBUG] Nodo conocido: 127.0.0.1:16399, skippeamos el meet
+23/06/2025 - 00:08:22 [DEBUG] Nodo conocido: 127.0.0.1:16398, skippeamos el meet
+23/06/2025 - 00:08:22 [DEBUG] Nodo conocido: 127.0.0.1:16397, skippeamos el meet
+23/06/2025 - 00:08:22 [DEBUG] Esperando mensaje del nodo 127.0.0.1:35162
+23/06/2025 - 00:08:22 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:08:22 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:08:22 [INFO] PONG recibido de nodo: 6cff4e72-7a25-4621-9a38-75a2d37310eb
+23/06/2025 - 00:08:22 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:08:22 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:08:22 [DEBUG] Nodo vecino: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed 127.0.0.1:16399
+23/06/2025 - 00:08:22 [DEBUG] Nodo vecino: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5 127.0.0.1:16398
+23/06/2025 - 00:08:22 [DEBUG] Nodo vecino: e5d21402-5345-490e-8686-48bb916243eb 127.0.0.1:16397
+23/06/2025 - 00:08:22 [DEBUG] No vamos a revisar los vecinos de una replica
+23/06/2025 - 00:08:22 [DEBUG] Esperando mensaje del nodo 127.0.0.1:35152
+23/06/2025 - 00:08:22 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:08:22 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:08:22 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:08:22 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:08:22 [INFO] PONG recibido de nodo: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed
+23/06/2025 - 00:08:22 [DEBUG] Nodo vecino: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed 127.0.0.1:16399
+23/06/2025 - 00:08:22 [DEBUG] Nodo vecino: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5 127.0.0.1:16398
+23/06/2025 - 00:08:22 [DEBUG] Nodo vecino: e5d21402-5345-490e-8686-48bb916243eb 127.0.0.1:16397
+23/06/2025 - 00:08:22 [DEBUG] Nodo conocido: 127.0.0.1:16398, skippeamos el meet
+23/06/2025 - 00:08:22 [DEBUG] Nodo conocido: 127.0.0.1:16397, skippeamos el meet
+23/06/2025 - 00:08:22 [DEBUG] Nodo conocido: 127.0.0.1:16378, skippeamos el meet
+23/06/2025 - 00:08:22 [DEBUG] Nodo conocido: 127.0.0.1:16377, skippeamos el meet
+23/06/2025 - 00:08:22 [DEBUG] Nodo conocido: 127.0.0.1:16389, skippeamos el meet
+23/06/2025 - 00:08:22 [DEBUG] Nodo conocido: 127.0.0.1:16388, skippeamos el meet
+23/06/2025 - 00:08:22 [DEBUG] Nodo conocido: 127.0.0.1:16387, skippeamos el meet
+23/06/2025 - 00:08:22 [DEBUG] Esperando mensaje del nodo 127.0.0.1:35366
+23/06/2025 - 00:08:22 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:08:22 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:08:22 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:08:22 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:08:22 [DEBUG] Nodo vecino: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed 127.0.0.1:16399
+23/06/2025 - 00:08:22 [DEBUG] Nodo vecino: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5 127.0.0.1:16398
+23/06/2025 - 00:08:22 [INFO] PONG recibido de nodo: e5d21402-5345-490e-8686-48bb916243eb
+23/06/2025 - 00:08:22 [DEBUG] Nodo vecino: e5d21402-5345-490e-8686-48bb916243eb 127.0.0.1:16397
+23/06/2025 - 00:08:22 [DEBUG] No vamos a revisar los vecinos de una replica
+23/06/2025 - 00:08:22 [DEBUG] Esperando mensaje del nodo 127.0.0.1:16397
+23/06/2025 - 00:08:22 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:08:22 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:08:22 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:08:22 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:08:22 [DEBUG] Nodo vecino: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed 127.0.0.1:16399
+23/06/2025 - 00:08:22 [INFO] PONG recibido de nodo: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5
+23/06/2025 - 00:08:22 [DEBUG] Nodo vecino: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5 127.0.0.1:16398
+23/06/2025 - 00:08:22 [DEBUG] Nodo vecino: e5d21402-5345-490e-8686-48bb916243eb 127.0.0.1:16397
+23/06/2025 - 00:08:22 [DEBUG] No vamos a revisar los vecinos de una replica
+23/06/2025 - 00:08:22 [DEBUG] Esperando mensaje del nodo 127.0.0.1:16398
+23/06/2025 - 00:08:24 [DEBUG] Vamos a chequear los hashslots para ver si es necesario actualizar el master
+23/06/2025 - 00:08:24 [DEBUG] Vamos a buscar el nodo vecino en known_nodes para actualizarlo y enviar un PONG
+23/06/2025 - 00:08:24 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:08:24 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:08:24 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:08:24 [INFO] PING actualizado para nodo: 8f691f41-775e-4eab-ab39-30d4cdc19651
+23/06/2025 - 00:08:24 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:08:24 [DEBUG] Nodo vecino: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed 127.0.0.1:16399
+23/06/2025 - 00:08:24 [DEBUG] Nodo vecino: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5 127.0.0.1:16398
+23/06/2025 - 00:08:24 [DEBUG] Nodo vecino: e5d21402-5345-490e-8686-48bb916243eb 127.0.0.1:16397
+23/06/2025 - 00:08:24 [DEBUG] Vamos a enviar MEET a los nodos del gossip que no conocemos
+23/06/2025 - 00:08:24 [DEBUG] Nodo conocido: 127.0.0.1:16377, skippeamos el meet
+23/06/2025 - 00:08:24 [DEBUG] Nodo conocido: 127.0.0.1:16389, skippeamos el meet
+23/06/2025 - 00:08:24 [DEBUG] Nodo conocido: 127.0.0.1:16388, skippeamos el meet
+23/06/2025 - 00:08:24 [DEBUG] Nodo conocido: 127.0.0.1:16387, skippeamos el meet
+23/06/2025 - 00:08:24 [DEBUG] Nodo conocido: 127.0.0.1:16399, skippeamos el meet
+23/06/2025 - 00:08:24 [DEBUG] Nodo conocido: 127.0.0.1:16398, skippeamos el meet
+23/06/2025 - 00:08:24 [DEBUG] Nodo conocido: 127.0.0.1:16397, skippeamos el meet
+23/06/2025 - 00:08:24 [DEBUG] Esperando mensaje del nodo 127.0.0.1:16378
+23/06/2025 - 00:08:25 [DEBUG] Vamos a chequear los hashslots para ver si es necesario actualizar el master
+23/06/2025 - 00:08:25 [DEBUG] Vamos a buscar el nodo vecino en known_nodes para actualizarlo y enviar un PONG
+23/06/2025 - 00:08:25 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:08:25 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:08:25 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:08:25 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:08:25 [DEBUG] Nodo vecino: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed 127.0.0.1:16399
+23/06/2025 - 00:08:25 [DEBUG] Nodo vecino: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5 127.0.0.1:16398
+23/06/2025 - 00:08:25 [INFO] PING actualizado para nodo: e5d21402-5345-490e-8686-48bb916243eb
+23/06/2025 - 00:08:25 [DEBUG] Nodo vecino: e5d21402-5345-490e-8686-48bb916243eb 127.0.0.1:16397
+23/06/2025 - 00:08:25 [DEBUG] No vamos a revisar los vecinos de una replica
+23/06/2025 - 00:08:25 [DEBUG] Esperando mensaje del nodo 127.0.0.1:16397
+23/06/2025 - 00:08:25 [DEBUG] Vamos a chequear los hashslots para ver si es necesario actualizar el master
+23/06/2025 - 00:08:25 [DEBUG] Vamos a buscar el nodo vecino en known_nodes para actualizarlo y enviar un PONG
+23/06/2025 - 00:08:25 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:08:25 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:08:25 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:08:25 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:08:25 [INFO] PING actualizado para nodo: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed
+23/06/2025 - 00:08:25 [DEBUG] Nodo vecino: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed 127.0.0.1:16399
+23/06/2025 - 00:08:25 [DEBUG] Nodo vecino: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5 127.0.0.1:16398
+23/06/2025 - 00:08:25 [DEBUG] Nodo vecino: e5d21402-5345-490e-8686-48bb916243eb 127.0.0.1:16397
+23/06/2025 - 00:08:25 [DEBUG] Vamos a enviar MEET a los nodos del gossip que no conocemos
+23/06/2025 - 00:08:25 [DEBUG] Nodo conocido: 127.0.0.1:16398, skippeamos el meet
+23/06/2025 - 00:08:25 [DEBUG] Nodo conocido: 127.0.0.1:16397, skippeamos el meet
+23/06/2025 - 00:08:25 [DEBUG] Nodo conocido: 127.0.0.1:16378, skippeamos el meet
+23/06/2025 - 00:08:25 [DEBUG] Nodo conocido: 127.0.0.1:16377, skippeamos el meet
+23/06/2025 - 00:08:25 [DEBUG] Nodo conocido: 127.0.0.1:16389, skippeamos el meet
+23/06/2025 - 00:08:25 [DEBUG] Nodo conocido: 127.0.0.1:16388, skippeamos el meet
+23/06/2025 - 00:08:25 [DEBUG] Nodo conocido: 127.0.0.1:16387, skippeamos el meet
+23/06/2025 - 00:08:25 [DEBUG] Esperando mensaje del nodo 127.0.0.1:35366
+23/06/2025 - 00:08:34 [INFO] PONG enviado a replica
+23/06/2025 - 00:08:45 [INFO] PONG enviado a replica
+23/06/2025 - 00:08:49 [DEBUG] Vamos a chequear los hashslots para ver si es necesario actualizar el master
+23/06/2025 - 00:08:49 [DEBUG] Vamos a buscar el nodo vecino en known_nodes para actualizarlo y enviar un PONG
+23/06/2025 - 00:08:49 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:08:49 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:08:49 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:08:49 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:08:49 [DEBUG] Nodo vecino: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed 127.0.0.1:16399
+23/06/2025 - 00:08:49 [INFO] PING actualizado para nodo: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5
+23/06/2025 - 00:08:49 [DEBUG] Nodo vecino: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5 127.0.0.1:16398
+23/06/2025 - 00:08:49 [DEBUG] Nodo vecino: e5d21402-5345-490e-8686-48bb916243eb 127.0.0.1:16397
+23/06/2025 - 00:08:49 [DEBUG] No vamos a revisar los vecinos de una replica
+23/06/2025 - 00:08:49 [DEBUG] Esperando mensaje del nodo 127.0.0.1:16398
+23/06/2025 - 00:08:49 [DEBUG] Vamos a chequear los hashslots para ver si es necesario actualizar el master
+23/06/2025 - 00:08:49 [DEBUG] Vamos a buscar el nodo vecino en known_nodes para actualizarlo y enviar un PONG
+23/06/2025 - 00:08:49 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:08:49 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:08:49 [INFO] PING actualizado para nodo: 6cff4e72-7a25-4621-9a38-75a2d37310eb
+23/06/2025 - 00:08:49 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:08:49 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:08:49 [DEBUG] Nodo vecino: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed 127.0.0.1:16399
+23/06/2025 - 00:08:49 [DEBUG] Nodo vecino: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5 127.0.0.1:16398
+23/06/2025 - 00:08:49 [DEBUG] Nodo vecino: e5d21402-5345-490e-8686-48bb916243eb 127.0.0.1:16397
+23/06/2025 - 00:08:49 [DEBUG] No vamos a revisar los vecinos de una replica
+23/06/2025 - 00:08:49 [DEBUG] Esperando mensaje del nodo 127.0.0.1:35152
+23/06/2025 - 00:08:52 [INFO] PING enviado a 127.0.0.1:16388
+23/06/2025 - 00:08:52 [INFO] PING enviado a 127.0.0.1:16387
+23/06/2025 - 00:08:52 [INFO] PING enviado a 127.0.0.1:16377
+23/06/2025 - 00:08:52 [ERROR] Mensaje recibido no es un MEET
+23/06/2025 - 00:08:52 [INFO] PING enviado a 127.0.0.1:16378
+23/06/2025 - 00:08:52 [INFO] PING enviado a 127.0.0.1:16399
+23/06/2025 - 00:08:52 [INFO] PING enviado a 127.0.0.1:16398
+23/06/2025 - 00:08:52 [INFO] PING enviado a 127.0.0.1:16397
+23/06/2025 - 00:08:52 [ERROR] Mensaje recibido no es un MEET
+23/06/2025 - 00:08:52 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:08:52 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:08:52 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:08:52 [INFO] PONG recibido de nodo: 8f691f41-775e-4eab-ab39-30d4cdc19651
+23/06/2025 - 00:08:52 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:08:52 [DEBUG] Nodo vecino: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed 127.0.0.1:16399
+23/06/2025 - 00:08:52 [DEBUG] Nodo vecino: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5 127.0.0.1:16398
+23/06/2025 - 00:08:52 [DEBUG] Nodo vecino: e5d21402-5345-490e-8686-48bb916243eb 127.0.0.1:16397
+23/06/2025 - 00:08:52 [DEBUG] Nodo conocido: 127.0.0.1:16377, skippeamos el meet
+23/06/2025 - 00:08:52 [DEBUG] Nodo conocido: 127.0.0.1:16389, skippeamos el meet
+23/06/2025 - 00:08:52 [DEBUG] Nodo conocido: 127.0.0.1:16388, skippeamos el meet
+23/06/2025 - 00:08:52 [DEBUG] Nodo conocido: 127.0.0.1:16387, skippeamos el meet
+23/06/2025 - 00:08:52 [DEBUG] Nodo conocido: 127.0.0.1:16399, skippeamos el meet
+23/06/2025 - 00:08:52 [DEBUG] Nodo conocido: 127.0.0.1:16398, skippeamos el meet
+23/06/2025 - 00:08:52 [DEBUG] Nodo conocido: 127.0.0.1:16397, skippeamos el meet
+23/06/2025 - 00:08:52 [DEBUG] Enviando MEET a uno del gossip entry: 127.0.0.1:16379
+23/06/2025 - 00:08:52 [DEBUG] Intentando conectar con el nodo 127.0.0.1:16379
+23/06/2025 - 00:08:52 [INFO] Conectando al nodo 127.0.0.1:16379
+23/06/2025 - 00:08:52 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:08:52 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:08:52 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:08:52 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:08:52 [DEBUG] Nodo vecino: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed 127.0.0.1:16399
+23/06/2025 - 00:08:52 [INFO] PONG recibido de nodo: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5
+23/06/2025 - 00:08:52 [DEBUG] Nodo vecino: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5 127.0.0.1:16398
+23/06/2025 - 00:08:52 [DEBUG] Nodo vecino: e5d21402-5345-490e-8686-48bb916243eb 127.0.0.1:16397
+23/06/2025 - 00:08:52 [DEBUG] No vamos a revisar los vecinos de una replica
+23/06/2025 - 00:08:52 [INFO] Conexión establecida con el nodo 127.0.0.1:16379
+23/06/2025 - 00:08:52 [DEBUG] Esperando mensaje del nodo 127.0.0.1:16398
+23/06/2025 - 00:08:52 [DEBUG] Vamos a esperar un PONG del nodo 127.0.0.1:16379
+23/06/2025 - 00:08:52 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:08:52 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:08:52 [INFO] PONG recibido de nodo: 6cff4e72-7a25-4621-9a38-75a2d37310eb
+23/06/2025 - 00:08:52 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:08:52 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:08:52 [DEBUG] Nodo vecino: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed 127.0.0.1:16399
+23/06/2025 - 00:08:52 [DEBUG] Nodo vecino: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5 127.0.0.1:16398
+23/06/2025 - 00:08:52 [DEBUG] Nodo vecino: e5d21402-5345-490e-8686-48bb916243eb 127.0.0.1:16397
+23/06/2025 - 00:08:52 [DEBUG] No vamos a revisar los vecinos de una replica
+23/06/2025 - 00:08:52 [DEBUG] Esperando mensaje del nodo 127.0.0.1:35152
+23/06/2025 - 00:08:52 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:08:52 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:08:52 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:08:52 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:08:52 [INFO] PONG recibido de nodo: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed
+23/06/2025 - 00:08:52 [DEBUG] Nodo vecino: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed 127.0.0.1:16399
+23/06/2025 - 00:08:52 [DEBUG] Nodo vecino: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5 127.0.0.1:16398
+23/06/2025 - 00:08:52 [DEBUG] Nodo vecino: e5d21402-5345-490e-8686-48bb916243eb 127.0.0.1:16397
+23/06/2025 - 00:08:52 [DEBUG] Nodo conocido: 127.0.0.1:16398, skippeamos el meet
+23/06/2025 - 00:08:52 [DEBUG] Nodo conocido: 127.0.0.1:16397, skippeamos el meet
+23/06/2025 - 00:08:52 [DEBUG] Nodo conocido: 127.0.0.1:16378, skippeamos el meet
+23/06/2025 - 00:08:52 [DEBUG] Nodo conocido: 127.0.0.1:16377, skippeamos el meet
+23/06/2025 - 00:08:52 [DEBUG] Nodo conocido: 127.0.0.1:16389, skippeamos el meet
+23/06/2025 - 00:08:52 [DEBUG] Nodo conocido: 127.0.0.1:16388, skippeamos el meet
+23/06/2025 - 00:08:52 [DEBUG] Nodo conocido: 127.0.0.1:16387, skippeamos el meet
+23/06/2025 - 00:08:52 [DEBUG] Esperando mensaje del nodo 127.0.0.1:35366
+23/06/2025 - 00:08:52 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:08:52 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:08:52 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:08:52 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:08:52 [DEBUG] Nodo vecino: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed 127.0.0.1:16399
+23/06/2025 - 00:08:52 [DEBUG] Nodo vecino: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5 127.0.0.1:16398
+23/06/2025 - 00:08:52 [INFO] PONG recibido de nodo: e5d21402-5345-490e-8686-48bb916243eb
+23/06/2025 - 00:08:52 [DEBUG] Nodo vecino: e5d21402-5345-490e-8686-48bb916243eb 127.0.0.1:16397
+23/06/2025 - 00:08:52 [DEBUG] No vamos a revisar los vecinos de una replica
+23/06/2025 - 00:08:52 [DEBUG] Esperando mensaje del nodo 127.0.0.1:16397
+23/06/2025 - 00:08:52 [DEBUG] Bytes leídos para el pong del master: 292
+23/06/2025 - 00:08:52 [INFO] Mensaje PONG recibido correctamente
+23/06/2025 - 00:08:52 [DEBUG] agregando nodo vecino: 99aa84a9-de74-4f3f-bde6-d0aa54457c52 - 127.0.0.1:16379
+23/06/2025 - 00:08:52 [INFO] Nodo vecino agregado: 99aa84a9-de74-4f3f-bde6-d0aa54457c52
+23/06/2025 - 00:08:52 [DEBUG] Abriendo hilo de recepción de mensajes para el nodo 127.0.0.1:16379
+23/06/2025 - 00:08:52 [DEBUG] Esperando mensaje del nodo 127.0.0.1:35162
+23/06/2025 - 00:08:52 [INFO] Hilo de recepción de mensajes iniciado
+23/06/2025 - 00:08:52 [DEBUG] Esperando mensaje del nodo 127.0.0.1:16379
+23/06/2025 - 00:08:54 [DEBUG] Vamos a chequear los hashslots para ver si es necesario actualizar el master
+23/06/2025 - 00:08:54 [DEBUG] Vamos a buscar el nodo vecino en known_nodes para actualizarlo y enviar un PONG
+23/06/2025 - 00:08:54 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:08:54 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:08:54 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:08:54 [INFO] PING actualizado para nodo: 8f691f41-775e-4eab-ab39-30d4cdc19651
+23/06/2025 - 00:08:54 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:08:54 [DEBUG] Nodo vecino: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed 127.0.0.1:16399
+23/06/2025 - 00:08:54 [DEBUG] Nodo vecino: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5 127.0.0.1:16398
+23/06/2025 - 00:08:54 [DEBUG] Nodo vecino: e5d21402-5345-490e-8686-48bb916243eb 127.0.0.1:16397
+23/06/2025 - 00:08:54 [DEBUG] Nodo vecino: 99aa84a9-de74-4f3f-bde6-d0aa54457c52 127.0.0.1:16379
+23/06/2025 - 00:08:54 [DEBUG] Vamos a enviar MEET a los nodos del gossip que no conocemos
+23/06/2025 - 00:08:54 [DEBUG] Nodo conocido: 127.0.0.1:16377, skippeamos el meet
+23/06/2025 - 00:08:54 [DEBUG] Nodo conocido: 127.0.0.1:16389, skippeamos el meet
+23/06/2025 - 00:08:54 [DEBUG] Nodo conocido: 127.0.0.1:16388, skippeamos el meet
+23/06/2025 - 00:08:54 [DEBUG] Nodo conocido: 127.0.0.1:16387, skippeamos el meet
+23/06/2025 - 00:08:54 [DEBUG] Nodo conocido: 127.0.0.1:16399, skippeamos el meet
+23/06/2025 - 00:08:54 [DEBUG] Nodo conocido: 127.0.0.1:16398, skippeamos el meet
+23/06/2025 - 00:08:54 [DEBUG] Nodo conocido: 127.0.0.1:16397, skippeamos el meet
+23/06/2025 - 00:08:54 [DEBUG] Nodo conocido: 127.0.0.1:16379, skippeamos el meet
+23/06/2025 - 00:08:54 [DEBUG] Esperando mensaje del nodo 127.0.0.1:16378
+23/06/2025 - 00:08:55 [DEBUG] Vamos a chequear los hashslots para ver si es necesario actualizar el master
+23/06/2025 - 00:08:55 [DEBUG] Vamos a buscar el nodo vecino en known_nodes para actualizarlo y enviar un PONG
+23/06/2025 - 00:08:55 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:08:55 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:08:55 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:08:55 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:08:55 [DEBUG] Nodo vecino: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed 127.0.0.1:16399
+23/06/2025 - 00:08:55 [DEBUG] Nodo vecino: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5 127.0.0.1:16398
+23/06/2025 - 00:08:55 [INFO] PING actualizado para nodo: e5d21402-5345-490e-8686-48bb916243eb
+23/06/2025 - 00:08:55 [DEBUG] Nodo vecino: e5d21402-5345-490e-8686-48bb916243eb 127.0.0.1:16397
+23/06/2025 - 00:08:55 [DEBUG] Nodo vecino: 99aa84a9-de74-4f3f-bde6-d0aa54457c52 127.0.0.1:16379
+23/06/2025 - 00:08:55 [DEBUG] No vamos a revisar los vecinos de una replica
+23/06/2025 - 00:08:55 [DEBUG] Esperando mensaje del nodo 127.0.0.1:16397
+23/06/2025 - 00:08:55 [DEBUG] Vamos a chequear los hashslots para ver si es necesario actualizar el master
+23/06/2025 - 00:08:55 [DEBUG] Vamos a buscar el nodo vecino en known_nodes para actualizarlo y enviar un PONG
+23/06/2025 - 00:08:55 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:08:55 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:08:55 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:08:55 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:08:55 [INFO] PING actualizado para nodo: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed
+23/06/2025 - 00:08:55 [DEBUG] Nodo vecino: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed 127.0.0.1:16399
+23/06/2025 - 00:08:55 [DEBUG] Nodo vecino: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5 127.0.0.1:16398
+23/06/2025 - 00:08:55 [DEBUG] Nodo vecino: e5d21402-5345-490e-8686-48bb916243eb 127.0.0.1:16397
+23/06/2025 - 00:08:55 [DEBUG] Nodo vecino: 99aa84a9-de74-4f3f-bde6-d0aa54457c52 127.0.0.1:16379
+23/06/2025 - 00:08:55 [DEBUG] Vamos a enviar MEET a los nodos del gossip que no conocemos
+23/06/2025 - 00:08:55 [DEBUG] Nodo conocido: 127.0.0.1:16398, skippeamos el meet
+23/06/2025 - 00:08:55 [DEBUG] Nodo conocido: 127.0.0.1:16397, skippeamos el meet
+23/06/2025 - 00:08:55 [DEBUG] Nodo conocido: 127.0.0.1:16378, skippeamos el meet
+23/06/2025 - 00:08:55 [DEBUG] Nodo conocido: 127.0.0.1:16377, skippeamos el meet
+23/06/2025 - 00:08:55 [DEBUG] Nodo conocido: 127.0.0.1:16389, skippeamos el meet
+23/06/2025 - 00:08:55 [DEBUG] Nodo conocido: 127.0.0.1:16388, skippeamos el meet
+23/06/2025 - 00:08:55 [DEBUG] Nodo conocido: 127.0.0.1:16387, skippeamos el meet
+23/06/2025 - 00:08:55 [DEBUG] Nodo conocido: 127.0.0.1:16379, skippeamos el meet
+23/06/2025 - 00:08:55 [DEBUG] Esperando mensaje del nodo 127.0.0.1:35366
+23/06/2025 - 00:09:01 [DEBUG] Vamos a chequear los hashslots para ver si es necesario actualizar el master
+23/06/2025 - 00:09:01 [DEBUG] Vamos a buscar el nodo vecino en known_nodes para actualizarlo y enviar un PONG
+23/06/2025 - 00:09:01 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:09:01 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:09:01 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:09:01 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:09:01 [DEBUG] Nodo vecino: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed 127.0.0.1:16399
+23/06/2025 - 00:09:01 [DEBUG] Nodo vecino: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5 127.0.0.1:16398
+23/06/2025 - 00:09:01 [DEBUG] Nodo vecino: e5d21402-5345-490e-8686-48bb916243eb 127.0.0.1:16397
+23/06/2025 - 00:09:01 [INFO] PING actualizado para nodo: 99aa84a9-de74-4f3f-bde6-d0aa54457c52
+23/06/2025 - 00:09:01 [DEBUG] Nodo vecino: 99aa84a9-de74-4f3f-bde6-d0aa54457c52 127.0.0.1:16379
+23/06/2025 - 00:09:01 [DEBUG] No vamos a revisar los vecinos de una replica
+23/06/2025 - 00:09:01 [DEBUG] Esperando mensaje del nodo 127.0.0.1:16379
+23/06/2025 - 00:09:04 [INFO] PONG enviado a replica
+23/06/2025 - 00:09:15 [INFO] PONG enviado a replica
+23/06/2025 - 00:09:19 [DEBUG] Vamos a chequear los hashslots para ver si es necesario actualizar el master
+23/06/2025 - 00:09:19 [DEBUG] Vamos a buscar el nodo vecino en known_nodes para actualizarlo y enviar un PONG
+23/06/2025 - 00:09:19 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:09:19 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:09:19 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:09:19 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:09:19 [DEBUG] Nodo vecino: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed 127.0.0.1:16399
+23/06/2025 - 00:09:19 [INFO] PING actualizado para nodo: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5
+23/06/2025 - 00:09:19 [DEBUG] Nodo vecino: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5 127.0.0.1:16398
+23/06/2025 - 00:09:19 [DEBUG] Nodo vecino: e5d21402-5345-490e-8686-48bb916243eb 127.0.0.1:16397
+23/06/2025 - 00:09:19 [DEBUG] Nodo vecino: 99aa84a9-de74-4f3f-bde6-d0aa54457c52 127.0.0.1:16379
+23/06/2025 - 00:09:19 [DEBUG] No vamos a revisar los vecinos de una replica
+23/06/2025 - 00:09:19 [DEBUG] Esperando mensaje del nodo 127.0.0.1:16398
+23/06/2025 - 00:09:19 [DEBUG] Vamos a chequear los hashslots para ver si es necesario actualizar el master
+23/06/2025 - 00:09:19 [DEBUG] Vamos a buscar el nodo vecino en known_nodes para actualizarlo y enviar un PONG
+23/06/2025 - 00:09:19 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:09:19 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:09:19 [INFO] PING actualizado para nodo: 6cff4e72-7a25-4621-9a38-75a2d37310eb
+23/06/2025 - 00:09:19 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:09:19 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:09:19 [DEBUG] Nodo vecino: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed 127.0.0.1:16399
+23/06/2025 - 00:09:19 [DEBUG] Nodo vecino: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5 127.0.0.1:16398
+23/06/2025 - 00:09:19 [DEBUG] Nodo vecino: e5d21402-5345-490e-8686-48bb916243eb 127.0.0.1:16397
+23/06/2025 - 00:09:19 [DEBUG] Nodo vecino: 99aa84a9-de74-4f3f-bde6-d0aa54457c52 127.0.0.1:16379
+23/06/2025 - 00:09:19 [DEBUG] No vamos a revisar los vecinos de una replica
+23/06/2025 - 00:09:19 [DEBUG] Esperando mensaje del nodo 127.0.0.1:35152
+23/06/2025 - 00:09:22 [INFO] PING enviado a 127.0.0.1:16388
+23/06/2025 - 00:09:22 [INFO] PING enviado a 127.0.0.1:16387
+23/06/2025 - 00:09:22 [INFO] PING enviado a 127.0.0.1:16377
+23/06/2025 - 00:09:22 [INFO] PING enviado a 127.0.0.1:16378
+23/06/2025 - 00:09:22 [INFO] PING enviado a 127.0.0.1:16399
+23/06/2025 - 00:09:22 [INFO] PING enviado a 127.0.0.1:16398
+23/06/2025 - 00:09:22 [INFO] PING enviado a 127.0.0.1:16397
+23/06/2025 - 00:09:22 [INFO] PING enviado a 127.0.0.1:16379
+23/06/2025 - 00:09:22 [ERROR] Mensaje recibido no es un MEET
+23/06/2025 - 00:09:22 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:09:22 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:09:22 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:09:22 [INFO] PONG recibido de nodo: 8f691f41-775e-4eab-ab39-30d4cdc19651
+23/06/2025 - 00:09:22 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:09:22 [DEBUG] Nodo vecino: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed 127.0.0.1:16399
+23/06/2025 - 00:09:22 [DEBUG] Nodo vecino: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5 127.0.0.1:16398
+23/06/2025 - 00:09:22 [DEBUG] Nodo vecino: e5d21402-5345-490e-8686-48bb916243eb 127.0.0.1:16397
+23/06/2025 - 00:09:22 [DEBUG] Nodo vecino: 99aa84a9-de74-4f3f-bde6-d0aa54457c52 127.0.0.1:16379
+23/06/2025 - 00:09:22 [DEBUG] Nodo conocido: 127.0.0.1:16377, skippeamos el meet
+23/06/2025 - 00:09:22 [DEBUG] Nodo conocido: 127.0.0.1:16389, skippeamos el meet
+23/06/2025 - 00:09:22 [DEBUG] Nodo conocido: 127.0.0.1:16388, skippeamos el meet
+23/06/2025 - 00:09:22 [DEBUG] Nodo conocido: 127.0.0.1:16387, skippeamos el meet
+23/06/2025 - 00:09:22 [DEBUG] Nodo conocido: 127.0.0.1:16399, skippeamos el meet
+23/06/2025 - 00:09:22 [DEBUG] Nodo conocido: 127.0.0.1:16398, skippeamos el meet
+23/06/2025 - 00:09:22 [DEBUG] Nodo conocido: 127.0.0.1:16397, skippeamos el meet
+23/06/2025 - 00:09:22 [DEBUG] Nodo conocido: 127.0.0.1:16379, skippeamos el meet
+23/06/2025 - 00:09:22 [DEBUG] Esperando mensaje del nodo 127.0.0.1:35162
+23/06/2025 - 00:09:22 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:09:22 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:09:22 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:09:22 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:09:22 [DEBUG] Nodo vecino: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed 127.0.0.1:16399
+23/06/2025 - 00:09:22 [DEBUG] Nodo vecino: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5 127.0.0.1:16398
+23/06/2025 - 00:09:22 [DEBUG] Nodo vecino: e5d21402-5345-490e-8686-48bb916243eb 127.0.0.1:16397
+23/06/2025 - 00:09:22 [INFO] PONG recibido de nodo: 99aa84a9-de74-4f3f-bde6-d0aa54457c52
+23/06/2025 - 00:09:22 [DEBUG] Nodo vecino: 99aa84a9-de74-4f3f-bde6-d0aa54457c52 127.0.0.1:16379
+23/06/2025 - 00:09:22 [DEBUG] No vamos a revisar los vecinos de una replica
+23/06/2025 - 00:09:22 [DEBUG] Esperando mensaje del nodo 127.0.0.1:16379
+23/06/2025 - 00:09:22 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:09:22 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:09:22 [INFO] PONG recibido de nodo: 6cff4e72-7a25-4621-9a38-75a2d37310eb
+23/06/2025 - 00:09:22 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:09:22 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:09:22 [DEBUG] Nodo vecino: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed 127.0.0.1:16399
+23/06/2025 - 00:09:22 [DEBUG] Nodo vecino: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5 127.0.0.1:16398
+23/06/2025 - 00:09:22 [DEBUG] Nodo vecino: e5d21402-5345-490e-8686-48bb916243eb 127.0.0.1:16397
+23/06/2025 - 00:09:22 [DEBUG] Nodo vecino: 99aa84a9-de74-4f3f-bde6-d0aa54457c52 127.0.0.1:16379
+23/06/2025 - 00:09:22 [DEBUG] No vamos a revisar los vecinos de una replica
+23/06/2025 - 00:09:22 [DEBUG] Esperando mensaje del nodo 127.0.0.1:35152
+23/06/2025 - 00:09:22 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:09:22 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:09:22 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:09:22 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:09:22 [DEBUG] Nodo vecino: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed 127.0.0.1:16399
+23/06/2025 - 00:09:22 [INFO] PONG recibido de nodo: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5
+23/06/2025 - 00:09:22 [DEBUG] Nodo vecino: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5 127.0.0.1:16398
+23/06/2025 - 00:09:22 [DEBUG] Nodo vecino: e5d21402-5345-490e-8686-48bb916243eb 127.0.0.1:16397
+23/06/2025 - 00:09:22 [DEBUG] Nodo vecino: 99aa84a9-de74-4f3f-bde6-d0aa54457c52 127.0.0.1:16379
+23/06/2025 - 00:09:22 [DEBUG] No vamos a revisar los vecinos de una replica
+23/06/2025 - 00:09:22 [DEBUG] Esperando mensaje del nodo 127.0.0.1:16398
+23/06/2025 - 00:09:22 [ERROR] Mensaje recibido no es un MEET
+23/06/2025 - 00:09:22 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:09:22 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:09:22 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:09:22 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:09:22 [DEBUG] Nodo vecino: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed 127.0.0.1:16399
+23/06/2025 - 00:09:22 [DEBUG] Nodo vecino: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5 127.0.0.1:16398
+23/06/2025 - 00:09:22 [INFO] PONG recibido de nodo: e5d21402-5345-490e-8686-48bb916243eb
+23/06/2025 - 00:09:22 [DEBUG] Nodo vecino: e5d21402-5345-490e-8686-48bb916243eb 127.0.0.1:16397
+23/06/2025 - 00:09:22 [DEBUG] Nodo vecino: 99aa84a9-de74-4f3f-bde6-d0aa54457c52 127.0.0.1:16379
+23/06/2025 - 00:09:22 [DEBUG] No vamos a revisar los vecinos de una replica
+23/06/2025 - 00:09:22 [DEBUG] Esperando mensaje del nodo 127.0.0.1:16397
+23/06/2025 - 00:09:22 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:09:22 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:09:22 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:09:22 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:09:22 [INFO] PONG recibido de nodo: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed
+23/06/2025 - 00:09:22 [DEBUG] Nodo vecino: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed 127.0.0.1:16399
+23/06/2025 - 00:09:22 [DEBUG] Nodo vecino: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5 127.0.0.1:16398
+23/06/2025 - 00:09:22 [DEBUG] Nodo vecino: e5d21402-5345-490e-8686-48bb916243eb 127.0.0.1:16397
+23/06/2025 - 00:09:22 [DEBUG] Nodo vecino: 99aa84a9-de74-4f3f-bde6-d0aa54457c52 127.0.0.1:16379
+23/06/2025 - 00:09:22 [DEBUG] Nodo conocido: 127.0.0.1:16398, skippeamos el meet
+23/06/2025 - 00:09:22 [DEBUG] Nodo conocido: 127.0.0.1:16397, skippeamos el meet
+23/06/2025 - 00:09:22 [DEBUG] Nodo conocido: 127.0.0.1:16378, skippeamos el meet
+23/06/2025 - 00:09:22 [DEBUG] Nodo conocido: 127.0.0.1:16377, skippeamos el meet
+23/06/2025 - 00:09:22 [DEBUG] Nodo conocido: 127.0.0.1:16389, skippeamos el meet
+23/06/2025 - 00:09:22 [DEBUG] Nodo conocido: 127.0.0.1:16388, skippeamos el meet
+23/06/2025 - 00:09:22 [DEBUG] Nodo conocido: 127.0.0.1:16387, skippeamos el meet
+23/06/2025 - 00:09:22 [DEBUG] Nodo conocido: 127.0.0.1:16379, skippeamos el meet
+23/06/2025 - 00:09:22 [DEBUG] Esperando mensaje del nodo 127.0.0.1:35366
+23/06/2025 - 00:09:24 [INFO] Comando recibido: neighbors
+23/06/2025 - 00:09:24 [DEBUG] Enviando comando a todas las replicas
+23/06/2025 - 00:09:24 [DEBUG] Recibido comando para enviar a la replica en SEND COMMANDS
+23/06/2025 - 00:09:24 [INFO] Comando enviado a la replica
+23/06/2025 - 00:09:24 [INFO] Comando enviado a la replica
+23/06/2025 - 00:09:24 [INFO] Comando enviado a replica 6b6a2e0f-9420-415a-823d-ad241b936e72
+23/06/2025 - 00:09:24 [INFO] Comando enviado a la replica
+23/06/2025 - 00:09:24 [INFO] Comando enviado a replica c03b130b-1945-484a-84f0-04c56c6ba86e
+23/06/2025 - 00:09:24 [INFO] Comando recibido: neighbors
+23/06/2025 - 00:09:24 [DEBUG] Obteniendo vecinos del nodo
+23/06/2025 - 00:09:24 [DEBUG] Recibido comando para enviar a la replica en SEND COMMANDS
+23/06/2025 - 00:09:24 [DEBUG] Vecinos obtenidos: ["REPLICA OF: 0858a5da-613d-4eb3-bbae-c92bb2c7e78f 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388 5462-10923 1750647424496 1750648162260 0", "REPLICA OF: 0858a5da-613d-4eb3-bbae-c92bb2c7e78f c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387 5462-10923 1750647435350 1750648162260 0", "REPLICA OF: 8f691f41-775e-4eab-ab39-30d4cdc19651 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377 0-5461 1750648162263 1750648162260 1", "REPLICA OF: 00000000-0000-0000-0000-000000000000 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378 0-5461 1750648162262 1750648162260 2", "REPLICA OF: 00000000-0000-0000-0000-000000000000 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed 127.0.0.1:16399 10924-16383 1750648162264 1750648162260 0", "REPLICA OF: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed 7f115bb0-49e6-42cb-a8d3-a906abdac2b5 127.0.0.1:16398 10924-16383 1750648162263 1750648162260 0", "REPLICA OF: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed e5d21402-5345-490e-8686-48bb916243eb 127.0.0.1:16397 10924-16383 1750648162264 1750648162260 0", "REPLICA OF: 6cff4e72-7a25-4621-9a38-75a2d37310eb 99aa84a9-de74-4f3f-bde6-d0aa54457c52 127.0.0.1:16379 0-5461 1750648162263 1750648162260 0"]
+23/06/2025 - 00:09:24 [INFO] Comando enviado a la replica
+23/06/2025 - 00:09:24 [DEBUG] Enviando respuesta al cliente: 1195 bytes
+23/06/2025 - 00:09:24 [DEBUG] Respuesta enviada correctamente.
+23/06/2025 - 00:09:24 [DEBUG] Comando procesado y respuesta enviada al cliente en handle_commands.
+23/06/2025 - 00:09:24 [DEBUG] Vamos a chequear los hashslots para ver si es necesario actualizar el master
+23/06/2025 - 00:09:24 [DEBUG] Vamos a buscar el nodo vecino en known_nodes para actualizarlo y enviar un PONG
+23/06/2025 - 00:09:24 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:09:24 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:09:24 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:09:24 [INFO] PING actualizado para nodo: 8f691f41-775e-4eab-ab39-30d4cdc19651
+23/06/2025 - 00:09:24 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:09:24 [DEBUG] Nodo vecino: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed 127.0.0.1:16399
+23/06/2025 - 00:09:24 [DEBUG] Nodo vecino: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5 127.0.0.1:16398
+23/06/2025 - 00:09:24 [DEBUG] Nodo vecino: e5d21402-5345-490e-8686-48bb916243eb 127.0.0.1:16397
+23/06/2025 - 00:09:24 [DEBUG] Nodo vecino: 99aa84a9-de74-4f3f-bde6-d0aa54457c52 127.0.0.1:16379
+23/06/2025 - 00:09:24 [DEBUG] Vamos a enviar MEET a los nodos del gossip que no conocemos
+23/06/2025 - 00:09:24 [DEBUG] Nodo conocido: 127.0.0.1:16377, skippeamos el meet
+23/06/2025 - 00:09:24 [DEBUG] Nodo conocido: 127.0.0.1:16389, skippeamos el meet
+23/06/2025 - 00:09:24 [DEBUG] Nodo conocido: 127.0.0.1:16388, skippeamos el meet
+23/06/2025 - 00:09:24 [DEBUG] Nodo conocido: 127.0.0.1:16387, skippeamos el meet
+23/06/2025 - 00:09:24 [DEBUG] Nodo conocido: 127.0.0.1:16399, skippeamos el meet
+23/06/2025 - 00:09:24 [DEBUG] Nodo conocido: 127.0.0.1:16398, skippeamos el meet
+23/06/2025 - 00:09:24 [DEBUG] Nodo conocido: 127.0.0.1:16397, skippeamos el meet
+23/06/2025 - 00:09:24 [DEBUG] Nodo conocido: 127.0.0.1:16379, skippeamos el meet
+23/06/2025 - 00:09:24 [DEBUG] Esperando mensaje del nodo 127.0.0.1:16378
+23/06/2025 - 00:09:25 [DEBUG] Vamos a chequear los hashslots para ver si es necesario actualizar el master
+23/06/2025 - 00:09:25 [DEBUG] Vamos a buscar el nodo vecino en known_nodes para actualizarlo y enviar un PONG
+23/06/2025 - 00:09:25 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:09:25 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:09:25 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:09:25 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:09:25 [DEBUG] Nodo vecino: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed 127.0.0.1:16399
+23/06/2025 - 00:09:25 [DEBUG] Nodo vecino: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5 127.0.0.1:16398
+23/06/2025 - 00:09:25 [INFO] PING actualizado para nodo: e5d21402-5345-490e-8686-48bb916243eb
+23/06/2025 - 00:09:25 [DEBUG] Nodo vecino: e5d21402-5345-490e-8686-48bb916243eb 127.0.0.1:16397
+23/06/2025 - 00:09:25 [DEBUG] Nodo vecino: 99aa84a9-de74-4f3f-bde6-d0aa54457c52 127.0.0.1:16379
+23/06/2025 - 00:09:25 [DEBUG] No vamos a revisar los vecinos de una replica
+23/06/2025 - 00:09:25 [DEBUG] Esperando mensaje del nodo 127.0.0.1:16397
+23/06/2025 - 00:09:25 [DEBUG] Vamos a chequear los hashslots para ver si es necesario actualizar el master
+23/06/2025 - 00:09:25 [DEBUG] Vamos a buscar el nodo vecino en known_nodes para actualizarlo y enviar un PONG
+23/06/2025 - 00:09:25 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:09:25 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:09:25 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:09:25 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:09:25 [INFO] PING actualizado para nodo: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed
+23/06/2025 - 00:09:25 [DEBUG] Nodo vecino: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed 127.0.0.1:16399
+23/06/2025 - 00:09:25 [DEBUG] Nodo vecino: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5 127.0.0.1:16398
+23/06/2025 - 00:09:25 [DEBUG] Nodo vecino: e5d21402-5345-490e-8686-48bb916243eb 127.0.0.1:16397
+23/06/2025 - 00:09:25 [DEBUG] Nodo vecino: 99aa84a9-de74-4f3f-bde6-d0aa54457c52 127.0.0.1:16379
+23/06/2025 - 00:09:25 [DEBUG] Vamos a enviar MEET a los nodos del gossip que no conocemos
+23/06/2025 - 00:09:25 [DEBUG] Nodo conocido: 127.0.0.1:16398, skippeamos el meet
+23/06/2025 - 00:09:25 [DEBUG] Nodo conocido: 127.0.0.1:16397, skippeamos el meet
+23/06/2025 - 00:09:25 [DEBUG] Nodo conocido: 127.0.0.1:16378, skippeamos el meet
+23/06/2025 - 00:09:25 [DEBUG] Nodo conocido: 127.0.0.1:16377, skippeamos el meet
+23/06/2025 - 00:09:25 [DEBUG] Nodo conocido: 127.0.0.1:16389, skippeamos el meet
+23/06/2025 - 00:09:25 [DEBUG] Nodo conocido: 127.0.0.1:16388, skippeamos el meet
+23/06/2025 - 00:09:25 [DEBUG] Nodo conocido: 127.0.0.1:16387, skippeamos el meet
+23/06/2025 - 00:09:25 [DEBUG] Nodo conocido: 127.0.0.1:16379, skippeamos el meet
+23/06/2025 - 00:09:25 [DEBUG] Esperando mensaje del nodo 127.0.0.1:35366
+23/06/2025 - 00:09:31 [DEBUG] Vamos a chequear los hashslots para ver si es necesario actualizar el master
+23/06/2025 - 00:09:31 [DEBUG] Vamos a buscar el nodo vecino en known_nodes para actualizarlo y enviar un PONG
+23/06/2025 - 00:09:31 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:09:31 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:09:31 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:09:31 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:09:31 [DEBUG] Nodo vecino: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed 127.0.0.1:16399
+23/06/2025 - 00:09:31 [DEBUG] Nodo vecino: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5 127.0.0.1:16398
+23/06/2025 - 00:09:31 [DEBUG] Nodo vecino: e5d21402-5345-490e-8686-48bb916243eb 127.0.0.1:16397
+23/06/2025 - 00:09:31 [INFO] PING actualizado para nodo: 99aa84a9-de74-4f3f-bde6-d0aa54457c52
+23/06/2025 - 00:09:31 [DEBUG] Nodo vecino: 99aa84a9-de74-4f3f-bde6-d0aa54457c52 127.0.0.1:16379
+23/06/2025 - 00:09:31 [DEBUG] No vamos a revisar los vecinos de una replica
+23/06/2025 - 00:09:31 [DEBUG] Esperando mensaje del nodo 127.0.0.1:16379
+23/06/2025 - 00:09:34 [INFO] PONG enviado a replica
+23/06/2025 - 00:09:45 [INFO] PONG enviado a replica
+23/06/2025 - 00:09:49 [DEBUG] Vamos a chequear los hashslots para ver si es necesario actualizar el master
+23/06/2025 - 00:09:49 [DEBUG] Vamos a buscar el nodo vecino en known_nodes para actualizarlo y enviar un PONG
+23/06/2025 - 00:09:49 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:09:49 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:09:49 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:09:49 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:09:49 [DEBUG] Nodo vecino: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed 127.0.0.1:16399
+23/06/2025 - 00:09:49 [INFO] PING actualizado para nodo: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5
+23/06/2025 - 00:09:49 [DEBUG] Nodo vecino: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5 127.0.0.1:16398
+23/06/2025 - 00:09:49 [DEBUG] Nodo vecino: e5d21402-5345-490e-8686-48bb916243eb 127.0.0.1:16397
+23/06/2025 - 00:09:49 [DEBUG] Nodo vecino: 99aa84a9-de74-4f3f-bde6-d0aa54457c52 127.0.0.1:16379
+23/06/2025 - 00:09:49 [DEBUG] No vamos a revisar los vecinos de una replica
+23/06/2025 - 00:09:49 [DEBUG] Esperando mensaje del nodo 127.0.0.1:16398
+23/06/2025 - 00:09:49 [DEBUG] Vamos a chequear los hashslots para ver si es necesario actualizar el master
+23/06/2025 - 00:09:49 [DEBUG] Vamos a buscar el nodo vecino en known_nodes para actualizarlo y enviar un PONG
+23/06/2025 - 00:09:49 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:09:49 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:09:49 [INFO] PING actualizado para nodo: 6cff4e72-7a25-4621-9a38-75a2d37310eb
+23/06/2025 - 00:09:49 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:09:49 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:09:49 [DEBUG] Nodo vecino: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed 127.0.0.1:16399
+23/06/2025 - 00:09:49 [DEBUG] Nodo vecino: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5 127.0.0.1:16398
+23/06/2025 - 00:09:49 [DEBUG] Nodo vecino: e5d21402-5345-490e-8686-48bb916243eb 127.0.0.1:16397
+23/06/2025 - 00:09:49 [DEBUG] Nodo vecino: 99aa84a9-de74-4f3f-bde6-d0aa54457c52 127.0.0.1:16379
+23/06/2025 - 00:09:49 [DEBUG] No vamos a revisar los vecinos de una replica
+23/06/2025 - 00:09:49 [DEBUG] Esperando mensaje del nodo 127.0.0.1:35152
+23/06/2025 - 00:09:51 [INFO] Cliente 1750647443370566759 desconectado. Direccion: 127.0.0.1:47634
+23/06/2025 - 00:09:52 [INFO] PING enviado a 127.0.0.1:16388
+23/06/2025 - 00:09:52 [INFO] PING enviado a 127.0.0.1:16387
+23/06/2025 - 00:09:52 [INFO] PING enviado a 127.0.0.1:16377
+23/06/2025 - 00:09:52 [INFO] PING enviado a 127.0.0.1:16378
+23/06/2025 - 00:09:52 [INFO] PING enviado a 127.0.0.1:16399
+23/06/2025 - 00:09:52 [INFO] PING enviado a 127.0.0.1:16398
+23/06/2025 - 00:09:52 [INFO] PING enviado a 127.0.0.1:16397
+23/06/2025 - 00:09:52 [ERROR] Mensaje recibido no es un MEET
+23/06/2025 - 00:09:52 [ERROR] Mensaje recibido no es un MEET
+23/06/2025 - 00:09:52 [INFO] PING enviado a 127.0.0.1:16379
+23/06/2025 - 00:09:52 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:09:52 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:09:52 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:09:52 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:09:52 [DEBUG] Nodo vecino: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed 127.0.0.1:16399
+23/06/2025 - 00:09:52 [INFO] PONG recibido de nodo: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5
+23/06/2025 - 00:09:52 [DEBUG] Nodo vecino: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5 127.0.0.1:16398
+23/06/2025 - 00:09:52 [DEBUG] Nodo vecino: e5d21402-5345-490e-8686-48bb916243eb 127.0.0.1:16397
+23/06/2025 - 00:09:52 [DEBUG] Nodo vecino: 99aa84a9-de74-4f3f-bde6-d0aa54457c52 127.0.0.1:16379
+23/06/2025 - 00:09:52 [DEBUG] No vamos a revisar los vecinos de una replica
+23/06/2025 - 00:09:52 [DEBUG] Esperando mensaje del nodo 127.0.0.1:16398
+23/06/2025 - 00:09:52 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:09:52 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:09:52 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:09:52 [INFO] PONG recibido de nodo: 8f691f41-775e-4eab-ab39-30d4cdc19651
+23/06/2025 - 00:09:52 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:09:52 [DEBUG] Nodo vecino: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed 127.0.0.1:16399
+23/06/2025 - 00:09:52 [DEBUG] Nodo vecino: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5 127.0.0.1:16398
+23/06/2025 - 00:09:52 [DEBUG] Nodo vecino: e5d21402-5345-490e-8686-48bb916243eb 127.0.0.1:16397
+23/06/2025 - 00:09:52 [DEBUG] Nodo vecino: 99aa84a9-de74-4f3f-bde6-d0aa54457c52 127.0.0.1:16379
+23/06/2025 - 00:09:52 [DEBUG] Nodo conocido: 127.0.0.1:16377, skippeamos el meet
+23/06/2025 - 00:09:52 [DEBUG] Nodo conocido: 127.0.0.1:16389, skippeamos el meet
+23/06/2025 - 00:09:52 [DEBUG] Nodo conocido: 127.0.0.1:16388, skippeamos el meet
+23/06/2025 - 00:09:52 [DEBUG] Nodo conocido: 127.0.0.1:16387, skippeamos el meet
+23/06/2025 - 00:09:52 [DEBUG] Nodo conocido: 127.0.0.1:16399, skippeamos el meet
+23/06/2025 - 00:09:52 [DEBUG] Nodo conocido: 127.0.0.1:16398, skippeamos el meet
+23/06/2025 - 00:09:52 [DEBUG] Nodo conocido: 127.0.0.1:16397, skippeamos el meet
+23/06/2025 - 00:09:52 [DEBUG] Nodo conocido: 127.0.0.1:16379, skippeamos el meet
+23/06/2025 - 00:09:52 [DEBUG] Esperando mensaje del nodo 127.0.0.1:35162
+23/06/2025 - 00:09:52 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:09:52 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:09:52 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:09:52 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:09:52 [DEBUG] Nodo vecino: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed 127.0.0.1:16399
+23/06/2025 - 00:09:52 [DEBUG] Nodo vecino: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5 127.0.0.1:16398
+23/06/2025 - 00:09:52 [DEBUG] Nodo vecino: e5d21402-5345-490e-8686-48bb916243eb 127.0.0.1:16397
+23/06/2025 - 00:09:52 [INFO] PONG recibido de nodo: 99aa84a9-de74-4f3f-bde6-d0aa54457c52
+23/06/2025 - 00:09:52 [DEBUG] Nodo vecino: 99aa84a9-de74-4f3f-bde6-d0aa54457c52 127.0.0.1:16379
+23/06/2025 - 00:09:52 [DEBUG] No vamos a revisar los vecinos de una replica
+23/06/2025 - 00:09:52 [DEBUG] Esperando mensaje del nodo 127.0.0.1:16379
+23/06/2025 - 00:09:52 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:09:52 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:09:52 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:09:52 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:09:52 [DEBUG] Nodo vecino: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed 127.0.0.1:16399
+23/06/2025 - 00:09:52 [DEBUG] Nodo vecino: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5 127.0.0.1:16398
+23/06/2025 - 00:09:52 [INFO] PONG recibido de nodo: e5d21402-5345-490e-8686-48bb916243eb
+23/06/2025 - 00:09:52 [DEBUG] Nodo vecino: e5d21402-5345-490e-8686-48bb916243eb 127.0.0.1:16397
+23/06/2025 - 00:09:52 [DEBUG] Nodo vecino: 99aa84a9-de74-4f3f-bde6-d0aa54457c52 127.0.0.1:16379
+23/06/2025 - 00:09:52 [DEBUG] No vamos a revisar los vecinos de una replica
+23/06/2025 - 00:09:52 [DEBUG] Esperando mensaje del nodo 127.0.0.1:16397
+23/06/2025 - 00:09:52 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:09:52 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:09:52 [INFO] PONG recibido de nodo: 6cff4e72-7a25-4621-9a38-75a2d37310eb
+23/06/2025 - 00:09:52 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:09:52 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:09:52 [DEBUG] Nodo vecino: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed 127.0.0.1:16399
+23/06/2025 - 00:09:52 [DEBUG] Nodo vecino: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5 127.0.0.1:16398
+23/06/2025 - 00:09:52 [DEBUG] Nodo vecino: e5d21402-5345-490e-8686-48bb916243eb 127.0.0.1:16397
+23/06/2025 - 00:09:52 [DEBUG] Nodo vecino: 99aa84a9-de74-4f3f-bde6-d0aa54457c52 127.0.0.1:16379
+23/06/2025 - 00:09:52 [DEBUG] No vamos a revisar los vecinos de una replica
+23/06/2025 - 00:09:52 [DEBUG] Esperando mensaje del nodo 127.0.0.1:35152
+23/06/2025 - 00:09:52 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:09:52 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:09:52 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:09:52 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:09:52 [INFO] PONG recibido de nodo: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed
+23/06/2025 - 00:09:52 [DEBUG] Nodo vecino: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed 127.0.0.1:16399
+23/06/2025 - 00:09:52 [DEBUG] Nodo vecino: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5 127.0.0.1:16398
+23/06/2025 - 00:09:52 [DEBUG] Nodo vecino: e5d21402-5345-490e-8686-48bb916243eb 127.0.0.1:16397
+23/06/2025 - 00:09:52 [DEBUG] Nodo vecino: 99aa84a9-de74-4f3f-bde6-d0aa54457c52 127.0.0.1:16379
+23/06/2025 - 00:09:52 [DEBUG] Nodo conocido: 127.0.0.1:16398, skippeamos el meet
+23/06/2025 - 00:09:52 [DEBUG] Nodo conocido: 127.0.0.1:16397, skippeamos el meet
+23/06/2025 - 00:09:52 [DEBUG] Nodo conocido: 127.0.0.1:16378, skippeamos el meet
+23/06/2025 - 00:09:52 [DEBUG] Nodo conocido: 127.0.0.1:16377, skippeamos el meet
+23/06/2025 - 00:09:52 [DEBUG] Nodo conocido: 127.0.0.1:16389, skippeamos el meet
+23/06/2025 - 00:09:52 [DEBUG] Nodo conocido: 127.0.0.1:16388, skippeamos el meet
+23/06/2025 - 00:09:52 [DEBUG] Nodo conocido: 127.0.0.1:16387, skippeamos el meet
+23/06/2025 - 00:09:52 [DEBUG] Nodo conocido: 127.0.0.1:16379, skippeamos el meet
+23/06/2025 - 00:09:52 [DEBUG] Esperando mensaje del nodo 127.0.0.1:35366
+23/06/2025 - 00:09:54 [DEBUG] Vamos a chequear los hashslots para ver si es necesario actualizar el master
+23/06/2025 - 00:09:54 [DEBUG] Vamos a buscar el nodo vecino en known_nodes para actualizarlo y enviar un PONG
+23/06/2025 - 00:09:54 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:09:54 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:09:54 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:09:54 [INFO] PING actualizado para nodo: 8f691f41-775e-4eab-ab39-30d4cdc19651
+23/06/2025 - 00:09:54 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:09:54 [DEBUG] Nodo vecino: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed 127.0.0.1:16399
+23/06/2025 - 00:09:54 [DEBUG] Nodo vecino: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5 127.0.0.1:16398
+23/06/2025 - 00:09:54 [DEBUG] Nodo vecino: e5d21402-5345-490e-8686-48bb916243eb 127.0.0.1:16397
+23/06/2025 - 00:09:54 [DEBUG] Nodo vecino: 99aa84a9-de74-4f3f-bde6-d0aa54457c52 127.0.0.1:16379
+23/06/2025 - 00:09:54 [DEBUG] Vamos a enviar MEET a los nodos del gossip que no conocemos
+23/06/2025 - 00:09:54 [DEBUG] Nodo conocido: 127.0.0.1:16377, skippeamos el meet
+23/06/2025 - 00:09:54 [DEBUG] Nodo conocido: 127.0.0.1:16389, skippeamos el meet
+23/06/2025 - 00:09:54 [DEBUG] Nodo conocido: 127.0.0.1:16388, skippeamos el meet
+23/06/2025 - 00:09:54 [DEBUG] Nodo conocido: 127.0.0.1:16387, skippeamos el meet
+23/06/2025 - 00:09:54 [DEBUG] Nodo conocido: 127.0.0.1:16399, skippeamos el meet
+23/06/2025 - 00:09:54 [DEBUG] Nodo conocido: 127.0.0.1:16398, skippeamos el meet
+23/06/2025 - 00:09:54 [DEBUG] Nodo conocido: 127.0.0.1:16397, skippeamos el meet
+23/06/2025 - 00:09:54 [DEBUG] Nodo conocido: 127.0.0.1:16379, skippeamos el meet
+23/06/2025 - 00:09:54 [DEBUG] Esperando mensaje del nodo 127.0.0.1:16378
+23/06/2025 - 00:09:55 [DEBUG] Vamos a chequear los hashslots para ver si es necesario actualizar el master
+23/06/2025 - 00:09:55 [DEBUG] Vamos a buscar el nodo vecino en known_nodes para actualizarlo y enviar un PONG
+23/06/2025 - 00:09:55 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:09:55 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:09:55 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:09:55 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:09:55 [DEBUG] Nodo vecino: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed 127.0.0.1:16399
+23/06/2025 - 00:09:55 [DEBUG] Nodo vecino: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5 127.0.0.1:16398
+23/06/2025 - 00:09:55 [INFO] PING actualizado para nodo: e5d21402-5345-490e-8686-48bb916243eb
+23/06/2025 - 00:09:55 [DEBUG] Nodo vecino: e5d21402-5345-490e-8686-48bb916243eb 127.0.0.1:16397
+23/06/2025 - 00:09:55 [DEBUG] Nodo vecino: 99aa84a9-de74-4f3f-bde6-d0aa54457c52 127.0.0.1:16379
+23/06/2025 - 00:09:55 [DEBUG] No vamos a revisar los vecinos de una replica
+23/06/2025 - 00:09:55 [DEBUG] Esperando mensaje del nodo 127.0.0.1:16397
+23/06/2025 - 00:09:55 [DEBUG] Vamos a chequear los hashslots para ver si es necesario actualizar el master
+23/06/2025 - 00:09:55 [DEBUG] Vamos a buscar el nodo vecino en known_nodes para actualizarlo y enviar un PONG
+23/06/2025 - 00:09:55 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:09:55 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:09:55 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:09:55 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:09:55 [INFO] PING actualizado para nodo: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed
+23/06/2025 - 00:09:55 [DEBUG] Nodo vecino: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed 127.0.0.1:16399
+23/06/2025 - 00:09:55 [DEBUG] Nodo vecino: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5 127.0.0.1:16398
+23/06/2025 - 00:09:55 [DEBUG] Nodo vecino: e5d21402-5345-490e-8686-48bb916243eb 127.0.0.1:16397
+23/06/2025 - 00:09:55 [DEBUG] Nodo vecino: 99aa84a9-de74-4f3f-bde6-d0aa54457c52 127.0.0.1:16379
+23/06/2025 - 00:09:55 [DEBUG] Vamos a enviar MEET a los nodos del gossip que no conocemos
+23/06/2025 - 00:09:55 [DEBUG] Nodo conocido: 127.0.0.1:16398, skippeamos el meet
+23/06/2025 - 00:09:55 [DEBUG] Nodo conocido: 127.0.0.1:16397, skippeamos el meet
+23/06/2025 - 00:09:55 [DEBUG] Nodo conocido: 127.0.0.1:16378, skippeamos el meet
+23/06/2025 - 00:09:55 [DEBUG] Nodo conocido: 127.0.0.1:16377, skippeamos el meet
+23/06/2025 - 00:09:55 [DEBUG] Nodo conocido: 127.0.0.1:16389, skippeamos el meet
+23/06/2025 - 00:09:55 [DEBUG] Nodo conocido: 127.0.0.1:16388, skippeamos el meet
+23/06/2025 - 00:09:55 [DEBUG] Nodo conocido: 127.0.0.1:16387, skippeamos el meet
+23/06/2025 - 00:09:55 [DEBUG] Nodo conocido: 127.0.0.1:16379, skippeamos el meet
+23/06/2025 - 00:09:55 [DEBUG] Esperando mensaje del nodo 127.0.0.1:35366
+23/06/2025 - 00:09:55 [WARN] Conexión vacía desde 127.0.0.1:16397
+23/06/2025 - 00:09:55 [DEBUG] Leimos 0 bytes vamos a cerrar la conexión con 127.0.0.1:16397
+23/06/2025 - 00:09:55 [DEBUG] Marcando nodo 127.0.0.1:16397 como desconectado
+23/06/2025 - 00:09:55 [DEBUG] Vamos a buscar el nodo vecino con addr 127.0.0.1:16397 en known_nodes
+23/06/2025 - 00:09:55 [DEBUG] Nodo encontrado: 127.0.0.1:16397
+23/06/2025 - 00:09:55 [DEBUG] Nodo 127.0.0.1:16397 marcado como desconectado. Nodo master: N/A
+23/06/2025 - 00:09:55 [DEBUG] El nodo desconectado NO es el master, no se inicia promoción
+23/06/2025 - 00:09:55 [DEBUG] Nodo 127.0.0.1:16397 marcado como desconectado dentro de mark_node_as_disconnected
+23/06/2025 - 00:09:55 [DEBUG] SE CERRÓ EL NODO EN LA DIRECCIÓN 127.0.0.1:16397
+23/06/2025 - 00:09:57 [WARN] Conexión vacía desde 127.0.0.1:16398
+23/06/2025 - 00:09:57 [DEBUG] Leimos 0 bytes vamos a cerrar la conexión con 127.0.0.1:16398
+23/06/2025 - 00:09:57 [DEBUG] Marcando nodo 127.0.0.1:16398 como desconectado
+23/06/2025 - 00:09:57 [DEBUG] Vamos a buscar el nodo vecino con addr 127.0.0.1:16398 en known_nodes
+23/06/2025 - 00:09:57 [DEBUG] Nodo encontrado: 127.0.0.1:16398
+23/06/2025 - 00:09:57 [DEBUG] Nodo 127.0.0.1:16398 marcado como desconectado. Nodo master: N/A
+23/06/2025 - 00:09:57 [DEBUG] El nodo desconectado NO es el master, no se inicia promoción
+23/06/2025 - 00:09:57 [DEBUG] Nodo 127.0.0.1:16398 marcado como desconectado dentro de mark_node_as_disconnected
+23/06/2025 - 00:09:57 [DEBUG] SE CERRÓ EL NODO EN LA DIRECCIÓN 127.0.0.1:16398
+23/06/2025 - 00:10:00 [WARN] Conexión vacía desde 127.0.0.1:35366
+23/06/2025 - 00:10:00 [DEBUG] Leimos 0 bytes vamos a cerrar la conexión con 127.0.0.1:35366
+23/06/2025 - 00:10:00 [DEBUG] Marcando nodo 127.0.0.1:35366 como desconectado
+23/06/2025 - 00:10:00 [DEBUG] Vamos a buscar el nodo vecino con addr 127.0.0.1:35366 en known_nodes
+23/06/2025 - 00:10:00 [DEBUG] Nodo encontrado: 127.0.0.1:16399
+23/06/2025 - 00:10:00 [DEBUG] Nodo 127.0.0.1:16399 marcado como desconectado. Nodo master: N/A
+23/06/2025 - 00:10:00 [DEBUG] El nodo desconectado NO es el master, no se inicia promoción
+23/06/2025 - 00:10:00 [DEBUG] Nodo 127.0.0.1:35366 marcado como desconectado dentro de mark_node_as_disconnected
+23/06/2025 - 00:10:00 [DEBUG] SE CERRÓ EL NODO EN LA DIRECCIÓN 127.0.0.1:35366
+23/06/2025 - 00:10:01 [DEBUG] Vamos a chequear los hashslots para ver si es necesario actualizar el master
+23/06/2025 - 00:10:01 [DEBUG] Vamos a buscar el nodo vecino en known_nodes para actualizarlo y enviar un PONG
+23/06/2025 - 00:10:01 [DEBUG] Nodo vecino: 6b6a2e0f-9420-415a-823d-ad241b936e72 127.0.0.1:16388
+23/06/2025 - 00:10:01 [DEBUG] Nodo vecino: c03b130b-1945-484a-84f0-04c56c6ba86e 127.0.0.1:16387
+23/06/2025 - 00:10:01 [DEBUG] Nodo vecino: 6cff4e72-7a25-4621-9a38-75a2d37310eb 127.0.0.1:16377
+23/06/2025 - 00:10:01 [DEBUG] Nodo vecino: 8f691f41-775e-4eab-ab39-30d4cdc19651 127.0.0.1:16378
+23/06/2025 - 00:10:01 [DEBUG] Nodo vecino: 0906872f-c9cb-465e-a4c4-6fc5f5faa0ed 127.0.0.1:16399
+23/06/2025 - 00:10:01 [DEBUG] Nodo vecino: 7f115bb0-49e6-42cb-a8d3-a906abdac2b5 127.0.0.1:16398
+23/06/2025 - 00:10:01 [DEBUG] Nodo vecino: e5d21402-5345-490e-8686-48bb916243eb 127.0.0.1:16397
+23/06/2025 - 00:10:01 [INFO] PING actualizado para nodo: 99aa84a9-de74-4f3f-bde6-d0aa54457c52
+23/06/2025 - 00:10:01 [DEBUG] Nodo vecino: 99aa84a9-de74-4f3f-bde6-d0aa54457c52 127.0.0.1:16379
+23/06/2025 - 00:10:01 [DEBUG] No vamos a revisar los vecinos de una replica
+23/06/2025 - 00:10:01 [DEBUG] Esperando mensaje del nodo 127.0.0.1:16379
+23/06/2025 - 00:10:02 [WARN] Empty connection
+23/06/2025 - 00:10:04 [INFO] PONG enviado a replica
+23/06/2025 - 00:10:05 [WARN] Empty connection
