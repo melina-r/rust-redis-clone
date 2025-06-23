@@ -368,6 +368,7 @@ fn handle_ping_message(
     let mut new_master = None;
     let mut self_ip = None;
     let mut self_port = None;
+    let mut replication_started = false;
     match cluster.lock() {
         Ok(mut cluster_guard) => {
             if cluster_guard.get_master_id() != Some(header.node_id)
@@ -391,6 +392,7 @@ fn handle_ping_message(
                 cluster_guard.set_master_id(header.node_id);
                 cluster_guard.set_master_ip(header.ip);
                 cluster_guard.set_master_port(header.port);
+                replication_started = true;
             }
         }
         Err(_) => {
@@ -399,32 +401,36 @@ fn handle_ping_message(
         }
     };
 
-    let ip = match self_ip {
-        Some(ip) => ip,
-        None => {
-            log_error!(logger, "No se pudo obtener la IP del nodo");
-            return;
-        }
-    };
+    if replication_started{
+        let ip = match self_ip {
+            Some(ip) => ip,
+            None => {
+                // log_error!(logger, "No se pudo obtener la IP del nodo");
+                return;
+            }
+        };
 
-    let port = match self_port {
-        Some(port) => port,
-        None => {
-            log_error!(logger, "No se pudo obtener el puerto del nodo");
-            return;
-        }
-    };
+        let port = match self_port {
+            Some(port) => port,
+            None => {
+                log_error!(logger, "No se pudo obtener el puerto del nodo");
+                return;
+            }
+        };
 
-    let master = match new_master {
-        Some(master) => master,
-        None => {
-            log_error!(logger, "No se pudo obtener el nodo maestro");
-            return;
-        }
-    };
-    master.start_replication(ip, port, cluster.clone(), logger.clone());
+        let master = match new_master {
+            Some(master) => master,
+            None => {
+                log_error!(logger, "No se pudo obtener el nodo maestro");
+                return;
+            }
+        };
 
-    let _ = meet(&header.ip.to_string(), header.port + 1000, cluster.clone(), &logger.clone());
+        master.start_replication(ip, port, cluster.clone(), logger.clone());
+
+        let _ = meet(&header.ip.to_string(), header.port + 1000, cluster.clone(), &logger.clone());
+        replication_started = false;
+     }
 
     let mut neighbors_id = Vec::new();
     match cluster.lock() {
