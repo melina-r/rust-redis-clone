@@ -5,7 +5,7 @@ use std::{
 
 use uuid::Uuid;
 
-use crate::node::{master::Master, neighbor_node::NeighborNode};
+use crate::node::{master::Master, neighbor_node::NeighborNode, replica::Replica};
 
 pub type ClusterInfoReference = Arc<Mutex<ClusterInfo>>;
 
@@ -17,6 +17,7 @@ pub struct ClusterInfo {
     assigned_hashslots: (u16, u16),
     master: Option<Master>,
     known_nodes: Vec<NeighborNode>, 
+    replicas: Vec<Replica>,
     last_ping: u64, //String,
     last_pong: u64, //String,
     last_vote_epoch: u64, 
@@ -34,6 +35,7 @@ impl ClusterInfo {
         assigned_hashslots: (u16, u16),
         master: Option<Master>,
         known_nodes: Vec<NeighborNode>,
+        replicas: Vec<Replica>,
         last_ping: u64,
         last_pong: u64,
         last_vote_epoch: u64,
@@ -49,6 +51,7 @@ impl ClusterInfo {
             assigned_hashslots,
             master,
             known_nodes,
+            replicas,
             last_ping,
             last_pong,
             last_vote_epoch,
@@ -97,6 +100,14 @@ impl ClusterInfo {
 
     pub fn get_mut_known_nodes(&mut self) -> &mut Vec<NeighborNode> {
         &mut self.known_nodes
+    }
+
+    pub fn get_replicas(&self) -> &Vec<Replica> {
+        &self.replicas
+    }
+
+    pub fn get_mut_replicas(&mut self) -> &mut Vec<Replica> {
+        &mut self.replicas
     }
 
     pub fn get_last_ping(&self) -> u64 {
@@ -219,5 +230,13 @@ impl ClusterInfo {
             return;
         }
         self.known_nodes.push(node);
+    }
+
+    pub fn remove_known_node(&mut self, node_id: Uuid) {
+        self.known_nodes.retain(|n| n.get_id() != node_id);
+    }
+
+    pub fn add_replica(&mut self, replica: Replica) {
+        self.replicas.push(replica);
     }
 }

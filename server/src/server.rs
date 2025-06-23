@@ -132,22 +132,30 @@ impl Server {
             }
         };
 
+        let mut master_stream: TcpStream;
         if let Some(master) = master_clone {
             let log_repl = log_channel.clone();
             let node_repl = Arc::clone(&node);
-            let mut master_stream = match master.start_replication(
-                ip,
-                port,
-                node_repl.clone(),
-                log_repl.clone()
-            ) {
-                Some(stream) => stream,
-                None => {
-                    log_error!(log_repl, "No se pudo conectar al nodo maestro.");
-                    println!("[ERR] No se pudo conectar al nodo maestro.");
-                    return None;
-                }
-            };
+
+            if let Ok(guard) = node.lock() {
+                master_stream = match master.start_replication(
+                    ip,
+                    port,
+                    guard.get_cluster_info(),
+                    log_repl.clone()
+                ) {
+                    Some(stream) => stream,
+                    None => {
+                        log_error!(log_repl, "No se pudo conectar al nodo maestro.");
+                        println!("[ERR] No se pudo conectar al nodo maestro.");
+                        return None;
+                    }
+                };
+            } else {
+                log_error!(log_repl, "No se pudo bloquear el nodo para iniciar la replicación.");
+                return None;
+            }
+            
 
             let handler = thread::spawn(move || {
                 log_info!(

@@ -1,7 +1,7 @@
 use std::{
     io::{Read, Write},
-    net::{SocketAddr, TcpStream},
-    sync::{Arc, Mutex, MutexGuard, mpsc::Sender},
+    net::{Ipv4Addr, SocketAddr, TcpStream},
+    sync::{mpsc::Sender, Arc, Mutex, MutexGuard},
     thread::{self, sleep},
     time::{self, Duration},
 };
@@ -17,10 +17,7 @@ use crate::{
     commands::errors::CommandError,
     logs::{log_debug, log_error, log_info, log_warning},
     node::{
-        cluster_info::{ClusterInfo, ClusterInfoReference},
-        neighbor_node::NeighborNode,
-        redis_node::Node,
-        replica::Replica,
+        cluster_info::{self, ClusterInfo, ClusterInfoReference}, master::{self, Master}, neighbor_node::NeighborNode, redis_node::Node, replica::Replica
     },
 };
 
@@ -368,6 +365,9 @@ fn handle_ping_message(
     logger: &Sender<Vec<u8>>,
     cluster: ClusterInfoReference,
 ) {
+    let mut new_master = None;
+    let mut self_ip = None;
+    let mut self_port = None;
     match cluster.lock() {
         Ok(mut cluster_guard) => {
             if cluster_guard.get_master_id() != Some(header.node_id)
@@ -380,6 +380,14 @@ fn handle_ping_message(
                     header.node_id
                 );
 
+                let mut new = Master::new(header.ip, header.port + 1000);
+                new.set_id(header.node_id);
+
+                new_master = Some(new);
+
+                self_ip = Some(cluster_guard.get_ip());
+                self_port = Some(cluster_guard.get_port());
+
                 cluster_guard.set_master_id(header.node_id);
                 cluster_guard.set_master_ip(header.ip);
                 cluster_guard.set_master_port(header.port);
@@ -390,6 +398,33 @@ fn handle_ping_message(
             return;
         }
     };
+
+    let ip = match self_ip {
+        Some(ip) => ip,
+        None => {
+            log_error!(logger, "No se pudo obtener la IP del nodo");
+            return;
+        }
+    };
+
+    let port = match self_port {
+        Some(port) => port,
+        None => {
+            log_error!(logger, "No se pudo obtener el puerto del nodo");
+            return;
+        }
+    };
+
+    let master = match new_master {
+        Some(master) => master,
+        None => {
+            log_error!(logger, "No se pudo obtener el nodo maestro");
+            return;
+        }
+    };
+    master.start_replication(ip, port, cluster.clone(), logger.clone());
+
+    let _ = meet(&header.ip.to_string(), header.port + 1000, cluster.clone(), &logger.clone());
 
     let mut neighbors_id = Vec::new();
     match cluster.lock() {
@@ -642,7 +677,7 @@ fn start_failover_process(cluster: ClusterInfoReference, logger: &Sender<Vec<u8>
 
     let mut rng = rand::thread_rng();
     let sleep_rand: i32 = rng.gen_range(500..1000);
-    sleep(Duration::from_millis(sleep_rand as u64));
+    sleep(Duration::from_millis(30000 + sleep_rand as u64)); // espero un pingpong completo mas un delay aleatorio para que no manden las dos replicas al mismo tiempo
 
     if let Ok(mut guard) = cluster.lock() {
         let epoch = guard.get_config_epoch();
@@ -792,12 +827,17 @@ fn self_promote_to_master(cluster: ClusterInfoReference, logger: &Sender<Vec<u8>
     let mut old_master_id = None;
     let my_slots: (u16, u16);
     let mut my_id = Uuid::from_u128(0);
+    let ip: Ipv4Addr;
+    let port: u16;
 
     if let Ok(mut guard) = cluster.lock() {
         // Guardar info para remover master luego
         old_master_id = guard.get_master_id();
         my_slots = guard.get_assigned_hashslots();
         my_id = guard.get_node_id();
+
+        ip = guard.get_ip();
+        port = guard.get_port();
 
         guard.remove_master();
         let config_epoch = guard.get_config_epoch();
@@ -836,6 +876,9 @@ fn self_promote_to_master(cluster: ClusterInfoReference, logger: &Sender<Vec<u8>
             }
         }
     }
+
+    // abrir stream y lanzar hilo para replicas
+    Node::connect_replicas(cluster.clone(), logger.clone(), ip, port + 1000);
 
     log_info!(logger, "Enviando PING a todos los nodos conocidos");
     if let Ok(mut guard) = cluster.lock() {
@@ -944,10 +987,10 @@ fn handle_failover_auth_request(
         let bytes: Vec<u8>;
         match cluster.lock() {
             Ok(mut guard) => {
-                guard.set_last_vote_epoch(header.config_epoch + 1);
+                guard.set_last_vote_epoch(header.config_epoch);
                 log_info!(
                     logger,
-                    "Incrementando last_vote_epoch a {}",
+                    "Actualizando last_vote_epoch a {}",
                     guard.get_last_vote_epoch()
                 );
                 let message = build_failover_auth_ack_message(guard);
@@ -1102,7 +1145,6 @@ pub fn handle_messages(
 pub fn handle_replicas(
     logger: &Sender<Vec<u8>>,
     mut stream: TcpStream,
-    replicas: ReplicasReference,
     clusterinfo: Arc<Mutex<ClusterInfo>>,
 ) {
     log_info!(logger, "Conexion aceptada para replica nueva");
@@ -1128,8 +1170,11 @@ pub fn handle_replicas(
                             );
 
                             if let Some(new_repl) = new_replica {
-                                if let Ok(mut repl_vec) = replicas.lock() {
-                                    repl_vec.push(new_repl);
+                                if let Ok(mut guard) = cluster.lock() {
+                                    guard.add_replica(new_repl);
+                                } else {
+                                    log_error!(logger, "Error al lockear cluster_info");
+                                    return;
                                 }
 
                                 log_info!(

@@ -6,8 +6,7 @@ use std::{
 use uuid::Uuid;
 
 use crate::{
-    logs::{log_debug, log_error, log_info},
-    node::redis_node::Node,
+    commands::cluster_commands::cluster, logs::{log_debug, log_error, log_info}, node::{cluster_info::ClusterInfoReference, redis_node::Node}
 };
 
 #[derive(Clone)]
@@ -58,22 +57,12 @@ impl Master {
         &self,
         self_ip: Ipv4Addr,
         self_port: u16,
-        node: Arc<Mutex<Node>>,
+        cluster_info: ClusterInfoReference,
         log_channel: Sender<Vec<u8>>,
     ) -> Option<TcpStream> {
         log_info!(log_channel, "Conectando al nodo maestro: {}", self.ip);
 
-        let mut node_ref = match node.lock() {
-            Ok(node) => node,
-            Err(_) => {
-                log_error!(
-                    log_channel,
-                    "No se pudo bloquear el nodo para la replicacion."
-                );
-                return None;
-            }
-        };
-        let _ = Node::connect_to_master(&mut node_ref, self.ip, self.port);
+        let _ = Node::connect_to_master(cluster_info, log_channel.clone(), self.ip, self.port);
         log_debug!(log_channel, "Conexion al nodo maestro establecida.");
 
         let port_replication = self_port + 1000;

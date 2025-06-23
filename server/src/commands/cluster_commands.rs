@@ -5,6 +5,7 @@ pub mod cluster {
     use crate::logs::log_info;
     use crate::node::cluster_bus;
     use crate::node::cluster_info::ClusterInfo;
+    use crate::node::cluster_info::ClusterInfoReference;
     use crate::node::neighbor_node::NeighborNode;
     use crate::node::redis_node::Node;
     use cluster_protocol::Message;
@@ -97,12 +98,12 @@ pub mod cluster {
         Ok(stream)
     }
 
-    pub fn launch_receive_thread(node: &mut Node, stream: TcpStream) {
-        let logger = node.get_logger().clone();
-        let cluster = node.get_cluster_info();
+    pub fn launch_receive_thread(cluster_info: ClusterInfoReference, logger: &Sender<Vec<u8>>, stream: TcpStream) {
+        let cluster_info = cluster_info.clone();
+        let logger = logger.clone();
         thread::spawn(move || {
-            log_info!(logger, "Hilo de recepción de mensajes iniciado");
-            cluster_bus::handle_messages(stream, logger.clone(), cluster.clone());
+            log_info!(logger.clone(), "Hilo de recepción de mensajes iniciado");
+            cluster_bus::handle_messages(stream, logger, cluster_info);
         });
     }
 
@@ -142,7 +143,7 @@ pub mod cluster {
 
             log_debug!(logger, "Vamos a lanzar el hilo de recepción de mensajes");
             // Crear hilo para recibir mensajes
-            launch_receive_thread(node, stream);
+            launch_receive_thread(node.get_cluster_info(), node.get_logger(), stream);
 
             // Retornar OK
             let serializer = Serializer::new();
@@ -177,14 +178,14 @@ pub mod cluster {
     }
 
     pub fn replicas(node: &mut Node, mut _elements: Vec<String>) -> Result<Vec<u8>, CommandError> {
-        match node.get_replicas_reference().lock() {
-            Ok(vec) => {
+        match node.get_cluster_info().lock() {
+            Ok(guard) => {
                 log_debug!(node.get_logger(), "Obteniendo réplicas del nodo");
-                if vec.is_empty() {
+                if guard.get_replicas().is_empty() {
                     log_debug!(node.get_logger(), "No hay réplicas registradas");
                     return Ok(Vec::new());
                 }
-                let ids: Vec<String> = vec
+                let ids: Vec<String> = guard.get_replicas()
                     .iter()
                     .map(|repl| format!("{}", repl.get_node_id()))
                     .collect();
