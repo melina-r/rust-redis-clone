@@ -59,9 +59,9 @@ impl Default for SpreadsheetApp {
 impl SpreadsheetApp {
     pub fn new(user: String, name: String) -> Self{
         let mut router = RedisRouter::new().unwrap();
-        let _ = router.subscribe_to_channel(&name);
+        let _ = router.subscribe_to_channel_without_response(&name);
         let message = format!("join|{}", user);
-        router.publish_to_channel(&name, &message).unwrap();
+        router.publish_to_channel_without_response(&name, &message).unwrap();
         let receiver = router.start_reading_responses();
         let mut sheet = Spreadsheet::default();
         sheet.rows = 20;

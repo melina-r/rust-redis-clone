@@ -4,8 +4,10 @@ use eframe::egui::{self, Vec2};
 use graphic_interface::spreadsheet_view::SpreadsheetApp;
 use graphic_interface::document_view::DocumentEditor;
 use graphic_interface::username_view::UsernameApp;
+use graphic_interface::menu_view::MainApp;
 
 fn main() -> Result<(), eframe::Error> {
+    
     let (tx, rx) = mpsc::channel();
 
     let app = UsernameApp::new(tx); // pasamos el sender
@@ -18,7 +20,7 @@ fn main() -> Result<(), eframe::Error> {
 
     if let Ok(username) = rx.recv() {
         println!("Usuario confirmado: {}", username);
-        
+        /* 
         let options = eframe::NativeOptions {
             viewport: egui::ViewportBuilder::default()
                 .with_inner_size(Vec2::new(800.0, 600.0)),
@@ -29,8 +31,16 @@ fn main() -> Result<(), eframe::Error> {
             "Hoja de Cálculo",
             options,
             Box::new(|_cc| Ok(Box::new(SpreadsheetApp::new(username, "3.csv".to_string())))),
+        )?;*/
+
+        let options = eframe::NativeOptions::default();
+        eframe::run_native(
+            "Menu App",
+            options,
+            Box::new(|_cc| Ok(Box::new(MainApp::new(username)))),
         )?;
     };
+    
 
     Ok(())
 

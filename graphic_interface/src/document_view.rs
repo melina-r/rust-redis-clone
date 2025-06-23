@@ -20,9 +20,9 @@ impl Default for DocumentEditor {
     fn default() -> Self {
         let mut router = RedisRouter::new().unwrap();
         let document_name = "3".to_string();
-        let _ = router.subscribe_to_channel(&document_name);
+        let _ = router.subscribe_to_channel_without_response(&document_name);
         let receiver = router.start_reading_responses();
-        router.publish_to_channel(&document_name, "join|TEST").unwrap();
+        router.publish_to_channel_without_response(&document_name, "join|TEST").unwrap();
         Self {
             response_receiver: receiver,
             last_response: String::new(),
@@ -74,6 +74,10 @@ impl DocumentEditor {
             }
         }        
         Some(vec_msg)
+    }
+
+    fn close_connection(&mut self) {
+
     }
 
     fn apply_diff(&mut self, message: Vec<String>) -> Option<()>{

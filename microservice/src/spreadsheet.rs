@@ -168,7 +168,7 @@ pub fn update_spreadsheet_cells_in_redis(
 pub fn get_mset_cells_message(spread_sheet: &SpreadSheet) -> String {
     let mut message = String::from("MSET ");
     for (cell, content) in &spread_sheet.cell_map {
-        let cell_slot = format!("{}:{}", spread_sheet.name, cell);
+        let cell_slot = format!("{{{}}}:{}", spread_sheet.name, cell);
         message.push_str(&format!("{} {} ", cell_slot, content));
     }
     message.trim_end().to_string()

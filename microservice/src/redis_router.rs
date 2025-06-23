@@ -123,6 +123,37 @@ impl RedisRouter {
             .map_err(|e| format!("Error al enviar SUBSCRIBE: {}", e)) */
     }
 
+    pub fn subscribe_to_channel_without_response(&mut self, channel: &str) -> Result<(), String> {
+        println!("{}", format!("subscribe {}", channel));
+        send_message_without_response(&mut self.channels_client, &format!("subscribe {}", channel))
+        /* let cmd = format!(
+            "*2\r\n$9\r\nSUBSCRIBE\r\n${}\r\n{}\r\n",
+            channel.len(),
+            channel
+        );
+
+        self.channels_client
+            .stream
+            .write_all(cmd.as_bytes())
+            .map_err(|e| format!("Error al enviar SUBSCRIBE: {}", e)) */
+    }
+/* 
+    pub fn unsubscribe_to_channel(&mut self, channel: &str) -> Result<RespValue, String> {
+        println!
+        println!("{}", format!("unsubscribe {}", channel));
+        send_message_without_response(&mut self.channels_client, &format!("unsubscribe {}", channel))
+        /* let cmd = format!(
+            "*2\r\n$9\r\nSUBSCRIBE\r\n${}\r\n{}\r\n",
+            channel.len(),
+            channel
+        );
+
+        self.channels_client
+            .stream
+            .write_all(cmd.as_bytes())
+            .map_err(|e| format!("Error al enviar SUBSCRIBE: {}", e)) */
+    }*/
+
     pub fn start_reading_responses(&self) -> Receiver<String>{
         self.channels_client.read_responses_with_receiver()
     }
