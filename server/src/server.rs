@@ -1,7 +1,7 @@
-use crate::commands::channels::channel::{publish_message, subscribe, unsubscribe};
+use crate::commands::channels::channel::{publish_message, subscribe, unsubscribe, unsubscribe_for_all};
 use crate::commands::cluster_commands::cluster::*;
 use crate::commands::errors::CommandError;
-use crate::logs::{log_debug, log_error, log_info};
+use crate::logs::{log_debug, log_error, log_info, log_warning};
 use crate::node::{self};
 use crate::node::redis_node::Node;
 use channels::channel_controller::ChannelController;
@@ -340,6 +340,10 @@ impl Server {
             }
             bytes_read = read_from_stream(stream, &mut buffer, logger);
         }
+        if let Ok(ctrl) = controller.lock() {
+            let _ = unsubscribe_for_all(ctrl, id);
+        }
+        log_warning!("Se ha cerrado la conexion de canales con el cliente ", "{}", id);
     }
 
     fn generate_id() -> String {

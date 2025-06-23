@@ -29,10 +29,8 @@ impl Channel {
     ///
     /// En caso de que el canal no exista el mensaje se descarta.
     pub fn publish_message(&self, message: String) -> Result<(), std::io::Error> {
-        println!("PUBLISHING MESSAGE");
         let serializer = Serializer::new();
         for mut stream in self.subscribers.values() {
-            println!("Enviando mensaje a: {}", stream.peer_addr().unwrap());
             let reply: [&String; 3] = [&"message".to_string(), &self.name, &message];
             let msg = serializer.serialize_bulk_strings_array_with_references(&reply);
 
