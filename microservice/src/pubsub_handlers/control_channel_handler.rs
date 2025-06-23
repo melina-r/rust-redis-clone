@@ -1,18 +1,15 @@
 use crate::{
-    document::{self, Document}, 
-    spreadsheet::{self, SpreadSheet},
-    logs::{log_error, log_info, log_warning, logger::{self, Logger}},  
-    utils::{ArcMutexDocumentsHashmap, ArcMutexSpreadSheetsHashmap, ArcMutexRedisRouter, TYPE_CREATE, DOC_EXTENSION, CSV_EXTENSION}};
+    document::{self, Document}, logs::{log_error, log_info, log_warning, logger::{self, Logger}}, spreadsheet::{self, SpreadSheet}, utils::{ArcMutexDocumentsHashmap, ArcMutexFilesHashmap, ArcMutexRedisRouter, ArcMutexSpreadSheetsHashmap, CSV_EXTENSION, DOC_EXTENSION, TYPE_CREATE}};
 use std::{sync::{mpsc::Sender}};
 
-pub fn handle_control_message(logger: Sender<Vec<u8>>, documents: ArcMutexDocumentsHashmap, spread_sheets: ArcMutexSpreadSheetsHashmap, router: ArcMutexRedisRouter, message: &str) {
+pub fn handle_control_message(logger: Sender<Vec<u8>>, files: ArcMutexFilesHashmap, router: ArcMutexRedisRouter, message: &str) {
     //Estructura esperada del mensaje: user|nombre documento
     println!("Mensaje de control recibido: {}", message);
     let parts = message.split('|').collect::<Vec<&str>>();
     
     match parts.get(0){
         Some(&TYPE_CREATE) => {
-            handle_create_message(logger, documents, spread_sheets, router, parts);
+            handle_create_message(logger, files, router, parts);
         },
         _ => {
             log_warning!(logger, "Tipo de mensaje de control no reconocido: {}", message);
@@ -20,7 +17,7 @@ pub fn handle_control_message(logger: Sender<Vec<u8>>, documents: ArcMutexDocume
     }
 }
 
-fn handle_create_message(logger: Sender<Vec<u8>>, documents: ArcMutexDocumentsHashmap, spread_sheets: ArcMutexSpreadSheetsHashmap, router: ArcMutexRedisRouter, parts: Vec<&str>) {
+fn handle_create_message(logger: Sender<Vec<u8>>, files: ArcMutexFilesHashmap, router: ArcMutexRedisRouter, parts: Vec<&str>) {
     //FORMATO: create|<user>|<nombre_documento>
     if parts.len() == 3 {
         let user = parts[1];
@@ -32,17 +29,16 @@ fn handle_create_message(logger: Sender<Vec<u8>>, documents: ArcMutexDocumentsHa
         let _ = router_locked.subscribe_to_channel(doc_name); //TODO: aca habria que handlear el error de la suscripcion
         
 
+        let mut files_locked = files.lock().unwrap();
         match doc_extension {
             DOC_EXTENSION=> {
-                let mut docs_locked = documents.lock().unwrap();
-                document::save_new_document(&mut *router_locked, &mut *docs_locked, doc_name, user)
+                document::save_new_document(&mut *router_locked, &mut *files_locked, doc_name, user)
                     .unwrap_or_else(|e| println!("Error al guardar el nuevo documento: {}", e));
                 println!("Documento '{}' creado por usuario '{}'", doc_name, user);
                 return
             },
             CSV_EXTENSION=> {
-                let mut spread_sheets_locked = spread_sheets.lock().unwrap();
-                spreadsheet::save_new_spreadsheet(&mut *router_locked, &mut *spread_sheets_locked, doc_name, user)
+                spreadsheet::save_new_file(&mut *router_locked, &mut *files_locked, doc_name, user)
                     .unwrap_or_else(|e| println!("Error al guardar la nueva hoja de calculo: {}", e));
                 println!("Hoja de calculo '{}' creada por usuario '{}'", doc_name, user);
                 return
