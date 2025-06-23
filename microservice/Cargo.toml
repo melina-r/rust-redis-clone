@@ -1,0 +1,11 @@
+[package]
+name = "microservice"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+client = { path = "../client" }
+protocol = { path = "../protocol" }
+diff = { path = "../diff" }
+chrono = "0.4.41"
+crc16 = "0.4.0"
