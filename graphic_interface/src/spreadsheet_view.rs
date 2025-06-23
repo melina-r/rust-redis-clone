@@ -3,12 +3,11 @@ use diff::diff::*;
 use eframe::egui;
 use microservice::redis_router::RedisRouter;
 use protocol::{parser::Parser, resp_value::RespValue};
-type CellKey = (usize, usize); // (row, column)
+type CellKey = (usize, usize);
 
 #[derive(Default, Clone)]
 struct Cell {
     value: String,
-    // futuro: fórmula, tipo de dato, estilo, etc.
 }
 
 impl Cell {
@@ -33,28 +32,6 @@ pub struct SpreadsheetApp {
     user: String,
 }
 
-impl Default for SpreadsheetApp {
-    fn default() -> Self {
-        let mut router = RedisRouter::new().unwrap();
-        let document_name = "3".to_string();
-        let _ = router.subscribe_to_channel(&document_name);
-        let receiver = router.start_reading_responses();
-        router.publish_to_channel(&document_name, "join|TEST").unwrap();
-        let mut sheet = Spreadsheet::default();
-        sheet.rows = 20;
-        sheet.cols = 10;
-        Self { 
-            response_receiver: receiver,
-            last_response: String::new(),
-            diff_text: String::new(),
-            sheet,
-            user: "TEST".to_string(),
-            document_name: document_name.clone(),
-            router: router 
-        }
-    } 
-    
-}
 
 impl SpreadsheetApp {
     pub fn new(user: String, name: String) -> Self{
@@ -63,17 +40,15 @@ impl SpreadsheetApp {
         let message = format!("join|{}", user);
         router.publish_to_channel_without_response(&name, &message).unwrap();
         let receiver = router.start_reading_responses();
-        let mut sheet = Spreadsheet::default();
-        sheet.rows = 20;
-        sheet.cols = 10;
+        let sheet = Spreadsheet { rows: 20, cols: 10, ..Default::default()}; 
         Self {
             response_receiver: receiver,
             last_response: String::new(),
-            sheet: sheet,
+            sheet,
             diff_text: String::new(),
-            user: user,
+            user,
             document_name: name.clone(),
-            router: router
+            router
         }
     }
 
@@ -87,11 +62,8 @@ impl SpreadsheetApp {
         if let RespValue::Array(data) = parse_message{
             match data{
                 Some(vec) => for element in vec{
-                    if let RespValue::BulkString(s) = element{
-                        match s {
-                            Some(val) => vec_msg.push(val),
-                            None => (),
-                        }
+                    if let RespValue::BulkString(Some(val)) = element{
+                        vec_msg.push(val) 
                     }
                 },
                 None => return None,
@@ -101,18 +73,12 @@ impl SpreadsheetApp {
     }
 
     fn apply_diff(&mut self, message: Vec<String>) -> Option<()>{
-        let instruction: &String = match message.get(2){
-            Some(ins) =>  ins,
-            None => return None,
-        };
+        let instruction: &String = message.get(2)?;
         let instruction_vec = instruction.splitn(3, '|').collect::<Vec<&str>>();
         match instruction_vec[0]{
             "update" => if instruction_vec[1] != self.user{
                 let (key,diff_ops) = self.parse_update_content(instruction_vec[2].to_string());
-                match self.sheet.cells.get_mut(&key){
-                    Some(cell) => cell.value = apply_diff_ops_lcs(cell.value.as_str(), &diff_ops),
-                    None => (),
-                }
+                if let Some(cell) = self.sheet.cells.get_mut(&key) { cell.value = apply_diff_ops_lcs(cell.value.as_str(), &diff_ops) }
             },
             "accept_join" => self.sheet.cells = self.parse_complete_sheet(instruction_vec[2].to_string()),
             &_ => return None,
@@ -180,10 +146,7 @@ impl SpreadsheetApp {
 impl eframe::App for SpreadsheetApp {
     fn update(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
         while let Ok(msg) = self.response_receiver.try_recv() {
-            match self.parse_messsage(msg.clone()){
-                Some(value) => {self.apply_diff(value);},
-                None => (),
-            }
+            if let Some(value) = self.parse_messsage(msg.clone()) {self.apply_diff(value);}
             self.last_response = msg;
         }
 
@@ -220,8 +183,8 @@ impl eframe::App for SpreadsheetApp {
                                 let cell = self
                                     .sheet
                                     .cells
-                                    .entry(key.clone())
-                                    .or_insert_with(Default::default);
+                                    .entry(key)
+                                    .or_default();
                                 let old_value = cell.value.clone();
                                 let response = ui.add(
                                     egui::TextEdit::singleline(&mut cell.value)

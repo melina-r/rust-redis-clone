@@ -1,6 +1,6 @@
 use std::sync::mpsc::Sender;
 
-use eframe::egui::{self, Align, FontId, RichText, TextStyle, Ui};
+use eframe::egui::{self, Align, FontId, RichText, Ui};
 
 pub struct UsernameApp {
     username_input: String,
@@ -17,17 +17,14 @@ impl UsernameApp {
 
     fn try_send_and_close(&mut self, ui: &mut Ui) {
         let trimmed = self.username_input.trim().to_string();
-        if !trimmed.is_empty() {
-            if self.tx.send(trimmed).is_ok() {
+        if !trimmed.is_empty() && self.tx.send(trimmed).is_ok() {
                 ui.ctx().send_viewport_cmd(egui::ViewportCommand::Close);
-            }
         }
     }
 }
 
-
 impl eframe::App for UsernameApp {
-    fn update(&mut self, ctx: &egui::Context, frame: &mut eframe::Frame) {
+    fn update(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
         egui::CentralPanel::default().show(ctx, |ui| {
             if ui.button("🌓 Cambiar modo").clicked() {
             let is_dark = ctx.style().visuals.dark_mode;

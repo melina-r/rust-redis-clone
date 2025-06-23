@@ -4,15 +4,11 @@ use protocol::{
     parser::Parser, resp_value::RespValue,
 };
 
-use crate::{document::{self, Document}, logs::{log_error, log_info, log_warning, logger::{self, Logger}}, redis_router::RedisRouter, spreadsheet::{self, SpreadSheet}, utils::{ArcMutexFilesHashmap, CSV_EXTENSION, DOC_EXTENSION}};
+use crate::{document::{self}, logs::{log_error, log_info, logger::Logger}, redis_router::RedisRouter, spreadsheet::{self}, utils::{ArcMutexFilesHashmap}};
 use crate::utils::{CONTROL_CHANNEL_NAME, LOG_PUBSUB_FILE, LOG_PERSISTENCE_FILE};
 use crate::pubsub_handlers::control_channel_handler;
 use crate::pubsub_handlers::documents_channel_handler;
 
-type DocumentsHashmap = HashMap<String, Document>;
-type SpreadSheetsHashmap = HashMap<String, SpreadSheet>;
-type ArcMutexDocumentsHashmap = Arc<Mutex<DocumentsHashmap>>;
-type ArcMutexSpreadSheetsHashmap = Arc<Mutex<SpreadSheetsHashmap>>;
 type ArcMutexRedisRouter = Arc<Mutex<RedisRouter>>;
 pub struct Microservice {
     router: ArcMutexRedisRouter,
@@ -58,7 +54,7 @@ impl Microservice {
         
         let ms = Microservice {
             router: Arc::new(Mutex::new(router)),
-            files: files
+            files
         };
 
 
@@ -138,11 +134,11 @@ impl Microservice {
                                                 if channel == CONTROL_CHANNEL_NAME {
                                                     log_info!(logger, "[MENSAJE DE CANAL DE CONTROL] {}", msg);
                                                     // Si es un mensaje de control, se maneja de forma especial
-                                                    control_channel_handler::handle_control_message(logger.clone(), files.clone(), router.clone(),&msg);
+                                                    control_channel_handler::handle_control_message(logger.clone(), files.clone(), router.clone(),msg);
                                                 } else {
                                                     // Si es un mensaje de documento, se actualiza el documento correspondiente
                                                     log_info!(logger, "[MENSAJE DE DOCUMENTO] Canal: {}, Contenido: {}", channel, msg);
-                                                    documents_channel_handler::handle_documents_message(logger.clone(), files.clone(), router.clone(), channel, &msg);
+                                                    documents_channel_handler::handle_documents_message(logger.clone(), files.clone(), router.clone(), channel, msg);
                                                 }
                                             }
                                         }
@@ -180,7 +176,7 @@ impl Microservice {
                 for file_name in files_locked.keys() {
                     let file = files_locked.get(file_name).unwrap();
                     let mut router_locked = router.lock().unwrap();
-                    if let Err(e) = file.save_state(&mut *router_locked) {
+                    if let Err(e) = file.save_state(&mut router_locked) {
                         println!("Error al actualizar el archivo {}: {}", file_name, e);
                     } else {
                         println!("Archivo '{}' persistido correctamente.", file_name);

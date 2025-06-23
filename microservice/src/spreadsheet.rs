@@ -1,14 +1,10 @@
-use std::{
-    io::{Read, Write}, net::{Shutdown, TcpStream}, sync::{Arc, Mutex}, thread
-};
 use std::collections::HashMap;
 
-use client::client::Client;
-use protocol::resp_value::{self, RespValue};
+use protocol::resp_value::RespValue;
 use diff::diff::*;
 
 use crate::{errors::MicroserviceError, file::File, redis_router::RedisRouter};
-use crate::utils::{get_key_for_document, SPREADSHEETS_REDIS_KEY, PROP_USERS_NAME, FilesHashmap, SpreadSheetsHashmap};
+use crate::utils::{get_key_for_document, SPREADSHEETS_REDIS_KEY, PROP_USERS_NAME, FilesHashmap};
 
 pub struct SpreadSheet {
     pub name: String,
@@ -18,18 +14,14 @@ pub struct SpreadSheet {
 
 impl SpreadSheet {
     pub fn new(name: &str, username: &str) -> SpreadSheet {
+        let users = vec![username.to_string()];
 
-        let mut users = Vec::new();
-        users.push(username.to_string());
-
-        let spreed_sheet = SpreadSheet {
+        
+        SpreadSheet {
             name: name.to_string(),
             cell_map: HashMap::new(),
-            users: users,
-        };
-
-        return spreed_sheet;
-
+            users,
+        }
     }
 
     
@@ -71,7 +63,7 @@ impl File for SpreadSheet {
         let vec_diff = parse_string_to_vec_diff_ops(diff_op);
         let cell_current_content = self.cell_map.get(cell).unwrap_or(&String::new()).clone();
         let new_content = apply_diff_ops_lcs(&cell_current_content, &vec_diff);
-        if new_content == "" {
+        if new_content.is_empty() {
             self.cell_map.remove(cell);
             return;
         }
@@ -122,14 +114,13 @@ fn _save_state(spread_sheet: &SpreadSheet, router: &mut RedisRouter) -> Result<(
                 Err(e) => Err(format!("Error al actualizar los usuarios del documento: {}", e)),
             } 
         },
-        Err(e) => return Err(format!("Error al actualizar las celdas usadas: {}", e)),
+        Err(e) => Err(format!("Error al actualizar las celdas usadas: {}", e)),
     }
 }
 
 
 pub fn save_new_file(router: &mut RedisRouter, spread_sheets: &mut FilesHashmap, name: &str, username: &str) -> Result<(), String> {
         //Primero guardamos el nombre del documento en la lista de documentos
-        let name = name;
         let message = format!("LPUSH {} {}", SPREADSHEETS_REDIS_KEY, name);
         let local_spread_sheet = SpreadSheet::new(name, username);
         match router.send_command_message(&message) {
@@ -166,7 +157,7 @@ pub fn update_spreadsheet_cells_keys_in_redis(
     match router.send_command_message(&message_remove) {
         Ok(_) => {
             // Luego, agregamos las nuevas celdas usadas
-            if (used_cells.is_empty()) {
+            if used_cells.is_empty() {
                 return Ok(());
             }
             let mut message = format!("LPUSH {}", key_used_cells);
@@ -187,7 +178,7 @@ pub fn update_spreadsheet_cells_in_redis(
     router: &mut RedisRouter,
     spread_sheet: &SpreadSheet,
 ) -> Result<(), String> {
-    if (spread_sheet.cell_map.is_empty()) {
+    if spread_sheet.cell_map.is_empty() {
         return Ok(()); // No hay celdas que actualizar
     }
     let message = get_mset_cells_message(spread_sheet);
@@ -197,11 +188,11 @@ pub fn update_spreadsheet_cells_in_redis(
                 RespValue::SimpleString(_) => {
                     Ok(())
                 },
-                RespValue::Error(e) => return Err(format!("Error en Redis al actualizar las celdas: {}", e)),
-                _ => return Err("Respuesta inesperada de Redis al actualizar las celdas".to_string()),
+                RespValue::Error(e) => Err(format!("Error en Redis al actualizar las celdas: {}", e)),
+                _ => Err("Respuesta inesperada de Redis al actualizar las celdas".to_string()),
             }
         },
-        Err(e) => return Err(format!("Error al enviar el mensaje de actualizacion de celdas: {}", e)),
+        Err(e) => Err(format!("Error al enviar el mensaje de actualizacion de celdas: {}", e)),
     }
 
 }
@@ -264,7 +255,7 @@ pub fn get_existing_files(router: &mut RedisRouter, files: &mut FilesHashmap) ->
             }
             Ok(())
         }
-        RespValue::Error(s) => Ok(()), //Sería que no existe nada en la clave todavia pero esta bien
+        RespValue::Error(_s) => Ok(()), //Sería que no existe nada en la clave todavia pero esta bien
         _ => Err(MicroserviceError::UnexpectedRedisResponse),
     }
 }

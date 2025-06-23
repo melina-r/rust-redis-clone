@@ -45,7 +45,7 @@ macro_rules! log_warning {
 }
 pub(crate) use log_warning;
 
-macro_rules! log_debug {
+macro_rules! _log_debug {
     ($logger:expr, $fmt:expr $(, $arg:expr)* $(,)?) => {{
         let msg = format!("[DEBUG] {}", format!($fmt $(, $arg)*));
         if let Err(e) = $logger.send(msg.into_bytes()) {
@@ -53,4 +53,3 @@ macro_rules! log_debug {
         }
     }};
 }
-pub(crate) use log_debug;

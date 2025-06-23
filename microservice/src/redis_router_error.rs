@@ -1,4 +1,4 @@
-use std::fmt::{self, Error};
+use std::fmt::{self};
 #[derive(Debug, PartialEq)]
 
 pub enum RedisRouterError {

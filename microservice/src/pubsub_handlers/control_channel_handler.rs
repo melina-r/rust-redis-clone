@@ -1,5 +1,5 @@
 use crate::{
-    document::{self, Document}, logs::{log_error, log_info, log_warning, logger::{self, Logger}}, spreadsheet::{self, SpreadSheet}, utils::{ArcMutexDocumentsHashmap, ArcMutexFilesHashmap, ArcMutexRedisRouter, ArcMutexSpreadSheetsHashmap, CSV_EXTENSION, DOC_EXTENSION, TYPE_CREATE, TYPE_LIST_DOCUMENTS}};
+    document::{self}, logs::{log_error, log_info, log_warning}, spreadsheet::{self}, utils::{ArcMutexFilesHashmap, ArcMutexRedisRouter, CSV_EXTENSION, DOC_EXTENSION, TYPE_CREATE, TYPE_LIST_DOCUMENTS}};
 use std::{sync::{mpsc::Sender}};
 
 pub fn handle_control_message(logger: Sender<Vec<u8>>, files: ArcMutexFilesHashmap, router: ArcMutexRedisRouter, message: &str) {
@@ -7,12 +7,12 @@ pub fn handle_control_message(logger: Sender<Vec<u8>>, files: ArcMutexFilesHashm
     println!("Mensaje de control recibido: {}", message);
     let parts = message.split('|').collect::<Vec<&str>>();
     
-    match parts.get(0){
+    match parts.first(){
         Some(&TYPE_CREATE) => {
             handle_create_message(logger, files, router, parts);
         },
         Some(&TYPE_LIST_DOCUMENTS) => {
-            handle_list_message(logger, files, router, parts);
+            handle_list_message(logger, files, router);
         }
         _ => {
             log_warning!(logger, "Tipo de mensaje de control no reconocido: {}", message);
@@ -35,20 +35,17 @@ fn handle_create_message(logger: Sender<Vec<u8>>, files: ArcMutexFilesHashmap, r
         let mut files_locked = files.lock().unwrap();
         match doc_extension {
             DOC_EXTENSION=> {
-                document::save_new_document(&mut *router_locked, &mut *files_locked, doc_name, user)
+                document::save_new_document(&mut router_locked, &mut files_locked, doc_name, user)
                     .unwrap_or_else(|e| println!("Error al guardar el nuevo documento: {}", e));
                 println!("Documento '{}' creado por usuario '{}'", doc_name, user);
-                return
             },
             CSV_EXTENSION=> {
-                spreadsheet::save_new_file(&mut *router_locked, &mut *files_locked, doc_name, user)
+                spreadsheet::save_new_file(&mut router_locked, &mut files_locked, doc_name, user)
                     .unwrap_or_else(|e| println!("Error al guardar la nueva hoja de calculo: {}", e));
                 println!("Hoja de calculo '{}' creada por usuario '{}'", doc_name, user);
-                return
             },
             _ => {
                 log_error!(logger, "Extensión de documento no soportada: {}", doc_extension);
-                return;
             }
         }
 
@@ -57,7 +54,7 @@ fn handle_create_message(logger: Sender<Vec<u8>>, files: ArcMutexFilesHashmap, r
     }
 }
 
-fn handle_list_message(logger: Sender<Vec<u8>>, files: ArcMutexFilesHashmap, router: ArcMutexRedisRouter, parts: Vec<&str>) {    
+fn handle_list_message(logger: Sender<Vec<u8>>, files: ArcMutexFilesHashmap, router: ArcMutexRedisRouter) {    
 
         let files_locked = files.lock().unwrap();
         let docs_name = files_locked.keys().cloned().collect::<Vec<_>>().join("|");

@@ -14,8 +14,8 @@ impl fmt::Display for MicroserviceError {
         let message = match self {
             MicroserviceError::ChannelCreationError(name) => format!("Error creating channel for document {}", name),
             MicroserviceError::ChannelBadMessage(name) => format!("Channel Bad Message: {}", name),
-            MicroserviceError::ClientError => format!("Client Error"),
-            MicroserviceError::UnexpectedRedisResponse => format!("Unexpected Redis Response"),
+            MicroserviceError::ClientError => "Client Error".to_string(),
+            MicroserviceError::UnexpectedRedisResponse => "Unexpected Redis Response".to_string(),
             MicroserviceError::RedisError(err) => format!("Redis Error: {}", err),
         };
         write!(f, "{}", message)

@@ -121,9 +121,6 @@ impl Client {
                 if value == 0 {
                     return String::new();
                 }
-
-                let mut parser = Parser::new();
-
                 println!("read() devolvió value = {}", value);
                 String::from_utf8_lossy(&data[..value]).to_string()
             }

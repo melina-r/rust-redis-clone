@@ -1,8 +1,7 @@
-use std::{fmt::format, sync::mpsc::Receiver};
+use std::sync::mpsc::Receiver;
 
 use diff::diff::*;
-use eframe::{egui, App, Frame, CreationContext};
-use egui::Vec2;
+use eframe::{egui, App, Frame};
 use microservice::redis_router::RedisRouter;
 use protocol::{parser::Parser, resp_value::RespValue};
 
@@ -14,25 +13,6 @@ pub struct DocumentEditor {
     router: RedisRouter,
     document_name: String,
     user: String,
-}
-
-impl Default for DocumentEditor {
-    fn default() -> Self {
-        let mut router = RedisRouter::new().unwrap();
-        let document_name = "3".to_string();
-        let _ = router.subscribe_to_channel_without_response(&document_name);
-        let receiver = router.start_reading_responses();
-        router.publish_to_channel_without_response(&document_name, "join|TEST").unwrap();
-        Self {
-            response_receiver: receiver,
-            last_response: String::new(),
-            content: String::new(),
-            diff_text: String::new(),
-            user: "TEST".to_string(),
-            document_name: document_name.clone(),
-            router: router
-        }
-    }
 }
 
 impl DocumentEditor {
@@ -47,9 +27,9 @@ impl DocumentEditor {
             last_response: String::new(),
             content: String::new(),
             diff_text: String::new(),
-            user: user,
+            user,
             document_name: name.clone(),
-            router: router
+            router
         }
     }
 
@@ -63,11 +43,8 @@ impl DocumentEditor {
         if let RespValue::Array(data) = parse_message{
             match data{
                 Some(vec) => for element in vec{
-                    if let RespValue::BulkString(s) = element{
-                        match s {
-                            Some(val) => vec_msg.push(val),
-                            None => (),
-                        }
+                    if let RespValue::BulkString(Some(val)) = element{
+                        vec_msg.push(val) 
                     }
                 },
                 None => return None,
@@ -76,15 +53,8 @@ impl DocumentEditor {
         Some(vec_msg)
     }
 
-    fn close_connection(&mut self) {
-
-    }
-
     fn apply_diff(&mut self, message: Vec<String>) -> Option<()>{
-        let instruction: &String = match message.get(2){
-            Some(ins) =>  ins,
-            None => return None,
-        };
+        let instruction: &String = message.get(2)?;
         let instruction_vec = instruction.splitn(3, '|').collect::<Vec<&str>>();
         println!("{instruction}");
         match instruction_vec[0]{
@@ -103,10 +73,7 @@ impl DocumentEditor {
 impl App for DocumentEditor {
     fn update(&mut self, ctx: &egui::Context, _frame: &mut Frame) {
         while let Ok(msg) = self.response_receiver.try_recv() {
-            match self.parse_messsage(msg.clone()){
-                Some(value) => {self.apply_diff(value);},
-                None => (),
-            }
+            if let Some(value) = self.parse_messsage(msg.clone()) {self.apply_diff(value);}
             self.last_response = msg;
         }
 

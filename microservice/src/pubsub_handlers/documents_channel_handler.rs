@@ -1,5 +1,5 @@
 use crate::{
-    file::File, logs::{log_error, log_info, log_warning, logger::{self, Logger}}, utils::{ArcMutexFilesHashmap, ArcMutexRedisRouter, TYPE_ACCEPT_JOIN, TYPE_JOIN, TYPE_UPDATE}};
+    file::File, logs::{log_error, log_info, log_warning}, utils::{ArcMutexFilesHashmap, ArcMutexRedisRouter, TYPE_ACCEPT_JOIN, TYPE_JOIN, TYPE_UPDATE}};
 use std::{sync::{mpsc::Sender}};
 
 pub fn handle_documents_message(logger: Sender<Vec<u8>>,files: ArcMutexFilesHashmap, router: ArcMutexRedisRouter, channel: &str, message: &str) {
@@ -7,7 +7,7 @@ pub fn handle_documents_message(logger: Sender<Vec<u8>>,files: ArcMutexFilesHash
         let parts = message.split('|').collect::<Vec<&str>>();
         
 
-        match parts.get(0) {
+        match parts.first() {
             Some(&TYPE_JOIN) => {
                 if parts.len() == 2 {
                     let user = parts[1];
@@ -37,7 +37,7 @@ fn handle_update_message(logger: Sender<Vec<u8>>, files: ArcMutexFilesHashmap, d
     
     if let Some(file) = files.lock().unwrap().get_mut(document_name) {
 
-        if (!file.is_user_joined(user)) {
+        if !file.is_user_joined(user) {
             log_warning!(logger, "El usuario '{}' no se encuentra entre los usuarios del documento '{}'", user, document_name);
             return;
         }
@@ -56,7 +56,7 @@ fn handle_join_message(logger: Sender<Vec<u8>>, files: ArcMutexFilesHashmap, rou
     let mut router_locked = router.lock().unwrap();
     
     if let Some(file) = files.lock().unwrap().get_mut(channel) {
-        file.add_user(&user);
+        file.add_user(user);
         let accept_join_message = build_accept_join_message(file.as_ref());
         match router_locked.publish_to_channel(channel, &accept_join_message) {
             Ok(_) => {

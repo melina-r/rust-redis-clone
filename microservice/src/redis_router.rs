@@ -1,10 +1,8 @@
-use std::{collections::HashMap, hash::Hash, sync::mpsc::Receiver};
+use std::{collections::HashMap, sync::mpsc::Receiver};
 
 use client::client::Client;
 
-use protocol::{
-    errors::ParserError, parser::Parser, resp_value::RespValue, serializer::Serializer,
-};
+use protocol::resp_value::RespValue;
 
 use crate::{cluster_node::ClusterNode, redis_router_error::RedisRouterError};
 
@@ -16,7 +14,6 @@ pub struct RedisRouter {
     cluster_ips: Vec<String>,
 }
 
-const LOG_REDIS_ROUTER_FILE: &str = "src/logs/redis_router.log";
 const ADDR_NODE_1: &str = "127.0.0.1:6379";
 const ADDR_NODE_2: &str = "127.0.0.1:6389";
 
@@ -24,7 +21,7 @@ impl RedisRouter {
 
     pub fn new() -> Result<RedisRouter, String> {
         //let mut commands_client = Client::new(ADDR_NODE_1).ok_or("Fallo conexion a comandos")?;
-        let mut main_node = ClusterNode::new(ADDR_NODE_1).map_err(|e| format!("Error al conectar con cluster: {}", e))?;
+        let main_node = ClusterNode::new(ADDR_NODE_1).map_err(|e| format!("Error al conectar con cluster: {}", e))?;
         let ip_current_node = main_node.get_addr();
         /* get_cluster_ips(&mut main_node)
             .into_iter()
@@ -41,7 +38,7 @@ impl RedisRouter {
         let mut router = RedisRouter {
             //commands_client: commands_client,
             channels_client: Client::new(ADDR_NODE_1).ok_or("Fallo conexion a canales")?,
-            cluster_nodes: cluster_nodes,
+            cluster_nodes,
             ip_current_node: ip_current_node.clone(),
             cluster_ips: vec![ADDR_NODE_1.to_string(), ADDR_NODE_2.to_string()],
         };
@@ -87,7 +84,7 @@ impl RedisRouter {
                             RespValue::Error(e) => {
                                 let parts: Vec<&str> = e.split_whitespace().collect();
                                 println!("Error de Redis: {}", e);
-                                if let Some(&"-MOVED") = parts.get(0) {
+                                if let Some(&"-MOVED") = parts.first() {
                                     if let Some(&new_address) = parts.get(2) {
                                         self.redirect(new_address)?;
                                         return self.send_command_message(message);
@@ -109,7 +106,8 @@ impl RedisRouter {
     }
 
     pub fn subscribe_to_channel(&mut self, channel: &str) -> Result<RespValue, String> {
-        println!("{}", format!("subscribe {}", channel));
+        let subscribe = format!("subscribe {}", channel);
+        println!("{}", subscribe);
         send_message(&mut self.channels_client, &format!("subscribe {}", channel))
         /* let cmd = format!(
             "*2\r\n$9\r\nSUBSCRIBE\r\n${}\r\n{}\r\n",
@@ -124,7 +122,8 @@ impl RedisRouter {
     }
 
     pub fn subscribe_to_channel_without_response(&mut self, channel: &str) -> Result<(), String> {
-        println!("{}", format!("subscribe {}", channel));
+        let subscribe = format!("subscribe {}", channel);
+        println!("{}", subscribe);
         send_message_without_response(&mut self.channels_client, &format!("subscribe {}", channel))
         /* let cmd = format!(
             "*2\r\n$9\r\nSUBSCRIBE\r\n${}\r\n{}\r\n",
@@ -159,12 +158,14 @@ impl RedisRouter {
     }
 
     pub fn publish_to_channel(&mut self, channel: &str, message: &str) -> Result<RespValue, String> {
-        println!("{}", format!("publish {} {}", channel, message));
+        let to_print = format!("publish {} {}", channel, message);
+        println!("{}", to_print);
         send_message(&mut self.channels_client, &format!("publish {} {}", channel, message))
     }
     
     pub fn publish_to_channel_without_response(&mut self, channel: &str, message: &str) -> Result<(), String> {
-        println!("{}", format!("publish {} {}", channel, message));
+        let to_print = format!("publish {} {}", channel, message);
+        println!("{}", to_print);
         send_message_without_response(&mut self.channels_client, &format!("publish {} {}", channel, message))
     }
 
@@ -175,7 +176,7 @@ impl RedisRouter {
 
     pub fn redirect(&mut self, new_address: &str) -> Result<(), RedisRouterError> {
         // Redirigir a un nuevo nodo
-        if let Some(node) = self.cluster_nodes.get_mut(new_address) {
+        if let Some(_node) = self.cluster_nodes.get_mut(new_address) {
             //self.channels_client = node.client.clone();
             self.ip_current_node = new_address.to_string();
             Ok(())
@@ -193,7 +194,7 @@ impl RedisRouter {
         // Buscar un nuevo nodo principal
         let mut found = false;
         let mut new_ips = Vec::new();
-        for (addr) in &self.cluster_ips {
+        for addr in &self.cluster_ips {
 
             match self.cluster_nodes.get_mut(addr) {
                 Some(node) => {
@@ -234,19 +235,13 @@ impl RedisRouter {
                             return Err(RedisRouterError::NodeConnectionError(format!("Error al conectar con el nodo {}: {}", addr, e)));
                         }
                     }
-                    //self.cluster_nodes.insert(addr.to_string(), new_node);
                 }
             }
-
-            /* if addr != &self.ip_current_node {
-                self.ip_current_node = addr.clone();
-                return Ok(());
-            } */
         }
 
-        if (found){
+        if found{
             self.cluster_ips = new_ips;
-            return Ok(());
+            Ok(())
         } else {
             Err(RedisRouterError::CannotFindNewNode)
         }
@@ -285,7 +280,7 @@ fn get_cluster_ips(node: &mut ClusterNode) -> Result<Vec<String>, RedisRouterErr
                 match item {
                     RespValue::BulkString(Some(s)) => {
                         let parts: Vec<&str> = s.split_whitespace().collect();
-                        if let Some(addr_str) = parts.get(0) {
+                        if let Some(addr_str) = parts.first() {
                             let addr_parts: Vec<&str> = addr_str.split(':').collect();
                             if addr_parts.len() == 2 {
                                 let ip = addr_parts[0];

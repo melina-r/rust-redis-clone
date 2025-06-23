@@ -6,8 +6,6 @@ use protocol::{parser::Parser, resp_value::RespValue};
 
 use crate::{document_view::DocumentEditor, spreadsheet_view::SpreadsheetApp};
 
-// Importá tus structs DocumentEditor y SpreadsheetApp acá.
-// (En tu código real, poné los use o módulos correspondientes.)
 
 enum AppState {
     Menu,
@@ -52,11 +50,8 @@ impl MainApp {
         if let RespValue::Array(data) = parse_message{
             match data{
                 Some(vec) => for element in vec{
-                    if let RespValue::BulkString(s) = element{
-                        match s {
-                            Some(val) => vec_msg.push(val),
-                            None => (),
-                        }
+                    if let RespValue::BulkString(Some(val)) = element{
+                        vec_msg.push(val)
                     }
                 },
                 None => return None,
@@ -91,13 +86,13 @@ impl App for MainApp {
     let mut next_state = None;
     
     while let Ok(msg) = self.receiver.try_recv() {
-            match self.parse_messsage(msg.clone()){
-                Some(value) => if let Some(val) = value.get(2){
-                    if val.contains("available_documents"){
-                        self.actualizar_documentos(value)
-                }},
-                None => (),
-            }
+        if let Some(value) = self.parse_messsage(msg.clone()) { 
+            if let Some(val) = value.get(2){
+                if val.contains("available_documents"){
+                    self.actualizar_documentos(value)
+                }
+            }    
+        } 
     }
 
     match &mut self.state {
@@ -137,19 +132,17 @@ impl App for MainApp {
                             .desired_width(300.0),
                     );
 
-                    if ui.add(egui::Button::new(egui::RichText::new("➕ Crear documento").heading())).clicked() {
-                        if !self.new_document_name.trim().is_empty() {
-                            let message = format!("create|{}|{}", self.user, self.new_document_name.trim());
-                            self.redis_router
-                                .publish_to_channel_without_response("control_channel", &message)
-                                .unwrap();
-                            self.new_document_name.clear(); // Limpiar el input
-                            self.redis_router
-                            .publish_to_channel_without_response("control_channel", "list_documents")
+                    if ui.add(egui::Button::new(egui::RichText::new("➕ Crear documento").heading())).clicked() && !self.new_document_name.trim().is_empty() {
+                        let message = format!("create|{}|{}", self.user, self.new_document_name.trim());
+                        self.redis_router
+                            .publish_to_channel_without_response("control_channel", &message)
                             .unwrap();
-                        }
+                        self.new_document_name.clear(); // Limpiar el input
+                        self.redis_router
+                        .publish_to_channel_without_response("control_channel", "list_documents")
+                        .unwrap();
                     }
-            });
+                });
                 ui.separator();
 
                 if self.documents.is_empty() && self.spreadsheets.is_empty() {

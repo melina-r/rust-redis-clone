@@ -1,13 +1,8 @@
-use std::{
-    io::{Read, Write}, net::{Shutdown, TcpStream}, sync::{Arc, Mutex}, thread
-};
-
-use client::client::Client;
 use protocol::resp_value::RespValue;
 use diff::diff::*;
 
 use crate::{errors::MicroserviceError, file::File, redis_router::RedisRouter};
-use crate::utils::{get_key_for_document, FilesHashmap, DOCUMENTS_REDIS_KEY, PROP_USERS_NAME, PROP_CONTENT_NAME, DocumentsHashmap};
+use crate::utils::{get_key_for_document, FilesHashmap, DOCUMENTS_REDIS_KEY, PROP_USERS_NAME, PROP_CONTENT_NAME};
 
 pub struct Document {
     pub name: String,
@@ -19,16 +14,15 @@ impl Document {
     pub fn new(name: &str, username: &str) -> Document {
     
         let content = String::new();
-        let mut users = Vec::new();
-        users.push(username.to_string());
+        let users = vec![username.to_string()];
     
-        let document = Document {
+        
+    
+        Document {
             name: name.to_string(),
-            content: content,
-            users: users,
-        };
-    
-        return document;
+            content,
+            users,
+        }
     
     }
 }
@@ -67,7 +61,7 @@ impl File for Document {
     }
 
     fn get_serialized_content(&self) -> String {
-        return self.content.clone();
+        self.content.clone()
     }
 
 }
@@ -158,7 +152,7 @@ pub fn get_existing_files(router: &mut RedisRouter, files: &mut FilesHashmap) ->
             }
             Ok(())
         }
-        RespValue::Error(s) => Ok(()), //Sería que no existe nada en la clave todavia pero esta bien,//Err(MicroserviceError::RedisError(s)),
+        RespValue::Error(_) => Ok(()), //No hay valor en la clave, esta bién
         _ => Err(MicroserviceError::UnexpectedRedisResponse),
     }
 }
