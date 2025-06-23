@@ -1,3 +1,4 @@
 {
-  "98": {"type": "Set", "value": ["1", "2"]}
+  "spreadsheets": {"type": "List", "value": ["pan.csv"]},
+  "documents": {"type": "List", "value": ["doc1.docx"]}
 }
