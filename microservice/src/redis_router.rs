@@ -7,7 +7,6 @@ use protocol::resp_value::RespValue;
 use crate::{cluster_node::ClusterNode, redis_router_error::RedisRouterError};
 
 pub struct RedisRouter {
-    //commands_client: Client,
     pub channels_client: Client,
     pub cluster_nodes: HashMap<String, ClusterNode>,
     pub ip_current_node: String,
@@ -20,15 +19,9 @@ const ADDR_NODE_2: &str = "127.0.0.1:6389";
 impl RedisRouter {
 
     pub fn new() -> Result<RedisRouter, String> {
-        //let mut commands_client = Client::new(ADDR_NODE_1).ok_or("Fallo conexion a comandos")?;
         let main_node = ClusterNode::new(ADDR_NODE_1).map_err(|e| format!("Error al conectar con cluster: {}", e))?;
         let ip_current_node = main_node.get_addr();
-        /* get_cluster_ips(&mut main_node)
-            .into_iter()
-            .for_each(|ip| {
-                println!("Neighbor IP: {}", ip);
-            });
- */
+    
         let mut cluster_nodes = HashMap::new();
         cluster_nodes.insert(
             main_node.get_addr(),
@@ -36,30 +29,16 @@ impl RedisRouter {
         );
 
         let mut router = RedisRouter {
-            //commands_client: commands_client,
             channels_client: Client::new(ADDR_NODE_1).ok_or("Fallo conexion a canales")?,
             cluster_nodes,
             ip_current_node: ip_current_node.clone(),
             cluster_ips: vec![ADDR_NODE_1.to_string(), ADDR_NODE_2.to_string()],
         };
         
-
-
-        //router.commands_client.read_responses();
         router.start_channels_connection()?;
-        //router.channels_client.read_responses();
-
-
         Ok(router)
     }
 
-    /* pub fn start_commands_connection(&mut self) -> Result<(), String> {
-        //match send_message(&mut self.commands_client, "comandos") {
-        match self.main_node.send_command("comandos") {
-            Ok(_) => Ok(()),
-            Err(_) => Err("No se pudo establecer la conexión de comandos".to_string()),
-        }
-    } */
     pub fn get_current_node(&mut self) -> Result<&mut ClusterNode, String> {
         println!("{}", self.ip_current_node);
         self.cluster_nodes.get_mut(&self.ip_current_node)
@@ -74,7 +53,6 @@ impl RedisRouter {
     }
 
     pub fn send_command_message(&mut self, message: &str) -> Result<RespValue, RedisRouterError> {
-        //send_message(&mut self.commands_client, message)
         println!("Enviando comando: {}", message);
         match self.get_current_node() {
             Ok(node) => {
@@ -109,49 +87,13 @@ impl RedisRouter {
         let subscribe = format!("subscribe {}", channel);
         println!("{}", subscribe);
         send_message(&mut self.channels_client, &format!("subscribe {}", channel))
-        /* let cmd = format!(
-            "*2\r\n$9\r\nSUBSCRIBE\r\n${}\r\n{}\r\n",
-            channel.len(),
-            channel
-        );
-
-        self.channels_client
-            .stream
-            .write_all(cmd.as_bytes())
-            .map_err(|e| format!("Error al enviar SUBSCRIBE: {}", e)) */
     }
 
     pub fn subscribe_to_channel_without_response(&mut self, channel: &str) -> Result<(), String> {
         let subscribe = format!("subscribe {}", channel);
         println!("{}", subscribe);
         send_message_without_response(&mut self.channels_client, &format!("subscribe {}", channel))
-        /* let cmd = format!(
-            "*2\r\n$9\r\nSUBSCRIBE\r\n${}\r\n{}\r\n",
-            channel.len(),
-            channel
-        );
-
-        self.channels_client
-            .stream
-            .write_all(cmd.as_bytes())
-            .map_err(|e| format!("Error al enviar SUBSCRIBE: {}", e)) */
     }
-/* 
-    pub fn unsubscribe_to_channel(&mut self, channel: &str) -> Result<RespValue, String> {
-        println!
-        println!("{}", format!("unsubscribe {}", channel));
-        send_message_without_response(&mut self.channels_client, &format!("unsubscribe {}", channel))
-        /* let cmd = format!(
-            "*2\r\n$9\r\nSUBSCRIBE\r\n${}\r\n{}\r\n",
-            channel.len(),
-            channel
-        );
-
-        self.channels_client
-            .stream
-            .write_all(cmd.as_bytes())
-            .map_err(|e| format!("Error al enviar SUBSCRIBE: {}", e)) */
-    }*/
 
     pub fn start_reading_responses(&self) -> Receiver<String>{
         self.channels_client.read_responses_with_receiver()

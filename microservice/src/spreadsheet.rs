@@ -99,13 +99,10 @@ impl File for SpreadSheet {
 }
 
 fn _save_state(spread_sheet: &SpreadSheet, router: &mut RedisRouter) -> Result<(), String> {
-    // Aquí podrías implementar la lógica para guardar el estado del documento en Redis
-    // Por ahora, simplemente devolvemos Ok para simular que se ha guardado correctamente
     match update_spreadsheet_cells_keys_in_redis(router, spread_sheet) {
         Ok(_) => {
         match update_spreadsheet_users_in_redis(router, spread_sheet) {
                 Ok(_) => {
-                    // Luego, actualizamos las celdas del documento
                     match update_spreadsheet_cells_in_redis(router, spread_sheet) {
                         Ok(_) => Ok(()),
                         Err(e) => Err(format!("Error al actualizar las celdas del documento: {}", e)),
@@ -305,7 +302,6 @@ pub fn get_spreadsheet_used_cells(router: &mut RedisRouter, file_name: &str) -> 
 }
 
 pub fn get_spreadsheet_content(router: &mut RedisRouter, file_name: &str, cells: &Vec<String>) -> Result<HashMap<String, String>, MicroserviceError> {
-    //let key = get_key_for_document(file_name, "content");
     let mut message = String::from("MGET ");
     for cell in cells {
         let cell_slot = format!("{{{}}}{}", file_name, cell);
@@ -324,15 +320,6 @@ pub fn get_spreadsheet_content(router: &mut RedisRouter, file_name: &str, cells:
                     return Err(MicroserviceError::UnexpectedRedisResponse);
                 }
             }
-            /* for item in items.chunks(2) {
-                if item.len() == 2 {
-                    if let (RespValue::BulkString(Some(cell)), RespValue::BulkString(Some(value))) = (&item[0], &item[1]) {
-                        content_map.insert(String::from_utf8(cell.clone()).unwrap(), String::from_utf8(value.clone()).unwrap());
-                    } else {
-                        return Err(MicroserviceError::UnexpectedRedisResponse);
-                    }
-                }
-            } */
             Ok(content_map)
         }
         RespValue::Error(s) => Err(MicroserviceError::RedisError(s)),

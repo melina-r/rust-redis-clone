@@ -3,8 +3,6 @@ use protocol::resp_value::RespValue;
 
 use crate::redis_router_error::RedisRouterError;
 
-//Datos minimos para tener vision de los nodos del cluster
-
 pub struct ClusterNode {
     ip: std::net::Ipv4Addr,
     port: u16,

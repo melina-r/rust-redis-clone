@@ -108,8 +108,7 @@ impl App for MainApp {
                         }
                     }
 
-                    // Espaciado flexible
-                    ui.add_space(ui.available_width() - 250.0); // ajustá según el ancho estimado de los botones
+                    ui.add_space(ui.available_width() - 250.0);
 
                     if ui.add(egui::Button::new(egui::RichText::new("🔄 Actualizar documentos").size(18.0)).min_size(egui::vec2(250.0, 30.0))).clicked() {
                         self.redis_router
@@ -128,7 +127,7 @@ impl App for MainApp {
                     
                     ui.add(
                         TextEdit::singleline(&mut self.new_document_name)
-                            .font(FontId::proportional(20.0)) // ⬅️ Cambiá el número para ajustar el tamaño
+                            .font(FontId::proportional(20.0))
                             .desired_width(300.0),
                     );
 
@@ -137,7 +136,7 @@ impl App for MainApp {
                         self.redis_router
                             .publish_to_channel_without_response("control_channel", &message)
                             .unwrap();
-                        self.new_document_name.clear(); // Limpiar el input
+                        self.new_document_name.clear();
                         self.redis_router
                         .publish_to_channel_without_response("control_channel", "list_documents")
                         .unwrap();
@@ -204,7 +203,6 @@ impl App for MainApp {
         }
     }
 
-    // Aplicar el cambio de estado fuera del `match`
     if let Some(new_state) = next_state {
         self.state = new_state;
     }

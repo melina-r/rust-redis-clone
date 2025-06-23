@@ -106,24 +106,21 @@ impl SpreadsheetApp {
         let mut resultado = Vec::new();
 
     while !message.is_empty() {
-        // Buscar separador entre celda y contenido: ",<"
+
         if let Some(pos) = message.find(",<") {
             let celda = message[..pos].to_string();
-            message = message.split_off(pos + 2); // +2 para quitar ",<"
+            message = message.split_off(pos + 2); //quitamos <,
 
-            // Buscar cierrkeyse del contenido: ">,"
             if let Some(end_pos) = message.find(">,") {
                 let contenido = message[..end_pos].to_string();
-                message = message.split_off(end_pos + 2); // +2 para quitar ">,"
+                message = message.split_off(end_pos + 2); // quitamos >,
                 resultado.push((celda, contenido));
             } else {
-                // Si no hay cierre ">,", toma lo que queda hasta el final
                 let contenido = message.trim_end_matches('>').to_string();
                 resultado.push((celda, contenido));
                 break;
             }
         } else {
-            // No queda más estructura válida
             break;
         }
     }
@@ -168,14 +165,12 @@ impl eframe::App for SpreadsheetApp {
                     .striped(true)
                     .spacing(egui::vec2(4.0, 4.0))
                     .show(ui, |ui| {
-                        // encabezado de columnas
                         ui.label("");
                         for col in 0..self.sheet.cols {
                             ui.label(format!("{}", (b'A' + col as u8) as char));
                         }
                         ui.end_row();
 
-                        // filasread_
                         for row in 0..self.sheet.rows {
                             ui.label(format!("{}", row + 1));
                             for col in 0..self.sheet.cols {

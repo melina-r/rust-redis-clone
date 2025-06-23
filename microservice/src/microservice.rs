@@ -65,34 +65,6 @@ impl Microservice {
         Ok(ms)
         
     }
-
-    /* pub fn get_redis_documents(&mut self) -> Option<Vec<String>> {
-        let message = format!("LRANGE {} 0 -1", DOCUMENTS_REDIS_KEY);
-        let resp = self.router.send_command_message(&message).ok()?;
-
-        match resp {
-            RespValue::Array(Some(items)) => {
-                let mut result = Vec::new();
-                for item in items {
-                    if let RespValue::BulkString(Some(bytes)) = item {
-                        result.push(bytes);
-                    } else {
-                        println!("Item inesperado en array Redis");
-                    }
-                }
-                Some(result)
-            }
-            RespValue::Error(s) => {
-                println!("Redis Error: {}", s);
-                None
-            }
-            _ => {
-                println!("Redis devolvió un valor inesperado");
-                None
-            }
-        }
-    } */
-    
     
     pub fn start_pubsub_thread(&self, logger: Sender<Vec<u8>>) {
 
@@ -119,7 +91,7 @@ impl Microservice {
                     Ok(0) => {
                         log_info!(logger, "Conexión cerrada por el servidor.");
                         break;
-                    }, // conexión cerrada
+                    }, 
                     Ok(value) => {
                         log_info!(logger, "Recibidos {} bytes: ", value);
                         let parsed_response = parser.parse(&data[..value]);
@@ -152,7 +124,6 @@ impl Microservice {
                     }
                     Err(e) => {
                         log_error!(logger, "Error al leer del socket: {:?} (details: {})", e, e);
-                        // Puedes agregar lógica para reconectar aquí si es necesario
                         break;
                     }
                 }
@@ -161,15 +132,11 @@ impl Microservice {
     }
 
     pub fn start_persistence_thread(&self, logger: Sender<Vec<u8>>) {
-        // Aquí se puede implementar la lógica para persistir los documentos en Redis periódicamente
-        // Por ejemplo, cada cierto tiempo o al recibir un mensaje de control específico
         let files = self.files.clone();
         let router = self.router.clone();
         log_info!(logger, "Iniciando hilo de persistencia de documentos...");
         thread::spawn(move || {
             loop {
-                // Aquí se puede agregar la lógica para persistir los documentos
-                // Por ejemplo, cada 10 segundos
                 thread::sleep(std::time::Duration::from_secs(10));
                 log_info!(logger, "Persistiendo documentos en Redis...");
                 let files_locked = files.lock().unwrap();

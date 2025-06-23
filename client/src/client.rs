@@ -211,9 +211,8 @@ pub fn read_responses_with_receiver(&self) -> Receiver<String> {
     thread::spawn(move || {
         let mut response = Client::get_raw_response(&mut stream);
         while !response.is_empty() {
-            // Enviamos la respuesta por el canal
             if tx.send(response.clone()).is_err() {
-                break; // Si el receiver fue descartado, salimos
+                break;
             }
             response = Client::get_raw_response(&mut stream);
         }

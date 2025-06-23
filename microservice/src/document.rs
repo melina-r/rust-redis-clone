@@ -67,14 +67,14 @@ impl File for Document {
 }
 
 pub fn save_new_document(router: &mut RedisRouter, documents: &mut FilesHashmap, name: &str, username: &str) -> Result<(), String> {
-    //Primero guardamos el nombre del documento en la lista de documentos
+    //guardamos el nombre del documento en la lista de documentos
     let message = format!("LPUSH {} {}", DOCUMENTS_REDIS_KEY, name);
     let local_document = Document::new(name, username);
     match router.send_command_message(&message) {
         Ok(value) => {
             match value {
                 RespValue::Integer(_) => {
-                    // Luego, guardamos el documento con su contenido vacío
+                    //guardamos el documento con su contenido vacío
                     match update_document(router, &local_document) {
                         Ok(_) => {
                             documents.insert(name.to_string(), Box::new(local_document));
@@ -111,7 +111,6 @@ pub fn update_document(router: &mut RedisRouter, document: &Document) -> Result<
                         Err(e) => Err(format!("Error al guardar usuarios del nuevo documento: {}", e)),
                     }
                 },
-                //Ok(()),
                 RespValue::Error(e) => Err(format!("Error al actualizar el documento: {}", e)),
                 _ => Err("Respuesta inesperada al actualizar el documento".to_string()),
             }
