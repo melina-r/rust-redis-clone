@@ -2,8 +2,7 @@ use crate::commands::{
     errors::CommandError, list_commands::list::*, set_commands::set::*, string_commands::string::*,
 };
 use crate::commands::cluster_commands::cluster::{launch_receive_thread, recv_pong};
-use crate::logs::{log_debug, logger};
-use crate::node::cluster_info;
+use crate::logs::log_debug;
 use crate::{
     logs::{log_error, log_info},
     node::{
