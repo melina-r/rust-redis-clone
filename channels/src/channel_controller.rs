@@ -4,7 +4,7 @@ use crate::{channel::Channel, errors::ChannelError};
 
 #[derive(Default)]
 pub struct ChannelController {
-    channels: HashMap<String, Channel>,
+    pub channels: HashMap<String, Channel>,
 }
 
 impl ChannelController {

@@ -299,7 +299,7 @@ pub mod string {
         Ok(return_as_int)
     }
 }
-/*
+
 #[cfg(test)]
 mod test {
     use crate::{
@@ -830,4 +830,3 @@ mod test {
         Ok(())
     }
 }
- */

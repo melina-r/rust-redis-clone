@@ -1,7 +1,7 @@
-use crate::commands::channels::channel::{publish_message, subscribe, unsubscribe};
+use crate::commands::channels::channel::{publish_message, subscribe, unsubscribe, unsubscribe_for_all};
 use crate::commands::cluster_commands::cluster::*;
 use crate::commands::errors::CommandError;
-use crate::logs::{log_debug, log_error, log_info};
+use crate::logs::{log_debug, log_error, log_info, log_warning};
 use crate::node::{self};
 use crate::node::redis_node::Node;
 use channels::channel_controller::ChannelController;
@@ -249,7 +249,7 @@ impl Server {
     }
 
     fn handle_parser(
-        buffer: &[u8; 1024],
+        buffer: &[u8; 2048],
         stream: &mut TcpStream,
         logger: &Sender<Vec<u8>>,
     ) -> Option<Vec<String>> {
@@ -284,7 +284,7 @@ impl Server {
     }
 
     fn handle_commands(stream: &mut TcpStream, logger: &Sender<Vec<u8>>, node: Arc<Mutex<Node>>) {
-        let mut buffer = [0; 1024];
+        let mut buffer = [0; 2048];
         let mut bytes_read = read_from_stream(stream, &mut buffer, logger);
         while bytes_read != 0 {
             let data = match Server::handle_parser(&buffer, stream, logger) {
@@ -310,7 +310,7 @@ impl Server {
         controller: Arc<Mutex<ChannelController>>,
         id: &String,
     ) {
-        let mut buffer = [0; 1024];
+        let mut buffer = [0; 2048];
         let mut bytes_read = read_from_stream(stream, &mut buffer, logger);
 
         while bytes_read != 0 {
@@ -328,6 +328,10 @@ impl Server {
             }
             bytes_read = read_from_stream(stream, &mut buffer, logger);
         }
+        if let Ok(ctrl) = controller.lock() {
+            let _ = unsubscribe_for_all(ctrl, id);
+        }
+        log_warning!(logger, "Se ha cerrado la conexion de canales con el cliente {}", id);
     }
 
     fn generate_id() -> String {
@@ -361,7 +365,7 @@ impl Server {
         };
 
         thread::spawn(move || {
-            let mut buffer = [0; 1024];
+            let mut buffer = [0; 2048];
             let bytes_read = read_from_stream(&stream, &mut buffer, &logger);
             if bytes_read == 0 {
                 return;
@@ -498,7 +502,7 @@ impl Server {
 
 fn read_from_stream(
     mut stream: &TcpStream,
-    buffer: &mut [u8; 1024],
+    buffer: &mut [u8; 2048],
     logger: &Sender<Vec<u8>>,
 ) -> usize {
     match stream.read(buffer) {

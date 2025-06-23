@@ -43,7 +43,7 @@ pub mod cluster {
         stream: &mut TcpStream,
         logger: &Sender<Vec<u8>>,
     ) -> Result<Message, CommandError> {
-        let mut buffer = [0u8; 1024];
+        let mut buffer = [0u8; 2048];
         let bytes = stream
             .read(&mut buffer)
             .map_err(|_| CommandError::NoValueAssociated)?;
