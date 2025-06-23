@@ -343,7 +343,7 @@ impl Server {
         if let Ok(ctrl) = controller.lock() {
             let _ = unsubscribe_for_all(ctrl, id);
         }
-        log_warning!("Se ha cerrado la conexion de canales con el cliente ", "{}", id);
+        log_warning!(logger, "Se ha cerrado la conexion de canales con el cliente {}", id);
     }
 
     fn generate_id() -> String {

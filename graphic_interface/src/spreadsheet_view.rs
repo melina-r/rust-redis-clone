@@ -165,7 +165,6 @@ impl SpreadsheetApp {
 
     for (celda, contenido) in resultado {
         let mut keys = celda.splitn(2, ':');
-        
         let row = keys.next().unwrap().parse::<usize>().ok().unwrap();
         let col = keys.next().unwrap().parse::<usize>().ok().unwrap();
 
@@ -189,6 +188,15 @@ impl eframe::App for SpreadsheetApp {
         }
 
         egui::CentralPanel::default().show(ctx, |ui| {
+            if ui.button("🌓 Cambiar modo").clicked() {
+                let is_dark = ctx.style().visuals.dark_mode;
+                if is_dark {
+                    ctx.set_visuals(egui::Visuals::light());
+                } else {
+                    ctx.set_visuals(egui::Visuals::dark());
+                }
+                }
+                ui.add_space(20.0);
             ui.heading("Hoja de cálculo simple");
             ui.separator();
 

@@ -1,5 +1,5 @@
 use crate::{
-    document::{self, Document}, logs::{log_error, log_info, log_warning, logger::{self, Logger}}, spreadsheet::{self, SpreadSheet}, utils::{ArcMutexDocumentsHashmap, ArcMutexFilesHashmap, ArcMutexRedisRouter, ArcMutexSpreadSheetsHashmap, CSV_EXTENSION, DOC_EXTENSION, TYPE_CREATE}};
+    document::{self, Document}, logs::{log_error, log_info, log_warning, logger::{self, Logger}}, spreadsheet::{self, SpreadSheet}, utils::{ArcMutexDocumentsHashmap, ArcMutexFilesHashmap, ArcMutexRedisRouter, ArcMutexSpreadSheetsHashmap, CSV_EXTENSION, DOC_EXTENSION, TYPE_CREATE, TYPE_LIST_DOCUMENTS}};
 use std::{sync::{mpsc::Sender}};
 
 pub fn handle_control_message(logger: Sender<Vec<u8>>, files: ArcMutexFilesHashmap, router: ArcMutexRedisRouter, message: &str) {
@@ -11,6 +11,9 @@ pub fn handle_control_message(logger: Sender<Vec<u8>>, files: ArcMutexFilesHashm
         Some(&TYPE_CREATE) => {
             handle_create_message(logger, files, router, parts);
         },
+        Some(&TYPE_LIST_DOCUMENTS) => {
+            handle_list_message(logger, files, router, parts);
+        }
         _ => {
             log_warning!(logger, "Tipo de mensaje de control no reconocido: {}", message);
         }
@@ -52,4 +55,19 @@ fn handle_create_message(logger: Sender<Vec<u8>>, files: ArcMutexFilesHashmap, r
     } else {
         log_warning!(logger, "Mensaje de creación de documento mal formado: {}", parts.join("|"));
     }
+}
+
+fn handle_list_message(logger: Sender<Vec<u8>>, files: ArcMutexFilesHashmap, router: ArcMutexRedisRouter, parts: Vec<&str>) {    
+
+        let files_locked = files.lock().unwrap();
+        let docs_name = files_locked.keys().cloned().collect::<Vec<_>>().join("|");
+
+        log_info!(logger, "Documentos presentes: {}", docs_name);
+
+        let mut router_locked = router.lock().unwrap();
+        log_info!(logger, "Enviando los documentos activos.");
+
+        let message = format!("available_documents|{}", docs_name);
+        let _ = router_locked.publish_to_channel_without_response("control_channel", &message);    
+
 }

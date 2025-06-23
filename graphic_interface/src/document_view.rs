@@ -113,6 +113,15 @@ impl App for DocumentEditor {
         let old_content = self.content.clone();
 
         egui::CentralPanel::default().show(ctx, |ui| {
+            if ui.button("🌓 Cambiar modo").clicked() {
+                let is_dark = ctx.style().visuals.dark_mode;
+                if is_dark {
+                    ctx.set_visuals(egui::Visuals::light());
+                } else {
+                    ctx.set_visuals(egui::Visuals::dark());
+                }
+                }
+                ui.add_space(20.0);
             ui.heading("Editor de Documentos");
             ui.separator();
             let response = ui.add(

@@ -24,8 +24,26 @@ impl Microservice {
     pub fn new() -> Result<Microservice, String> {
         println!("Iniciando microservicio...");
         let mut router = RedisRouter::new()?; // devuelve None si falla
-
+        
         let files = Arc::new(Mutex::new(HashMap::new()));
+
+        {
+            let mut files_locked = files.lock().unwrap();
+            
+            document::get_existing_files(&mut router, &mut files_locked)
+            .map_err(|e| format!("Error al obtener archivos existentes: {}", e))?;
+
+            spreadsheet::get_existing_files(&mut router, &mut files_locked)
+            .map_err(|e| format!("Error al obtener hojas de cálculo existentes: {}", e))?;
+
+            for file_name in files_locked.keys() {
+                if let Err(e) = router.subscribe_to_channel(file_name) {
+                    return Err(format!("Error al suscribirse al canal de control: {}", e));
+                }
+            }
+        }
+        
+        
 
         router.subscribe_to_channel(CONTROL_CHANNEL_NAME)
             .map_err(|e| format!("Error al suscribirse al canal de control: {}", e))?;
@@ -42,6 +60,7 @@ impl Microservice {
             router: Arc::new(Mutex::new(router)),
             files: files
         };
+
 
 
         ms.start_pubsub_thread(pubsub_logger_channel);

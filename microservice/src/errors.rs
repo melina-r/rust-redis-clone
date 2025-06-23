@@ -4,7 +4,9 @@ use std::fmt;
 pub enum MicroserviceError {
     ChannelCreationError(String),
     ChannelBadMessage(String),
-    ClientError
+    ClientError,
+    UnexpectedRedisResponse,
+    RedisError(String),
 }
 
 impl fmt::Display for MicroserviceError {
@@ -13,6 +15,8 @@ impl fmt::Display for MicroserviceError {
             MicroserviceError::ChannelCreationError(name) => format!("Error creating channel for document {}", name),
             MicroserviceError::ChannelBadMessage(name) => format!("Channel Bad Message: {}", name),
             MicroserviceError::ClientError => format!("Client Error"),
+            MicroserviceError::UnexpectedRedisResponse => format!("Unexpected Redis Response"),
+            MicroserviceError::RedisError(err) => format!("Redis Error: {}", err),
         };
         write!(f, "{}", message)
     }

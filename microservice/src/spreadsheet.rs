@@ -7,7 +7,7 @@ use client::client::Client;
 use protocol::resp_value::{self, RespValue};
 use diff::diff::*;
 
-use crate::{file::File, redis_router::RedisRouter};
+use crate::{errors::MicroserviceError, file::File, redis_router::RedisRouter};
 use crate::utils::{get_key_for_document, SPREADSHEETS_REDIS_KEY, PROP_USERS_NAME, FilesHashmap, SpreadSheetsHashmap};
 
 pub struct SpreadSheet {
@@ -64,13 +64,14 @@ impl File for SpreadSheet {
     }
 
     fn update_content(&mut self, cell_and_diff: &str) {
+        let cell_and_diff = cell_and_diff[1..cell_and_diff.len() - 1].to_string();
         let parts: Vec<&str> = cell_and_diff.splitn(2, '|').collect::<Vec<&str>>();
         let cell = parts[0];
         let diff_op = parts[1];
         let vec_diff = parse_string_to_vec_diff_ops(diff_op);
         let cell_current_content = self.cell_map.get(cell).unwrap_or(&String::new()).clone();
         let new_content = apply_diff_ops_lcs(&cell_current_content, &vec_diff);
-        if (new_content == "") {
+        if new_content == "" {
             self.cell_map.remove(cell);
             return;
         }
@@ -208,8 +209,8 @@ pub fn update_spreadsheet_cells_in_redis(
 pub fn get_mset_cells_message(spread_sheet: &SpreadSheet) -> String {
     let mut message = String::from("MSET ");
     for (cell, content) in &spread_sheet.cell_map {
-        let cell_slot = format!("{{{}}}:{}", spread_sheet.name, cell);
-        message.push_str(&format!("{} {} ", cell_slot, content));
+        let cell_slot = format!("{{{}}}{}", spread_sheet.name, cell);
+        message.push_str(&format!("{} \"{}\" ", cell_slot, content));
     }
     message.trim_end().to_string()
 }
@@ -231,3 +232,119 @@ pub fn update_spreadsheet_users_in_redis(
     }
 }
 
+pub fn get_existing_files(router: &mut RedisRouter, files: &mut FilesHashmap) -> Result<(), MicroserviceError> {
+
+    let message = format!("LRANGE {} 0 -1", SPREADSHEETS_REDIS_KEY);
+    let resp = router.send_command_message(&message).unwrap();
+    
+    match resp {
+        RespValue::Array(Some(items)) => {
+            for item in items {
+                if let RespValue::BulkString(Some(file_name)) = item {
+
+                    let used_cells = get_spreadsheet_used_cells(router, &file_name)?;
+
+                    let cell_map = if !used_cells.is_empty() {
+                        get_spreadsheet_content(router, &file_name, &used_cells)?
+                    } else {
+                        HashMap::new()
+                    };
+
+                    let users = get_spreadsheet_users(router, &file_name)?;
+
+                    let spreadsheet = SpreadSheet {
+                        name: file_name.clone(),
+                        users,
+                        cell_map,
+                    };
+                    files.insert(file_name, Box::new(spreadsheet));
+                } else {
+                    return Err(MicroserviceError::UnexpectedRedisResponse);
+                }
+            }
+            Ok(())
+        }
+        RespValue::Error(s) => Ok(()), //Sería que no existe nada en la clave todavia pero esta bien
+        _ => Err(MicroserviceError::UnexpectedRedisResponse),
+    }
+}
+
+pub fn get_spreadsheet_users(router: &mut RedisRouter, file_name: &str) -> Result<Vec<String>, MicroserviceError> {
+    let key = get_key_for_document(file_name, PROP_USERS_NAME);
+    let message = format!("SMEMBERS {}", key);
+    let resp = router.send_command_message(&message).unwrap();
+
+    match resp {
+        RespValue::Array(Some(items)) => {
+            let mut users = Vec::new();
+            for item in items {
+                if let RespValue::BulkString(Some(user)) = item {
+                    users.push(user);
+                } else {
+                    return Err(MicroserviceError::UnexpectedRedisResponse);
+                }
+            }
+            Ok(users)
+        }
+        RespValue::Error(s) => Err(MicroserviceError::RedisError(s)),
+        _ => Err(MicroserviceError::UnexpectedRedisResponse),
+    }
+}
+
+pub fn get_spreadsheet_used_cells(router: &mut RedisRouter, file_name: &str) -> Result<Vec<String>, MicroserviceError> {
+    let key = get_key_for_document(file_name, "used_cells");
+    let message = format!("LRANGE {} 0 -1", key);
+    let resp = router.send_command_message(&message).unwrap();
+
+    match resp {
+        RespValue::Array(Some(items)) => {
+            let mut cells = Vec::new();
+            for item in items {
+                if let RespValue::BulkString(Some(cell)) = item {
+                    cells.push(cell);
+                } else {
+                    return Err(MicroserviceError::UnexpectedRedisResponse);
+                }
+            }
+            Ok(cells)
+        }
+        RespValue::Error(s) => Err(MicroserviceError::RedisError(s)),
+        _ => Err(MicroserviceError::UnexpectedRedisResponse),
+    }
+}
+
+pub fn get_spreadsheet_content(router: &mut RedisRouter, file_name: &str, cells: &Vec<String>) -> Result<HashMap<String, String>, MicroserviceError> {
+    //let key = get_key_for_document(file_name, "content");
+    let mut message = String::from("MGET ");
+    for cell in cells {
+        let cell_slot = format!("{{{}}}{}", file_name, cell);
+        message.push_str(&format!("{} ", cell_slot));
+    }
+    let resp = router.send_command_message(&message).unwrap();
+
+    match resp {
+        RespValue::Array(Some(items)) => {
+            let mut content_map = HashMap::new();
+            for (index, item) in items.iter().enumerate() {
+                if let RespValue::BulkString(Some(value)) = item {
+                    let cell = cells[index].clone();
+                    content_map.insert(cell, value.clone());
+                } else {
+                    return Err(MicroserviceError::UnexpectedRedisResponse);
+                }
+            }
+            /* for item in items.chunks(2) {
+                if item.len() == 2 {
+                    if let (RespValue::BulkString(Some(cell)), RespValue::BulkString(Some(value))) = (&item[0], &item[1]) {
+                        content_map.insert(String::from_utf8(cell.clone()).unwrap(), String::from_utf8(value.clone()).unwrap());
+                    } else {
+                        return Err(MicroserviceError::UnexpectedRedisResponse);
+                    }
+                }
+            } */
+            Ok(content_map)
+        }
+        RespValue::Error(s) => Err(MicroserviceError::RedisError(s)),
+        _ => Err(MicroserviceError::UnexpectedRedisResponse),
+    }
+}

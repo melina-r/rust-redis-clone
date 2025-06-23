@@ -7,7 +7,7 @@ use protocol::resp_value::RespValue;
 use diff::diff::*;
 
 use crate::{errors::MicroserviceError, file::File, redis_router::RedisRouter};
-use crate::utils::{get_key_for_document, FilesHashmap, DOCUMENTS_REDIS_KEY, PROP_USERS_NAME, DocumentsHashmap};
+use crate::utils::{get_key_for_document, FilesHashmap, DOCUMENTS_REDIS_KEY, PROP_USERS_NAME, PROP_CONTENT_NAME, DocumentsHashmap};
 
 pub struct Document {
     pub name: String,
@@ -100,7 +100,7 @@ pub fn save_new_document(router: &mut RedisRouter, documents: &mut FilesHashmap,
 pub fn update_document(router: &mut RedisRouter, document: &Document) -> Result<(), String> {
     let name = &document.name;
     let content = &document.content;
-    let users: String = document.get_users_joined();
+    let users: String = document.get_users_joined().replace(",", " ");
     let key = get_key_for_document(name, "content");
     let message = format!("SET {} \"{}\"", key, content);
     match router.send_command_message(&message) {
@@ -126,5 +126,75 @@ pub fn update_document(router: &mut RedisRouter, document: &Document) -> Result<
     }
 }
 
+pub fn get_existing_files(router: &mut RedisRouter, files: &mut FilesHashmap) -> Result<(), MicroserviceError> {
+    let message = format!("LRANGE {} 0 -1", DOCUMENTS_REDIS_KEY);
+    let resp = router.send_command_message(&message).unwrap();
 
+    match resp {
+        RespValue::Array(Some(items)) => {
+            for item in items {
+                if let RespValue::BulkString(Some(document_name)) = item {
+                    match get_document_content(router, &document_name){
+                        Ok(content) => {
+                            match get_document_users(router, &document_name) {
+                                Ok(users) => {
+                                    let document = Document {
+                                        name: document_name.clone(),
+                                        content,
+                                        users,
+                                    };
+                                    files.insert(document_name, Box::new(document));
+                                }
+                                Err(e) => return Err(e),
+                            }
+                        }
+                        Err(e) => return Err(e),
+                    }
 
+                    
+                } else {
+                    return Err(MicroserviceError::UnexpectedRedisResponse);
+                }
+            }
+            Ok(())
+        }
+        RespValue::Error(s) => Ok(()), //Sería que no existe nada en la clave todavia pero esta bien,//Err(MicroserviceError::RedisError(s)),
+        _ => Err(MicroserviceError::UnexpectedRedisResponse),
+    }
+}
+
+pub fn get_document_content(router: &mut RedisRouter, document_name: &str) -> Result<String, MicroserviceError> {
+    let key = get_key_for_document(document_name, PROP_CONTENT_NAME);
+    let message = format!("GET {}", key);
+    let resp = router.send_command_message(&message).unwrap();
+
+    match resp {
+        RespValue::BulkString(Some(content)) => {
+            Ok(content)
+        }
+        RespValue::Error(s) => Err(MicroserviceError::RedisError(s)),
+        _ => Err(MicroserviceError::UnexpectedRedisResponse),
+    }
+}
+
+pub fn get_document_users(router: &mut RedisRouter, document_name: &str) -> Result<Vec<String>, MicroserviceError> {
+    let key = get_key_for_document(document_name, PROP_USERS_NAME);
+    let message = format!("SMEMBERS {}", key);
+    let resp = router.send_command_message(&message).unwrap();
+
+    match resp {
+        RespValue::Array(Some(items)) => {
+            let mut users = Vec::new();
+            for item in items {
+                if let RespValue::BulkString(Some(user)) = item {
+                    users.push(user);
+                } else {
+                    return Err(MicroserviceError::UnexpectedRedisResponse);
+                }
+            }
+            Ok(users)
+        }
+        RespValue::Error(s) => Err(MicroserviceError::RedisError(s)),
+        _ => Err(MicroserviceError::UnexpectedRedisResponse),
+    }
+}
