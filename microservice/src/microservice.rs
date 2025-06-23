@@ -4,7 +4,7 @@ use protocol::{
     parser::Parser, resp_value::RespValue,
 };
 
-use crate::{document::{self, Document}, logs::{log_error, log_info, log_warning, logger::{self, Logger}}, pubsub_handlers::spreadsheet_channel_handler, redis_router::RedisRouter, spreadsheet::{self, SpreadSheet}, utils::{ArcMutexFilesHashmap, CSV_EXTENSION, DOC_EXTENSION}};
+use crate::{document::{self, Document}, logs::{log_error, log_info, log_warning, logger::{self, Logger}}, redis_router::RedisRouter, spreadsheet::{self, SpreadSheet}, utils::{ArcMutexFilesHashmap, CSV_EXTENSION, DOC_EXTENSION}};
 use crate::utils::{CONTROL_CHANNEL_NAME, LOG_PUBSUB_FILE, LOG_PERSISTENCE_FILE};
 use crate::pubsub_handlers::control_channel_handler;
 use crate::pubsub_handlers::documents_channel_handler;
