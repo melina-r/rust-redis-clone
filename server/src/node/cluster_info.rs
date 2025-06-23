@@ -237,6 +237,9 @@ impl ClusterInfo {
     }
 
     pub fn add_replica(&mut self, replica: Replica) {
+        if self.replicas.iter().any(|r| r.get_node_id() == replica.get_node_id()) {
+            return;
+        }
         self.replicas.push(replica);
     }
 }

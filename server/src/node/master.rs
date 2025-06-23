@@ -83,26 +83,25 @@ impl Master {
             }
         };
 
-        if let Some(master_stream) = stream.incoming().next() {
-            log_info!(
-                log_channel,
-                "Conexion establecida con el nodo maestro: {}",
-                self.get_addr()
-            );
+        for stream_recieved in stream.incoming() {
+            match stream_recieved {
+                Ok(master) => {
+                    log_info!(
+                    log_channel,
+                    "Conexion establecida con el nodo maestro: {}",
+                    self.get_addr()
+                );
 
-            let master_stream = match master_stream {
-                Ok(stream) => stream,
-                Err(_) => {
-                    log_error!(log_channel, "Error al aceptar la conexion del nodo maestro.");
+                log_debug!(log_channel, "Pudimos conectar al nodo master al final de start_replication.");
+                return Some(master);
+            }
+                Err(e) => {
+                    log_error!(log_channel, "No se pudo establecer la conexion con el nodo maestro.");
                     return None;
                 }
-            };
-
-            log_debug!(log_channel, "Pudimos conectar al nodo master al final de start_replication.");
-            Some(master_stream)
-        } else {
-            log_error!(log_channel, "No se pudo establecer la conexion con el nodo maestro.");
-            None
+            }
         }
+        return None;
+        
     }
 }

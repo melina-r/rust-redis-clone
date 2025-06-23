@@ -426,7 +426,7 @@ fn handle_ping_message(
             }
         };
 
-        master.start_replication(ip, port, cluster.clone(), logger.clone());
+        master.start_replication(ip, port - 10000, cluster.clone(), logger.clone());
 
         let _ = meet(&header.ip.to_string(), header.port + 1000, cluster.clone(), &logger.clone());
         replication_started = false;
@@ -1258,6 +1258,7 @@ pub fn handle_replicas(
             }
             Err(err) => {
                 log_error!(&logger, "Error al leer del stream: {}", err);
+                break;
             }
         }
     }
