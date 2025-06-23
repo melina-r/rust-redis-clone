@@ -257,7 +257,7 @@ impl Server {
     }
 
     fn handle_parser(
-        buffer: &[u8; 1024],
+        buffer: &[u8; 2048],
         stream: &mut TcpStream,
         logger: &Sender<Vec<u8>>,
     ) -> Option<Vec<String>> {
@@ -292,7 +292,7 @@ impl Server {
     }
 
     fn handle_commands(stream: &mut TcpStream, logger: &Sender<Vec<u8>>, node: Arc<Mutex<Node>>) {
-        let mut buffer = [0; 1024];
+        let mut buffer = [0; 2048];
         let mut bytes_read = read_from_stream(stream, &mut buffer, logger);
         while bytes_read != 0 {
             let data = match Server::handle_parser(&buffer, stream, logger) {
@@ -322,7 +322,7 @@ impl Server {
         controller: Arc<Mutex<ChannelController>>,
         id: &String,
     ) {
-        let mut buffer = [0; 1024];
+        let mut buffer = [0; 2048];
         let mut bytes_read = read_from_stream(stream, &mut buffer, logger);
 
         while bytes_read != 0 {
@@ -377,7 +377,7 @@ impl Server {
         };
 
         thread::spawn(move || {
-            let mut buffer = [0; 1024];
+            let mut buffer = [0; 2048];
             let bytes_read = read_from_stream(&stream, &mut buffer, &logger);
             if bytes_read == 0 {
                 return;
@@ -514,7 +514,7 @@ impl Server {
 
 fn read_from_stream(
     mut stream: &TcpStream,
-    buffer: &mut [u8; 1024],
+    buffer: &mut [u8; 2048],
     logger: &Sender<Vec<u8>>,
 ) -> usize {
     match stream.read(buffer) {

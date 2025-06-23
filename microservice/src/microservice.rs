@@ -114,7 +114,7 @@ impl Microservice {
             log_info!(logger, "Iniciando thread de PUB/SUB");
             loop {
                 log_info!(logger, "Esperando mensajes en el canal de control...");
-                let mut data = [0; 1024];
+                let mut data = [0; 2048];
                 match stream_clone.read(&mut data) {
                     Ok(0) => {
                         log_info!(logger, "Conexión cerrada por el servidor.");

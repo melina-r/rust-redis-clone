@@ -89,7 +89,7 @@ impl Client {
     }
 
     pub fn get_response(stream: &mut TcpStream) -> String {
-        let mut data = [0; 1024];
+        let mut data = [0; 2048];
         match stream.read(&mut data) {
             Ok(value) => {
                 if value == 0 {
@@ -115,7 +115,7 @@ impl Client {
     }
 
     pub fn get_raw_response(stream: &mut TcpStream) -> String {
-        let mut data = [0; 1024];
+        let mut data = [0; 2048];
         match stream.read(&mut data) {
             Ok(value) => {
                 if value == 0 {
@@ -134,7 +134,7 @@ impl Client {
     pub fn get_response_resp_value(
         stream: &mut TcpStream,
     ) -> Result<Option<RespValue>, ClientError> {
-        let mut data = [0; 1024];
+        let mut data = [0; 2048];
         match stream.read(&mut data) {
             Ok(value) => {
                 if value == 0 {

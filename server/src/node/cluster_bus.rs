@@ -34,7 +34,7 @@ pub fn recv_pong(
     stream: &mut TcpStream,
     logger: &Sender<Vec<u8>>,
 ) -> Result<Message, CommandError> {
-    let mut buffer = [0u8; 1024];
+    let mut buffer = [0u8; 2048];
     let bytes = stream
         .read(&mut buffer)
         .map_err(|_| CommandError::NoValueAssociated)?;
@@ -555,7 +555,7 @@ pub fn handle_messages(
         }
     };
 
-    let mut buf = [0u8; 1024];
+    let mut buf = [0u8; 2048];
     loop {
         match stream.read(&mut buf) {
             Ok(bytes_read) => {
@@ -609,7 +609,7 @@ pub fn handle_replicas(
     clusterinfo: Arc<Mutex<ClusterInfo>>,
 ) {
     log_info!(logger, "Conexion aceptada para replica nueva");
-    let mut buf = [0u8; 1024];
+    let mut buf = [0u8; 2048];
     loop {
         let cluster = clusterinfo.clone();
         match stream.read(&mut buf) {

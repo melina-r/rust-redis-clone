@@ -132,7 +132,7 @@ impl Node {
     }
 
     fn handle_first_message(mut stream: TcpStream, logger: Sender<Vec<u8>>, neighbors: KnownNodesReference, node: Node){
-        let mut buf = [0u8; 1024];
+        let mut buf = [0u8; 2048];
         println!("Tamos en handle first messageee");
         loop {
             match stream.read(&mut buf) {
