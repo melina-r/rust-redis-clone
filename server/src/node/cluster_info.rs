@@ -5,7 +5,7 @@ use std::{
 
 use uuid::Uuid;
 
-use crate::node::{master::Master, neighbor_node::NeighborNode};
+use crate::node::{master::Master, neighbor_node::NeighborNode, replica::Replica};
 
 pub type ClusterInfoReference = Arc<Mutex<ClusterInfo>>;
 
@@ -17,9 +17,13 @@ pub struct ClusterInfo {
     assigned_hashslots: (u16, u16),
     master: Option<Master>,
     known_nodes: Vec<NeighborNode>, 
+    replicas: Vec<Replica>,
     last_ping: u64, //String,
     last_pong: u64, //String,
+    last_vote_epoch: u64, 
     link_state: bool,
+    failover_auth_count: u8,
+    failover_auth_epoch: u64
 }
 
 impl ClusterInfo {
@@ -31,9 +35,13 @@ impl ClusterInfo {
         assigned_hashslots: (u16, u16),
         master: Option<Master>,
         known_nodes: Vec<NeighborNode>,
+        replicas: Vec<Replica>,
         last_ping: u64,
         last_pong: u64,
+        last_vote_epoch: u64,
         link_state: bool,
+        failover_auth_count: u8,
+        failover_auth_epoch: u64,
     ) -> Self {
         ClusterInfo {
             node_id,
@@ -43,9 +51,13 @@ impl ClusterInfo {
             assigned_hashslots,
             master,
             known_nodes,
+            replicas,
             last_ping,
             last_pong,
+            last_vote_epoch,
             link_state,
+            failover_auth_count,
+            failover_auth_epoch,
         }
     }
 
@@ -74,6 +86,10 @@ impl ClusterInfo {
         self.config_epoch
     }
 
+    pub fn get_last_vote_epoch(&self) -> u64 {
+        self.last_vote_epoch
+    }
+
     pub fn get_assigned_hashslots(&self) -> (u16, u16) {
         self.assigned_hashslots
     }
@@ -86,12 +102,28 @@ impl ClusterInfo {
         &mut self.known_nodes
     }
 
+    pub fn get_replicas(&self) -> &Vec<Replica> {
+        &self.replicas
+    }
+
+    pub fn get_mut_replicas(&mut self) -> &mut Vec<Replica> {
+        &mut self.replicas
+    }
+
     pub fn get_last_ping(&self) -> u64 {
         self.last_ping
     }
 
     pub fn get_last_pong(&self) -> u64 {
         self.last_pong
+    }
+
+    pub fn get_failover_auth_count(&self) -> u8 {
+        self.failover_auth_count
+    }
+
+    pub fn get_failover_auth_epoch(&self) -> u64 {
+        self.failover_auth_epoch
     }
 
     pub fn is_linked(&self) -> bool {
@@ -114,6 +146,10 @@ impl ClusterInfo {
         self.master.as_ref().map(|master| master.get_addr())
     }
 
+    pub fn remove_master(&mut self) {
+        self.master = None;
+    }
+
     pub fn check_hashslots(&self, hashslot_position: u16) -> bool {
         hashslot_position >= self.assigned_hashslots.0
             && hashslot_position <= self.assigned_hashslots.1
@@ -122,6 +158,22 @@ impl ClusterInfo {
     // Setters
     pub fn set_config_epoch(&mut self, epoch: u64) {
         self.config_epoch = epoch;
+    }
+
+    pub fn set_failover_auth_epoch(&mut self, epoch: u64) {
+        self.failover_auth_epoch = epoch;
+    }
+
+    pub fn reset_failover_auth_count(&mut self) {
+        self.failover_auth_count = 0;
+    }
+
+    pub fn increment_failover_auth_count(&mut self) {
+        self.failover_auth_count += 1;
+    }
+
+    pub fn set_last_vote_epoch(&mut self, epoch: u64) {
+        self.last_vote_epoch = epoch;
     }
 
     pub fn set_assigned_hashslots(&mut self, assigned_hashslots: (u16, u16)) {
@@ -174,6 +226,20 @@ impl ClusterInfo {
     }
 
     pub fn add_known_node(&mut self, node: NeighborNode) {
+        if self.known_nodes.iter().any(|n| n.get_id() == node.get_id()) {
+            return;
+        }
         self.known_nodes.push(node);
+    }
+
+    pub fn remove_known_node(&mut self, node_id: Uuid) {
+        self.known_nodes.retain(|n| n.get_id() != node_id);
+    }
+
+    pub fn add_replica(&mut self, replica: Replica) {
+        if self.replicas.iter().any(|r| r.get_node_id() == replica.get_node_id()) {
+            return;
+        }
+        self.replicas.push(replica);
     }
 }

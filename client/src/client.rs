@@ -93,6 +93,7 @@ impl Client {
         match stream.read(&mut data) {
             Ok(value) => {
                 if value == 0 {
+                    println!("Se leyerón 0 bytes");
                     return String::new();
                 }
 
@@ -138,6 +139,7 @@ impl Client {
         match stream.read(&mut data) {
             Ok(value) => {
                 if value == 0 {
+                    println!("No se recibió ningún dato del socket.");
                     return Ok(None);
                 }
 
@@ -197,6 +199,7 @@ impl Client {
             }
             let _ = stream.shutdown(Shutdown::Both);
         });
+        println!("Thread de lectura de respuestas cerrado.");
     }
 
     

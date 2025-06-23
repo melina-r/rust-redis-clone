@@ -7,6 +7,8 @@ pub enum MessageData {
     Ping { gossip: Vec<GossipEntry> },
     Pong { gossip: Vec<GossipEntry> },
     Meet { gossip: Vec<GossipEntry> },
+    FailoverAuthRequest { gossip: Vec<GossipEntry> },
+    FailoverAuthAck { gossip: Vec<GossipEntry> },
 }
 
 impl MessageData {
@@ -20,6 +22,14 @@ impl MessageData {
 
     pub fn new_meet(gossip: Vec<GossipEntry>) -> Self {
         MessageData::Meet { gossip }
+    }
+
+    pub fn new_failover_auth_request(gossip: Vec<GossipEntry>) -> Self {
+        MessageData::FailoverAuthRequest { gossip }
+    }
+
+    pub fn new_failover_auth_ack(gossip: Vec<GossipEntry>) -> Self {
+        MessageData::FailoverAuthAck { gossip }
     }
 
     pub fn serialize(&self) -> Vec<u8> {
@@ -40,6 +50,18 @@ impl MessageData {
             }
             MessageData::Meet { gossip } => {
                 buf.push(3);
+                for entry in gossip {
+                    buf.extend_from_slice(&entry.serialize());
+                }
+            }
+            MessageData::FailoverAuthRequest { gossip } => {
+                buf.push(4);
+                for entry in gossip {
+                    buf.extend_from_slice(&entry.serialize());
+                }
+            }
+            MessageData::FailoverAuthAck { gossip } => {
+                buf.push(5);
                 for entry in gossip {
                     buf.extend_from_slice(&entry.serialize());
                 }
@@ -65,6 +87,8 @@ impl MessageData {
             1 => Ok(MessageData::Ping { gossip: entries }),
             2 => Ok(MessageData::Pong { gossip: entries }),
             3 => Ok(MessageData::Meet { gossip: entries }),
+            4 => Ok(MessageData::FailoverAuthRequest { gossip: entries }),
+            5 => Ok(MessageData::FailoverAuthAck { gossip: entries }),
             _ => Err(Error::new(ErrorKind::InvalidData, "Unknown message type")),
         }
     }
