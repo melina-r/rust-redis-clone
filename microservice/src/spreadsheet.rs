@@ -7,8 +7,8 @@ use client::client::Client;
 use protocol::resp_value::{self, RespValue};
 use diff::diff::*;
 
-use crate::{redis_router::RedisRouter};
-use crate::utils::{get_key_for_document, SPREADSHEETS_REDIS_KEY, PROP_USERS_NAME, DocumentsHashmap, SpreadSheetsHashmap};
+use crate::{file::File, redis_router::RedisRouter};
+use crate::utils::{get_key_for_document, SPREADSHEETS_REDIS_KEY, PROP_USERS_NAME, FilesHashmap, SpreadSheetsHashmap};
 
 pub struct SpreadSheet {
     pub name: String,
@@ -32,7 +32,41 @@ impl SpreadSheet {
 
     }
 
-    pub fn update_cell_content(&mut self, cell: &str, diff_op: &str) {
+    
+}
+
+impl File for SpreadSheet {
+
+    fn save_new_file(&self, router: &mut RedisRouter, spread_sheets: &mut FilesHashmap, username: &str) -> Result<(), String> {
+        //Primero guardamos el nombre del documento en la lista de documentos
+        let name = &self.name;
+        let message = format!("LPUSH {} {}", SPREADSHEETS_REDIS_KEY, name);
+        let local_spread_sheet = SpreadSheet::new(name, username);
+        match router.send_command_message(&message) {
+            Ok(value) => {
+                match value {
+                    RespValue::Integer(_) => {
+                        // Luego, guardamos el documento con su contenido vacío
+                        match self.save_state(router) {
+                            Ok(_) => {
+                                spread_sheets.insert(name.to_string(), Box::new(local_spread_sheet));
+                                Ok(())
+                            },
+                            Err(e) => Err(format!("Error al guardar la nueva hoja de calculo: {}", e)),
+                        }
+                    },
+                    RespValue::Error(e) => Err(format!("Error al guardar la nueva hoja de calculo: {}", e)),
+                    _ => Err("Respuesta inesperada al guardar la nueva hoja de calculo".to_string()),
+                }
+            },
+            Err(e) => Err(format!("Error al guardar la nueva hoja de calculo: {}", e)),
+        }
+    }
+
+    fn update_content(&mut self, cell_and_diff: &str) {
+        let parts: Vec<&str> = cell_and_diff.splitn(2, '|').collect::<Vec<&str>>();
+        let cell = parts[0];
+        let diff_op = parts[1];
         let vec_diff = parse_string_to_vec_diff_ops(diff_op);
         let cell_current_content = self.cell_map.get(cell).unwrap_or(&String::new()).clone();
         let new_content = apply_diff_ops_lcs(&cell_current_content, &vec_diff);
@@ -42,23 +76,23 @@ impl SpreadSheet {
         }
         self.cell_map.insert(cell.to_string(), new_content);
     }
-
-    pub fn add_user(&mut self, username: &str) {
+    
+    fn add_user(&mut self, username: &str) {
         if !self.users.contains(&username.to_string()) {
             self.users.push(username.to_string());
         }
     }
-
-    pub fn get_users_joined(&self) -> String {
+    
+    fn get_users_joined(&self) -> String {
         self.users.join(",")
     }
-
-    pub fn is_user_joined(&self, username: &str) -> bool {
+    
+    fn is_user_joined(&self, username: &str) -> bool {
         self.users.contains(&username.to_string())
     }
-
-
-    pub fn get_serialized_content(&self) -> String {
+    
+    
+    fn get_serialized_content(&self) -> String {
         let mut content = String::new();
         for (cell, value) in &self.cell_map {
             content.push_str(&format!("{},<{}>,", cell, value));
@@ -66,37 +100,17 @@ impl SpreadSheet {
         content
     }
 
-}
-
-pub fn save_new_spreadsheet(router: &mut RedisRouter, spread_sheets: &mut SpreadSheetsHashmap, name: &str, username: &str) -> Result<(), String> {
-    //Primero guardamos el nombre del documento en la lista de documentos
-    let message = format!("LPUSH {} {}", SPREADSHEETS_REDIS_KEY, name);
-    let local_spread_sheet = SpreadSheet::new(name, username);
-    match router.send_command_message(&message) {
-        Ok(value) => {
-            match value {
-                RespValue::Integer(_) => {
-                    // Luego, guardamos el documento con su contenido vacío
-                    match save_state(router, &local_spread_sheet) {
-                        Ok(_) => {
-                            spread_sheets.insert(name.to_string(), local_spread_sheet);
-                            Ok(())
-                        },
-                        Err(e) => Err(format!("Error al guardar la nueva hoja de calculo: {}", e)),
-                    }
-                },
-                RespValue::Error(e) => Err(format!("Error al guardar la nueva hoja de calculo: {}", e)),
-                _ => Err("Respuesta inesperada al guardar la nueva hoja de calculo".to_string()),
-            }
-        },
-        Err(e) => Err(format!("Error al guardar la nueva hoja de calculo: {}", e)),
+    fn save_state(&self, router: &mut RedisRouter) -> Result<(), String> {
+        _save_state(self, router)
     }
 }
 
-pub fn save_state(router: &mut RedisRouter, spread_sheet: &SpreadSheet) -> Result<(), String> {
+fn _save_state(spread_sheet: &SpreadSheet, router: &mut RedisRouter) -> Result<(), String> {
+    // Aquí podrías implementar la lógica para guardar el estado del documento en Redis
+    // Por ahora, simplemente devolvemos Ok para simular que se ha guardado correctamente
     match update_spreadsheet_cells_keys_in_redis(router, spread_sheet) {
         Ok(_) => {
-           match update_spreadsheet_users_in_redis(router, spread_sheet) {
+        match update_spreadsheet_users_in_redis(router, spread_sheet) {
                 Ok(_) => {
                     // Luego, actualizamos las celdas del documento
                     match update_spreadsheet_cells_in_redis(router, spread_sheet) {
@@ -111,6 +125,32 @@ pub fn save_state(router: &mut RedisRouter, spread_sheet: &SpreadSheet) -> Resul
     }
 }
 
+
+pub fn save_new_file(router: &mut RedisRouter, spread_sheets: &mut FilesHashmap, name: &str, username: &str) -> Result<(), String> {
+        //Primero guardamos el nombre del documento en la lista de documentos
+        let name = name;
+        let message = format!("LPUSH {} {}", SPREADSHEETS_REDIS_KEY, name);
+        let local_spread_sheet = SpreadSheet::new(name, username);
+        match router.send_command_message(&message) {
+            Ok(value) => {
+                match value {
+                    RespValue::Integer(_) => {
+                        // Luego, guardamos el documento con su contenido vacío
+                        match _save_state(&local_spread_sheet, router) {
+                            Ok(_) => {
+                                spread_sheets.insert(name.to_string(), Box::new(local_spread_sheet));
+                                Ok(())
+                            },
+                            Err(e) => Err(format!("Error al guardar la nueva hoja de calculo: {}", e)),
+                        }
+                    },
+                    RespValue::Error(e) => Err(format!("Error al guardar la nueva hoja de calculo: {}", e)),
+                    _ => Err("Respuesta inesperada al guardar la nueva hoja de calculo".to_string()),
+                }
+            },
+            Err(e) => Err(format!("Error al guardar la nueva hoja de calculo: {}", e)),
+        }
+    }
 
 pub fn update_spreadsheet_cells_keys_in_redis(
     router: &mut RedisRouter,

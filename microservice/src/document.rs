@@ -6,8 +6,8 @@ use client::client::Client;
 use protocol::resp_value::RespValue;
 use diff::diff::*;
 
-use crate::{errors::MicroserviceError, redis_router::RedisRouter};
-use crate::utils::{get_key_for_document, DOCUMENTS_REDIS_KEY, PROP_USERS_NAME, DocumentsHashmap};
+use crate::{errors::MicroserviceError, file::File, redis_router::RedisRouter};
+use crate::utils::{get_key_for_document, FilesHashmap, DOCUMENTS_REDIS_KEY, PROP_USERS_NAME, DocumentsHashmap};
 
 pub struct Document {
     pub name: String,
@@ -16,46 +16,63 @@ pub struct Document {
 }
 
 impl Document {
-
     pub fn new(name: &str, username: &str) -> Document {
-
+    
         let content = String::new();
         let mut users = Vec::new();
         users.push(username.to_string());
-
+    
         let document = Document {
             name: name.to_string(),
             content: content,
             users: users,
         };
-
+    
         return document;
-
+    
     }
+}
 
-    pub fn update_content(&mut self, diff_op: &str) {
+
+impl File for Document {
+
+
+    fn update_content(&mut self, diff_op: &str) {
         let vec_diff = parse_string_to_vec_diff_ops(diff_op);
         let new_content = apply_diff_ops_lcs(&self.content, &vec_diff);
         self.content = new_content;
     }
 
-    pub fn add_user(&mut self, username: &str) {
+    fn add_user(&mut self, username: &str) {
         if !self.users.contains(&username.to_string()) {
             self.users.push(username.to_string());
         }
     }
 
-    pub fn get_users_joined(&self) -> String {
+    fn get_users_joined(&self) -> String {
         self.users.join(",")
     }
 
-    pub fn is_user_joined(&self, username: &str) -> bool {
+    fn is_user_joined(&self, username: &str) -> bool {
         self.users.contains(&username.to_string())
+    }
+
+    fn save_new_file(&self, router: &mut RedisRouter, documents: &mut FilesHashmap, username: &str) -> Result<(), String> {
+        let name = self.name.as_str();
+        save_new_document(router, documents, name, username)
+    }
+
+    fn save_state(&self, router: &mut RedisRouter) -> Result<(), String> {
+        update_document(router, self)
+    }
+
+    fn get_serialized_content(&self) -> String {
+        return self.content.clone();
     }
 
 }
 
-pub fn save_new_document(router: &mut RedisRouter, documents: &mut DocumentsHashmap, name: &str, username: &str) -> Result<(), String> {
+pub fn save_new_document(router: &mut RedisRouter, documents: &mut FilesHashmap, name: &str, username: &str) -> Result<(), String> {
     //Primero guardamos el nombre del documento en la lista de documentos
     let message = format!("LPUSH {} {}", DOCUMENTS_REDIS_KEY, name);
     let local_document = Document::new(name, username);
@@ -66,7 +83,7 @@ pub fn save_new_document(router: &mut RedisRouter, documents: &mut DocumentsHash
                     // Luego, guardamos el documento con su contenido vacío
                     match update_document(router, &local_document) {
                         Ok(_) => {
-                            documents.insert(name.to_string(), local_document);
+                            documents.insert(name.to_string(), Box::new(local_document));
                             Ok(())
                         },
                         Err(e) => Err(format!("Error al guardar el nuevo documento: {}", e)),

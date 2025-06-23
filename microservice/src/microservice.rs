@@ -4,7 +4,7 @@ use protocol::{
     parser::Parser, resp_value::RespValue,
 };
 
-use crate::{document::{self, Document}, logs::{log_error, log_info, log_warning, logger::{self, Logger}}, pubsub_handlers::spreadsheet_channel_handler, redis_router::RedisRouter, spreadsheet::{self, SpreadSheet}, utils::{CSV_EXTENSION, DOC_EXTENSION}};
+use crate::{document::{self, Document}, logs::{log_error, log_info, log_warning, logger::{self, Logger}}, pubsub_handlers::spreadsheet_channel_handler, redis_router::RedisRouter, spreadsheet::{self, SpreadSheet}, utils::{ArcMutexFilesHashmap, CSV_EXTENSION, DOC_EXTENSION}};
 use crate::utils::{CONTROL_CHANNEL_NAME, LOG_PUBSUB_FILE, LOG_PERSISTENCE_FILE};
 use crate::pubsub_handlers::control_channel_handler;
 use crate::pubsub_handlers::documents_channel_handler;
@@ -16,8 +16,7 @@ type ArcMutexSpreadSheetsHashmap = Arc<Mutex<SpreadSheetsHashmap>>;
 type ArcMutexRedisRouter = Arc<Mutex<RedisRouter>>;
 pub struct Microservice {
     router: ArcMutexRedisRouter,
-    documents: ArcMutexDocumentsHashmap,
-    spread_sheets: ArcMutexSpreadSheetsHashmap,
+    files: ArcMutexFilesHashmap
 }
 
 impl Microservice {
@@ -26,8 +25,7 @@ impl Microservice {
         println!("Iniciando microservicio...");
         let mut router = RedisRouter::new()?; // devuelve None si falla
 
-        let documents = HashMap::new();
-        let spread_sheets = HashMap::new();
+        let files = Arc::new(Mutex::new(HashMap::new()));
 
         router.subscribe_to_channel(CONTROL_CHANNEL_NAME)
             .map_err(|e| format!("Error al suscribirse al canal de control: {}", e))?;
@@ -42,8 +40,7 @@ impl Microservice {
         
         let ms = Microservice {
             router: Arc::new(Mutex::new(router)),
-            documents: Arc::new(Mutex::new(documents)),
-            spread_sheets: Arc::new(Mutex::new(spread_sheets)),
+            files: files
         };
 
 
@@ -85,8 +82,7 @@ impl Microservice {
     pub fn start_pubsub_thread(&self, logger: Sender<Vec<u8>>) {
 
         
-        let documents = self.documents.clone();
-        let spread_sheets = self.spread_sheets.clone();
+        let files = self.files.clone();
         let router = self.router.clone();
         let mut stream_clone = {
             let mut router_guard = router.lock().unwrap();
@@ -120,21 +116,14 @@ impl Microservice {
                                         if let (RespValue::BulkString(Some(cmd)), RespValue::BulkString(Some(channel)), RespValue::BulkString(Some(msg))) = (&items[0], &items[1], &items[2]) {
                                             if cmd == "message" {
                                                 // Aquí se maneja el mensaje recibido
-                                                let file_extension = channel.split('.').last().unwrap_or("");
-
                                                 if channel == CONTROL_CHANNEL_NAME {
                                                     log_info!(logger, "[MENSAJE DE CANAL DE CONTROL] {}", msg);
                                                     // Si es un mensaje de control, se maneja de forma especial
-                                                    control_channel_handler::handle_control_message(logger.clone(), documents.clone(), spread_sheets.clone(), router.clone(),&msg);
-                                                } else if (file_extension == DOC_EXTENSION) {
+                                                    control_channel_handler::handle_control_message(logger.clone(), files.clone(), router.clone(),&msg);
+                                                } else {
                                                     // Si es un mensaje de documento, se actualiza el documento correspondiente
                                                     log_info!(logger, "[MENSAJE DE DOCUMENTO] Canal: {}, Contenido: {}", channel, msg);
-                                                    documents_channel_handler::handle_documents_message(logger.clone(), documents.clone(), router.clone(), channel, &msg);
-                                                } else if (file_extension == CSV_EXTENSION) {
-                                                    // Si es un mensaje de hoja de cálculo, se actualiza la hoja de cálculo correspondiente
-                                                    spreadsheet_channel_handler::handle_spreadsheet_message(logger.clone(), spread_sheets.clone(), router.clone(), channel, &msg);
-                                                } else {
-                                                    log_warning!(logger, "Tipo de mensaje no reconocido en canal '{}': {}", channel, msg);
+                                                    documents_channel_handler::handle_documents_message(logger.clone(), files.clone(), router.clone(), channel, &msg);
                                                 }
                                             }
                                         }
@@ -159,8 +148,7 @@ impl Microservice {
     pub fn start_persistence_thread(&self, logger: Sender<Vec<u8>>) {
         // Aquí se puede implementar la lógica para persistir los documentos en Redis periódicamente
         // Por ejemplo, cada cierto tiempo o al recibir un mensaje de control específico
-        let documents = self.documents.clone();
-        let spread_sheets = self.spread_sheets.clone();
+        let files = self.files.clone();
         let router = self.router.clone();
         log_info!(logger, "Iniciando hilo de persistencia de documentos...");
         thread::spawn(move || {
@@ -169,25 +157,14 @@ impl Microservice {
                 // Por ejemplo, cada 10 segundos
                 thread::sleep(std::time::Duration::from_secs(10));
                 log_info!(logger, "Persistiendo documentos en Redis...");
-                let docs_locked = documents.lock().unwrap();
-                for doc_name in docs_locked.keys() {
-                    let doc = docs_locked.get(doc_name).unwrap();
+                let files_locked = files.lock().unwrap();
+                for file_name in files_locked.keys() {
+                    let file = files_locked.get(file_name).unwrap();
                     let mut router_locked = router.lock().unwrap();
-                    if let Err(e) = document::update_document(&mut *router_locked, &doc) {
-                        println!("Error al actualizar el documento {}: {}", doc_name, e);
+                    if let Err(e) = file.save_state(&mut *router_locked) {
+                        println!("Error al actualizar el archivo {}: {}", file_name, e);
                     } else {
-                        println!("Documento '{}' persistido correctamente.", doc_name);
-                    }
-                }
-
-                let spread_sheets_locked = spread_sheets.lock().unwrap();
-                for sheet_name in spread_sheets_locked.keys() {
-                    let sheet = spread_sheets_locked.get(sheet_name).unwrap();
-                    let mut router_locked = router.lock().unwrap();
-                    if let Err(e) = spreadsheet::save_state(&mut *router_locked, &sheet) {
-                        println!("Error al actualizar la hoja de cálculo {}: {}", sheet_name, e);
-                    } else {
-                        println!("Hoja de cálculo '{}' persistida correctamente.", sheet_name);
+                        println!("Archivo '{}' persistido correctamente.", file_name);
                     }
                 }
             }

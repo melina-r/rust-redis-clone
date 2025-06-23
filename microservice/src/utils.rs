@@ -1,5 +1,5 @@
 use std::{collections::HashMap, sync::{Arc, Mutex}};
-use crate::{document::Document, redis_router::RedisRouter};
+use crate::{document::Document, file::File, redis_router::RedisRouter};
 use crate::spreadsheet::SpreadSheet;
 
 pub const DOCUMENTS_REDIS_KEY: &str = "documents";
@@ -18,6 +18,8 @@ pub const DOC_EXTENSION: &str = "docx";
 
 pub type DocumentsHashmap = HashMap<String, Document>;
 pub type SpreadSheetsHashmap = HashMap<String, SpreadSheet>;
+pub type FilesHashmap = HashMap<String, Box<dyn File>>;
+pub type ArcMutexFilesHashmap = Arc<Mutex<FilesHashmap>>;
 pub type ArcMutexDocumentsHashmap = Arc<Mutex<DocumentsHashmap>>;
 pub type ArcMutexSpreadSheetsHashmap = Arc<Mutex<SpreadSheetsHashmap>>;
 pub type ArcMutexRedisRouter = Arc<Mutex<RedisRouter>>;
