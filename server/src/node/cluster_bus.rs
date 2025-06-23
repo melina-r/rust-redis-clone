@@ -650,9 +650,8 @@ fn start_failover_process(cluster: ClusterInfoReference, logger: &Sender<Vec<u8>
                 return;
             }
         };
-        if old_master_id == actual_master {
-            log_info!(logger, "El master no ha cambiado, seguimos esperando FAILOVER_AUTH_ACK");
-        } else {
+
+        if old_master_id != actual_master {
             log_info!(logger, "El master ha cambiado, saliendo del bucle de espera");
             return;
         }
