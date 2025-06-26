@@ -1,0 +1,24 @@
+cargo run src/save_files/redisA.config
+
+cargo run src/save_files/replA1.config replicaof=127.0.0.1:17379
+cargo run src/save_files/replA2.config replicaof=127.0.0.1:17379
+
+cargo run - 127.0.0.1:6379 - comandos - ...
+
+------------------------------------------------------------------
+
+cargo run src/save_files/redisB.config
+
+cargo run src/save_files/replB1.config replicaof=127.0.0.1:17389
+cargo run src/save_files/replB2.config replicaof=127.0.0.1:17389
+
+cargo run - 127.0.0.1:6389 - comandos - ...
+
+------------------------------------------------------------------
+
+cargo run src/save_files/redisC.config
+
+cargo run src/save_files/replC1.config replicaof=127.0.0.1:17399
+cargo run src/save_files/replC2.config replicaof=127.0.0.1:17399
+
+cargo run - 127.0.0.1:6399 - comandos - ...

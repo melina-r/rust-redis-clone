@@ -66,7 +66,10 @@ impl Channel {
         let reply: [&String; 3] = [&"unsubscribe".to_string(), &self.name, &subs.to_string()];
         let msg = serializer.serialize_bulk_strings_array_with_references(&reply);
 
-        stream.write_all(&msg)?;
+        stream.write_all(&msg).unwrap_or_else(| _| {
+            println!("Error al enviar la respuesta.");
+            return;
+        });
         if stream.flush().is_err() {
             println!("Error al enviar la respuesta.")
         }

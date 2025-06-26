@@ -230,15 +230,24 @@ pub fn get_existing_files(router: &mut RedisRouter, files: &mut FilesHashmap) ->
             for item in items {
                 if let RespValue::BulkString(Some(file_name)) = item {
 
-                    let used_cells = get_spreadsheet_used_cells(router, &file_name)?;
+                    let used_cells = match get_spreadsheet_used_cells(router, &file_name) {
+                        Ok(cells) => cells,
+                        Err(_) => continue, // Si esto tira error, continuar con el siguiente item
+                    };
 
                     let cell_map = if !used_cells.is_empty() {
-                        get_spreadsheet_content(router, &file_name, &used_cells)?
+                        match get_spreadsheet_content(router, &file_name, &used_cells) {
+                            Ok(map) => map,
+                            Err(_) => continue, // Si esto tira error, continuar con el siguiente item
+                        }
                     } else {
                         HashMap::new()
                     };
 
-                    let users = get_spreadsheet_users(router, &file_name)?;
+                    let users = match get_spreadsheet_users(router, &file_name) {
+                        Ok(u) => u,
+                        Err(_) => continue, // Si esto tira error, continuar con el siguiente item
+                    };
 
                     let spreadsheet = SpreadSheet {
                         name: file_name.clone(),
@@ -274,7 +283,7 @@ pub fn get_spreadsheet_users(router: &mut RedisRouter, file_name: &str) -> Resul
             }
             Ok(users)
         }
-        RespValue::Error(s) => Err(MicroserviceError::RedisError(s)),
+        RespValue::Error(s) => {Ok(Vec::new())/* Err(MicroserviceError::RedisError(s)) */},
         _ => Err(MicroserviceError::UnexpectedRedisResponse),
     }
 }
@@ -313,11 +322,18 @@ pub fn get_spreadsheet_content(router: &mut RedisRouter, file_name: &str, cells:
         RespValue::Array(Some(items)) => {
             let mut content_map = HashMap::new();
             for (index, item) in items.iter().enumerate() {
-                if let RespValue::BulkString(Some(value)) = item {
-                    let cell = cells[index].clone();
-                    content_map.insert(cell, value.clone());
-                } else {
-                    return Err(MicroserviceError::UnexpectedRedisResponse);
+                match item {
+                    RespValue::BulkString(Some(value)) => {
+                        let cell = cells[index].clone();
+                        content_map.insert(cell, value.clone());
+                    }
+                    RespValue::BulkString(None) => {
+                        // Si la celda no tiene valor, simplemente no la insertamos en el mapa
+                        continue;
+                    }
+                    _ => {
+                        return Err(MicroserviceError::UnexpectedRedisResponse);
+                    }
                 }
             }
             Ok(content_map)

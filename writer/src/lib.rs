@@ -4,17 +4,15 @@ pub mod writer {
     use std::fs::{File, OpenOptions};
     use std::io::{self, Read, Write};
 
-    const FILE_PATH: &str = "node.json";
-
     /// Escribe el contenido del HashMap proporcionado en el archivo especificado en la constante FILE_PATH.
     /// Si el archivo no existe, lo crea.
-    pub fn write_node_hashmap_to_file(data: &HashMap<String, HashData>) -> io::Result<()> {
+    pub fn write_node_hashmap_to_file(data: &HashMap<String, HashData>, path: &String) -> io::Result<()> {
         let json = serialize_to_json(data);
         let mut file = OpenOptions::new()
             .write(true)
             .create(true)
             .truncate(true)
-            .open(FILE_PATH)?;
+            .open(path)?;
         file.write_all(json.as_bytes())?;
         Ok(())
     }
@@ -47,8 +45,8 @@ pub mod writer {
 
     /// Lee el contenido del archivo especificado en la constante FILE_PATH` y lo carga en un HashMap.
     /// Los valores del HashMap son de tipo HashData: String, Set List.
-    pub fn read_from_file_to_node_hashmap() -> io::Result<HashMap<String, HashData>> {
-        let mut file = File::open(FILE_PATH)?;
+    pub fn read_from_file_to_node_hashmap(path: &String) -> io::Result<HashMap<String, HashData>> {
+        let mut file = File::open(path)?;
         let mut content = String::new();
         file.read_to_string(&mut content)?;
         Ok(deserialize_from_json(&content))
@@ -155,9 +153,11 @@ mod test {
         set.insert("elemento2".to_string());
         data.insert("clave3".to_string(), HashData::Set(set));
 
-        write_node_hashmap_to_file(&data).unwrap();
 
-        let read_data = read_from_file_to_node_hashmap().unwrap();
+        let path = "node.json".to_string();
+        write_node_hashmap_to_file(&data, &path).unwrap();
+
+        let read_data = read_from_file_to_node_hashmap(&path).unwrap();
 
         assert_eq!(data, read_data);
         std::fs::remove_file("node.json").unwrap();
