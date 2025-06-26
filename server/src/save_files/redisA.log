@@ -1,0 +1,911 @@
+26/06/2025 - 15:56:47 [INFO] Server conectado. Esperando conexiones...
+26/06/2025 - 15:56:47 [INFO] Abriendo un socket para replicas en 127.0.0.1:17379
+26/06/2025 - 15:56:47 [INFO] Nodo creado con ID: 9aa9200c-4e40-48b1-ba34-cf277c0a6b22
+26/06/2025 - 15:56:47 [INFO] El nodo es MASTER. Aceptando conexiones de clientes.
+26/06/2025 - 15:57:08 [INFO] Nueva conexión de replica recibida
+26/06/2025 - 15:57:08 [INFO] Termino el handle de la conexion a la replica: Thread { id: ThreadId(6), name: None, .. }
+26/06/2025 - 15:57:08 [INFO] Conexion aceptada para replica nueva
+26/06/2025 - 15:57:08 [INFO] Intentando conectarnos a la replica en 127.0.0.1:7378
+26/06/2025 - 15:57:08 [INFO] Nueva replica agregada: ed110225-0023-43a0-96ec-a9598cc825f4
+26/06/2025 - 15:57:08 [INFO] PONG enviado a replica
+26/06/2025 - 15:57:08 [DEBUG] Hilo de envio de comandos a la replica iniciado. ESPERAMOS 500 ms
+26/06/2025 - 15:57:11 [INFO] Nueva conexión de replica recibida
+26/06/2025 - 15:57:11 [INFO] Termino el handle de la conexion a la replica: Thread { id: ThreadId(8), name: None, .. }
+26/06/2025 - 15:57:11 [INFO] Conexion aceptada para replica nueva
+26/06/2025 - 15:57:11 [INFO] Intentando conectarnos a la replica en 127.0.0.1:7377
+26/06/2025 - 15:57:11 [INFO] Nueva replica agregada: 62466ce1-0518-4e43-8b6b-7f313738c050
+26/06/2025 - 15:57:11 [INFO] PONG enviado a replica
+26/06/2025 - 15:57:11 [DEBUG] Hilo de envio de comandos a la replica iniciado. ESPERAMOS 500 ms
+26/06/2025 - 15:57:18 [INFO] Conectado a la replica en 127.0.0.1:7378
+26/06/2025 - 15:57:21 [INFO] Conectado a la replica en 127.0.0.1:7377
+26/06/2025 - 15:57:38 [INFO] Replica agregada a NeighborNode
+26/06/2025 - 15:57:38 [INFO] PONG enviado a replica
+26/06/2025 - 15:57:41 [INFO] Replica agregada a NeighborNode
+26/06/2025 - 15:57:41 [INFO] PONG enviado a replica
+26/06/2025 - 15:57:47 [INFO] PING enviado a 127.0.0.1:16378
+26/06/2025 - 15:57:47 [INFO] PING enviado a 127.0.0.1:16377
+26/06/2025 - 15:57:47 [ERROR] Mensaje recibido no es un MEET
+26/06/2025 - 15:57:47 [ERROR] Mensaje recibido no es un MEET
+26/06/2025 - 15:58:08 [INFO] PONG enviado a replica
+26/06/2025 - 15:58:11 [INFO] PONG enviado a replica
+26/06/2025 - 15:58:17 [INFO] PING enviado a 127.0.0.1:16378
+26/06/2025 - 15:58:17 [INFO] PING enviado a 127.0.0.1:16377
+26/06/2025 - 15:58:17 [ERROR] Mensaje recibido no es un MEET
+26/06/2025 - 15:58:17 [ERROR] Mensaje recibido no es un MEET
+26/06/2025 - 15:58:38 [INFO] PONG enviado a replica
+26/06/2025 - 15:58:41 [INFO] PONG enviado a replica
+26/06/2025 - 15:58:47 [INFO] PING enviado a 127.0.0.1:16378
+26/06/2025 - 15:58:47 [INFO] PING enviado a 127.0.0.1:16377
+26/06/2025 - 15:58:47 [ERROR] Mensaje recibido no es un MEET
+26/06/2025 - 15:58:47 [ERROR] Mensaje recibido no es un MEET
+26/06/2025 - 15:59:08 [INFO] PONG enviado a replica
+26/06/2025 - 15:59:11 [INFO] PONG enviado a replica
+26/06/2025 - 15:59:17 [INFO] PING enviado a 127.0.0.1:16378
+26/06/2025 - 15:59:17 [INFO] PING enviado a 127.0.0.1:16377
+26/06/2025 - 15:59:17 [ERROR] Mensaje recibido no es un MEET
+26/06/2025 - 15:59:17 [ERROR] Mensaje recibido no es un MEET
+26/06/2025 - 15:59:38 [INFO] PONG enviado a replica
+26/06/2025 - 15:59:41 [INFO] PONG enviado a replica
+26/06/2025 - 15:59:46 [INFO] Conexión establecida
+26/06/2025 - 15:59:46 [INFO] A punto de lanzar el thread del cliente: 1750964386142001600
+26/06/2025 - 15:59:47 [INFO] PING enviado a 127.0.0.1:16378
+26/06/2025 - 15:59:47 [INFO] PING enviado a 127.0.0.1:16377
+26/06/2025 - 15:59:47 [ERROR] Mensaje recibido no es un MEET
+26/06/2025 - 15:59:47 [ERROR] Mensaje recibido no es un MEET
+26/06/2025 - 16:00:08 [INFO] PONG enviado a replica
+26/06/2025 - 16:00:11 [INFO] PONG enviado a replica
+26/06/2025 - 16:00:17 [INFO] PING enviado a 127.0.0.1:16378
+26/06/2025 - 16:00:17 [INFO] PING enviado a 127.0.0.1:16377
+26/06/2025 - 16:00:17 [ERROR] Mensaje recibido no es un MEET
+26/06/2025 - 16:00:17 [ERROR] Mensaje recibido no es un MEET
+26/06/2025 - 16:00:38 [INFO] PONG enviado a replica
+26/06/2025 - 16:00:41 [INFO] PONG enviado a replica
+26/06/2025 - 16:00:47 [INFO] PING enviado a 127.0.0.1:16378
+26/06/2025 - 16:00:47 [INFO] PING enviado a 127.0.0.1:16377
+26/06/2025 - 16:00:47 [ERROR] Mensaje recibido no es un MEET
+26/06/2025 - 16:00:47 [ERROR] Mensaje recibido no es un MEET
+26/06/2025 - 16:00:52 [INFO] Comando recibido: replicas
+26/06/2025 - 16:00:52 [DEBUG] Enviando comando a todas las replicas
+26/06/2025 - 16:00:52 [INFO] Comando enviado a la replica
+26/06/2025 - 16:00:52 [INFO] Comando enviado a replica ed110225-0023-43a0-96ec-a9598cc825f4
+26/06/2025 - 16:00:52 [DEBUG] Recibido comando para enviar a la replica en SEND COMMANDS
+26/06/2025 - 16:00:52 [INFO] Comando enviado a la replica
+26/06/2025 - 16:00:52 [INFO] Comando enviado a replica 62466ce1-0518-4e43-8b6b-7f313738c050
+26/06/2025 - 16:00:52 [DEBUG] Recibido comando para enviar a la replica en SEND COMMANDS
+26/06/2025 - 16:00:52 [INFO] Comando recibido: replicas
+26/06/2025 - 16:00:52 [DEBUG] Obteniendo réplicas del nodo
+26/06/2025 - 16:00:52 [INFO] Comando enviado a la replica
+26/06/2025 - 16:00:52 [DEBUG] Réplicas obtenidas: ["ed110225-0023-43a0-96ec-a9598cc825f4", "62466ce1-0518-4e43-8b6b-7f313738c050"]
+26/06/2025 - 16:00:52 [INFO] Comando enviado a la replica
+26/06/2025 - 16:00:54 [INFO] Comando recibido: neighbors
+26/06/2025 - 16:00:54 [DEBUG] Enviando comando a todas las replicas
+26/06/2025 - 16:00:54 [INFO] Comando enviado a la replica
+26/06/2025 - 16:00:54 [INFO] Comando enviado a replica ed110225-0023-43a0-96ec-a9598cc825f4
+26/06/2025 - 16:00:54 [DEBUG] Recibido comando para enviar a la replica en SEND COMMANDS
+26/06/2025 - 16:00:54 [INFO] Comando enviado a la replica
+26/06/2025 - 16:00:54 [INFO] Comando enviado a replica 62466ce1-0518-4e43-8b6b-7f313738c050
+26/06/2025 - 16:00:54 [INFO] Comando recibido: neighbors
+26/06/2025 - 16:00:54 [DEBUG] Obteniendo vecinos del nodo
+26/06/2025 - 16:00:54 [DEBUG] Recibido comando para enviar a la replica en SEND COMMANDS
+26/06/2025 - 16:00:54 [DEBUG] Vecinos obtenidos: ["REPLICA OF: 9aa9200c-4e40-48b1-ba34-cf277c0a6b22 ed110225-0023-43a0-96ec-a9598cc825f4 127.0.0.1:16378 0-5461 1750964258229 1750964447554 0", "REPLICA OF: 9aa9200c-4e40-48b1-ba34-cf277c0a6b22 62466ce1-0518-4e43-8b6b-7f313738c050 127.0.0.1:16377 0-5461 1750964261448 1750964447554 0"]
+26/06/2025 - 16:00:54 [INFO] Comando enviado a la replica
+26/06/2025 - 16:00:54 [INFO] Comando enviado a la replica
+26/06/2025 - 16:01:01 [INFO] Comando recibido: meet
+26/06/2025 - 16:01:01 [DEBUG] Enviando comando a todas las replicas
+26/06/2025 - 16:01:01 [INFO] Comando enviado a la replica
+26/06/2025 - 16:01:01 [INFO] Comando enviado a replica ed110225-0023-43a0-96ec-a9598cc825f4
+26/06/2025 - 16:01:01 [INFO] Comando enviado a la replica
+26/06/2025 - 16:01:01 [INFO] Comando enviado a replica 62466ce1-0518-4e43-8b6b-7f313738c050
+26/06/2025 - 16:01:01 [DEBUG] Recibido comando para enviar a la replica en SEND COMMANDS
+26/06/2025 - 16:01:01 [INFO] Comando recibido: meet
+26/06/2025 - 16:01:01 [DEBUG] Recibido comando para enviar a la replica en SEND COMMANDS
+26/06/2025 - 16:01:01 [DEBUG] Vamos a entrar a star_conection con 127.0.0.1:16389
+26/06/2025 - 16:01:01 [INFO] Comando enviado a la replica
+26/06/2025 - 16:01:01 [INFO] Comando enviado a la replica
+26/06/2025 - 16:01:01 [INFO] Conectando al nodo 127.0.0.1:16389
+26/06/2025 - 16:01:01 [INFO] Conexión establecida con el nodo 127.0.0.1:16389
+26/06/2025 - 16:01:01 [DEBUG] Vamos a esperar un PONG del nodo 127.0.0.1:16389
+26/06/2025 - 16:01:01 [DEBUG] Bytes leídos para el pong del master: 175
+26/06/2025 - 16:01:01 [INFO] Mensaje PONG recibido correctamente
+26/06/2025 - 16:01:01 [DEBUG] Vamos a agregar el vecino
+26/06/2025 - 16:01:01 [INFO] Nodo vecino agregado: 8e4bd55f-4adf-4080-b16a-4085a879cbba
+26/06/2025 - 16:01:01 [DEBUG] Vamos a lanzar el hilo de recepción de mensajes
+26/06/2025 - 16:01:01 [INFO] Hilo de recepción de mensajes iniciado
+26/06/2025 - 16:01:08 [INFO] PONG enviado a replica
+26/06/2025 - 16:01:11 [INFO] PONG enviado a replica
+26/06/2025 - 16:01:17 [INFO] PING enviado a 127.0.0.1:16378
+26/06/2025 - 16:01:17 [INFO] PING enviado a 127.0.0.1:16377
+26/06/2025 - 16:01:17 [INFO] PING enviado a 127.0.0.1:16389
+26/06/2025 - 16:01:17 [ERROR] Mensaje recibido no es un MEET
+26/06/2025 - 16:01:17 [ERROR] Mensaje recibido no es un MEET
+26/06/2025 - 16:01:18 [INFO] Conexion aceptada
+26/06/2025 - 16:01:18 [INFO] Nodo agregado: 9f7ceb91-568c-4b40-b8e4-eed594e99823
+26/06/2025 - 16:01:23 [INFO] Conexion aceptada
+26/06/2025 - 16:01:23 [INFO] Nodo agregado: 9de3f8b9-45d3-4b3d-a08c-82a948f5635a
+26/06/2025 - 16:01:27 [INFO] PING actualizado para nodo: 8e4bd55f-4adf-4080-b16a-4085a879cbba
+26/06/2025 - 16:01:37 [INFO] Comando recibido: neighbors
+26/06/2025 - 16:01:37 [DEBUG] Enviando comando a todas las replicas
+26/06/2025 - 16:01:37 [INFO] Comando enviado a la replica
+26/06/2025 - 16:01:37 [INFO] Comando enviado a replica ed110225-0023-43a0-96ec-a9598cc825f4
+26/06/2025 - 16:01:37 [DEBUG] Recibido comando para enviar a la replica en SEND COMMANDS
+26/06/2025 - 16:01:37 [INFO] Comando enviado a la replica
+26/06/2025 - 16:01:37 [INFO] Comando enviado a replica 62466ce1-0518-4e43-8b6b-7f313738c050
+26/06/2025 - 16:01:37 [INFO] Comando recibido: neighbors
+26/06/2025 - 16:01:37 [DEBUG] Obteniendo vecinos del nodo
+26/06/2025 - 16:01:37 [DEBUG] Recibido comando para enviar a la replica en SEND COMMANDS
+26/06/2025 - 16:01:37 [INFO] Comando enviado a la replica
+26/06/2025 - 16:01:37 [DEBUG] Vecinos obtenidos: ["REPLICA OF: 9aa9200c-4e40-48b1-ba34-cf277c0a6b22 ed110225-0023-43a0-96ec-a9598cc825f4 127.0.0.1:16378 0-5461 1750964258229 1750964477555 0", "REPLICA OF: 9aa9200c-4e40-48b1-ba34-cf277c0a6b22 62466ce1-0518-4e43-8b6b-7f313738c050 127.0.0.1:16377 0-5461 1750964261448 1750964477555 0", "REPLICA OF: 00000000-0000-0000-0000-000000000000 8e4bd55f-4adf-4080-b16a-4085a879cbba 127.0.0.1:16389 5462-10923 1750964487974 1750964477555 0", "REPLICA OF: 8e4bd55f-4adf-4080-b16a-4085a879cbba 9f7ceb91-568c-4b40-b8e4-eed594e99823 127.0.0.1:16388 5462-10923 1750964478752 1750964478752 0", "REPLICA OF: 8e4bd55f-4adf-4080-b16a-4085a879cbba 9de3f8b9-45d3-4b3d-a08c-82a948f5635a 127.0.0.1:16387 5462-10923 1750964483408 1750964483408 0"]
+26/06/2025 - 16:01:37 [INFO] Comando enviado a la replica
+26/06/2025 - 16:01:38 [INFO] PONG enviado a replica
+26/06/2025 - 16:01:41 [INFO] PONG enviado a replica
+26/06/2025 - 16:01:47 [INFO] PING enviado a 127.0.0.1:16378
+26/06/2025 - 16:01:47 [INFO] PING enviado a 127.0.0.1:16377
+26/06/2025 - 16:01:47 [INFO] PING enviado a 127.0.0.1:16389
+26/06/2025 - 16:01:47 [ERROR] Mensaje recibido no es un MEET
+26/06/2025 - 16:01:47 [INFO] PING enviado a 127.0.0.1:16388
+26/06/2025 - 16:01:47 [ERROR] Mensaje recibido no es un MEET
+26/06/2025 - 16:01:47 [INFO] PING enviado a 127.0.0.1:16387
+26/06/2025 - 16:01:47 [INFO] PONG recibido de nodo: 9f7ceb91-568c-4b40-b8e4-eed594e99823
+26/06/2025 - 16:01:47 [INFO] PONG recibido de nodo: 9de3f8b9-45d3-4b3d-a08c-82a948f5635a
+26/06/2025 - 16:01:48 [INFO] PING actualizado para nodo: 9f7ceb91-568c-4b40-b8e4-eed594e99823
+26/06/2025 - 16:01:53 [INFO] PING actualizado para nodo: 9de3f8b9-45d3-4b3d-a08c-82a948f5635a
+26/06/2025 - 16:01:57 [INFO] PING actualizado para nodo: 8e4bd55f-4adf-4080-b16a-4085a879cbba
+26/06/2025 - 16:01:58 [INFO] Comando recibido: meet
+26/06/2025 - 16:01:58 [DEBUG] Enviando comando a todas las replicas
+26/06/2025 - 16:01:58 [INFO] Comando enviado a la replica
+26/06/2025 - 16:01:58 [DEBUG] Recibido comando para enviar a la replica en SEND COMMANDS
+26/06/2025 - 16:01:58 [INFO] Comando enviado a replica ed110225-0023-43a0-96ec-a9598cc825f4
+26/06/2025 - 16:01:58 [INFO] Comando enviado a la replica
+26/06/2025 - 16:01:58 [INFO] Comando enviado a replica 62466ce1-0518-4e43-8b6b-7f313738c050
+26/06/2025 - 16:01:58 [INFO] Comando recibido: meet
+26/06/2025 - 16:01:58 [DEBUG] Vamos a entrar a star_conection con 127.0.0.1:16399
+26/06/2025 - 16:01:58 [DEBUG] Recibido comando para enviar a la replica en SEND COMMANDS
+26/06/2025 - 16:01:58 [INFO] Comando enviado a la replica
+26/06/2025 - 16:01:58 [INFO] Comando enviado a la replica
+26/06/2025 - 16:01:58 [INFO] Conectando al nodo 127.0.0.1:16399
+26/06/2025 - 16:01:58 [INFO] Conexión establecida con el nodo 127.0.0.1:16399
+26/06/2025 - 16:01:58 [DEBUG] Vamos a esperar un PONG del nodo 127.0.0.1:16399
+26/06/2025 - 16:01:58 [DEBUG] Bytes leídos para el pong del master: 175
+26/06/2025 - 16:01:58 [INFO] Mensaje PONG recibido correctamente
+26/06/2025 - 16:01:58 [DEBUG] Vamos a agregar el vecino
+26/06/2025 - 16:01:58 [INFO] Nodo vecino agregado: 7404664f-7b85-4457-a601-b412beb18bd1
+26/06/2025 - 16:01:58 [DEBUG] Vamos a lanzar el hilo de recepción de mensajes
+26/06/2025 - 16:01:58 [INFO] Hilo de recepción de mensajes iniciado
+26/06/2025 - 16:01:58 [INFO] Conexion aceptada
+26/06/2025 - 16:01:58 [INFO] Nodo agregado: 0cc4bae1-7347-43cd-980c-6faa765c304d
+26/06/2025 - 16:01:58 [INFO] Conexion aceptada
+26/06/2025 - 16:01:58 [INFO] Nodo agregado: 7f1be4cc-ce40-4456-9e6c-fd328c3097c3
+26/06/2025 - 16:02:02 [INFO] PING actualizado para nodo: 7404664f-7b85-4457-a601-b412beb18bd1
+26/06/2025 - 16:02:03 [INFO] PING actualizado para nodo: 0cc4bae1-7347-43cd-980c-6faa765c304d
+26/06/2025 - 16:02:08 [INFO] PONG enviado a replica
+26/06/2025 - 16:02:11 [INFO] PONG enviado a replica
+26/06/2025 - 16:02:17 [INFO] PING enviado a 127.0.0.1:16378
+26/06/2025 - 16:02:17 [INFO] PING enviado a 127.0.0.1:16377
+26/06/2025 - 16:02:17 [INFO] PING enviado a 127.0.0.1:16389
+26/06/2025 - 16:02:17 [INFO] PING enviado a 127.0.0.1:16388
+26/06/2025 - 16:02:17 [ERROR] Mensaje recibido no es un MEET
+26/06/2025 - 16:02:17 [INFO] PING enviado a 127.0.0.1:16387
+26/06/2025 - 16:02:17 [INFO] PING enviado a 127.0.0.1:16399
+26/06/2025 - 16:02:17 [ERROR] Mensaje recibido no es un MEET
+26/06/2025 - 16:02:17 [INFO] PING enviado a 127.0.0.1:16398
+26/06/2025 - 16:02:17 [INFO] PING enviado a 127.0.0.1:16397
+26/06/2025 - 16:02:17 [INFO] PONG recibido de nodo: 9f7ceb91-568c-4b40-b8e4-eed594e99823
+26/06/2025 - 16:02:17 [INFO] PONG recibido de nodo: 0cc4bae1-7347-43cd-980c-6faa765c304d
+26/06/2025 - 16:02:17 [INFO] PONG recibido de nodo: 9de3f8b9-45d3-4b3d-a08c-82a948f5635a
+26/06/2025 - 16:02:17 [INFO] PONG recibido de nodo: 7404664f-7b85-4457-a601-b412beb18bd1
+26/06/2025 - 16:02:17 [INFO] PONG recibido de nodo: 7f1be4cc-ce40-4456-9e6c-fd328c3097c3
+26/06/2025 - 16:02:18 [INFO] PING actualizado para nodo: 9f7ceb91-568c-4b40-b8e4-eed594e99823
+26/06/2025 - 16:02:23 [INFO] PING actualizado para nodo: 9de3f8b9-45d3-4b3d-a08c-82a948f5635a
+26/06/2025 - 16:02:27 [INFO] PING actualizado para nodo: 8e4bd55f-4adf-4080-b16a-4085a879cbba
+26/06/2025 - 16:02:28 [INFO] PING actualizado para nodo: 7f1be4cc-ce40-4456-9e6c-fd328c3097c3
+26/06/2025 - 16:02:32 [INFO] PING actualizado para nodo: 7404664f-7b85-4457-a601-b412beb18bd1
+26/06/2025 - 16:02:33 [INFO] PING actualizado para nodo: 0cc4bae1-7347-43cd-980c-6faa765c304d
+26/06/2025 - 16:02:38 [INFO] PONG enviado a replica
+26/06/2025 - 16:02:41 [INFO] PONG enviado a replica
+26/06/2025 - 16:02:47 [INFO] PING enviado a 127.0.0.1:16378
+26/06/2025 - 16:02:47 [INFO] PING enviado a 127.0.0.1:16377
+26/06/2025 - 16:02:47 [INFO] PING enviado a 127.0.0.1:16389
+26/06/2025 - 16:02:47 [INFO] PING enviado a 127.0.0.1:16388
+26/06/2025 - 16:02:47 [ERROR] Mensaje recibido no es un MEET
+26/06/2025 - 16:02:47 [INFO] PING enviado a 127.0.0.1:16387
+26/06/2025 - 16:02:47 [ERROR] Mensaje recibido no es un MEET
+26/06/2025 - 16:02:47 [INFO] PING enviado a 127.0.0.1:16399
+26/06/2025 - 16:02:47 [INFO] PING enviado a 127.0.0.1:16398
+26/06/2025 - 16:02:47 [INFO] PING enviado a 127.0.0.1:16397
+26/06/2025 - 16:02:47 [INFO] PONG recibido de nodo: 9de3f8b9-45d3-4b3d-a08c-82a948f5635a
+26/06/2025 - 16:02:47 [INFO] PONG recibido de nodo: 7404664f-7b85-4457-a601-b412beb18bd1
+26/06/2025 - 16:02:47 [INFO] PONG recibido de nodo: 9f7ceb91-568c-4b40-b8e4-eed594e99823
+26/06/2025 - 16:02:47 [INFO] PONG recibido de nodo: 0cc4bae1-7347-43cd-980c-6faa765c304d
+26/06/2025 - 16:02:47 [INFO] PONG recibido de nodo: 7f1be4cc-ce40-4456-9e6c-fd328c3097c3
+26/06/2025 - 16:02:48 [INFO] PING actualizado para nodo: 9f7ceb91-568c-4b40-b8e4-eed594e99823
+26/06/2025 - 16:02:53 [INFO] PING actualizado para nodo: 9de3f8b9-45d3-4b3d-a08c-82a948f5635a
+26/06/2025 - 16:02:57 [INFO] Comando recibido: neighbors
+26/06/2025 - 16:02:57 [DEBUG] Enviando comando a todas las replicas
+26/06/2025 - 16:02:57 [INFO] Comando enviado a la replica
+26/06/2025 - 16:02:57 [INFO] Comando enviado a replica ed110225-0023-43a0-96ec-a9598cc825f4
+26/06/2025 - 16:02:57 [DEBUG] Recibido comando para enviar a la replica en SEND COMMANDS
+26/06/2025 - 16:02:57 [INFO] Comando enviado a la replica
+26/06/2025 - 16:02:57 [INFO] Comando enviado a replica 62466ce1-0518-4e43-8b6b-7f313738c050
+26/06/2025 - 16:02:57 [INFO] Comando recibido: neighbors
+26/06/2025 - 16:02:57 [DEBUG] Obteniendo vecinos del nodo
+26/06/2025 - 16:02:57 [DEBUG] Recibido comando para enviar a la replica en SEND COMMANDS
+26/06/2025 - 16:02:57 [INFO] Comando enviado a la replica
+26/06/2025 - 16:02:57 [DEBUG] Vecinos obtenidos: ["REPLICA OF: 9aa9200c-4e40-48b1-ba34-cf277c0a6b22 ed110225-0023-43a0-96ec-a9598cc825f4 127.0.0.1:16378 0-5461 1750964258229 1750964567557 0", "REPLICA OF: 9aa9200c-4e40-48b1-ba34-cf277c0a6b22 62466ce1-0518-4e43-8b6b-7f313738c050 127.0.0.1:16377 0-5461 1750964261448 1750964567557 0", "REPLICA OF: 00000000-0000-0000-0000-000000000000 8e4bd55f-4adf-4080-b16a-4085a879cbba 127.0.0.1:16389 5462-10923 1750964547975 1750964567557 0", "REPLICA OF: 8e4bd55f-4adf-4080-b16a-4085a879cbba 9f7ceb91-568c-4b40-b8e4-eed594e99823 127.0.0.1:16388 5462-10923 1750964568753 1750964567557 0", "REPLICA OF: 8e4bd55f-4adf-4080-b16a-4085a879cbba 9de3f8b9-45d3-4b3d-a08c-82a948f5635a 127.0.0.1:16387 5462-10923 1750964573409 1750964567557 0", "REPLICA OF: 00000000-0000-0000-0000-000000000000 7404664f-7b85-4457-a601-b412beb18bd1 127.0.0.1:16399 10924-16383 1750964567558 1750964567557 0", "REPLICA OF: 7404664f-7b85-4457-a601-b412beb18bd1 0cc4bae1-7347-43cd-980c-6faa765c304d 127.0.0.1:16398 10924-16383 1750964567558 1750964567557 0", "REPLICA OF: 7404664f-7b85-4457-a601-b412beb18bd1 7f1be4cc-ce40-4456-9e6c-fd328c3097c3 127.0.0.1:16397 10924-16383 1750964567558 1750964567558 0"]
+26/06/2025 - 16:02:57 [INFO] Comando enviado a la replica
+26/06/2025 - 16:02:57 [INFO] PING actualizado para nodo: 8e4bd55f-4adf-4080-b16a-4085a879cbba
+26/06/2025 - 16:02:58 [INFO] PING actualizado para nodo: 7f1be4cc-ce40-4456-9e6c-fd328c3097c3
+26/06/2025 - 16:03:02 [INFO] PING actualizado para nodo: 7404664f-7b85-4457-a601-b412beb18bd1
+26/06/2025 - 16:03:03 [INFO] PING actualizado para nodo: 0cc4bae1-7347-43cd-980c-6faa765c304d
+26/06/2025 - 16:03:08 [INFO] PONG enviado a replica
+26/06/2025 - 16:03:11 [INFO] PONG enviado a replica
+26/06/2025 - 16:03:17 [INFO] PING enviado a 127.0.0.1:16378
+26/06/2025 - 16:03:17 [INFO] PING enviado a 127.0.0.1:16377
+26/06/2025 - 16:03:17 [INFO] PING enviado a 127.0.0.1:16389
+26/06/2025 - 16:03:17 [INFO] PING enviado a 127.0.0.1:16388
+26/06/2025 - 16:03:17 [ERROR] Mensaje recibido no es un MEET
+26/06/2025 - 16:03:17 [INFO] PING enviado a 127.0.0.1:16387
+26/06/2025 - 16:03:17 [ERROR] Mensaje recibido no es un MEET
+26/06/2025 - 16:03:17 [INFO] PING enviado a 127.0.0.1:16399
+26/06/2025 - 16:03:17 [INFO] PING enviado a 127.0.0.1:16398
+26/06/2025 - 16:03:17 [INFO] PING enviado a 127.0.0.1:16397
+26/06/2025 - 16:03:17 [INFO] PONG recibido de nodo: 9de3f8b9-45d3-4b3d-a08c-82a948f5635a
+26/06/2025 - 16:03:17 [INFO] PONG recibido de nodo: 9f7ceb91-568c-4b40-b8e4-eed594e99823
+26/06/2025 - 16:03:17 [INFO] PONG recibido de nodo: 7404664f-7b85-4457-a601-b412beb18bd1
+26/06/2025 - 16:03:17 [INFO] PONG recibido de nodo: 0cc4bae1-7347-43cd-980c-6faa765c304d
+26/06/2025 - 16:03:17 [INFO] PONG recibido de nodo: 7f1be4cc-ce40-4456-9e6c-fd328c3097c3
+26/06/2025 - 16:03:18 [INFO] PING actualizado para nodo: 9f7ceb91-568c-4b40-b8e4-eed594e99823
+26/06/2025 - 16:03:21 [INFO] Comando recibido: sadd
+26/06/2025 - 16:03:21 [DEBUG] Enviando comando a todas las replicas
+26/06/2025 - 16:03:21 [INFO] Comando enviado a la replica
+26/06/2025 - 16:03:21 [INFO] Comando enviado a replica ed110225-0023-43a0-96ec-a9598cc825f4
+26/06/2025 - 16:03:21 [DEBUG] Recibido comando para enviar a la replica en SEND COMMANDS
+26/06/2025 - 16:03:21 [INFO] Comando enviado a la replica
+26/06/2025 - 16:03:21 [INFO] Comando enviado a replica 62466ce1-0518-4e43-8b6b-7f313738c050
+26/06/2025 - 16:03:21 [INFO] Comando recibido: sadd
+26/06/2025 - 16:03:21 [DEBUG] Recibido comando para enviar a la replica en SEND COMMANDS
+26/06/2025 - 16:03:21 [INFO] Comando enviado a la replica
+26/06/2025 - 16:03:21 [INFO] Comando enviado a la replica
+26/06/2025 - 16:03:23 [INFO] PING actualizado para nodo: 9de3f8b9-45d3-4b3d-a08c-82a948f5635a
+26/06/2025 - 16:03:27 [INFO] PING actualizado para nodo: 8e4bd55f-4adf-4080-b16a-4085a879cbba
+26/06/2025 - 16:03:28 [INFO] PING actualizado para nodo: 7f1be4cc-ce40-4456-9e6c-fd328c3097c3
+26/06/2025 - 16:03:29 [INFO] Comando recibido: sadd
+26/06/2025 - 16:03:29 [DEBUG] Enviando comando a todas las replicas
+26/06/2025 - 16:03:29 [INFO] Comando enviado a la replica
+26/06/2025 - 16:03:29 [INFO] Comando enviado a replica ed110225-0023-43a0-96ec-a9598cc825f4
+26/06/2025 - 16:03:29 [INFO] Comando enviado a la replica
+26/06/2025 - 16:03:29 [DEBUG] Recibido comando para enviar a la replica en SEND COMMANDS
+26/06/2025 - 16:03:29 [INFO] Comando enviado a replica 62466ce1-0518-4e43-8b6b-7f313738c050
+26/06/2025 - 16:03:29 [INFO] Comando recibido: sadd
+26/06/2025 - 16:03:29 [DEBUG] Recibido comando para enviar a la replica en SEND COMMANDS
+26/06/2025 - 16:03:29 [INFO] Comando enviado a la replica
+26/06/2025 - 16:03:29 [INFO] Comando enviado a la replica
+26/06/2025 - 16:03:32 [INFO] PING actualizado para nodo: 7404664f-7b85-4457-a601-b412beb18bd1
+26/06/2025 - 16:03:32 [WARN] Se ha cerrado la conexion con el cliente.
+26/06/2025 - 16:03:32 [INFO] Cliente 1750964386142001600 desconectado. Direccion: 127.0.0.1:57824
+26/06/2025 - 16:03:33 [INFO] PING actualizado para nodo: 0cc4bae1-7347-43cd-980c-6faa765c304d
+26/06/2025 - 16:03:38 [INFO] PONG enviado a replica
+26/06/2025 - 16:03:41 [INFO] PONG enviado a replica
+26/06/2025 - 16:06:50 [INFO] Server conectado. Esperando conexiones...
+26/06/2025 - 16:06:50 [INFO] Iniciando replicación con el master: 127.0.0.1:17377
+26/06/2025 - 16:06:50 [INFO] A punto de conectar al nodo maestro: 127.0.0.1:17377
+26/06/2025 - 16:06:50 [INFO] Master creado correctamente.
+26/06/2025 - 16:06:50 [INFO] Nodo creado con ID: 08fd62a2-2734-489c-94bf-a5a41eb7bd72
+26/06/2025 - 16:06:50 [INFO] Escuchando comandos del master en el puerto de replicacion: 127.0.0.1:7379
+26/06/2025 - 16:06:50 [DEBUG] Vamos a conectar al nodo master: 127.0.0.1:17377 dentro del start_replication del server
+26/06/2025 - 16:06:50 [INFO] Conectando al nodo maestro: 127.0.0.1
+26/06/2025 - 16:06:50 [INFO] Conectando al socket del master en 127.0.0.1:17377
+26/06/2025 - 16:06:50 [INFO] Mensaje MEET enviado al master en 127.0.0.1:17377
+26/06/2025 - 16:06:50 [DEBUG] Bytes leídos para el pong del master: 331
+26/06/2025 - 16:06:50 [INFO] PONG recibido del master
+26/06/2025 - 16:06:50 [DEBUG] Master neighbor creado con id: 62466ce1-0518-4e43-8b6b-7f313738c050
+26/06/2025 - 16:06:50 [DEBUG] Seteando master con id 62466ce1-0518-4e43-8b6b-7f313738c050 y puerto 16377
+26/06/2025 - 16:06:50 [DEBUG] Conexion al nodo maestro establecida.
+26/06/2025 - 16:06:50 [INFO] El nodo es REPLICA. No se deben aceptar conexiones de clientes.
+26/06/2025 - 16:06:50 [INFO] Hilo de recepción de mensajes iniciado
+26/06/2025 - 16:06:57 [INFO] Conexion aceptada
+26/06/2025 - 16:06:57 [WARN] Llego un MEET de un nodo ya conocido: 62466ce1-0518-4e43-8b6b-7f313738c050
+26/06/2025 - 16:07:00 [INFO] Conexion establecida con el nodo maestro: 127.0.0.1:17377
+26/06/2025 - 16:07:00 [DEBUG] Pudimos conectar al nodo master.
+26/06/2025 - 16:07:02 [INFO] Conexion aceptada
+26/06/2025 - 16:07:02 [WARN] Llego un MEET de un nodo ya conocido: 62466ce1-0518-4e43-8b6b-7f313738c050
+26/06/2025 - 16:07:10 [INFO] Comando recibido: replicas
+26/06/2025 - 16:07:10 [INFO] Comando recibido: replicas
+26/06/2025 - 16:07:10 [DEBUG] Obteniendo réplicas del nodo
+26/06/2025 - 16:07:10 [DEBUG] No hay réplicas registradas
+26/06/2025 - 16:07:20 [INFO] PING enviado a 127.0.0.1:17377
+26/06/2025 - 16:07:20 [INFO] PONG recibido de nodo: 62466ce1-0518-4e43-8b6b-7f313738c050
+26/06/2025 - 16:07:20 [DEBUG] Enviando MEET a uno del gossip entry: 127.0.0.1:16378
+26/06/2025 - 16:07:20 [INFO] Conectando al nodo 127.0.0.1:16378
+26/06/2025 - 16:07:20 [INFO] Conexión establecida con el nodo 127.0.0.1:16378
+26/06/2025 - 16:07:20 [INFO] Mensaje PONG recibido correctamente de 127.0.0.1:16378
+26/06/2025 - 16:07:20 [INFO] Nodo vecino agregado: ed110225-0023-43a0-96ec-a9598cc825f4
+26/06/2025 - 16:07:20 [DEBUG] Enviando MEET a uno del gossip entry: 127.0.0.1:16389
+26/06/2025 - 16:07:20 [INFO] Hilo de recepción de mensajes iniciado
+26/06/2025 - 16:07:20 [INFO] Conectando al nodo 127.0.0.1:16389
+26/06/2025 - 16:07:20 [INFO] Conexión establecida con el nodo 127.0.0.1:16389
+26/06/2025 - 16:07:20 [INFO] Mensaje PONG recibido correctamente de 127.0.0.1:16389
+26/06/2025 - 16:07:20 [INFO] Nodo vecino agregado: 8e4bd55f-4adf-4080-b16a-4085a879cbba
+26/06/2025 - 16:07:20 [DEBUG] Enviando MEET a uno del gossip entry: 127.0.0.1:16388
+26/06/2025 - 16:07:20 [INFO] Hilo de recepción de mensajes iniciado
+26/06/2025 - 16:07:20 [INFO] Conectando al nodo 127.0.0.1:16388
+26/06/2025 - 16:07:20 [INFO] Conexión establecida con el nodo 127.0.0.1:16388
+26/06/2025 - 16:07:20 [INFO] Mensaje PONG recibido correctamente de 127.0.0.1:16388
+26/06/2025 - 16:07:20 [INFO] Nodo vecino agregado: 9f7ceb91-568c-4b40-b8e4-eed594e99823
+26/06/2025 - 16:07:20 [DEBUG] Enviando MEET a uno del gossip entry: 127.0.0.1:16387
+26/06/2025 - 16:07:20 [INFO] Hilo de recepción de mensajes iniciado
+26/06/2025 - 16:07:20 [INFO] Conectando al nodo 127.0.0.1:16387
+26/06/2025 - 16:07:20 [INFO] Conexión establecida con el nodo 127.0.0.1:16387
+26/06/2025 - 16:07:20 [INFO] Mensaje PONG recibido correctamente de 127.0.0.1:16387
+26/06/2025 - 16:07:20 [INFO] Nodo vecino agregado: 9de3f8b9-45d3-4b3d-a08c-82a948f5635a
+26/06/2025 - 16:07:20 [DEBUG] Enviando MEET a uno del gossip entry: 127.0.0.1:16399
+26/06/2025 - 16:07:20 [INFO] Hilo de recepción de mensajes iniciado
+26/06/2025 - 16:07:20 [INFO] Conectando al nodo 127.0.0.1:16399
+26/06/2025 - 16:07:20 [INFO] Conexión establecida con el nodo 127.0.0.1:16399
+26/06/2025 - 16:07:20 [INFO] Mensaje PONG recibido correctamente de 127.0.0.1:16399
+26/06/2025 - 16:07:20 [INFO] Nodo vecino agregado: 7404664f-7b85-4457-a601-b412beb18bd1
+26/06/2025 - 16:07:20 [DEBUG] Enviando MEET a uno del gossip entry: 127.0.0.1:16398
+26/06/2025 - 16:07:20 [INFO] Hilo de recepción de mensajes iniciado
+26/06/2025 - 16:07:20 [INFO] Conectando al nodo 127.0.0.1:16398
+26/06/2025 - 16:07:20 [INFO] Conexión establecida con el nodo 127.0.0.1:16398
+26/06/2025 - 16:07:20 [INFO] Mensaje PONG recibido correctamente de 127.0.0.1:16398
+26/06/2025 - 16:07:20 [INFO] Nodo vecino agregado: 0cc4bae1-7347-43cd-980c-6faa765c304d
+26/06/2025 - 16:07:20 [DEBUG] Enviando MEET a uno del gossip entry: 127.0.0.1:16397
+26/06/2025 - 16:07:20 [INFO] Hilo de recepción de mensajes iniciado
+26/06/2025 - 16:07:20 [INFO] Conectando al nodo 127.0.0.1:16397
+26/06/2025 - 16:07:20 [INFO] Conexión establecida con el nodo 127.0.0.1:16397
+26/06/2025 - 16:07:20 [INFO] Mensaje PONG recibido correctamente de 127.0.0.1:16397
+26/06/2025 - 16:07:20 [INFO] Nodo vecino agregado: 7f1be4cc-ce40-4456-9e6c-fd328c3097c3
+26/06/2025 - 16:07:20 [INFO] Hilo de recepción de mensajes iniciado
+26/06/2025 - 16:07:23 [INFO] PING actualizado para nodo: 9de3f8b9-45d3-4b3d-a08c-82a948f5635a
+26/06/2025 - 16:07:27 [INFO] PING actualizado para nodo: 8e4bd55f-4adf-4080-b16a-4085a879cbba
+26/06/2025 - 16:07:27 [DEBUG] Enviando MEET a uno del gossip entry: 127.0.0.1:16379
+26/06/2025 - 16:07:27 [INFO] Conectando al nodo 127.0.0.1:16379
+26/06/2025 - 16:07:27 [INFO] Conexión establecida con el nodo 127.0.0.1:16379
+26/06/2025 - 16:07:27 [INFO] Conexion aceptada
+26/06/2025 - 16:07:27 [INFO] Nodo agregado: 08fd62a2-2734-489c-94bf-a5a41eb7bd72
+26/06/2025 - 16:07:27 [INFO] Mensaje PONG recibido correctamente de 127.0.0.1:16379
+26/06/2025 - 16:07:27 [INFO] Nodo vecino agregado: 08fd62a2-2734-489c-94bf-a5a41eb7bd72
+26/06/2025 - 16:07:27 [INFO] Hilo de recepción de mensajes iniciado
+26/06/2025 - 16:07:28 [INFO] PING actualizado para nodo: 7f1be4cc-ce40-4456-9e6c-fd328c3097c3
+26/06/2025 - 16:07:32 [INFO] PING actualizado para nodo: 7404664f-7b85-4457-a601-b412beb18bd1
+26/06/2025 - 16:07:32 [DEBUG] Enviando MEET a uno del gossip entry: 127.0.0.1:16379
+26/06/2025 - 16:07:32 [ERROR] Ya somos vecinos de 127.0.0.1:16379
+26/06/2025 - 16:07:33 [INFO] PING actualizado para nodo: 0cc4bae1-7347-43cd-980c-6faa765c304d
+26/06/2025 - 16:07:36 [INFO] Comando recibido: neighbors
+26/06/2025 - 16:07:36 [INFO] Comando recibido: neighbors
+26/06/2025 - 16:07:36 [DEBUG] Obteniendo vecinos del nodo
+26/06/2025 - 16:07:36 [DEBUG] Vecinos obtenidos: ["REPLICA OF: 00000000-0000-0000-0000-000000000000 62466ce1-0518-4e43-8b6b-7f313738c050 127.0.0.1:17377 0-5461 1750964840078 1750964840078 2", "REPLICA OF: 62466ce1-0518-4e43-8b6b-7f313738c050 ed110225-0023-43a0-96ec-a9598cc825f4 127.0.0.1:16378 0-5461 1750964840079 1750964840079 1", "REPLICA OF: 00000000-0000-0000-0000-000000000000 8e4bd55f-4adf-4080-b16a-4085a879cbba 127.0.0.1:16389 5462-10923 1750964847981 1750964840080 0", "REPLICA OF: 8e4bd55f-4adf-4080-b16a-4085a879cbba 9f7ceb91-568c-4b40-b8e4-eed594e99823 127.0.0.1:16388 5462-10923 1750964840081 1750964840081 0", "REPLICA OF: 8e4bd55f-4adf-4080-b16a-4085a879cbba 9de3f8b9-45d3-4b3d-a08c-82a948f5635a 127.0.0.1:16387 5462-10923 1750964843414 1750964840082 0", "REPLICA OF: 00000000-0000-0000-0000-000000000000 7404664f-7b85-4457-a601-b412beb18bd1 127.0.0.1:16399 10924-16383 1750964852396 1750964840082 0", "REPLICA OF: 7404664f-7b85-4457-a601-b412beb18bd1 0cc4bae1-7347-43cd-980c-6faa765c304d 127.0.0.1:16398 10924-16383 1750964853796 1750964840083 0", "REPLICA OF: 7404664f-7b85-4457-a601-b412beb18bd1 7f1be4cc-ce40-4456-9e6c-fd328c3097c3 127.0.0.1:16397 10924-16383 1750964848279 1750964840084 0", "REPLICA OF: 62466ce1-0518-4e43-8b6b-7f313738c050 08fd62a2-2734-489c-94bf-a5a41eb7bd72 127.0.0.1:16379 0-5461 1750964847982 1750964847982 0"]
+26/06/2025 - 16:07:38 [INFO] Nodo vecino ed110225-0023-43a0-96ec-a9598cc825f4 tiene un config_epoch mayor, convirtiéndonos en replica
+26/06/2025 - 16:07:38 [DEBUG] Master antrior: 62466ce1-0518-4e43-8b6b-7f313738c050 - Nuevo master: ed110225-0023-43a0-96ec-a9598cc825f4
+26/06/2025 - 16:07:38 [DEBUG] Seteando master con id ed110225-0023-43a0-96ec-a9598cc825f4 y puerto 16378 update from header
+26/06/2025 - 16:07:38 [INFO] Conectando al socket del master en 127.0.0.1:17378
+26/06/2025 - 16:07:40 [ERROR] Error al conectar al master: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión. (os error 10061)
+26/06/2025 - 16:07:40 [INFO] PING actualizado para nodo: ed110225-0023-43a0-96ec-a9598cc825f4
+26/06/2025 - 16:07:41 [INFO] Nodo vecino 62466ce1-0518-4e43-8b6b-7f313738c050 tiene un config_epoch mayor, convirtiéndonos en replica
+26/06/2025 - 16:07:41 [DEBUG] Master antrior: ed110225-0023-43a0-96ec-a9598cc825f4 - Nuevo master: 62466ce1-0518-4e43-8b6b-7f313738c050
+26/06/2025 - 16:07:41 [DEBUG] Seteando master con id 62466ce1-0518-4e43-8b6b-7f313738c050 y puerto 16377 update from header
+26/06/2025 - 16:07:41 [INFO] Conectando al socket del master en 127.0.0.1:17377
+26/06/2025 - 16:07:41 [INFO] Mensaje MEET enviado al master en 127.0.0.1:17377
+26/06/2025 - 16:07:41 [DEBUG] Bytes leídos para el pong del master: 370
+26/06/2025 - 16:07:41 [INFO] PONG recibido del master
+26/06/2025 - 16:07:41 [DEBUG] Master neighbor creado con id: 62466ce1-0518-4e43-8b6b-7f313738c050
+26/06/2025 - 16:07:41 [DEBUG] Seteando master con id 62466ce1-0518-4e43-8b6b-7f313738c050 y puerto 16377
+26/06/2025 - 16:07:41 [INFO] PING actualizado para nodo: 62466ce1-0518-4e43-8b6b-7f313738c050
+26/06/2025 - 16:07:41 [INFO] Hilo de recepción de mensajes iniciado
+26/06/2025 - 16:07:48 [INFO] PING actualizado para nodo: 9f7ceb91-568c-4b40-b8e4-eed594e99823
+26/06/2025 - 16:07:50 [INFO] PING enviado a 127.0.0.1:17377
+26/06/2025 - 16:07:50 [INFO] PING enviado a 127.0.0.1:16378
+26/06/2025 - 16:07:50 [INFO] PING enviado a 127.0.0.1:16389
+26/06/2025 - 16:07:50 [INFO] PING enviado a 127.0.0.1:16388
+26/06/2025 - 16:07:50 [INFO] PING enviado a 127.0.0.1:16387
+26/06/2025 - 16:07:50 [INFO] PING enviado a 127.0.0.1:16399
+26/06/2025 - 16:07:50 [INFO] PING enviado a 127.0.0.1:16398
+26/06/2025 - 16:07:50 [INFO] PING enviado a 127.0.0.1:16397
+26/06/2025 - 16:07:50 [INFO] PING enviado a 127.0.0.1:16379
+26/06/2025 - 16:07:50 [INFO] PONG recibido de nodo: 0cc4bae1-7347-43cd-980c-6faa765c304d
+26/06/2025 - 16:07:50 [INFO] PONG recibido de nodo: ed110225-0023-43a0-96ec-a9598cc825f4
+26/06/2025 - 16:07:50 [INFO] PONG recibido de nodo: 9f7ceb91-568c-4b40-b8e4-eed594e99823
+26/06/2025 - 16:07:50 [INFO] PONG recibido de nodo: 7404664f-7b85-4457-a601-b412beb18bd1
+26/06/2025 - 16:07:50 [DEBUG] Enviando MEET a uno del gossip entry: 127.0.0.1:16379
+26/06/2025 - 16:07:50 [INFO] PONG recibido de nodo: 9de3f8b9-45d3-4b3d-a08c-82a948f5635a
+26/06/2025 - 16:07:50 [INFO] PING actualizado para nodo: 08fd62a2-2734-489c-94bf-a5a41eb7bd72
+26/06/2025 - 16:07:50 [INFO] PONG recibido de nodo: 8e4bd55f-4adf-4080-b16a-4085a879cbba
+26/06/2025 - 16:07:50 [DEBUG] Enviando MEET a uno del gossip entry: 127.0.0.1:16379
+26/06/2025 - 16:07:50 [INFO] PONG recibido de nodo: 7f1be4cc-ce40-4456-9e6c-fd328c3097c3
+26/06/2025 - 16:07:50 [ERROR] Ya somos vecinos de 127.0.0.1:16379
+26/06/2025 - 16:07:50 [ERROR] Ya somos vecinos de 127.0.0.1:16379
+26/06/2025 - 16:07:50 [INFO] PONG recibido de nodo: 62466ce1-0518-4e43-8b6b-7f313738c050
+26/06/2025 - 16:07:50 [INFO] PONG recibido de nodo: 08fd62a2-2734-489c-94bf-a5a41eb7bd72
+26/06/2025 - 16:07:53 [INFO] PING actualizado para nodo: 9de3f8b9-45d3-4b3d-a08c-82a948f5635a
+26/06/2025 - 16:07:57 [INFO] PING actualizado para nodo: 8e4bd55f-4adf-4080-b16a-4085a879cbba
+26/06/2025 - 16:07:57 [DEBUG] Enviando MEET a uno del gossip entry: 127.0.0.1:16379
+26/06/2025 - 16:07:57 [ERROR] Ya somos vecinos de 127.0.0.1:16379
+26/06/2025 - 16:07:58 [INFO] PING actualizado para nodo: 7f1be4cc-ce40-4456-9e6c-fd328c3097c3
+26/06/2025 - 16:08:02 [INFO] PING actualizado para nodo: 7404664f-7b85-4457-a601-b412beb18bd1
+26/06/2025 - 16:08:02 [DEBUG] Enviando MEET a uno del gossip entry: 127.0.0.1:16379
+26/06/2025 - 16:08:02 [ERROR] Ya somos vecinos de 127.0.0.1:16379
+26/06/2025 - 16:08:03 [INFO] PING actualizado para nodo: 0cc4bae1-7347-43cd-980c-6faa765c304d
+26/06/2025 - 16:08:08 [INFO] Nodo vecino ed110225-0023-43a0-96ec-a9598cc825f4 tiene un config_epoch mayor, convirtiéndonos en replica
+26/06/2025 - 16:08:08 [DEBUG] Master antrior: 62466ce1-0518-4e43-8b6b-7f313738c050 - Nuevo master: ed110225-0023-43a0-96ec-a9598cc825f4
+26/06/2025 - 16:08:08 [DEBUG] Seteando master con id ed110225-0023-43a0-96ec-a9598cc825f4 y puerto 16378 update from header
+26/06/2025 - 16:08:08 [INFO] Conectando al socket del master en 127.0.0.1:17378
+26/06/2025 - 16:08:10 [ERROR] Error al conectar al master: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión. (os error 10061)
+26/06/2025 - 16:08:10 [INFO] PING actualizado para nodo: ed110225-0023-43a0-96ec-a9598cc825f4
+26/06/2025 - 16:08:11 [INFO] Nodo vecino 62466ce1-0518-4e43-8b6b-7f313738c050 tiene un config_epoch mayor, convirtiéndonos en replica
+26/06/2025 - 16:08:11 [DEBUG] Master antrior: ed110225-0023-43a0-96ec-a9598cc825f4 - Nuevo master: 62466ce1-0518-4e43-8b6b-7f313738c050
+26/06/2025 - 16:08:11 [DEBUG] Seteando master con id 62466ce1-0518-4e43-8b6b-7f313738c050 y puerto 16377 update from header
+26/06/2025 - 16:08:11 [INFO] Conectando al socket del master en 127.0.0.1:17377
+26/06/2025 - 16:08:11 [INFO] Mensaje MEET enviado al master en 127.0.0.1:17377
+26/06/2025 - 16:08:11 [DEBUG] Bytes leídos para el pong del master: 370
+26/06/2025 - 16:08:11 [INFO] PONG recibido del master
+26/06/2025 - 16:08:11 [DEBUG] Master neighbor creado con id: 62466ce1-0518-4e43-8b6b-7f313738c050
+26/06/2025 - 16:08:11 [DEBUG] Seteando master con id 62466ce1-0518-4e43-8b6b-7f313738c050 y puerto 16377
+26/06/2025 - 16:08:11 [INFO] PING actualizado para nodo: 62466ce1-0518-4e43-8b6b-7f313738c050
+26/06/2025 - 16:08:11 [INFO] Hilo de recepción de mensajes iniciado
+26/06/2025 - 16:08:18 [INFO] PING actualizado para nodo: 9f7ceb91-568c-4b40-b8e4-eed594e99823
+26/06/2025 - 16:08:20 [INFO] PING enviado a 127.0.0.1:17377
+26/06/2025 - 16:08:20 [INFO] PING enviado a 127.0.0.1:16378
+26/06/2025 - 16:08:20 [INFO] PING enviado a 127.0.0.1:16389
+26/06/2025 - 16:08:20 [INFO] PING enviado a 127.0.0.1:16388
+26/06/2025 - 16:08:20 [INFO] PING enviado a 127.0.0.1:16387
+26/06/2025 - 16:08:20 [INFO] PING enviado a 127.0.0.1:16399
+26/06/2025 - 16:08:20 [INFO] PING enviado a 127.0.0.1:16398
+26/06/2025 - 16:08:20 [INFO] PING enviado a 127.0.0.1:16397
+26/06/2025 - 16:08:20 [INFO] PING enviado a 127.0.0.1:16379
+26/06/2025 - 16:08:20 [INFO] PONG recibido de nodo: 7404664f-7b85-4457-a601-b412beb18bd1
+26/06/2025 - 16:08:20 [DEBUG] Enviando MEET a uno del gossip entry: 127.0.0.1:16379
+26/06/2025 - 16:08:20 [INFO] PONG recibido de nodo: 9de3f8b9-45d3-4b3d-a08c-82a948f5635a
+26/06/2025 - 16:08:20 [INFO] PONG recibido de nodo: 62466ce1-0518-4e43-8b6b-7f313738c050
+26/06/2025 - 16:08:20 [INFO] PONG recibido de nodo: 8e4bd55f-4adf-4080-b16a-4085a879cbba
+26/06/2025 - 16:08:20 [DEBUG] Enviando MEET a uno del gossip entry: 127.0.0.1:16379
+26/06/2025 - 16:08:20 [INFO] PONG recibido de nodo: 0cc4bae1-7347-43cd-980c-6faa765c304d
+26/06/2025 - 16:08:20 [INFO] PING actualizado para nodo: 08fd62a2-2734-489c-94bf-a5a41eb7bd72
+26/06/2025 - 16:08:20 [ERROR] Ya somos vecinos de 127.0.0.1:16379
+26/06/2025 - 16:08:20 [INFO] PONG recibido de nodo: 7f1be4cc-ce40-4456-9e6c-fd328c3097c3
+26/06/2025 - 16:08:20 [INFO] PONG recibido de nodo: 08fd62a2-2734-489c-94bf-a5a41eb7bd72
+26/06/2025 - 16:08:20 [ERROR] Ya somos vecinos de 127.0.0.1:16379
+26/06/2025 - 16:08:20 [INFO] PONG recibido de nodo: ed110225-0023-43a0-96ec-a9598cc825f4
+26/06/2025 - 16:08:20 [INFO] PONG recibido de nodo: 9f7ceb91-568c-4b40-b8e4-eed594e99823
+26/06/2025 - 16:08:23 [INFO] PING actualizado para nodo: 9de3f8b9-45d3-4b3d-a08c-82a948f5635a
+26/06/2025 - 16:08:27 [INFO] PING actualizado para nodo: 8e4bd55f-4adf-4080-b16a-4085a879cbba
+26/06/2025 - 16:08:27 [DEBUG] Enviando MEET a uno del gossip entry: 127.0.0.1:16379
+26/06/2025 - 16:08:27 [ERROR] Ya somos vecinos de 127.0.0.1:16379
+26/06/2025 - 16:08:28 [INFO] PING actualizado para nodo: 7f1be4cc-ce40-4456-9e6c-fd328c3097c3
+26/06/2025 - 16:08:32 [INFO] PING actualizado para nodo: 7404664f-7b85-4457-a601-b412beb18bd1
+26/06/2025 - 16:08:32 [DEBUG] Enviando MEET a uno del gossip entry: 127.0.0.1:16379
+26/06/2025 - 16:08:32 [ERROR] Ya somos vecinos de 127.0.0.1:16379
+26/06/2025 - 16:08:33 [INFO] PING actualizado para nodo: 0cc4bae1-7347-43cd-980c-6faa765c304d
+26/06/2025 - 16:08:38 [INFO] Nodo vecino ed110225-0023-43a0-96ec-a9598cc825f4 tiene un config_epoch mayor, convirtiéndonos en replica
+26/06/2025 - 16:08:38 [DEBUG] Master antrior: 62466ce1-0518-4e43-8b6b-7f313738c050 - Nuevo master: ed110225-0023-43a0-96ec-a9598cc825f4
+26/06/2025 - 16:08:38 [DEBUG] Seteando master con id ed110225-0023-43a0-96ec-a9598cc825f4 y puerto 16378 update from header
+26/06/2025 - 16:08:38 [INFO] Conectando al socket del master en 127.0.0.1:17378
+26/06/2025 - 16:08:40 [ERROR] Error al conectar al master: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión. (os error 10061)
+26/06/2025 - 16:08:40 [INFO] PING actualizado para nodo: ed110225-0023-43a0-96ec-a9598cc825f4
+26/06/2025 - 16:08:41 [INFO] Nodo vecino 62466ce1-0518-4e43-8b6b-7f313738c050 tiene un config_epoch mayor, convirtiéndonos en replica
+26/06/2025 - 16:08:41 [DEBUG] Master antrior: ed110225-0023-43a0-96ec-a9598cc825f4 - Nuevo master: 62466ce1-0518-4e43-8b6b-7f313738c050
+26/06/2025 - 16:08:41 [DEBUG] Seteando master con id 62466ce1-0518-4e43-8b6b-7f313738c050 y puerto 16377 update from header
+26/06/2025 - 16:08:41 [INFO] Conectando al socket del master en 127.0.0.1:17377
+26/06/2025 - 16:08:41 [INFO] Mensaje MEET enviado al master en 127.0.0.1:17377
+26/06/2025 - 16:08:41 [DEBUG] Bytes leídos para el pong del master: 370
+26/06/2025 - 16:08:41 [INFO] PONG recibido del master
+26/06/2025 - 16:08:41 [DEBUG] Master neighbor creado con id: 62466ce1-0518-4e43-8b6b-7f313738c050
+26/06/2025 - 16:08:41 [DEBUG] Seteando master con id 62466ce1-0518-4e43-8b6b-7f313738c050 y puerto 16377
+26/06/2025 - 16:08:41 [INFO] PING actualizado para nodo: 62466ce1-0518-4e43-8b6b-7f313738c050
+26/06/2025 - 16:08:41 [INFO] Hilo de recepción de mensajes iniciado
+26/06/2025 - 16:08:48 [INFO] PING actualizado para nodo: 9f7ceb91-568c-4b40-b8e4-eed594e99823
+26/06/2025 - 16:08:50 [INFO] PING enviado a 127.0.0.1:17377
+26/06/2025 - 16:08:50 [INFO] PING enviado a 127.0.0.1:16378
+26/06/2025 - 16:08:50 [INFO] PING enviado a 127.0.0.1:16389
+26/06/2025 - 16:08:50 [INFO] PING enviado a 127.0.0.1:16388
+26/06/2025 - 16:08:50 [INFO] PING enviado a 127.0.0.1:16387
+26/06/2025 - 16:08:50 [INFO] PING enviado a 127.0.0.1:16399
+26/06/2025 - 16:08:50 [INFO] PING enviado a 127.0.0.1:16398
+26/06/2025 - 16:08:50 [INFO] PING enviado a 127.0.0.1:16397
+26/06/2025 - 16:08:50 [INFO] PING enviado a 127.0.0.1:16379
+26/06/2025 - 16:08:50 [INFO] PONG recibido de nodo: 62466ce1-0518-4e43-8b6b-7f313738c050
+26/06/2025 - 16:08:50 [INFO] PONG recibido de nodo: 7f1be4cc-ce40-4456-9e6c-fd328c3097c3
+26/06/2025 - 16:08:50 [INFO] PONG recibido de nodo: 0cc4bae1-7347-43cd-980c-6faa765c304d
+26/06/2025 - 16:08:50 [INFO] PONG recibido de nodo: 9f7ceb91-568c-4b40-b8e4-eed594e99823
+26/06/2025 - 16:08:50 [INFO] PING actualizado para nodo: 08fd62a2-2734-489c-94bf-a5a41eb7bd72
+26/06/2025 - 16:08:50 [INFO] PONG recibido de nodo: 8e4bd55f-4adf-4080-b16a-4085a879cbba
+26/06/2025 - 16:08:50 [DEBUG] Enviando MEET a uno del gossip entry: 127.0.0.1:16379
+26/06/2025 - 16:08:50 [ERROR] Ya somos vecinos de 127.0.0.1:16379
+26/06/2025 - 16:08:50 [INFO] PONG recibido de nodo: 08fd62a2-2734-489c-94bf-a5a41eb7bd72
+26/06/2025 - 16:08:50 [INFO] PONG recibido de nodo: 7404664f-7b85-4457-a601-b412beb18bd1
+26/06/2025 - 16:08:50 [DEBUG] Enviando MEET a uno del gossip entry: 127.0.0.1:16379
+26/06/2025 - 16:08:50 [INFO] PONG recibido de nodo: ed110225-0023-43a0-96ec-a9598cc825f4
+26/06/2025 - 16:08:50 [INFO] PONG recibido de nodo: 9de3f8b9-45d3-4b3d-a08c-82a948f5635a
+26/06/2025 - 16:08:50 [ERROR] Ya somos vecinos de 127.0.0.1:16379
+26/06/2025 - 16:08:53 [INFO] PING actualizado para nodo: 9de3f8b9-45d3-4b3d-a08c-82a948f5635a
+26/06/2025 - 16:08:57 [INFO] PING actualizado para nodo: 8e4bd55f-4adf-4080-b16a-4085a879cbba
+26/06/2025 - 16:08:57 [DEBUG] Enviando MEET a uno del gossip entry: 127.0.0.1:16379
+26/06/2025 - 16:08:57 [ERROR] Ya somos vecinos de 127.0.0.1:16379
+26/06/2025 - 16:08:58 [INFO] PING actualizado para nodo: 7f1be4cc-ce40-4456-9e6c-fd328c3097c3
+26/06/2025 - 16:09:01 [ERROR] Error leyendo del stream: Se ha forzado la interrupción de una conexión existente por el host remoto. (os error 10054)
+26/06/2025 - 16:09:01 [DEBUG] El nodo desconectado NO es el master, no se inicia promoción
+26/06/2025 - 16:09:02 [INFO] PING actualizado para nodo: 7404664f-7b85-4457-a601-b412beb18bd1
+26/06/2025 - 16:09:02 [DEBUG] Enviando MEET a uno del gossip entry: 127.0.0.1:16379
+26/06/2025 - 16:09:02 [ERROR] Ya somos vecinos de 127.0.0.1:16379
+26/06/2025 - 16:09:03 [INFO] PING actualizado para nodo: 0cc4bae1-7347-43cd-980c-6faa765c304d
+26/06/2025 - 16:09:11 [INFO] PING actualizado para nodo: 62466ce1-0518-4e43-8b6b-7f313738c050
+26/06/2025 - 16:09:18 [INFO] PING actualizado para nodo: 9f7ceb91-568c-4b40-b8e4-eed594e99823
+26/06/2025 - 16:09:20 [INFO] PING enviado a 127.0.0.1:17377
+26/06/2025 - 16:09:20 [WARN] Nodo 127.0.0.1:16378 está desconectado, no se enviará PING
+26/06/2025 - 16:09:20 [INFO] PING enviado a 127.0.0.1:16389
+26/06/2025 - 16:09:20 [INFO] PING enviado a 127.0.0.1:16388
+26/06/2025 - 16:09:20 [INFO] PING enviado a 127.0.0.1:16387
+26/06/2025 - 16:09:20 [INFO] PING enviado a 127.0.0.1:16399
+26/06/2025 - 16:09:20 [INFO] PING enviado a 127.0.0.1:16398
+26/06/2025 - 16:09:20 [INFO] PING enviado a 127.0.0.1:16397
+26/06/2025 - 16:09:20 [INFO] PING enviado a 127.0.0.1:16379
+26/06/2025 - 16:09:20 [INFO] PING actualizado para nodo: 08fd62a2-2734-489c-94bf-a5a41eb7bd72
+26/06/2025 - 16:09:20 [INFO] PONG recibido de nodo: 8e4bd55f-4adf-4080-b16a-4085a879cbba
+26/06/2025 - 16:09:20 [DEBUG] Enviando MEET a uno del gossip entry: 127.0.0.1:16379
+26/06/2025 - 16:09:20 [ERROR] Ya somos vecinos de 127.0.0.1:16379
+26/06/2025 - 16:09:20 [INFO] PONG recibido de nodo: 08fd62a2-2734-489c-94bf-a5a41eb7bd72
+26/06/2025 - 16:09:20 [INFO] PONG recibido de nodo: 9f7ceb91-568c-4b40-b8e4-eed594e99823
+26/06/2025 - 16:09:20 [INFO] PONG recibido de nodo: 0cc4bae1-7347-43cd-980c-6faa765c304d
+26/06/2025 - 16:09:20 [INFO] PONG recibido de nodo: 9de3f8b9-45d3-4b3d-a08c-82a948f5635a
+26/06/2025 - 16:09:20 [INFO] PONG recibido de nodo: 62466ce1-0518-4e43-8b6b-7f313738c050
+26/06/2025 - 16:09:20 [INFO] PONG recibido de nodo: 7f1be4cc-ce40-4456-9e6c-fd328c3097c3
+26/06/2025 - 16:09:20 [INFO] PONG recibido de nodo: 7404664f-7b85-4457-a601-b412beb18bd1
+26/06/2025 - 16:09:20 [DEBUG] Enviando MEET a uno del gossip entry: 127.0.0.1:16379
+26/06/2025 - 16:09:20 [ERROR] Ya somos vecinos de 127.0.0.1:16379
+26/06/2025 - 16:09:23 [INFO] PING actualizado para nodo: 9de3f8b9-45d3-4b3d-a08c-82a948f5635a
+26/06/2025 - 16:09:27 [INFO] PING actualizado para nodo: 8e4bd55f-4adf-4080-b16a-4085a879cbba
+26/06/2025 - 16:09:27 [DEBUG] Enviando MEET a uno del gossip entry: 127.0.0.1:16379
+26/06/2025 - 16:09:27 [ERROR] Ya somos vecinos de 127.0.0.1:16379
+26/06/2025 - 16:09:28 [INFO] PING actualizado para nodo: 7f1be4cc-ce40-4456-9e6c-fd328c3097c3
+26/06/2025 - 16:09:32 [INFO] PING actualizado para nodo: 7404664f-7b85-4457-a601-b412beb18bd1
+26/06/2025 - 16:09:32 [DEBUG] Enviando MEET a uno del gossip entry: 127.0.0.1:16379
+26/06/2025 - 16:09:32 [ERROR] Ya somos vecinos de 127.0.0.1:16379
+26/06/2025 - 16:09:33 [INFO] PING actualizado para nodo: 0cc4bae1-7347-43cd-980c-6faa765c304d
+26/06/2025 - 16:09:41 [INFO] PING actualizado para nodo: 62466ce1-0518-4e43-8b6b-7f313738c050
+26/06/2025 - 16:09:48 [INFO] PING actualizado para nodo: 9f7ceb91-568c-4b40-b8e4-eed594e99823
+26/06/2025 - 16:09:50 [INFO] PING enviado a 127.0.0.1:17377
+26/06/2025 - 16:09:50 [WARN] Nodo 127.0.0.1:16378 está desconectado, no se enviará PING
+26/06/2025 - 16:09:50 [INFO] PING enviado a 127.0.0.1:16389
+26/06/2025 - 16:09:50 [INFO] PING enviado a 127.0.0.1:16388
+26/06/2025 - 16:09:50 [INFO] PING enviado a 127.0.0.1:16387
+26/06/2025 - 16:09:50 [INFO] PING enviado a 127.0.0.1:16399
+26/06/2025 - 16:09:50 [INFO] PING enviado a 127.0.0.1:16398
+26/06/2025 - 16:09:50 [INFO] PING enviado a 127.0.0.1:16397
+26/06/2025 - 16:09:50 [INFO] PING enviado a 127.0.0.1:16379
+26/06/2025 - 16:09:50 [INFO] PONG recibido de nodo: 62466ce1-0518-4e43-8b6b-7f313738c050
+26/06/2025 - 16:09:50 [INFO] PONG recibido de nodo: 9f7ceb91-568c-4b40-b8e4-eed594e99823
+26/06/2025 - 16:09:50 [INFO] PONG recibido de nodo: 0cc4bae1-7347-43cd-980c-6faa765c304d
+26/06/2025 - 16:09:50 [INFO] PONG recibido de nodo: 7f1be4cc-ce40-4456-9e6c-fd328c3097c3
+26/06/2025 - 16:09:50 [INFO] PONG recibido de nodo: 7404664f-7b85-4457-a601-b412beb18bd1
+26/06/2025 - 16:09:50 [DEBUG] Enviando MEET a uno del gossip entry: 127.0.0.1:16379
+26/06/2025 - 16:09:50 [ERROR] Ya somos vecinos de 127.0.0.1:16379
+26/06/2025 - 16:09:50 [INFO] PONG recibido de nodo: 8e4bd55f-4adf-4080-b16a-4085a879cbba
+26/06/2025 - 16:09:50 [DEBUG] Enviando MEET a uno del gossip entry: 127.0.0.1:16379
+26/06/2025 - 16:09:50 [ERROR] Ya somos vecinos de 127.0.0.1:16379
+26/06/2025 - 16:09:50 [INFO] PONG recibido de nodo: 9de3f8b9-45d3-4b3d-a08c-82a948f5635a
+26/06/2025 - 16:09:50 [INFO] PING actualizado para nodo: 08fd62a2-2734-489c-94bf-a5a41eb7bd72
+26/06/2025 - 16:09:50 [INFO] PONG recibido de nodo: 08fd62a2-2734-489c-94bf-a5a41eb7bd72
+26/06/2025 - 16:09:53 [INFO] PING actualizado para nodo: 9de3f8b9-45d3-4b3d-a08c-82a948f5635a
+26/06/2025 - 16:09:57 [INFO] PING actualizado para nodo: 8e4bd55f-4adf-4080-b16a-4085a879cbba
+26/06/2025 - 16:09:57 [DEBUG] Enviando MEET a uno del gossip entry: 127.0.0.1:16379
+26/06/2025 - 16:09:57 [ERROR] Ya somos vecinos de 127.0.0.1:16379
+26/06/2025 - 16:09:58 [INFO] PING actualizado para nodo: 7f1be4cc-ce40-4456-9e6c-fd328c3097c3
+26/06/2025 - 16:10:02 [INFO] PING actualizado para nodo: 7404664f-7b85-4457-a601-b412beb18bd1
+26/06/2025 - 16:10:02 [DEBUG] Enviando MEET a uno del gossip entry: 127.0.0.1:16379
+26/06/2025 - 16:10:02 [ERROR] Ya somos vecinos de 127.0.0.1:16379
+26/06/2025 - 16:10:03 [INFO] PING actualizado para nodo: 0cc4bae1-7347-43cd-980c-6faa765c304d
+26/06/2025 - 16:10:11 [INFO] PING actualizado para nodo: 62466ce1-0518-4e43-8b6b-7f313738c050
+26/06/2025 - 16:10:17 [INFO] Conexion aceptada
+26/06/2025 - 16:10:17 [INFO] Nodo agregado: 688c3476-0457-4c4c-821e-e50e097c06a9
+26/06/2025 - 16:10:18 [INFO] PING actualizado para nodo: 9f7ceb91-568c-4b40-b8e4-eed594e99823
+26/06/2025 - 16:10:20 [INFO] PING enviado a 127.0.0.1:17377
+26/06/2025 - 16:10:20 [WARN] Nodo 127.0.0.1:16378 está desconectado, no se enviará PING
+26/06/2025 - 16:10:20 [INFO] PING enviado a 127.0.0.1:16389
+26/06/2025 - 16:10:20 [INFO] PING enviado a 127.0.0.1:16388
+26/06/2025 - 16:10:20 [INFO] PING enviado a 127.0.0.1:16387
+26/06/2025 - 16:10:20 [INFO] PING enviado a 127.0.0.1:16399
+26/06/2025 - 16:10:20 [INFO] PING enviado a 127.0.0.1:16398
+26/06/2025 - 16:10:20 [INFO] PING enviado a 127.0.0.1:16397
+26/06/2025 - 16:10:20 [INFO] PING enviado a 127.0.0.1:16379
+26/06/2025 - 16:10:20 [INFO] PING enviado a 127.0.0.1:16378
+26/06/2025 - 16:10:20 [INFO] PONG recibido de nodo: 62466ce1-0518-4e43-8b6b-7f313738c050
+26/06/2025 - 16:10:20 [INFO] PONG recibido de nodo: 9f7ceb91-568c-4b40-b8e4-eed594e99823
+26/06/2025 - 16:10:20 [INFO] PING actualizado para nodo: 08fd62a2-2734-489c-94bf-a5a41eb7bd72
+26/06/2025 - 16:10:20 [INFO] PONG recibido de nodo: 0cc4bae1-7347-43cd-980c-6faa765c304d
+26/06/2025 - 16:10:20 [INFO] PONG recibido de nodo: 7f1be4cc-ce40-4456-9e6c-fd328c3097c3
+26/06/2025 - 16:10:20 [INFO] PONG recibido de nodo: 688c3476-0457-4c4c-821e-e50e097c06a9
+26/06/2025 - 16:10:20 [INFO] PONG recibido de nodo: 8e4bd55f-4adf-4080-b16a-4085a879cbba
+26/06/2025 - 16:10:20 [DEBUG] Enviando MEET a uno del gossip entry: 127.0.0.1:16379
+26/06/2025 - 16:10:20 [ERROR] Ya somos vecinos de 127.0.0.1:16379
+26/06/2025 - 16:10:20 [INFO] PONG recibido de nodo: 7404664f-7b85-4457-a601-b412beb18bd1
+26/06/2025 - 16:10:20 [DEBUG] Enviando MEET a uno del gossip entry: 127.0.0.1:16379
+26/06/2025 - 16:10:20 [ERROR] Ya somos vecinos de 127.0.0.1:16379
+26/06/2025 - 16:10:20 [INFO] PONG recibido de nodo: 08fd62a2-2734-489c-94bf-a5a41eb7bd72
+26/06/2025 - 16:10:20 [INFO] PONG recibido de nodo: 9de3f8b9-45d3-4b3d-a08c-82a948f5635a
+26/06/2025 - 16:10:23 [INFO] PING actualizado para nodo: 9de3f8b9-45d3-4b3d-a08c-82a948f5635a
+26/06/2025 - 16:10:27 [INFO] PING actualizado para nodo: 8e4bd55f-4adf-4080-b16a-4085a879cbba
+26/06/2025 - 16:10:27 [DEBUG] Enviando MEET a uno del gossip entry: 127.0.0.1:16379
+26/06/2025 - 16:10:27 [ERROR] Ya somos vecinos de 127.0.0.1:16379
+26/06/2025 - 16:10:28 [INFO] PING actualizado para nodo: 7f1be4cc-ce40-4456-9e6c-fd328c3097c3
+26/06/2025 - 16:10:32 [INFO] PING actualizado para nodo: 7404664f-7b85-4457-a601-b412beb18bd1
+26/06/2025 - 16:10:32 [DEBUG] Enviando MEET a uno del gossip entry: 127.0.0.1:16379
+26/06/2025 - 16:10:32 [ERROR] Ya somos vecinos de 127.0.0.1:16379
+26/06/2025 - 16:10:33 [INFO] PING actualizado para nodo: 0cc4bae1-7347-43cd-980c-6faa765c304d
+26/06/2025 - 16:10:38 [ERROR] Error leyendo del stream: Se ha forzado la interrupción de una conexión existente por el host remoto. (os error 10054)
+26/06/2025 - 16:10:38 [ERROR] Error leyendo del stream: Se ha forzado la interrupción de una conexión existente por el host remoto. (os error 10054)
+26/06/2025 - 16:10:38 [ERROR] Hubo un error al leer del socket.
+26/06/2025 - 16:10:38 [WARN] Se ha cerrado la conexion con el cliente.
+26/06/2025 - 16:10:38 [DEBUG] Terminamos de manejar los comandos del nodo maestro.
+26/06/2025 - 16:10:38 [ERROR] Error leyendo del stream: Se ha forzado la interrupción de una conexión existente por el host remoto. (os error 10054)
+26/06/2025 - 16:10:38 [INFO] Conexion establecida con el nodo maestro: 127.0.0.1:17377
+26/06/2025 - 16:10:38 [DEBUG] Pudimos conectar al nodo master.
+26/06/2025 - 16:10:38 [DEBUG] El nodo desconectado NO es el master, no se inicia promoción
+26/06/2025 - 16:10:38 [WARN] Se ha cerrado la conexion con el cliente.
+26/06/2025 - 16:10:38 [DEBUG] Terminamos de manejar los comandos del nodo maestro.
+26/06/2025 - 16:10:38 [ERROR] Error leyendo del stream: Se ha forzado la interrupción de una conexión existente por el host remoto. (os error 10054)
+26/06/2025 - 16:10:38 [DEBUG] El nodo desconectado NO es el master, no se inicia promoción
+26/06/2025 - 16:10:38 [INFO] Conexion establecida con el nodo maestro: 127.0.0.1:17377
+26/06/2025 - 16:10:38 [DEBUG] Pudimos conectar al nodo master.
+26/06/2025 - 16:10:38 [WARN] Se ha cerrado la conexion con el cliente.
+26/06/2025 - 16:10:38 [DEBUG] Terminamos de manejar los comandos del nodo maestro.
+26/06/2025 - 16:10:38 [ERROR] Error leyendo del stream: Se ha forzado la interrupción de una conexión existente por el host remoto. (os error 10054)
+26/06/2025 - 16:10:38 [INFO] Conexion establecida con el nodo maestro: 127.0.0.1:17377
+26/06/2025 - 16:10:38 [DEBUG] Pudimos conectar al nodo master.
+26/06/2025 - 16:10:38 [DEBUG] El nodo desconectado NO es el master, no se inicia promoción
+26/06/2025 - 16:10:38 [WARN] Se ha cerrado la conexion con el cliente.
+26/06/2025 - 16:10:38 [DEBUG] Terminamos de manejar los comandos del nodo maestro.
+26/06/2025 - 16:10:38 [ERROR] Error leyendo del stream: Se ha forzado la interrupción de una conexión existente por el host remoto. (os error 10054)
+26/06/2025 - 16:10:38 [DEBUG] El nodo desconectado NO es el master, no se inicia promoción
+26/06/2025 - 16:10:47 [INFO] Nodo vecino 688c3476-0457-4c4c-821e-e50e097c06a9 tiene un config_epoch mayor, convirtiéndonos en replica
+26/06/2025 - 16:10:47 [DEBUG] Master antrior: 62466ce1-0518-4e43-8b6b-7f313738c050 - Nuevo master: 688c3476-0457-4c4c-821e-e50e097c06a9
+26/06/2025 - 16:10:47 [DEBUG] Seteando master con id 688c3476-0457-4c4c-821e-e50e097c06a9 y puerto 16378 update from header
+26/06/2025 - 16:10:47 [INFO] Conectando al socket del master en 127.0.0.1:17378
+26/06/2025 - 16:10:48 [INFO] PING actualizado para nodo: 9f7ceb91-568c-4b40-b8e4-eed594e99823
+26/06/2025 - 16:10:49 [ERROR] Error al conectar al master: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión. (os error 10061)
+26/06/2025 - 16:10:49 [INFO] PING actualizado para nodo: 688c3476-0457-4c4c-821e-e50e097c06a9
+26/06/2025 - 16:10:50 [WARN] Nodo 127.0.0.1:17377 está desconectado, no se enviará PING
+26/06/2025 - 16:10:50 [WARN] Nodo 127.0.0.1:16378 está desconectado, no se enviará PING
+26/06/2025 - 16:10:50 [INFO] PING enviado a 127.0.0.1:16389
+26/06/2025 - 16:10:50 [INFO] PING enviado a 127.0.0.1:16388
+26/06/2025 - 16:10:50 [INFO] PING enviado a 127.0.0.1:16387
+26/06/2025 - 16:10:50 [INFO] PING enviado a 127.0.0.1:16399
+26/06/2025 - 16:10:50 [INFO] PING enviado a 127.0.0.1:16398
+26/06/2025 - 16:10:50 [INFO] PING enviado a 127.0.0.1:16397
+26/06/2025 - 16:10:50 [INFO] PING enviado a 127.0.0.1:16379
+26/06/2025 - 16:10:50 [INFO] PING enviado a 127.0.0.1:16378
+26/06/2025 - 16:10:50 [INFO] PONG recibido de nodo: 8e4bd55f-4adf-4080-b16a-4085a879cbba
+26/06/2025 - 16:10:50 [DEBUG] Enviando MEET a uno del gossip entry: 127.0.0.1:16379
+26/06/2025 - 16:10:50 [ERROR] Ya somos vecinos de 127.0.0.1:16379
+26/06/2025 - 16:10:50 [INFO] PONG recibido de nodo: 7404664f-7b85-4457-a601-b412beb18bd1
+26/06/2025 - 16:10:50 [DEBUG] Enviando MEET a uno del gossip entry: 127.0.0.1:16379
+26/06/2025 - 16:10:50 [ERROR] Ya somos vecinos de 127.0.0.1:16379
+26/06/2025 - 16:10:50 [INFO] PING actualizado para nodo: 08fd62a2-2734-489c-94bf-a5a41eb7bd72
+26/06/2025 - 16:10:50 [INFO] PONG recibido de nodo: 9de3f8b9-45d3-4b3d-a08c-82a948f5635a
+26/06/2025 - 16:10:50 [INFO] PONG recibido de nodo: 7f1be4cc-ce40-4456-9e6c-fd328c3097c3
+26/06/2025 - 16:10:50 [INFO] PONG recibido de nodo: 9f7ceb91-568c-4b40-b8e4-eed594e99823
+26/06/2025 - 16:10:50 [INFO] PONG recibido de nodo: 688c3476-0457-4c4c-821e-e50e097c06a9
+26/06/2025 - 16:10:50 [INFO] PONG recibido de nodo: 0cc4bae1-7347-43cd-980c-6faa765c304d
+26/06/2025 - 16:10:50 [INFO] PONG recibido de nodo: 08fd62a2-2734-489c-94bf-a5a41eb7bd72
+26/06/2025 - 16:10:53 [INFO] PING actualizado para nodo: 9de3f8b9-45d3-4b3d-a08c-82a948f5635a
+26/06/2025 - 16:10:57 [INFO] PING actualizado para nodo: 8e4bd55f-4adf-4080-b16a-4085a879cbba
+26/06/2025 - 16:10:57 [DEBUG] Enviando MEET a uno del gossip entry: 127.0.0.1:16379
+26/06/2025 - 16:10:57 [ERROR] Ya somos vecinos de 127.0.0.1:16379
+26/06/2025 - 16:10:58 [INFO] PING actualizado para nodo: 7f1be4cc-ce40-4456-9e6c-fd328c3097c3
+26/06/2025 - 16:11:02 [INFO] PING actualizado para nodo: 7404664f-7b85-4457-a601-b412beb18bd1
+26/06/2025 - 16:11:02 [DEBUG] Enviando MEET a uno del gossip entry: 127.0.0.1:16379
+26/06/2025 - 16:11:02 [ERROR] Ya somos vecinos de 127.0.0.1:16379
+26/06/2025 - 16:11:03 [INFO] PING actualizado para nodo: 0cc4bae1-7347-43cd-980c-6faa765c304d
+26/06/2025 - 16:11:17 [INFO] PING actualizado para nodo: 688c3476-0457-4c4c-821e-e50e097c06a9
+26/06/2025 - 16:11:18 [INFO] PING actualizado para nodo: 9f7ceb91-568c-4b40-b8e4-eed594e99823
+26/06/2025 - 16:11:20 [WARN] Nodo 127.0.0.1:17377 está desconectado, no se enviará PING
+26/06/2025 - 16:11:20 [WARN] Nodo 127.0.0.1:16378 está desconectado, no se enviará PING
+26/06/2025 - 16:11:20 [INFO] PING enviado a 127.0.0.1:16389
+26/06/2025 - 16:11:20 [INFO] PING enviado a 127.0.0.1:16388
+26/06/2025 - 16:11:20 [INFO] PING enviado a 127.0.0.1:16387
+26/06/2025 - 16:11:20 [INFO] PING enviado a 127.0.0.1:16399
+26/06/2025 - 16:11:20 [INFO] PING enviado a 127.0.0.1:16398
+26/06/2025 - 16:11:20 [INFO] PING enviado a 127.0.0.1:16397
+26/06/2025 - 16:11:20 [INFO] PING enviado a 127.0.0.1:16379
+26/06/2025 - 16:11:20 [INFO] PING enviado a 127.0.0.1:16378
+26/06/2025 - 16:11:20 [INFO] PONG recibido de nodo: 8e4bd55f-4adf-4080-b16a-4085a879cbba
+26/06/2025 - 16:11:20 [DEBUG] Enviando MEET a uno del gossip entry: 127.0.0.1:16379
+26/06/2025 - 16:11:20 [ERROR] Ya somos vecinos de 127.0.0.1:16379
+26/06/2025 - 16:11:20 [INFO] PING actualizado para nodo: 08fd62a2-2734-489c-94bf-a5a41eb7bd72
+26/06/2025 - 16:11:20 [INFO] PONG recibido de nodo: 0cc4bae1-7347-43cd-980c-6faa765c304d
+26/06/2025 - 16:11:20 [INFO] PONG recibido de nodo: 9de3f8b9-45d3-4b3d-a08c-82a948f5635a
+26/06/2025 - 16:11:20 [INFO] PONG recibido de nodo: 08fd62a2-2734-489c-94bf-a5a41eb7bd72
+26/06/2025 - 16:11:20 [INFO] PONG recibido de nodo: 688c3476-0457-4c4c-821e-e50e097c06a9
+26/06/2025 - 16:11:20 [INFO] PONG recibido de nodo: 7f1be4cc-ce40-4456-9e6c-fd328c3097c3
+26/06/2025 - 16:11:20 [INFO] PONG recibido de nodo: 9f7ceb91-568c-4b40-b8e4-eed594e99823
+26/06/2025 - 16:11:20 [INFO] PONG recibido de nodo: 7404664f-7b85-4457-a601-b412beb18bd1
+26/06/2025 - 16:11:20 [DEBUG] Enviando MEET a uno del gossip entry: 127.0.0.1:16379
+26/06/2025 - 16:11:20 [ERROR] Ya somos vecinos de 127.0.0.1:16379
+26/06/2025 - 16:11:23 [INFO] PING actualizado para nodo: 9de3f8b9-45d3-4b3d-a08c-82a948f5635a
+26/06/2025 - 16:11:27 [INFO] PING actualizado para nodo: 8e4bd55f-4adf-4080-b16a-4085a879cbba
+26/06/2025 - 16:11:27 [DEBUG] Enviando MEET a uno del gossip entry: 127.0.0.1:16379
+26/06/2025 - 16:11:27 [ERROR] Ya somos vecinos de 127.0.0.1:16379
+26/06/2025 - 16:11:28 [INFO] PING actualizado para nodo: 7f1be4cc-ce40-4456-9e6c-fd328c3097c3
+26/06/2025 - 16:11:32 [INFO] PING actualizado para nodo: 7404664f-7b85-4457-a601-b412beb18bd1
+26/06/2025 - 16:11:32 [DEBUG] Enviando MEET a uno del gossip entry: 127.0.0.1:16379
+26/06/2025 - 16:11:32 [ERROR] Ya somos vecinos de 127.0.0.1:16379
+26/06/2025 - 16:11:33 [INFO] PING actualizado para nodo: 0cc4bae1-7347-43cd-980c-6faa765c304d
+26/06/2025 - 16:11:47 [INFO] PING actualizado para nodo: 688c3476-0457-4c4c-821e-e50e097c06a9
+26/06/2025 - 16:11:48 [INFO] PING actualizado para nodo: 9f7ceb91-568c-4b40-b8e4-eed594e99823
+26/06/2025 - 16:11:50 [WARN] Nodo 127.0.0.1:17377 está desconectado, no se enviará PING
+26/06/2025 - 16:11:50 [WARN] Nodo 127.0.0.1:16378 está desconectado, no se enviará PING
+26/06/2025 - 16:11:50 [INFO] PING enviado a 127.0.0.1:16389
+26/06/2025 - 16:11:50 [INFO] PING enviado a 127.0.0.1:16388
+26/06/2025 - 16:11:50 [INFO] PING enviado a 127.0.0.1:16387
+26/06/2025 - 16:11:50 [INFO] PING enviado a 127.0.0.1:16399
+26/06/2025 - 16:11:50 [INFO] PING enviado a 127.0.0.1:16398
+26/06/2025 - 16:11:50 [INFO] PING enviado a 127.0.0.1:16397
+26/06/2025 - 16:11:50 [INFO] PING enviado a 127.0.0.1:16379
+26/06/2025 - 16:11:50 [INFO] PING enviado a 127.0.0.1:16378
+26/06/2025 - 16:11:50 [INFO] PONG recibido de nodo: 8e4bd55f-4adf-4080-b16a-4085a879cbba
+26/06/2025 - 16:11:50 [DEBUG] Enviando MEET a uno del gossip entry: 127.0.0.1:16379
+26/06/2025 - 16:11:50 [INFO] PING actualizado para nodo: 08fd62a2-2734-489c-94bf-a5a41eb7bd72
+26/06/2025 - 16:11:50 [INFO] PONG recibido de nodo: 688c3476-0457-4c4c-821e-e50e097c06a9
+26/06/2025 - 16:11:50 [INFO] PONG recibido de nodo: 7404664f-7b85-4457-a601-b412beb18bd1
+26/06/2025 - 16:11:50 [DEBUG] Enviando MEET a uno del gossip entry: 127.0.0.1:16379
+26/06/2025 - 16:11:50 [ERROR] Ya somos vecinos de 127.0.0.1:16379
+26/06/2025 - 16:11:50 [INFO] PONG recibido de nodo: 08fd62a2-2734-489c-94bf-a5a41eb7bd72
+26/06/2025 - 16:11:50 [INFO] PONG recibido de nodo: 9f7ceb91-568c-4b40-b8e4-eed594e99823
+26/06/2025 - 16:11:50 [ERROR] Ya somos vecinos de 127.0.0.1:16379
+26/06/2025 - 16:11:50 [INFO] PONG recibido de nodo: 0cc4bae1-7347-43cd-980c-6faa765c304d
+26/06/2025 - 16:11:50 [INFO] PONG recibido de nodo: 7f1be4cc-ce40-4456-9e6c-fd328c3097c3
+26/06/2025 - 16:11:50 [INFO] PONG recibido de nodo: 9de3f8b9-45d3-4b3d-a08c-82a948f5635a
+26/06/2025 - 16:11:53 [INFO] PING actualizado para nodo: 9de3f8b9-45d3-4b3d-a08c-82a948f5635a
+26/06/2025 - 16:11:54 [ERROR] Error leyendo del stream: Se ha forzado la interrupción de una conexión existente por el host remoto. (os error 10054)
+26/06/2025 - 16:11:54 [DEBUG] El nodo desconectado NO es el master, no se inicia promoción
+26/06/2025 - 16:15:15 [INFO] Server conectado. Esperando conexiones...
+26/06/2025 - 16:15:15 [INFO] Iniciando replicación con el master: 127.0.0.1:17377
+26/06/2025 - 16:15:15 [INFO] A punto de conectar al nodo maestro: 127.0.0.1:17377
+26/06/2025 - 16:15:15 [INFO] Master creado correctamente.
+26/06/2025 - 16:15:15 [INFO] Nodo creado con ID: fd91bf73-0e11-477f-951e-596429654e11
+26/06/2025 - 16:15:15 [INFO] Escuchando comandos del master en el puerto de replicacion: 127.0.0.1:7379
+26/06/2025 - 16:15:15 [DEBUG] Vamos a conectar al nodo master: 127.0.0.1:17377 dentro del start_replication del server
+26/06/2025 - 16:15:15 [INFO] Conectando al nodo maestro: 127.0.0.1
+26/06/2025 - 16:15:15 [INFO] Conectando al socket del master en 127.0.0.1:17377
+26/06/2025 - 16:15:17 [ERROR] Error al conectar al master: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión. (os error 10061)
+26/06/2025 - 16:15:17 [DEBUG] Conexion al nodo maestro establecida.
+26/06/2025 - 16:15:17 [INFO] El nodo es REPLICA. No se deben aceptar conexiones de clientes.
+26/06/2025 - 16:15:31 [INFO] Server conectado. Esperando conexiones...
+26/06/2025 - 16:15:31 [INFO] Abriendo un socket para replicas en 127.0.0.1:17379
+26/06/2025 - 16:15:31 [INFO] Nodo creado con ID: ee14d20c-40bd-4a0a-a21b-3b6f23fe0e45
+26/06/2025 - 16:15:31 [INFO] El nodo es MASTER. Aceptando conexiones de clientes.
+26/06/2025 - 16:15:37 [INFO] Nueva conexión de replica recibida
+26/06/2025 - 16:15:37 [INFO] Termino el handle de la conexion a la replica: Thread { id: ThreadId(6), name: None, .. }
+26/06/2025 - 16:15:37 [INFO] Conexion aceptada para replica nueva
+26/06/2025 - 16:15:37 [INFO] Intentando conectarnos a la replica en 127.0.0.1:7378
+26/06/2025 - 16:15:37 [INFO] Nueva replica agregada: 9f2ef646-cbbb-4728-95a6-2228f9077019
+26/06/2025 - 16:15:37 [INFO] PONG enviado a replica
+26/06/2025 - 16:15:37 [DEBUG] Hilo de envio de comandos a la replica iniciado. ESPERAMOS 500 ms
+26/06/2025 - 16:15:43 [INFO] Nueva conexión de replica recibida
+26/06/2025 - 16:15:43 [INFO] Termino el handle de la conexion a la replica: Thread { id: ThreadId(8), name: None, .. }
+26/06/2025 - 16:15:43 [INFO] Conexion aceptada para replica nueva
+26/06/2025 - 16:15:43 [INFO] Intentando conectarnos a la replica en 127.0.0.1:7377
+26/06/2025 - 16:15:43 [INFO] Nueva replica agregada: d96f3daf-f606-4e1c-a67a-12dcd1ada4e3
+26/06/2025 - 16:15:43 [INFO] PONG enviado a replica
+26/06/2025 - 16:15:43 [DEBUG] Hilo de envio de comandos a la replica iniciado. ESPERAMOS 500 ms
+26/06/2025 - 16:15:47 [INFO] Conectado a la replica en 127.0.0.1:7378
+26/06/2025 - 16:15:53 [INFO] Conectado a la replica en 127.0.0.1:7377
+26/06/2025 - 16:16:01 [INFO] Conexión establecida
+26/06/2025 - 16:16:01 [INFO] A punto de lanzar el thread del cliente: 1750965361243791100
+26/06/2025 - 16:16:04 [INFO] Comando recibido: replicas
+26/06/2025 - 16:16:04 [DEBUG] Enviando comando a todas las replicas
+26/06/2025 - 16:16:04 [INFO] Comando enviado a la replica
+26/06/2025 - 16:16:04 [DEBUG] Recibido comando para enviar a la replica en SEND COMMANDS
+26/06/2025 - 16:16:04 [INFO] Comando enviado a replica 9f2ef646-cbbb-4728-95a6-2228f9077019
+26/06/2025 - 16:16:04 [INFO] Comando enviado a la replica
+26/06/2025 - 16:16:04 [INFO] Comando enviado a replica d96f3daf-f606-4e1c-a67a-12dcd1ada4e3
+26/06/2025 - 16:16:04 [INFO] Comando recibido: replicas
+26/06/2025 - 16:16:04 [DEBUG] Recibido comando para enviar a la replica en SEND COMMANDS
+26/06/2025 - 16:16:04 [DEBUG] Obteniendo réplicas del nodo
+26/06/2025 - 16:16:04 [DEBUG] Réplicas obtenidas: ["9f2ef646-cbbb-4728-95a6-2228f9077019", "d96f3daf-f606-4e1c-a67a-12dcd1ada4e3"]
+26/06/2025 - 16:16:04 [INFO] Comando enviado a la replica
+26/06/2025 - 16:16:04 [INFO] Comando enviado a la replica
+26/06/2025 - 16:16:07 [INFO] Comando recibido: neighbors
+26/06/2025 - 16:16:07 [DEBUG] Enviando comando a todas las replicas
+26/06/2025 - 16:16:07 [INFO] Comando enviado a la replica
+26/06/2025 - 16:16:07 [INFO] Comando enviado a replica 9f2ef646-cbbb-4728-95a6-2228f9077019
+26/06/2025 - 16:16:07 [DEBUG] Recibido comando para enviar a la replica en SEND COMMANDS
+26/06/2025 - 16:16:07 [INFO] Comando enviado a la replica
+26/06/2025 - 16:16:07 [INFO] Comando enviado a replica d96f3daf-f606-4e1c-a67a-12dcd1ada4e3
+26/06/2025 - 16:16:07 [INFO] Comando recibido: neighbors
+26/06/2025 - 16:16:07 [DEBUG] Obteniendo vecinos del nodo
+26/06/2025 - 16:16:07 [DEBUG] No hay vecinos registrados
+26/06/2025 - 16:16:07 [DEBUG] Recibido comando para enviar a la replica en SEND COMMANDS
+26/06/2025 - 16:16:07 [INFO] Comando enviado a la replica
+26/06/2025 - 16:16:07 [INFO] Comando enviado a la replica
+26/06/2025 - 16:16:07 [INFO] Replica agregada a NeighborNode
+26/06/2025 - 16:16:07 [INFO] PONG enviado a replica
+26/06/2025 - 16:16:13 [INFO] Replica agregada a NeighborNode
+26/06/2025 - 16:16:13 [INFO] PONG enviado a replica
+26/06/2025 - 16:16:22 [INFO] Comando recibido: neighbors
+26/06/2025 - 16:16:22 [DEBUG] Enviando comando a todas las replicas
+26/06/2025 - 16:16:22 [INFO] Comando enviado a la replica
+26/06/2025 - 16:16:22 [INFO] Comando enviado a replica 9f2ef646-cbbb-4728-95a6-2228f9077019
+26/06/2025 - 16:16:22 [DEBUG] Recibido comando para enviar a la replica en SEND COMMANDS
+26/06/2025 - 16:16:22 [INFO] Comando enviado a la replica
+26/06/2025 - 16:16:22 [INFO] Comando enviado a replica d96f3daf-f606-4e1c-a67a-12dcd1ada4e3
+26/06/2025 - 16:16:22 [DEBUG] Recibido comando para enviar a la replica en SEND COMMANDS
+26/06/2025 - 16:16:22 [INFO] Comando recibido: neighbors
+26/06/2025 - 16:16:22 [DEBUG] Obteniendo vecinos del nodo
+26/06/2025 - 16:16:22 [DEBUG] Vecinos obtenidos: ["REPLICA OF: ee14d20c-40bd-4a0a-a21b-3b6f23fe0e45 9f2ef646-cbbb-4728-95a6-2228f9077019 127.0.0.1:16378 0-5461 1750965367660 1750965367660 0", "REPLICA OF: ee14d20c-40bd-4a0a-a21b-3b6f23fe0e45 d96f3daf-f606-4e1c-a67a-12dcd1ada4e3 127.0.0.1:16377 0-5461 1750965373364 1750965373364 0"]
+26/06/2025 - 16:16:22 [INFO] Comando enviado a la replica
+26/06/2025 - 16:16:22 [INFO] Comando enviado a la replica
+26/06/2025 - 16:16:31 [INFO] Comando recibido: meet
+26/06/2025 - 16:16:31 [DEBUG] Enviando comando a todas las replicas
+26/06/2025 - 16:16:31 [INFO] Comando enviado a la replica
+26/06/2025 - 16:16:31 [INFO] Comando enviado a replica 9f2ef646-cbbb-4728-95a6-2228f9077019
+26/06/2025 - 16:16:31 [INFO] Comando enviado a la replica
+26/06/2025 - 16:16:31 [INFO] Comando enviado a replica d96f3daf-f606-4e1c-a67a-12dcd1ada4e3
+26/06/2025 - 16:16:31 [INFO] Comando recibido: meet
+26/06/2025 - 16:16:31 [DEBUG] Recibido comando para enviar a la replica en SEND COMMANDS
+26/06/2025 - 16:16:31 [DEBUG] Recibido comando para enviar a la replica en SEND COMMANDS
+26/06/2025 - 16:16:31 [DEBUG] Vamos a entrar a star_conection con 127.0.0.1:16389
+26/06/2025 - 16:16:31 [INFO] Comando enviado a la replica
+26/06/2025 - 16:16:31 [INFO] Comando enviado a la replica
+26/06/2025 - 16:16:31 [INFO] Conectando al nodo 127.0.0.1:16389
+26/06/2025 - 16:16:31 [INFO] Conexión establecida con el nodo 127.0.0.1:16389
+26/06/2025 - 16:16:31 [DEBUG] Vamos a esperar un PONG del nodo 127.0.0.1:16389
+26/06/2025 - 16:16:31 [DEBUG] Bytes leídos para el pong del master: 97
+26/06/2025 - 16:16:31 [INFO] Mensaje PONG recibido correctamente
+26/06/2025 - 16:16:31 [DEBUG] Vamos a agregar el vecino
+26/06/2025 - 16:16:31 [INFO] Nodo vecino agregado: a536d160-e94d-44a2-934e-454cbbd799f3
+26/06/2025 - 16:16:31 [DEBUG] Vamos a lanzar el hilo de recepción de mensajes
+26/06/2025 - 16:16:31 [INFO] Hilo de recepción de mensajes iniciado
+26/06/2025 - 16:16:31 [INFO] PING enviado a 127.0.0.1:16378
+26/06/2025 - 16:16:31 [INFO] PING enviado a 127.0.0.1:16377
+26/06/2025 - 16:16:31 [INFO] PING enviado a 127.0.0.1:16389
+26/06/2025 - 16:16:31 [ERROR] Mensaje recibido no es un MEET
+26/06/2025 - 16:16:31 [ERROR] Mensaje recibido no es un MEET
+26/06/2025 - 16:16:31 [INFO] PONG recibido de nodo: a536d160-e94d-44a2-934e-454cbbd799f3
+26/06/2025 - 16:16:37 [INFO] PONG enviado a replica
+26/06/2025 - 16:16:38 [INFO] Comando recibido: meet
+26/06/2025 - 16:16:38 [DEBUG] Enviando comando a todas las replicas
+26/06/2025 - 16:16:38 [INFO] Comando enviado a la replica
+26/06/2025 - 16:16:38 [INFO] Comando enviado a replica 9f2ef646-cbbb-4728-95a6-2228f9077019
+26/06/2025 - 16:16:38 [DEBUG] Recibido comando para enviar a la replica en SEND COMMANDS
+26/06/2025 - 16:16:38 [INFO] Comando enviado a la replica
+26/06/2025 - 16:16:38 [INFO] Comando enviado a replica d96f3daf-f606-4e1c-a67a-12dcd1ada4e3
+26/06/2025 - 16:16:38 [INFO] Comando recibido: meet
+26/06/2025 - 16:16:38 [DEBUG] Recibido comando para enviar a la replica en SEND COMMANDS
+26/06/2025 - 16:16:38 [DEBUG] Vamos a entrar a star_conection con 127.0.0.1:16399
+26/06/2025 - 16:16:38 [INFO] Comando enviado a la replica
+26/06/2025 - 16:16:38 [INFO] Comando enviado a la replica
+26/06/2025 - 16:16:38 [INFO] Conectando al nodo 127.0.0.1:16399
+26/06/2025 - 16:16:38 [INFO] Conexión establecida con el nodo 127.0.0.1:16399
+26/06/2025 - 16:16:38 [DEBUG] Vamos a esperar un PONG del nodo 127.0.0.1:16399
+26/06/2025 - 16:16:38 [DEBUG] Bytes leídos para el pong del master: 97
+26/06/2025 - 16:16:38 [INFO] Mensaje PONG recibido correctamente
+26/06/2025 - 16:16:38 [DEBUG] Vamos a agregar el vecino
+26/06/2025 - 16:16:38 [INFO] Nodo vecino agregado: 96574d3f-d82a-4cf6-9c56-0b1f784dd101
+26/06/2025 - 16:16:38 [DEBUG] Vamos a lanzar el hilo de recepción de mensajes
+26/06/2025 - 16:16:38 [INFO] Hilo de recepción de mensajes iniciado
+26/06/2025 - 16:16:42 [INFO] Comando recibido: neighbors
+26/06/2025 - 16:16:42 [DEBUG] Enviando comando a todas las replicas
+26/06/2025 - 16:16:42 [INFO] Comando enviado a la replica
+26/06/2025 - 16:16:42 [INFO] Comando enviado a replica 9f2ef646-cbbb-4728-95a6-2228f9077019
+26/06/2025 - 16:16:42 [INFO] Comando enviado a la replica
+26/06/2025 - 16:16:42 [INFO] Comando enviado a replica d96f3daf-f606-4e1c-a67a-12dcd1ada4e3
+26/06/2025 - 16:16:42 [DEBUG] Recibido comando para enviar a la replica en SEND COMMANDS
+26/06/2025 - 16:16:42 [INFO] Comando recibido: neighbors
+26/06/2025 - 16:16:42 [DEBUG] Obteniendo vecinos del nodo
+26/06/2025 - 16:16:42 [DEBUG] Recibido comando para enviar a la replica en SEND COMMANDS
+26/06/2025 - 16:16:42 [DEBUG] Vecinos obtenidos: ["REPLICA OF: ee14d20c-40bd-4a0a-a21b-3b6f23fe0e45 9f2ef646-cbbb-4728-95a6-2228f9077019 127.0.0.1:16378 0-5461 1750965367660 1750965391753 0", "REPLICA OF: ee14d20c-40bd-4a0a-a21b-3b6f23fe0e45 d96f3daf-f606-4e1c-a67a-12dcd1ada4e3 127.0.0.1:16377 0-5461 1750965373364 1750965391753 0", "REPLICA OF: 00000000-0000-0000-0000-000000000000 a536d160-e94d-44a2-934e-454cbbd799f3 127.0.0.1:16389 5462-10923 1750965391753 1750965391753 0", "REPLICA OF: 00000000-0000-0000-0000-000000000000 96574d3f-d82a-4cf6-9c56-0b1f784dd101 127.0.0.1:16399 10924-16383 1750965398897 1750965398897 0"]
+26/06/2025 - 16:16:42 [INFO] Comando enviado a la replica
+26/06/2025 - 16:16:42 [INFO] Comando enviado a la replica
+26/06/2025 - 16:16:43 [INFO] PONG enviado a replica
+26/06/2025 - 16:16:48 [INFO] PING actualizado para nodo: a536d160-e94d-44a2-934e-454cbbd799f3
+26/06/2025 - 16:16:52 [INFO] PING actualizado para nodo: 96574d3f-d82a-4cf6-9c56-0b1f784dd101
+26/06/2025 - 16:17:01 [INFO] PING enviado a 127.0.0.1:16378
+26/06/2025 - 16:17:01 [INFO] PING enviado a 127.0.0.1:16377
+26/06/2025 - 16:17:01 [INFO] PING enviado a 127.0.0.1:16389
+26/06/2025 - 16:17:01 [INFO] PING enviado a 127.0.0.1:16399
+26/06/2025 - 16:17:01 [ERROR] Mensaje recibido no es un MEET
+26/06/2025 - 16:17:01 [ERROR] Mensaje recibido no es un MEET
+26/06/2025 - 16:17:01 [INFO] PONG recibido de nodo: a536d160-e94d-44a2-934e-454cbbd799f3
+26/06/2025 - 16:17:07 [INFO] PONG enviado a replica
+26/06/2025 - 16:17:10 [WARN] Se ha cerrado la conexion con el cliente.
+26/06/2025 - 16:17:10 [INFO] Cliente 1750965361243791100 desconectado. Direccion: 127.0.0.1:58547
+26/06/2025 - 16:17:13 [INFO] PONG enviado a replica

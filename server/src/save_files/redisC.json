@@ -1,4 +1,3 @@
 {
-  "{doc1.docx}content": {"type": "Text", "value": "hola chau hh"},
-  "{doc1.docx}users": {"type": "Set", "value": ["felipe1", "usuario2"]}
+
 }

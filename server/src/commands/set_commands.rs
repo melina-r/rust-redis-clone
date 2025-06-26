@@ -357,7 +357,7 @@ mod test {
 
         assert_eq!(":2\r\n", result);
         assert_eq!(
-            hashslots.get_mut(&"herramientas".to_string()),
+            hashslots.get_mut("herramientas"),
             Some(&mut HashData::Set(expected_set))
         );
 
@@ -390,7 +390,7 @@ mod test {
 
         assert_eq!(":1\r\n", result);
         assert_eq!(
-            hashslots.get_mut(&"herramientas".to_string()),
+            hashslots.get_mut("herramientas"),
             Some(&mut HashData::Set(expected_set))
         );
 
