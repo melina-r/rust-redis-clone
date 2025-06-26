@@ -489,7 +489,7 @@ fn handle_ping(
             );
         }
     };
-
+    remove_duplicate_masters(cluster, logger);
     neighbors_id
 }
 
@@ -1335,7 +1335,7 @@ pub fn send_ping(node: &mut Node) {
     });
 }
 
-fn remove_duplicate_masters(cluster: ClusterInfoReference, logger: &Sender<Vec<u8>>) {
+fn remove_duplicate_masters(cluster: &ClusterInfoReference, logger: &Sender<Vec<u8>>) {
     use std::collections::HashMap;
     let mut slots_to_master: HashMap<(u16, u16), (usize, bool)> = HashMap::new();
     if let Ok(mut guard) = cluster.lock() {
