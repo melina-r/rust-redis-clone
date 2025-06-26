@@ -3,6 +3,7 @@ use std::{
     sync::{Arc, Mutex},
 };
 
+use chrono::Utc;
 use uuid::Uuid;
 
 use crate::node::{master::Master, neighbor_node::NeighborNode, replica::Replica};
@@ -31,33 +32,24 @@ impl ClusterInfo {
         node_id: Uuid,
         ip: Ipv4Addr,
         port: u16,
-        config_epoch: u64,
         assigned_hashslots: (u16, u16),
-        master: Option<Master>,
-        known_nodes: Vec<NeighborNode>,
-        replicas: Vec<Replica>,
-        last_ping: u64,
-        last_pong: u64,
-        last_vote_epoch: u64,
-        link_state: bool,
-        failover_auth_count: u8,
-        failover_auth_epoch: u64,
+        master: Option<Master>
     ) -> Self {
         ClusterInfo {
             node_id,
             ip,
             port,
-            config_epoch,
+            config_epoch: 0,
             assigned_hashslots,
             master,
-            known_nodes,
-            replicas,
-            last_ping,
-            last_pong,
-            last_vote_epoch,
-            link_state,
-            failover_auth_count,
-            failover_auth_epoch,
+            known_nodes: Vec::new(),
+            replicas: Vec::new(),
+            last_ping: Utc::now().timestamp_millis() as u64,
+            last_pong: Utc::now().timestamp_millis() as u64,
+            last_vote_epoch: 0,
+            link_state: true,
+            failover_auth_count: 0,
+            failover_auth_epoch: 0,
         }
     }
 

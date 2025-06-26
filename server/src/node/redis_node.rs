@@ -33,7 +33,6 @@ use writer::writer::*;
 const COMMANDS: &str = "lpush rpush lpop rpop lmove lset lindex linsert ltrim llen lrem lrange
                             sadd scard sismember smembers sunion sinter sdiff smove spop srem 
                             append get getdel getrange getset set strlen mget mset incr decr";
-// #[derive(Debug, PartialEq)]
 pub struct Node {
     hashslots: HashMap<String, HashData>,
     logger: Sender<Vec<u8>>,
@@ -61,18 +60,9 @@ impl Node {
             cluster_info: Arc::new(Mutex::new(ClusterInfo::new(
                 Uuid::new_v4(), // Genera un nuevo UUID para el nodo
                 ip,
-                port,
-                0,                                     // Config epoch inicial
+                port,              
                 (starting_hashlot, finishing_hashlot), // Asignación de hashslots
                 master,                                // Master inicial
-                Vec::new(), // Inicializa known_nodes como un vector vacío
-                Vec::new(), // Inicializa replicas como un vector vacío
-                Utc::now().timestamp_millis() as u64, // Último ping en milisegundos
-                Utc::now().timestamp_millis() as u64, // Último pong en milisegundos
-                0,
-                false,
-                0,
-                0
             ))),
             json_file,
         };
