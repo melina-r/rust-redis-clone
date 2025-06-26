@@ -400,6 +400,8 @@ fn update_master(
             neighbor.get_id()
         );
 
+        log_debug!(&logger, "Seteando master con id {} y addr {} update master", neighbor.get_id(), neighbor.get_addr());
+
         cluster.set_master_id(neighbor.get_id());
         cluster.set_master_ip(neighbor.get_ip());
         cluster.set_master_port(neighbor.get_port());
@@ -413,7 +415,6 @@ fn update_master_from_header(
 ) -> Option<Master> {
     // Si un nodo vecino tiene nuestros mismos slots asignados y un config_epoch mayor,
     // entonces debemos convertirnos en su replica.
-
     if cluster.get_master_id() != Some(header.node_id)
         && cluster.get_assigned_hashslots() == header.assigned_hashslots
         && cluster.get_config_epoch() < header.config_epoch
@@ -423,7 +424,11 @@ fn update_master_from_header(
             "Nodo vecino {:?} tiene un config_epoch mayor, convirtiéndonos en replica",
             header.node_id
         );
-
+        log_debug!(&logger, "Master antrior: {} - Nuevo master: {}",
+            cluster.get_master_id().unwrap_or(Uuid::from_u128(0)),
+            header.node_id
+        );
+        log_debug!(&logger, "Seteando master con id {} y puerto {} update from header", header.node_id, header.port);
         cluster.set_master_id(header.node_id);
         cluster.set_master_ip(header.ip);
         cluster.set_master_port(header.port);
@@ -468,7 +473,7 @@ fn launch_replication(
         }
     };
 
-    master.start_replication(ip, port - 10000, cluster.clone(), logger.clone());
+    //master.start_replication(ip, port - 10000, cluster.clone(), logger.clone());
 
     let _ = meet(
         &header.ip.to_string(),
@@ -527,35 +532,21 @@ fn handle_ping_message(
     logger: &Sender<Vec<u8>>,
     cluster: ClusterInfoReference,
 ) {
-    let new_master;
-    let mut self_ip = None;
-    let mut self_port = None;
-    let mut replication_started = false;
-    match cluster.lock() {
+    let new_master = match cluster.lock() {
         Ok(cluster_guard) => {
-            self_ip = Some(cluster_guard.get_ip());
-            self_port = Some(cluster_guard.get_port());
-            new_master = update_master_from_header(cluster_guard, header, logger);
-            replication_started = true;
-        }
+            update_master_from_header(cluster_guard, header, logger)
+        },
         Err(_) => {
             log_error!(logger, "Error al lockear known_nodes para manejar el PING");
             return;
         }
     };
 
-    if replication_started {
-        launch_replication(
-            self_ip,
-            self_port,
-            new_master,
-            cluster.clone(),
-            logger.clone(),
-            header,
-        );
+    if let Some(master) = new_master {
+        Node::connect_to_master(cluster.clone(), logger.clone(), master.get_ip(), master.get_port() + 1000);
     }
 
-    let neighbors_ids = handle_ping(&cluster, logger, &stream, header);
+    let neighbors_ids = handle_ping(&cluster, logger, stream, header);
 
     if header.master_id != Some(Uuid::from_u128(0)) {
         return;
@@ -861,7 +852,7 @@ fn start_failover_process(cluster: ClusterInfoReference, logger: &Sender<Vec<u8>
 
     if promote {
         log_info!(logger, "Promoviendo nodo a master");
-        self_promote_to_master(cluster, &logger);
+        self_promote_to_master(cluster, logger);
     } else {
         if let Ok(mut guard) = cluster.lock() {
             log_info!(
@@ -880,6 +871,26 @@ fn start_failover_process(cluster: ClusterInfoReference, logger: &Sender<Vec<u8>
             "No se logró promover el nodo a master, esperando NODE_TIME_OUT * 16 para reintentar"
         );
         sleep(Duration::from_millis(NODE_TIME_OUT * 16)); // espero a que pase un pingpong completo
+
+        let actual_master = {
+            if let Ok(guard) = cluster.lock() {
+                guard.get_master_id()
+            } else {
+                log_error!(
+                    logger,
+                    "Error al lockear cluster_info para manejar FAILOVER_AUTH_ACK"
+                );
+                return;
+            }
+        };
+
+        if old_master_id != actual_master {
+            log_info!(
+                logger,
+                "El master ha cambiado, terminado el proceso de failover"
+            );
+            return;
+        }
         start_failover_process(cluster, logger); // acá hay peligro de recursión infinita si no se maneja bien el estado del cluster
     }
 }
@@ -1001,7 +1012,8 @@ fn check_conditions_for_failover(
             } else {
                 log_warning!(
                     logger,
-                    "No se encontró el nodo master en known_nodes, no se envía FAILOVER_AUTH_ACK"
+                    "No se encontró el nodo master {} en known_nodes, no se envía FAILOVER_AUTH_ACK",
+                    header.master_id.unwrap_or(Uuid::from_u128(0))
                 );
             }
         } else {

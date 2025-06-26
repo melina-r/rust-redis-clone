@@ -54,6 +54,10 @@ impl ClusterInfo {
     }
 
     // Getters
+    pub fn get_master(&self) -> Option<&Master> {
+        self.master.as_ref()
+    }
+
     pub fn get_node_id(&self) -> Uuid {
         self.node_id
     }
