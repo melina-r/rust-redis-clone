@@ -4,6 +4,7 @@ use std::sync::mpsc::{Receiver, Sender, channel};
 
 use chrono::{FixedOffset, Utc};
 
+
 pub struct Logger {
     tx_channel: Sender<Vec<u8>>,
 }

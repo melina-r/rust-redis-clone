@@ -318,7 +318,7 @@ mod test {
         let result = append(&mut hashslots, args)?;
         let result_as_string = String::from_utf8_lossy(&result);
 
-        let element = hashslots.get(&"mykey".to_string()).unwrap();
+        let element = hashslots.get("mykey").unwrap();
         assert_eq!(":5\r\n", result_as_string);
         assert_eq!(element, &HashData::Text("Hello".to_string()));
         Ok(())
@@ -334,7 +334,7 @@ mod test {
 
         let result_as_string = String::from_utf8_lossy(&result);
 
-        let element = hashslots.get(&"mykey".to_string()).unwrap();
+        let element = hashslots.get("mykey").unwrap();
         assert_eq!(":11\r\n", result_as_string);
         assert_eq!(element, &HashData::Text("Hello World".to_string()));
 
@@ -386,7 +386,7 @@ mod test {
         let result = getdel(&mut hashslots, vec!["mykey".to_string()])?;
 
         let result_as_string = String::from_utf8_lossy(&result);
-        let result = hashslots.get(&"mikey".to_string());
+        let result = hashslots.get("mikey");
 
         assert_eq!("$5\r\nHello\r\n", result_as_string);
         assert_eq!(None, result);
@@ -477,7 +477,7 @@ mod test {
         let result = getset(&mut hashslots, vec!["mykey".to_string(), "World".to_string()])?;
 
         let result_as_string = String::from_utf8_lossy(&result);
-        let element = hashslots.get(&"mykey".to_string()).unwrap();
+        let element = hashslots.get("mykey").unwrap();
 
         assert_eq!("$5\r\nHello\r\n", result_as_string);
         assert_eq!(element, &HashData::Text("World".to_string()));
@@ -515,7 +515,7 @@ mod test {
         let result = set(&mut hashslots, vec!["mykey".to_string(), "World".to_string()])?;
 
         let result_as_string = String::from_utf8_lossy(&result);
-        let element = hashslots.get(&"mykey".to_string()).unwrap();
+        let element = hashslots.get("mykey").unwrap();
 
         assert_eq!("+OK\r\n", result_as_string);
         assert_eq!(element, &HashData::Text("World".to_string()));
@@ -528,7 +528,7 @@ mod test {
         let result = set(&mut hashslots, vec!["mykey".to_string(), "World".to_string()])?;
 
         let result_as_string = String::from_utf8_lossy(&result);
-        let element = hashslots.get(&"mykey".to_string()).unwrap();
+        let element = hashslots.get("mykey").unwrap();
 
         assert_eq!("+OK\r\n", result_as_string);
         assert_eq!(element, &HashData::Text("World".to_string()));
@@ -543,7 +543,7 @@ mod test {
 
         let result = set(&mut hashslots, vec!["mykey".to_string(), "World".to_string()])?;
         let result_as_string = String::from_utf8_lossy(&result);
-        let element = hashslots.get(&"mykey".to_string()).unwrap();
+        let element = hashslots.get("mykey").unwrap();
 
         assert_eq!("+OK\r\n", result_as_string);
         assert_eq!(element, &HashData::Text("World".to_string()));
@@ -667,9 +667,9 @@ mod test {
         let result_as_string = String::from_utf8_lossy(&result);
         assert_eq!("+OK\r\n", result_as_string);
 
-        let element_1 = hashslots.get(&"mykey1".to_string()).unwrap();
+        let element_1 = hashslots.get("mykey1").unwrap();
         assert_eq!(element_1, &HashData::Text("c".to_string()));
-        let element_2 = hashslots.get(&"mykey2".to_string()).unwrap();
+        let element_2 = hashslots.get("mykey2").unwrap();
         assert_eq!(element_2, &HashData::Text("d".to_string()));
         assert_eq!("+OK\r\n", result_as_string);
         Ok(())
@@ -692,9 +692,9 @@ mod test {
         let result_as_string = String::from_utf8_lossy(&result);
         assert_eq!("+OK\r\n", result_as_string);
 
-        let element_1 = hashslots.get(&"mykey1".to_string()).unwrap();
+        let element_1 = hashslots.get("mykey1").unwrap();
         assert_eq!(element_1, &HashData::Text("c".to_string()));
-        let element_2 = hashslots.get(&"mykey2".to_string()).unwrap();
+        let element_2 = hashslots.get("mykey2").unwrap();
         assert_eq!(element_2, &HashData::Text("d".to_string()));
         assert_eq!("+OK\r\n", result_as_string);
         Ok(())
@@ -718,9 +718,9 @@ mod test {
         let result_as_string = String::from_utf8_lossy(&result);
         assert_eq!("+OK\r\n", result_as_string);
 
-        let element_1 = hashslots.get(&"mykey1".to_string()).unwrap();
+        let element_1 = hashslots.get("mykey1").unwrap();
         assert_eq!(element_1, &HashData::Text("c".to_string()));
-        let element_2 = hashslots.get(&"mykey2".to_string()).unwrap();
+        let element_2 = hashslots.get("mykey2").unwrap();
         assert_eq!(element_2, &HashData::Text("d".to_string()));
         assert_eq!("+OK\r\n", result_as_string);
         Ok(())
@@ -734,7 +734,7 @@ mod test {
         let result = decr(&mut hashslots, vec!["mykey".to_string()])?;
         let result_as_string = String::from_utf8_lossy(&result);
 
-        let element = hashslots.get(&"mykey".to_string()).unwrap();
+        let element = hashslots.get("mykey").unwrap();
         assert_eq!(element, &HashData::Text("15".to_string()));
         assert_eq!(":15\r\n", result_as_string);
         Ok(())
@@ -748,7 +748,7 @@ mod test {
         let result = decr(&mut hashslots, vec!["mykey".to_string()])?;
         let result_as_string = String::from_utf8_lossy(&result);
 
-        let element = hashslots.get(&"mykey".to_string()).unwrap();
+        let element = hashslots.get("mykey").unwrap();
         assert_eq!(element, &HashData::Text("-101".to_string()));
         assert_eq!(":-101\r\n", result_as_string);
         Ok(())
@@ -761,7 +761,7 @@ mod test {
         let result = decr(&mut hashslots, vec!["mykey".to_string()])?;
         let result_as_string = String::from_utf8_lossy(&result);
 
-        let element = hashslots.get(&"mykey".to_string()).unwrap();
+        let element = hashslots.get("mykey").unwrap();
         assert_eq!(element, &HashData::Text("-1".to_string()));
         assert_eq!(":-1\r\n", result_as_string);
         Ok(())
@@ -786,7 +786,7 @@ mod test {
         let result = incr(&mut hashslots, vec!["mykey".to_string()])?;
         let result_as_string = String::from_utf8_lossy(&result);
 
-        let element = hashslots.get(&"mykey".to_string()).unwrap();
+        let element = hashslots.get("mykey").unwrap();
         assert_eq!(element, &HashData::Text("17".to_string()));
         assert_eq!(":17\r\n", result_as_string);
         Ok(())
@@ -800,7 +800,7 @@ mod test {
         let result = incr(&mut hashslots, vec!["mykey".to_string()])?;
         let result_as_string = String::from_utf8_lossy(&result);
 
-        let element = hashslots.get(&"mykey".to_string()).unwrap();
+        let element = hashslots.get("mykey").unwrap();
         assert_eq!(element, &HashData::Text("-99".to_string()));
         assert_eq!(":-99\r\n", result_as_string);
         Ok(())
@@ -813,7 +813,7 @@ mod test {
         let result = incr(&mut hashslots, vec!["mykey".to_string()])?;
         let result_as_string = String::from_utf8_lossy(&result);
 
-        let element = hashslots.get(&"mykey".to_string()).unwrap();
+        let element = hashslots.get("mykey").unwrap();
         assert_eq!(element, &HashData::Text("1".to_string()));
         assert_eq!(":1\r\n", result_as_string);
         Ok(())

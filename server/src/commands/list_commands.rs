@@ -619,7 +619,7 @@ mod test {
             "destornillador".to_string(),
         ];
 
-        assert_eq!(None, hashslots.get(&"Herramientas".to_string()));
+        assert_eq!(None, hashslots.get("Herramientas"));
 
         let _ = rpush(&mut hashslots, elements);
 
@@ -641,7 +641,7 @@ mod test {
             "destornillador".to_string(),
         ];
 
-        assert_eq!(None, hashslots.get(&"Herramientas".to_string()));
+        assert_eq!(None, hashslots.get("Herramientas"));
 
         let _ = rpush(&mut hashslots, elements);
 
@@ -672,7 +672,7 @@ mod test {
             "destornillador".to_string(),
         ];
 
-        assert_eq!(None, hashslots.get(&"Herramientas".to_string()));
+        assert_eq!(None, hashslots.get("Herramientas"));
 
         let _ = lpush(&mut hashslots, elements);
 
@@ -694,7 +694,7 @@ mod test {
             "destornillador".to_string(),
         ];
 
-        assert_eq!(None, hashslots.get(&"Herramientas".to_string()));
+        assert_eq!(None, hashslots.get("Herramientas"));
 
         let _ = lpush(&mut hashslots, elements);
 
@@ -1334,7 +1334,7 @@ mod test {
         let trim_result = ltrim(&mut hashslots, trim_message)?;
         let trim_result = String::from_utf8_lossy(&trim_result);
 
-        assert_eq!(hashslots.get(&"Herramientas".to_string()), None);
+        assert_eq!(hashslots.get("Herramientas"), None);
         assert_eq!("+OK\r\n".to_string(), trim_result);
         Ok(())
     }
@@ -1356,7 +1356,7 @@ mod test {
         let trim_result = ltrim(&mut hashslots, trim_message)?;
         let trim_result = String::from_utf8_lossy(&trim_result);
 
-        assert_eq!(hashslots.get(&"Herramientas".to_string()), None);
+        assert_eq!(hashslots.get("Herramientas"), None);
         assert_eq!("+OK\r\n".to_string(), trim_result);
         Ok(())
     }

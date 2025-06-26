@@ -15,7 +15,6 @@ use crate::{
 use crc16::{State, XMODEM};
 
 use super::hash_encoding::redis_hash_encoding;
-use chrono::Utc;
 use hashdata::HashData;
 
 use std::net::{TcpListener, TcpStream};
@@ -573,9 +572,9 @@ impl Node {
                 getset(&mut self.hashslots, args)
             }
             "mset" => {
-                for i in 0..(args.len() - 1) {
+                for (i, arg) in args.iter().enumerate().take(args.len() - 1) {
                     if i & 2 == 0 {
-                        self.is_in_hashlot(&args[i])?;
+                        self.is_in_hashlot(arg)?;
                     }
                 }
                 mset(&mut self.hashslots, args)
@@ -584,11 +583,11 @@ impl Node {
                 for arg in &args {
                     self.is_in_hashlot(arg)?;
                 }
-                mget(&mut self.hashslots, args)
+                mget(&self.hashslots, args)
             }
             "strlen" => {
                 self.is_in_hashlot(&args[0])?;
-                strlen(&mut self.hashslots, args)
+                strlen(&self.hashslots, args)
             }
             "incr" => {
                 self.is_in_hashlot(&args[0])?;

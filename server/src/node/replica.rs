@@ -86,8 +86,7 @@ impl Replica {
     }
 
     pub fn send_commands(addr: String, channel: Receiver<Vec<u8>>, logger: Sender<Vec<u8>>) {
-        let logger_clone = logger.clone();
-        let handler = std::thread::spawn(move || {
+        let _handler = std::thread::spawn(move || {
             log_debug!(logger, "Hilo de envio de comandos a la replica iniciado. ESPERAMOS 500 ms");
             std::thread::sleep(std::time::Duration::from_millis(10000));
 
@@ -113,10 +112,5 @@ impl Replica {
                 log_info!(logger, "Comando enviado a la replica");
             }
         });
-/*         if let Err(e) = handler.join() {
-            log_error!(logger_clone, "Error al unir el hilo de envio de comandos a la replica: {:?}", e);
-        } else {
-            log_info!(logger_clone, "Hilo de envio de comandos a la replica finalizado.");
-        } */
     }
 }

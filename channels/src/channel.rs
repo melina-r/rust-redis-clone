@@ -68,7 +68,6 @@ impl Channel {
 
         stream.write_all(&msg).unwrap_or_else(| _| {
             println!("Error al enviar la respuesta.");
-            return;
         });
         if stream.flush().is_err() {
             println!("Error al enviar la respuesta.")

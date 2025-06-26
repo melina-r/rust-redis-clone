@@ -1,3 +1,4 @@
+#[allow(dead_code)]
 pub mod logger;
 /*
 A continuación se definen macros para enviar logs a través del logger.
