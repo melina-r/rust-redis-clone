@@ -96,8 +96,9 @@ impl Server {
             master.clone(),
             Server::read_string_value(config.get_for_server("persistencia".to_string()))?,
         ) {
-            Some(node) => {
+            Some(mut node) => {
                 log_info!(log_channel, "Nodo creado con ID: {}", node.get_id());
+                node.load_from_file();
                 Arc::new(Mutex::new(node))
             }
             None => {
@@ -225,7 +226,7 @@ impl Server {
                         );
 
                         log_debug!(log, "Pudimos conectar al nodo master.");
-                        Server::handle_commands(&mut master_stream, &log, node.clone());
+                        Server::handle_commands(&mut master_stream, &log, node.clone(), false);
                         log_debug!(log, "Terminamos de manejar los comandos del nodo maestro.");
                     }
                     Err(e) => {
@@ -359,7 +360,7 @@ impl Server {
         None
     }
 
-    fn handle_commands(stream: &mut TcpStream, logger: &Sender<Vec<u8>>, node: Arc<Mutex<Node>>) {
+    fn handle_commands(stream: &mut TcpStream, logger: &Sender<Vec<u8>>, node: Arc<Mutex<Node>>, allow_write: bool) {
         let mut buffer = [0; 2048];
         let mut bytes_read = read_from_stream(stream, &mut buffer, logger);
         while bytes_read != 0 {
@@ -372,7 +373,7 @@ impl Server {
             println!("DEBUG: Comando recibido: {}", data[0]);
             if let Ok(mut node) = node.lock() {
                 node.broadcast_command(buffer.as_ref());
-                let response = Server::match_command(&mut node, data, logger);
+                let response = Server::match_command(&mut node, data, logger, allow_write);
                 node.save_to_file();
                 send_response(stream, response, logger);
             }
@@ -459,7 +460,7 @@ impl Server {
                     id,
                     client_addr
                 );
-                Server::handle_commands(&mut stream, &logger, node)
+                Server::handle_commands(&mut stream, &logger, node, true)
             } else {
                 match Server::handle_parser(&buffer, &mut stream, &logger) {
                     Some(data) => {
@@ -479,7 +480,7 @@ impl Server {
                                 let msg: &str = "Interfaz de comando. Ingrese su comando: ";
                                 let response = serializer.serialize_simple_string(msg);
                                 send_response(&mut stream, response, &logger);
-                                Server::handle_commands(&mut stream, &logger, node)
+                                Server::handle_commands(&mut stream, &logger, node, true)
                             }
                             _ => {
                                 let error: &str = "No ingresó ningún comando válido. Adios!";
@@ -503,7 +504,7 @@ impl Server {
         });
     }
 
-    fn match_command(node: &mut Node, mut msg: Vec<String>, logger: &Sender<Vec<u8>>) -> Vec<u8> {
+    fn match_command(node: &mut Node, mut msg: Vec<String>, logger: &Sender<Vec<u8>>, allow_write: bool) -> Vec<u8> {
         let serializer = Serializer::new();
         let command = msg.remove(0).to_ascii_lowercase();
         log_info!(logger, "Comando recibido: {}", command);
@@ -522,7 +523,7 @@ impl Server {
                 Err(e) => serializer.serialize_error(e.to_string().as_str()),
             },
             _ => match ALLOWED_COMMANDS.contains(&command) {
-                true => match node.execute_command(command, msg) {
+                true => match node.execute_command(command, msg, allow_write) {
                     Ok(response) => response,
                     Err(e) => serializer.serialize_error(e.to_string().as_str()),
                 },
