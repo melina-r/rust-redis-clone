@@ -32,6 +32,8 @@ use writer::writer::*;
 const COMMANDS: &str = "lpush rpush lpop rpop lmove lset lindex linsert ltrim llen lrem lrange
                             sadd scard sismember smembers sunion sinter sdiff smove spop srem 
                             append get getdel getrange getset set strlen mget mset incr decr";
+
+const READ_COMMANDS: &str = "lindex lrange llen smembers sunion sinter sdiff get getrange mget scard sismember";
 pub struct Node {
     hashslots: HashMap<String, HashData>,
     logger: Sender<Vec<u8>>,
@@ -445,11 +447,18 @@ impl Node {
     pub fn execute_command(
         &mut self,
         command: String,
-        args: Vec<String>,
+        args: Vec<String>, 
+        allow_write: bool,
     ) -> Result<Vec<u8>, CommandError> {
         if args.is_empty() {
             return Err(CommandError::InvalidArrayStringValue);
         }
+
+        if !READ_COMMANDS.contains(command.as_str()) && !self.is_master() && allow_write{
+            println!("No se puede ejecutar el comando {} en un nodo replica", command);
+            return Err(CommandError::InvalidCommand);
+        }
+
         match command.as_str() {
             "lpush" => {
                 self.is_in_hashlot(&args[0])?;
