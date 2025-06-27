@@ -5,3 +5,5 @@ edition = "2024"
 
 [dependencies]
 protocol = { path = "../protocol" }
+rustls = "0.21"
+webpki-roots = "0.25"

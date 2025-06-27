@@ -283,7 +283,6 @@ impl Server {
                     self.log_channel,
                     "El nodo es REPLICA. No se deben aceptar conexiones de clientes."
                 );
-                //return;
             }
         } else {
             log_error!(
@@ -313,7 +312,6 @@ impl Server {
             match v {
                 RespValue::BulkString(Some(s)) => data.push(s),
                 _ => {
-                    // formato inválido
                     let e = serializer
                         .serialize_error("El Redis Server debe recibir un array de bulk strings");
                     let _ = stream.write_all(&e);
