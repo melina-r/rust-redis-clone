@@ -9,6 +9,7 @@ protocol = { path = "../protocol" }
 hashdata = { path = "../hashdata"}
 channels = { path = "../channels" }
 cluster_protocol = { path = "../cluster_protocol" }
+encrypted_connection = { path = "../encrypted_connection" }
 chrono = "0.4.41"
 crc16 = "0.4.0"
 rand = "0.8"

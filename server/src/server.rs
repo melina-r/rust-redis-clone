@@ -7,6 +7,7 @@ use crate::logs::{log_debug, log_error, log_info, log_warning};
 use crate::node::redis_node::Node;
 use crate::node::{self};
 use channels::channel_controller::ChannelController;
+use encrypted_connection::encryption::decrypt_message;
 use core::str;
 use node::master::Master;
 use protocol::parser::Parser;
@@ -584,7 +585,15 @@ fn read_from_stream(
     logger: &Sender<Vec<u8>>,
 ) -> usize {
     match stream.read(buffer) {
-        Ok(value) => value,
+        Ok(value) => {
+            let msg = decrypt_message(&buffer[..value])
+                .unwrap_or_else(|_| {
+                    buffer[..value].to_vec()
+                });
+            let msg_len = msg.len().min(buffer.len());
+            buffer[..msg_len].copy_from_slice(&msg[..msg_len]);
+            msg_len
+        },
         Err(_) => {
             log_error!(logger, "Hubo un error al leer del socket.");
             usize::MIN

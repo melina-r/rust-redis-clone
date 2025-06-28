@@ -4,6 +4,7 @@ use std::{
     sync::mpsc::{Receiver, Sender},
 };
 
+use encrypted_connection::encryption::encrypt_message;
 use uuid::Uuid;
 
 use crate::logs::{log_debug, log_error, log_info};
@@ -105,7 +106,11 @@ impl Replica {
             log_info!(logger, "Conectado a la replica en {}", addr);
             while let Ok(command) = channel.recv() {
                 log_debug!(logger, "Recibido comando para enviar a la replica en SEND COMMANDS");
-                if let Err(e) = stream.write_all(&command) {
+                let msg = encrypt_message(&command)
+                    .unwrap_or({
+                        command
+                    });
+                if let Err(e) = stream.write_all(&msg) {
                     log_error!(logger, "Error enviando comando a la replica: {}", e);
                     break;
                 }

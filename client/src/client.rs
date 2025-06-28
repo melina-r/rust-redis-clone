@@ -5,6 +5,7 @@ use std::{
     sync::mpsc::{self, Sender, Receiver}
 };
 
+use encrypted_connection::encryption::{decrypt_message, encrypt_message};
 use protocol::{
     errors::ParserError, parser::Parser, resp_value::RespValue, serializer::Serializer,
 };
@@ -53,8 +54,11 @@ impl Client {
         println!("enviando comando al servidor...");
         let data: Vec<String> = self.split_buffer(buffer);
         let req_bytes = self.serializer.serialize_bulk_strings_array(&data);
-
-        self.stream.write_all(&req_bytes)?;
+        let msg = encrypt_message(&req_bytes)
+            .unwrap_or_else(|_| {
+                req_bytes
+            });
+        self.stream.write_all(&msg)?;
         Ok(())
     }
 
@@ -96,12 +100,15 @@ impl Client {
                     println!("Se leyerón 0 bytes");
                     return String::new();
                 }
-
+                let msg = decrypt_message(&data[..value])
+                    .unwrap_or_else(|_| {
+                        data[..value].to_vec()
+                    });
                 let mut parser = Parser::new();
 
                 println!("read() devolvió value = {}", value);
-                println!("Pre-parse: {:?}", String::from_utf8_lossy(&data[..value]));
-                let parsed_response = parser.parse(&data[..value]);
+                println!("Pre-parse: {:?}", String::from_utf8_lossy(&msg));
+                let parsed_response = parser.parse(&msg);
 
                 match parsed_response {
                     Ok((resp_val, _)) => Client::format_resp_value(resp_val),
@@ -122,8 +129,12 @@ impl Client {
                 if value == 0 {
                     return String::new();
                 }
+                let msg = decrypt_message(&data[..value])
+                    .unwrap_or_else(|_| {
+                        data[..value].to_vec()
+                    });
                 println!("read() devolvió value = {}", value);
-                String::from_utf8_lossy(&data[..value]).to_string()
+                String::from_utf8_lossy(&msg).to_string()
             }
             Err(_) => {
                 println!("Hubo un error al leer del socket.");
@@ -142,12 +153,15 @@ impl Client {
                     println!("No se recibió ningún dato del socket.");
                     return Ok(None);
                 }
-
+                let msg = decrypt_message(&data[..value])
+                    .unwrap_or_else(|_| {
+                        data[..value].to_vec()
+                    });
                 let mut parser = Parser::new();
 
                 println!("read() devolvió value = {}", value);
-                println!("Pre-parse: {:?}", String::from_utf8_lossy(&data[..value]));
-                let parsed_response = parser.parse(&data[..value]);
+                println!("Pre-parse: {:?}", String::from_utf8_lossy(&msg));
+                let parsed_response = parser.parse(&msg);
 
                 match parsed_response {
                     Ok((resp_val, _)) => Ok(Some(resp_val)),
