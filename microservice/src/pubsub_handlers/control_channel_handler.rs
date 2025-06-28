@@ -85,8 +85,6 @@ fn handle_register_user_message(logger: Sender<Vec<u8>>, files: ArcMutexFilesHas
         let resp = router_locked.send_command_message(&message).unwrap();
         match resp {
             RespValue::Integer(0) => {let mut message_add_user_data = String::from("MSET ");
-            let user = format!("{{{}}} {} ", username, username);
-            message_add_user_data.push_str(&user);
             let password = format!("{{{}}}password {} ", username, password);
             message_add_user_data.push_str(&password);
             let nombre = format!("{{{}}}name {} ", username, nombre);

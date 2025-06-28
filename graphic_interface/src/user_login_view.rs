@@ -39,7 +39,7 @@ impl UsernameApp {
         }
     }
 
-    fn send_login_request(&mut self, ui: &mut Ui) {;
+    fn send_login_request(&mut self, ui: &mut Ui) {
         let message = format!("login|{}|{}", self.username_input, self.password_input);
         let _ = self.redis_router.publish_to_channel_without_response("control_channel", &message);
     }
@@ -49,13 +49,16 @@ impl UsernameApp {
         match instruction_vec[0] {
             "non_existent_user" => self.mensaje = Some("No existe ese usuario.".to_string()),
             "successful_login" => {self.mensaje = Some("Login exitoso.".to_string());
-                                    return true}
+                                    if !instruction_vec[1].is_empty() && self.sender_user_info.send(instruction_vec[1].to_string()).is_ok() {
+                                        return true;
+                                    }}
             "wrong_password" => self.mensaje = Some("Contraseña Incorrecta".to_string()),
             _ => (),
         }
         false
+    }
 }
-}
+
 
 impl eframe::App for UsernameApp {
     fn update(&mut self, ctx: &egui::Context, frame: &mut eframe::Frame) {
