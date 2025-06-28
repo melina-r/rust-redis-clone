@@ -1,5 +1,5 @@
 use std::sync::mpsc;
-use graphic_interface::username_view::UsernameApp;
+use graphic_interface::user_login_view::UsernameApp;
 use graphic_interface::menu_view::MainApp;
 
 fn main() -> Result<(), eframe::Error> {

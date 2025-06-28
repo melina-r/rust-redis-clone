@@ -9,3 +9,4 @@ pub mod cluster_node;
 pub mod redis_router_error;
 pub mod file;
 pub mod spreadsheet;
+pub mod user_manager;

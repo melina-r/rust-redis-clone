@@ -1,9 +1,8 @@
 use std::sync::mpsc::Receiver;
-
+use crate::utils;
 use diff::diff::*;
 use eframe::{egui, App, Frame};
 use microservice::redis_router::RedisRouter;
-use protocol::{parser::Parser, resp_value::RespValue};
 
 pub struct DocumentEditor {
     response_receiver: Receiver<String>,
@@ -33,26 +32,6 @@ impl DocumentEditor {
         }
     }
 
-    fn parse_messsage(&self, msg: String) -> Option<Vec<String>>{
-        let mut parser = Parser::new();
-        let parse_message =  match parser.parse(msg.as_bytes()){
-            Ok((parse,_)) => parse,
-            Err(_) => return None,
-        };
-        let mut vec_msg: Vec<String> = Vec::new();
-        if let RespValue::Array(data) = parse_message{
-            match data{
-                Some(vec) => for element in vec{
-                    if let RespValue::BulkString(Some(val)) = element{
-                        vec_msg.push(val) 
-                    }
-                },
-                None => return None,
-            }
-        }        
-        Some(vec_msg)
-    }
-
     fn apply_diff(&mut self, message: Vec<String>) -> Option<()>{
         let instruction: &String = message.get(2)?;
         let instruction_vec = instruction.splitn(3, '|').collect::<Vec<&str>>();
@@ -73,22 +52,13 @@ impl DocumentEditor {
 impl App for DocumentEditor {
     fn update(&mut self, ctx: &egui::Context, _frame: &mut Frame) {
         while let Ok(msg) = self.response_receiver.try_recv() {
-            if let Some(value) = self.parse_messsage(msg.clone()) {self.apply_diff(value);}
+            if let Some(value) = utils::parse_messsage(msg.clone()) {self.apply_diff(value);}
             self.last_response = msg;
         }
 
         let old_content = self.content.clone();
 
         egui::CentralPanel::default().show(ctx, |ui| {
-            if ui.button("🌓 Cambiar modo").clicked() {
-                let is_dark = ctx.style().visuals.dark_mode;
-                if is_dark {
-                    ctx.set_visuals(egui::Visuals::light());
-                } else {
-                    ctx.set_visuals(egui::Visuals::dark());
-                }
-                }
-                ui.add_space(20.0);
             ui.heading("Editor de Documentos");
             ui.separator();
             let response = ui.add(

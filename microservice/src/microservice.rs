@@ -4,7 +4,7 @@ use protocol::{
     parser::Parser, resp_value::RespValue,
 };
 
-use crate::{document::{self}, logs::{log_error, log_info, logger::Logger}, redis_router::RedisRouter, spreadsheet::{self}, utils::{ArcMutexFilesHashmap}};
+use crate::{document::{self}, logs::{log_error, log_info, logger::Logger}, redis_router::RedisRouter, spreadsheet::{self}, user_manager::UserManager, utils::ArcMutexFilesHashmap};
 use crate::utils::{CONTROL_CHANNEL_NAME, LOG_PUBSUB_FILE, LOG_PERSISTENCE_FILE};
 use crate::pubsub_handlers::control_channel_handler;
 use crate::pubsub_handlers::documents_channel_handler;
@@ -12,7 +12,7 @@ use crate::pubsub_handlers::documents_channel_handler;
 type ArcMutexRedisRouter = Arc<Mutex<RedisRouter>>;
 pub struct Microservice {
     router: ArcMutexRedisRouter,
-    files: ArcMutexFilesHashmap
+    files: ArcMutexFilesHashmap,
 }
 
 impl Microservice {
@@ -106,7 +106,7 @@ impl Microservice {
                                                 if channel == CONTROL_CHANNEL_NAME {
                                                     log_info!(logger, "[MENSAJE DE CANAL DE CONTROL] {}", msg);
                                                     // Si es un mensaje de control, se maneja de forma especial
-                                                    control_channel_handler::handle_control_message(logger.clone(), files.clone(), router.clone(),msg);
+                                                    control_channel_handler::handle_control_message(logger.clone(), files.clone(), router.clone(), msg);
                                                 } else {
                                                     // Si es un mensaje de documento, se actualiza el documento correspondiente
                                                     log_info!(logger, "[MENSAJE DE DOCUMENTO] Canal: {}, Contenido: {}", channel, msg);

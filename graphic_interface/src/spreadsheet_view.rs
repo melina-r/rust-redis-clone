@@ -2,7 +2,8 @@ use std::{collections::HashMap, sync::mpsc::Receiver};
 use diff::diff::*;
 use eframe::egui;
 use microservice::redis_router::RedisRouter;
-use protocol::{parser::Parser, resp_value::RespValue};
+use crate::utils;
+
 type CellKey = (usize, usize);
 
 #[derive(Default, Clone)]
@@ -50,26 +51,6 @@ impl SpreadsheetApp {
             document_name: name.clone(),
             router
         }
-    }
-
-    fn parse_messsage(&self, msg: String) -> Option<Vec<String>>{
-        let mut parser = Parser::new();
-        let parse_message =  match parser.parse(msg.as_bytes()){
-            Ok((parse,_)) => parse,
-            Err(_) => return None,
-        };
-        let mut vec_msg: Vec<String> = Vec::new();
-        if let RespValue::Array(data) = parse_message{
-            match data{
-                Some(vec) => for element in vec{
-                    if let RespValue::BulkString(Some(val)) = element{
-                        vec_msg.push(val) 
-                    }
-                },
-                None => return None,
-            }
-        }        
-        Some(vec_msg)
     }
 
     fn apply_diff(&mut self, message: Vec<String>) -> Option<()>{
@@ -143,20 +124,11 @@ impl SpreadsheetApp {
 impl eframe::App for SpreadsheetApp {
     fn update(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
         while let Ok(msg) = self.response_receiver.try_recv() {
-            if let Some(value) = self.parse_messsage(msg.clone()) {self.apply_diff(value);}
+            if let Some(value) = utils::parse_messsage(msg.clone()) {self.apply_diff(value);}
             self.last_response = msg;
         }
 
         egui::CentralPanel::default().show(ctx, |ui| {
-            if ui.button("🌓 Cambiar modo").clicked() {
-                let is_dark = ctx.style().visuals.dark_mode;
-                if is_dark {
-                    ctx.set_visuals(egui::Visuals::light());
-                } else {
-                    ctx.set_visuals(egui::Visuals::dark());
-                }
-                }
-                ui.add_space(20.0);
             ui.heading("Hoja de cálculo simple");
             ui.separator();
 
