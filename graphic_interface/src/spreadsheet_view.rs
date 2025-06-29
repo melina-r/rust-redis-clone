@@ -6,14 +6,55 @@ use crate::utils;
 
 type CellKey = (usize, usize);
 
-#[derive(Default, Clone)]
+#[derive(Clone)]
 struct Cell {
-    value: String,
+    raw: String,
+    raw_evaluated: String,       // Lo que el usuario escribe, como "=1+1"
+    display: String,   // Lo que se muestra cuando no está en foco
+}
+
+impl Default for Cell {
+    fn default() -> Self {
+        Self {
+            raw: String::new(),
+            raw_evaluated: String::new(),
+            display: String::new(),
+        }
+    }
 }
 
 impl Cell {
-    pub fn new(value: String) -> Self{
-        Self{value}
+    pub fn new(raw: String) -> Self {
+        let raw_evaluated = Self::evaluate(&raw);
+        Self { raw, raw_evaluated: raw_evaluated.clone(), display: raw_evaluated }
+    }
+
+    fn evaluate(input: &String) -> String {
+        if input.starts_with('=') {
+            match meval::eval_str(&input[1..]) {
+                Ok(result) => result.to_string(),
+                Err(_) => "ERROR".to_string(),
+            }
+        } else {
+            input.to_string()
+        }
+    }
+
+    fn evaluate_itself(&mut self) {
+        if self.raw.starts_with('=') {
+            if let Ok(result) = meval::eval_str(&self.raw[1..]) {
+                self.raw_evaluated = result.to_string();
+            } else {
+                self.raw_evaluated = "ERROR".to_string();
+            }
+        }else{
+            self.raw_evaluated = self.raw.clone();
+        }
+    }
+
+    pub fn set_raw(&mut self, raw: String) {
+        self.raw = raw.clone();
+        self.display = Self::evaluate(&raw);
     }
 }
 
@@ -61,7 +102,9 @@ impl SpreadsheetApp {
         match instruction_vec[0]{
             "update" => if instruction_vec[1] != self.user{
                 let (key,diff_ops) = self.parse_update_content(instruction_vec[2].to_string());
-                if let Some(cell) = self.sheet.cells.get_mut(&key) { cell.value = apply_diff_ops_lcs(cell.value.as_str(), &diff_ops) }
+                if let Some(cell) = self.sheet.cells.get_mut(&key) { 
+                    cell.raw = apply_diff_ops_lcs(cell.raw.as_str(), &diff_ops);
+                    cell.evaluate_itself();}
             },
             "accept_join" => {self.sheet.cells = self.parse_complete_sheet(instruction_vec[2].to_string());
                             self.active_users = instruction_vec[1].to_string()},
@@ -162,13 +205,15 @@ impl eframe::App for SpreadsheetApp {
                                     .cells
                                     .entry(key)
                                     .or_default();
-                                let old_value = cell.value.clone();
-                                let response = ui.add(
-                                    egui::TextEdit::singleline(&mut cell.value)
-                                        .desired_width(60.0),
-                                );
-                                if response.changed(){
-                                    let vec_diff = lcs_diff(&old_value, &cell.value);
+                                let temp_buffer = cell.raw.clone();
+
+                                let response = egui::TextEdit::singleline(&mut cell.display)
+                                    .desired_width(60.0)
+                                    .show(ui);
+
+                                if response.response.changed() {
+                                    cell.raw = cell.display.clone();
+                                    let vec_diff = lcs_diff(&temp_buffer, &cell.raw);
                                     self.diff_text = parse_vec_diff_ops_to_string(&vec_diff);
                                     let cell_position = format!("{}:{}", key.0, key.1);
                                     self.router.publish_to_channel_without_response(
@@ -176,6 +221,14 @@ impl eframe::App for SpreadsheetApp {
                                         &format!("update|{}|<{}|{}>", self.user, cell_position, self.diff_text),
                                     ).unwrap();
                                 }
+
+                                cell.evaluate_itself();
+                                if !response.response.has_focus(){
+                                    cell.display = cell.raw_evaluated.clone();
+                                }else{
+                                    cell.display = cell.raw.clone();
+                                }
+
                             }
                             ui.end_row();
                         }

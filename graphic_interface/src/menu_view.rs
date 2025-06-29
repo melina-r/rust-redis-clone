@@ -198,7 +198,6 @@ impl App for MainApp {
 
                     if ui.add(egui::Button::new(egui::RichText::new("← Volver al menú").size(18.0)).min_size(egui::vec2(160.0, 30.0))).clicked() {
                         let message = format!("exit|{}", self.user);
-                        
                         let _ = self.redis_router.publish_to_channel_without_response(&self.active_doc, &message);
                         next_state = Some(AppState::Menu);
                     }
@@ -217,6 +216,8 @@ impl App for MainApp {
                     ui.add_space(ui.available_width() - 160.0);
 
                     if ui.add(egui::Button::new(egui::RichText::new("← Volver al menú").size(18.0)).min_size(egui::vec2(160.0, 30.0))).clicked() {
+                        let message = format!("exit|{}", self.user);
+                        let _ = self.redis_router.publish_to_channel_without_response(&self.active_doc, &message);
                         next_state = Some(AppState::Menu);
                     }
                 });
