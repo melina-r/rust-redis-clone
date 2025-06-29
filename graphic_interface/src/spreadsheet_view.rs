@@ -9,8 +9,8 @@ type CellKey = (usize, usize);
 #[derive(Clone)]
 struct Cell {
     raw: String,
-    raw_evaluated: String,       // Lo que el usuario escribe, como "=1+1"
-    display: String,   // Lo que se muestra cuando no está en foco
+    raw_evaluated: String,       
+    display: String,   
 }
 
 impl Default for Cell {
