@@ -6,6 +6,8 @@ pub trait File: Send + Sync {
 
 
     fn add_user(&mut self, username: &str);
+    
+    fn remove_user(&mut self, username: &str);
 
     fn get_users_joined(&self) -> String;
 

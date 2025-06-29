@@ -1,5 +1,5 @@
 use crate::{
-    file::File, logs::{log_error, log_info, log_warning}, utils::{ArcMutexFilesHashmap, ArcMutexRedisRouter, TYPE_ACCEPT_JOIN, TYPE_JOIN, TYPE_UPDATE}};
+    file::File, logs::{log_error, log_info, log_warning}, utils::{ArcMutexFilesHashmap, ArcMutexRedisRouter, TYPE_EXIT, TYPE_ACCEPT_JOIN, TYPE_JOIN, TYPE_UPDATE}};
 use std::{sync::{mpsc::Sender}};
 
 pub fn handle_documents_message(logger: Sender<Vec<u8>>,files: ArcMutexFilesHashmap, router: ArcMutexRedisRouter, channel: &str, message: &str) {
@@ -11,7 +11,7 @@ pub fn handle_documents_message(logger: Sender<Vec<u8>>,files: ArcMutexFilesHash
             Some(&TYPE_JOIN) => {
                 if parts.len() == 2 {
                     let user = parts[1];
-                    handle_join_message(logger, files, router, channel, user);
+                    handle_join_message(logger, files, router, channel, &user);
                 } else {
                     log_warning!(logger, "Mensaje de join mal formado: {}", message);
                 }
@@ -19,6 +19,13 @@ pub fn handle_documents_message(logger: Sender<Vec<u8>>,files: ArcMutexFilesHash
             Some(&TYPE_UPDATE) => {
                 handle_update_message(logger, files, channel, parts);
             },
+            Some(&TYPE_EXIT) => {
+                if parts.len() == 2 {
+                    let user = parts[1];
+                    handle_exit_message(logger, files, router, channel, &user);
+                } else {
+                    log_warning!(logger, "Mensaje de exit mal formado: {}", message);
+                }            }
             _ => {
                 log_warning!(logger, "Tipo de mensaje no reconocido: {}", message);
             }
@@ -54,6 +61,8 @@ fn handle_join_message(logger: Sender<Vec<u8>>, files: ArcMutexFilesHashmap, rou
     log_info!(logger, "Usuario '{}' quiere unirse al documento '{}'", user, channel);
     
     let mut router_locked = router.lock().unwrap();
+    let message = format!("SADD {{{}}}users {}", channel, user);
+    let _ = router_locked.send_command_message(&message);
     
     if let Some(file) = files.lock().unwrap().get_mut(channel) {
         file.add_user(user);
@@ -67,6 +76,24 @@ fn handle_join_message(logger: Sender<Vec<u8>>, files: ArcMutexFilesHashmap, rou
             }
         }
     }   
+}
+
+fn handle_exit_message(logger: Sender<Vec<u8>>, files: ArcMutexFilesHashmap, router: ArcMutexRedisRouter, channel: &str, user: &str) {
+//  format exit|<user>    
+    let mut router_locked = router.lock().unwrap();
+    let message = format!("SREM {{{}}}users {}", channel, user);
+    let _ = router_locked.send_command_message(&message);
+    let message = if let Some(file) = files.lock().unwrap().get_mut(channel) {
+        file.remove_user(user);
+        let users= file.get_users_joined();
+        log_info!(logger, "Usuario '{}' salio del documento '{}'", user, channel);
+        format!("active_document_users|{}", users)
+    }else{
+        "".to_string()
+    };
+    let _ = router_locked.publish_to_channel_without_response(channel, &message);
+
+
 }
 
 fn build_accept_join_message(file: &dyn File) -> String {

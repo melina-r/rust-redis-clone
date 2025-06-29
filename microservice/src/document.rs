@@ -11,10 +11,10 @@ pub struct Document {
 }
 
 impl Document {
-    pub fn new(name: &str, username: &str) -> Document {
+    pub fn new(name: &str, _username: &str) -> Document {
     
         let content = String::new();
-        let users = vec![username.to_string()];
+        let users = vec![];
     
         
     
@@ -40,6 +40,12 @@ impl File for Document {
     fn add_user(&mut self, username: &str) {
         if !self.users.contains(&username.to_string()) {
             self.users.push(username.to_string());
+        }
+    }
+
+    fn remove_user(&mut self, username: &str) {
+        if let Some(pos) = self.users.iter().position(|x| x == username) {
+            self.users.remove(pos);
         }
     }
 

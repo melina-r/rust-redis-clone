@@ -2,7 +2,8 @@ use std::{collections::HashMap, sync::mpsc::Receiver};
 use diff::diff::*;
 use eframe::egui;
 use microservice::redis_router::RedisRouter;
-use protocol::{parser::Parser, resp_value::RespValue};
+use crate::utils;
+
 type CellKey = (usize, usize);
 
 #[derive(Default, Clone)]
@@ -29,6 +30,7 @@ pub struct SpreadsheetApp {
     diff_text: String,
     router: RedisRouter,
     document_name: String,
+    active_users: String,
     user: String,
 }
 
@@ -48,28 +50,9 @@ impl SpreadsheetApp {
             diff_text: String::new(),
             user,
             document_name: name.clone(),
+            active_users: String::new(),
             router
         }
-    }
-
-    fn parse_messsage(&self, msg: String) -> Option<Vec<String>>{
-        let mut parser = Parser::new();
-        let parse_message =  match parser.parse(msg.as_bytes()){
-            Ok((parse,_)) => parse,
-            Err(_) => return None,
-        };
-        let mut vec_msg: Vec<String> = Vec::new();
-        if let RespValue::Array(data) = parse_message{
-            match data{
-                Some(vec) => for element in vec{
-                    if let RespValue::BulkString(Some(val)) = element{
-                        vec_msg.push(val) 
-                    }
-                },
-                None => return None,
-            }
-        }        
-        Some(vec_msg)
     }
 
     fn apply_diff(&mut self, message: Vec<String>) -> Option<()>{
@@ -80,7 +63,9 @@ impl SpreadsheetApp {
                 let (key,diff_ops) = self.parse_update_content(instruction_vec[2].to_string());
                 if let Some(cell) = self.sheet.cells.get_mut(&key) { cell.value = apply_diff_ops_lcs(cell.value.as_str(), &diff_ops) }
             },
-            "accept_join" => self.sheet.cells = self.parse_complete_sheet(instruction_vec[2].to_string()),
+            "accept_join" => {self.sheet.cells = self.parse_complete_sheet(instruction_vec[2].to_string());
+                            self.active_users = instruction_vec[1].to_string()},
+            "active_document_users" => self.active_users = instruction_vec[1].to_string(),
             &_ => return None,
         }
 
@@ -143,22 +128,19 @@ impl SpreadsheetApp {
 impl eframe::App for SpreadsheetApp {
     fn update(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
         while let Ok(msg) = self.response_receiver.try_recv() {
-            if let Some(value) = self.parse_messsage(msg.clone()) {self.apply_diff(value);}
+            if let Some(value) = utils::parse_messsage(msg.clone()) {self.apply_diff(value);}
             self.last_response = msg;
         }
 
         egui::CentralPanel::default().show(ctx, |ui| {
-            if ui.button("🌓 Cambiar modo").clicked() {
-                let is_dark = ctx.style().visuals.dark_mode;
-                if is_dark {
-                    ctx.set_visuals(egui::Visuals::light());
-                } else {
-                    ctx.set_visuals(egui::Visuals::dark());
-                }
-                }
-                ui.add_space(20.0);
             ui.heading("Hoja de cálculo simple");
             ui.separator();
+
+            ui.horizontal(|ui| {
+                ui.label("Usuarios conectados:");
+                ui.label(&self.active_users);
+            });
+            ui.add_space(8.0);
 
             egui::ScrollArea::both().auto_shrink(false).show(ui, |ui| {
                 egui::Grid::new("spreadsheet_grid")

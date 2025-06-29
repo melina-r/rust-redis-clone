@@ -1,10 +1,9 @@
 use std::sync::mpsc::Receiver;
 
 use eframe::{egui::{self, FontId, TextEdit}, App, Frame};
-use microservice::redis_router::RedisRouter;
-use protocol::{parser::Parser, resp_value::RespValue};
+use microservice::redis_router::{self, RedisRouter};
 
-use crate::{document_view::DocumentEditor, spreadsheet_view::SpreadsheetApp};
+use crate::{document_view::DocumentEditor, spreadsheet_view::SpreadsheetApp, utils};
 
 
 enum AppState {
@@ -20,44 +19,30 @@ pub struct MainApp {
     spreadsheets: Vec<String>,
     user: String,
     receiver: Receiver<String>,
-    new_document_name: String
+    new_document_name: String,
+    show_warning: bool,
+    warning_message: String,
+    active_doc: String
 }
 
 impl MainApp {
     pub fn new(user: String) -> Self {
         let mut router = RedisRouter::new().unwrap();
         let _ = router.subscribe_to_channel("control_channel");
-        router.publish_to_channel_without_response("control_channel", "list_documents").unwrap();
         let receiver = router.start_reading_responses();
+        router.publish_to_channel_without_response("control_channel", "list_documents").unwrap();
         Self {
             state: AppState::Menu,
-            redis_router: RedisRouter::new().unwrap(),
+            redis_router: router,
             documents: Vec::new(),
             spreadsheets: Vec::new(),
             user,
             receiver,
             new_document_name: String::new(),
+            show_warning: false,
+            warning_message: String::new(),
+            active_doc: String::new()
         }
-    }
-
-    fn parse_messsage(&self, msg: String) -> Option<Vec<String>>{
-        let mut parser = Parser::new();
-        let parse_message =  match parser.parse(msg.as_bytes()){
-            Ok((parse,_)) => parse,
-            Err(_) => return None,
-        };
-        let mut vec_msg: Vec<String> = Vec::new();
-        if let RespValue::Array(data) = parse_message{
-            match data{
-                Some(vec) => for element in vec{
-                    if let RespValue::BulkString(Some(val)) = element{
-                        vec_msg.push(val)
-                    }
-                },
-                None => return None,
-            }
-        }        
-        Some(vec_msg)
     }
 
     fn actualizar_documentos(&mut self, message_vec: Vec<String>){
@@ -72,11 +57,30 @@ impl MainApp {
         for doc in documents{
             if doc.contains(".docx"){
                 self.documents.push(doc.to_string());
-            }else{
+            }else if doc.contains(".csv"){
                 self.spreadsheets.push(doc.to_string());
             }
         }
 
+    }
+
+    fn validate_creation(&mut self){
+        let document_name = self.new_document_name.trim();
+        if !document_name.ends_with(".docx") && !document_name.ends_with(".csv"){
+            self.show_warning = true;
+            self.warning_message = "Extensión invalida. Solo se acepta .docx y .csv".to_string();
+        }        
+        else if document_name.contains(' ') || document_name.contains('|'){
+            self.show_warning = true;
+            self.warning_message = "No se aceptan espacios o barras verticales en el nombre.".to_string();
+        }
+        else{
+            let message = format!("create|{}|{}", self.user, self.new_document_name.trim());
+            self.redis_router.publish_to_channel_without_response("control_channel", &message).unwrap();
+            self.new_document_name.clear();
+            
+        }    
+    
     }
 }
 
@@ -86,7 +90,8 @@ impl App for MainApp {
     let mut next_state = None;
     
     while let Ok(msg) = self.receiver.try_recv() {
-        if let Some(value) = self.parse_messsage(msg.clone()) { 
+        println!("{msg}");
+        if let Some(value) = utils::parse_messsage(msg.clone()) { 
             if let Some(val) = value.get(2){
                 if val.contains("available_documents"){
                     self.actualizar_documentos(value)
@@ -99,21 +104,13 @@ impl App for MainApp {
         AppState::Menu => {
             egui::TopBottomPanel::top("top_bar").show(ctx, |ui| {
                 ui.with_layout(egui::Layout::left_to_right(egui::Align::Min), |ui| {
-                    if ui.add(egui::Button::new(egui::RichText::new("🌓 Cambiar modo").size(18.0)).min_size(egui::vec2(140.0, 30.0))).clicked() {
-                        let is_dark = ctx.style().visuals.dark_mode;
-                        if is_dark {
-                            ctx.set_visuals(egui::Visuals::light());
-                        } else {
-                            ctx.set_visuals(egui::Visuals::dark());
-                        }
-                    }
+                    
+                    utils::add_light_nigh_view_button(ctx, ui);
 
-                    ui.add_space(ui.available_width() - 250.0);
+                    ui.add_space(ui.available_width() - 160.0);
 
-                    if ui.add(egui::Button::new(egui::RichText::new("🔄 Actualizar documentos").size(18.0)).min_size(egui::vec2(250.0, 30.0))).clicked() {
-                        self.redis_router
-                            .publish_to_channel_without_response("control_channel", "list_documents")
-                            .unwrap();
+                    if ui.add(egui::Button::new(egui::RichText::new("↩️ Salir").size(18.0)).min_size(egui::vec2(160.0, 30.0))).clicked() {
+                        ui.ctx().send_viewport_cmd(egui::ViewportCommand::Close);
                     }
                 });
             });
@@ -132,14 +129,7 @@ impl App for MainApp {
                     );
 
                     if ui.add(egui::Button::new(egui::RichText::new("➕ Crear documento").heading())).clicked() && !self.new_document_name.trim().is_empty() {
-                        let message = format!("create|{}|{}", self.user, self.new_document_name.trim());
-                        self.redis_router
-                            .publish_to_channel_without_response("control_channel", &message)
-                            .unwrap();
-                        self.new_document_name.clear();
-                        self.redis_router
-                        .publish_to_channel_without_response("control_channel", "list_documents")
-                        .unwrap();
+                        self.validate_creation();
                     }
                 });
                 ui.separator();
@@ -159,6 +149,7 @@ impl App for MainApp {
                             next_state = Some(AppState::DocumentEditor(
                                 DocumentEditor::new(self.user.clone(), doc_name.clone()),
                             ));
+                            self.active_doc = doc_name.clone();
                         }
                     }
                     ui.separator();
@@ -175,28 +166,60 @@ impl App for MainApp {
                             next_state = Some(AppState::SpreadsheetApp(
                                 SpreadsheetApp::new(self.user.clone(), sheet_name.clone()),
                             ));
+                            self.active_doc = sheet_name.clone();
                         }
                     }
+                }
+
+                if self.show_warning{
+                    egui::Window::new("Advertencia")
+                    .collapsible(false)
+                    .resizable(false)
+                    .anchor(egui::Align2::CENTER_CENTER, [0.0, 0.0])
+                    .show(ctx, |ui| {
+                        ui.label(&self.warning_message);
+                        ui.with_layout(egui::Layout::centered_and_justified(egui::Direction::TopDown), |ui| {
+                            if ui.add(egui::Button::new("Cerrar").min_size(egui::vec2(60.0, 25.0))).clicked() {
+                                self.show_warning = false;
+                            }
+                        });
+                    });
                 }
             });
         }
 
         AppState::DocumentEditor(editor) => {
-            egui::TopBottomPanel::top("top_panel").show(ctx, |ui| {
-                if ui.button("← Volver al menú").clicked() {
-                    
-                    next_state = Some(AppState::Menu);
-                }
+            egui::TopBottomPanel::top("top_bar").show(ctx, |ui| {
+            ui.with_layout(egui::Layout::left_to_right(egui::Align::Min), |ui| {
+
+                    utils::add_light_nigh_view_button(ctx, ui);
+
+                    ui.add_space(ui.available_width() - 160.0);
+
+                    if ui.add(egui::Button::new(egui::RichText::new("← Volver al menú").size(18.0)).min_size(egui::vec2(160.0, 30.0))).clicked() {
+                        let message = format!("exit|{}", self.user);
+                        
+                        let _ = self.redis_router.publish_to_channel_without_response(&self.active_doc, &message);
+                        next_state = Some(AppState::Menu);
+                    }
+                });
             });
 
             editor.update(ctx, frame);
         }
 
         AppState::SpreadsheetApp(sheet) => {
-            egui::TopBottomPanel::top("top_panel").show(ctx, |ui| {
-                if ui.button("← Volver al menú").clicked() {
-                    next_state = Some(AppState::Menu);
-                }
+            egui::TopBottomPanel::top("top_bar").show(ctx, |ui| {
+            ui.with_layout(egui::Layout::left_to_right(egui::Align::Min), |ui| {
+
+                    utils::add_light_nigh_view_button(ctx, ui);
+
+                    ui.add_space(ui.available_width() - 160.0);
+
+                    if ui.add(egui::Button::new(egui::RichText::new("← Volver al menú").size(18.0)).min_size(egui::vec2(160.0, 30.0))).clicked() {
+                        next_state = Some(AppState::Menu);
+                    }
+                });
             });
 
             sheet.update(ctx, frame);
