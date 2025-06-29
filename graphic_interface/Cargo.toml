@@ -5,6 +5,7 @@ edition = "2024"
 
 [dependencies]
 eframe = "0.31.1"
+meval = "0.2"
 client = { path = "../client" }
 protocol = { path = "../protocol" }
 diff = { path = "../diff" }
