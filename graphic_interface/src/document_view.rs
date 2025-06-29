@@ -12,6 +12,7 @@ pub struct DocumentEditor {
     router: RedisRouter,
     document_name: String,
     user: String,
+    active_users: String
 }
 
 impl DocumentEditor {
@@ -28,7 +29,8 @@ impl DocumentEditor {
             diff_text: String::new(),
             user,
             document_name: name.clone(),
-            router
+            router,
+            active_users: String::new(),
         }
     }
 
@@ -41,7 +43,9 @@ impl DocumentEditor {
                 let diff_ops = parse_string_to_vec_diff_ops(instruction_vec[2]);
                 self.content = apply_diff_ops_lcs(self.content.as_str(), &diff_ops)
             },
-            "accept_join" => self.content = instruction_vec[2].to_string(),
+            "accept_join" => {self.content = instruction_vec[2].to_string();
+                self.active_users = instruction_vec[1].to_string()},
+            "active_document_users" => self.active_users = instruction_vec[1].to_string(),
             &_ => return None,
         }
 
@@ -61,6 +65,13 @@ impl App for DocumentEditor {
         egui::CentralPanel::default().show(ctx, |ui| {
             ui.heading("Editor de Documentos");
             ui.separator();
+
+            ui.horizontal(|ui| {
+                ui.label("Usuarios conectados:");
+                ui.label(&self.active_users);
+            });
+            ui.add_space(8.0);
+
             let response = ui.add(
                 egui::TextEdit::multiline(&mut self.content)
                     .font(egui::TextStyle::Monospace)

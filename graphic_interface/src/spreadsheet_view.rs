@@ -30,6 +30,7 @@ pub struct SpreadsheetApp {
     diff_text: String,
     router: RedisRouter,
     document_name: String,
+    active_users: String,
     user: String,
 }
 
@@ -49,6 +50,7 @@ impl SpreadsheetApp {
             diff_text: String::new(),
             user,
             document_name: name.clone(),
+            active_users: String::new(),
             router
         }
     }
@@ -61,7 +63,9 @@ impl SpreadsheetApp {
                 let (key,diff_ops) = self.parse_update_content(instruction_vec[2].to_string());
                 if let Some(cell) = self.sheet.cells.get_mut(&key) { cell.value = apply_diff_ops_lcs(cell.value.as_str(), &diff_ops) }
             },
-            "accept_join" => self.sheet.cells = self.parse_complete_sheet(instruction_vec[2].to_string()),
+            "accept_join" => {self.sheet.cells = self.parse_complete_sheet(instruction_vec[2].to_string());
+                            self.active_users = instruction_vec[1].to_string()},
+            "active_document_users" => self.active_users = instruction_vec[1].to_string(),
             &_ => return None,
         }
 
@@ -131,6 +135,12 @@ impl eframe::App for SpreadsheetApp {
         egui::CentralPanel::default().show(ctx, |ui| {
             ui.heading("Hoja de cálculo simple");
             ui.separator();
+
+            ui.horizontal(|ui| {
+                ui.label("Usuarios conectados:");
+                ui.label(&self.active_users);
+            });
+            ui.add_space(8.0);
 
             egui::ScrollArea::both().auto_shrink(false).show(ui, |ui| {
                 egui::Grid::new("spreadsheet_grid")

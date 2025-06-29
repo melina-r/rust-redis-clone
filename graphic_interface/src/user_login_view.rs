@@ -66,7 +66,7 @@ impl eframe::App for UsernameApp {
 
         while let Ok(msg) = self.receiver.try_recv() {
             if let Some(value) = utils::parse_messsage(msg.clone()) {
-                if value[2].contains(&self.username_input){ 
+                if value[2].contains(&self.username_input) && !self.username_input.is_empty(){ 
                     if self.validate_login(value[2].clone()){
                         ctx.send_viewport_cmd(egui::ViewportCommand::Close);
                     }

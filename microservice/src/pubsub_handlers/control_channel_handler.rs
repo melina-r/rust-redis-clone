@@ -1,7 +1,7 @@
 use protocol::resp_value::RespValue;
 
 use crate::{
-    document::{self}, logs::{log_error, log_info, log_warning}, spreadsheet::{self}, user_manager::UserManager, utils::{ArcMutexFilesHashmap, ArcMutexRedisRouter, CSV_EXTENSION, DOC_EXTENSION, TYPE_CREATE, TYPE_LIST_DOCUMENTS, TYPE_USER_REGISTER, TYPE_USER_LOGIN}};
+    document::{self}, logs::{log_error, log_info, log_warning}, spreadsheet::{self}, utils::{ArcMutexFilesHashmap, ArcMutexRedisRouter, CSV_EXTENSION, DOC_EXTENSION, TYPE_CREATE, TYPE_LIST_DOCUMENTS, TYPE_USER_REGISTER, TYPE_USER_LOGIN}};
 use std::{sync::{mpsc::Sender}};
 
 pub fn handle_control_message(logger: Sender<Vec<u8>>, files: ArcMutexFilesHashmap, router: ArcMutexRedisRouter, message: &str) {
@@ -87,7 +87,7 @@ fn handle_register_user_message(logger: Sender<Vec<u8>>, files: ArcMutexFilesHas
             RespValue::Integer(0) => {let mut message_add_user_data = String::from("MSET ");
             let password = format!("{{{}}}password {} ", username, password);
             message_add_user_data.push_str(&password);
-            let nombre = format!("{{{}}}name {} ", username, nombre);
+            let nombre = format!("{{{}}}name \"{}\" ", username, nombre);
             message_add_user_data.push_str(&nombre);
             let apellido = format!("{{{}}}mail {}", username, mail);
             message_add_user_data.push_str(&apellido);
@@ -113,27 +113,27 @@ fn handle_login_user_message(logger: Sender<Vec<u8>>, files: ArcMutexFilesHashma
         let mut router_locked = router.lock().unwrap();
         let message = format!("SISMEMBER {{usernames}} {}", username);
         let resp = router_locked.send_command_message(&message).unwrap();
-        match resp {
-            RespValue::Integer(0) => {let message = format!("non_existent_user|{}", username);  
-                let _ = router_locked.publish_to_channel_without_response("control_channel", &message); }
+        let message = match resp {
+            RespValue::Integer(0) => format!("non_existent_user|{}", username),
             RespValue::Integer(1) =>{let message = format!("GET {{{}}}password", username);
                 let resp = router_locked.send_command_message(&message).unwrap();
                 match resp {
                     RespValue::BulkString(Some(val)) => {if val == password{
-                        let message = format!("successful_login|{}", username);  
-                        let _ = router_locked.publish_to_channel_without_response("control_channel", &message); 
                         log_info!(logger, "Login exitoso de usuario: {}", username);
+                        format!("successful_login|{}", username) 
                     }else{
-                        let message = format!("wrong_password|{}", username);  
-                        let _ = router_locked.publish_to_channel_without_response("control_channel", &message); 
+                        format!("wrong_password|{}", username)  
                     }}
+
                     _ => return,
                 }
             }
             _ => return,
-        }
+        };
+        let _ = router_locked.publish_to_channel_without_response("control_channel", &message); 
     }
 }
+
 
 fn handle_list_message(logger: Sender<Vec<u8>>, files: ArcMutexFilesHashmap, router: ArcMutexRedisRouter) {    
 

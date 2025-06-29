@@ -10,7 +10,7 @@ pub struct UserFormApp {
     mail: String,
     username: String,
     password: String,
-    repeat_passwrod: String,
+    repeat_password: String,
     show_password: bool,
     mensaje: Option<String>,
     redis_router: RedisRouter,
@@ -28,7 +28,7 @@ impl UserFormApp{
             mail: String::new(),
             username: String::new(),
             password: String::new(),
-            repeat_passwrod: String::new(),
+            repeat_password: String::new(),
             show_password: false,
             mensaje: None,
             receiver,
@@ -36,15 +36,24 @@ impl UserFormApp{
         }
     }
 
-    fn check_password(&self){
-        
+    fn check_condition(&mut self, value: &str, label: &str) -> bool{
+        if value.contains(' '){
+            let message = format!("El campo {} no puede contener espacios", label);
+            self.mensaje = Some(message);
+            return false;
+        }else if value.is_empty(){
+            let message = format!("El campo {} no puede estar vacio", label);
+            self.mensaje = Some(message);
+            return false;
+        }
+        return true
     }
 
     fn clear_all(&mut self){
         self.nombre.clear();
         self.mail.clear();
         self.password.clear();
-        self.repeat_passwrod.clear();
+        self.repeat_password.clear();
         self.username.clear();
     }
 
@@ -113,9 +122,9 @@ impl eframe::App for UserFormApp {
 
                             ui.label("Repetir contraseña:");
                             if self.show_password {
-                                ui.text_edit_singleline(&mut self.repeat_passwrod);
+                                ui.text_edit_singleline(&mut self.repeat_password);
                             } else {
-                                ui.add(egui::TextEdit::singleline(&mut self.repeat_passwrod).password(true));
+                                ui.add(egui::TextEdit::singleline(&mut self.repeat_password).password(true));
                             }
 
                             ui.checkbox(&mut self.show_password, "Mostrar contraseña");
@@ -123,14 +132,15 @@ impl eframe::App for UserFormApp {
                             ui.add_space(15.0);
 
                             if ui.button("Crear Usuario").clicked() {
-                                if self.nombre.is_empty()
-                                    || self.mail.is_empty()
-                                    || self.username.is_empty()
-                                    || self.password.is_empty()
-                                    || self.repeat_passwrod.is_empty()
-                                {
-                                    self.mensaje = Some("Todos los campos son obligatorios.".to_string());
-                                } else if self.password != self.repeat_passwrod {
+                                let result = self.check_condition(&self.password.clone(), "password") &
+                                self.check_condition(&self.mail.clone(), "e-mail") &
+                                self.check_condition(&self.username.clone(), "username") &
+                                self.check_condition(&self.repeat_password.clone(), "repeat password");
+                                if !result{}
+                                else if self.nombre.is_empty(){
+                                    self.mensaje = Some("El campo nombre no puede estar vacio".to_string());
+                                }
+                                else if self.password != self.repeat_password {
                                     self.mensaje = Some("Las contraseñas no coinciden.".to_string());
                                 } else {
                                     let message = format!("register|{}|{}|{}|{}", self.username, self.password, self.nombre, self.mail);

@@ -1,7 +1,7 @@
 use std::sync::mpsc::Receiver;
 
 use eframe::{egui::{self, FontId, TextEdit}, App, Frame};
-use microservice::redis_router::RedisRouter;
+use microservice::redis_router::{self, RedisRouter};
 
 use crate::{document_view::DocumentEditor, spreadsheet_view::SpreadsheetApp, utils};
 
@@ -21,7 +21,8 @@ pub struct MainApp {
     receiver: Receiver<String>,
     new_document_name: String,
     show_warning: bool,
-    warning_message: String
+    warning_message: String,
+    active_doc: String
 }
 
 impl MainApp {
@@ -40,6 +41,7 @@ impl MainApp {
             new_document_name: String::new(),
             show_warning: false,
             warning_message: String::new(),
+            active_doc: String::new()
         }
     }
 
@@ -147,6 +149,7 @@ impl App for MainApp {
                             next_state = Some(AppState::DocumentEditor(
                                 DocumentEditor::new(self.user.clone(), doc_name.clone()),
                             ));
+                            self.active_doc = doc_name.clone();
                         }
                     }
                     ui.separator();
@@ -163,6 +166,7 @@ impl App for MainApp {
                             next_state = Some(AppState::SpreadsheetApp(
                                 SpreadsheetApp::new(self.user.clone(), sheet_name.clone()),
                             ));
+                            self.active_doc = sheet_name.clone();
                         }
                     }
                 }
@@ -193,6 +197,9 @@ impl App for MainApp {
                     ui.add_space(ui.available_width() - 160.0);
 
                     if ui.add(egui::Button::new(egui::RichText::new("← Volver al menú").size(18.0)).min_size(egui::vec2(160.0, 30.0))).clicked() {
+                        let message = format!("exit|{}", self.user);
+                        
+                        let _ = self.redis_router.publish_to_channel_without_response(&self.active_doc, &message);
                         next_state = Some(AppState::Menu);
                     }
                 });

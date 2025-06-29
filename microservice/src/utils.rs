@@ -9,6 +9,7 @@ pub const PROP_USERS_NAME: &str = "users";
 pub const PROP_CONTENT_NAME: &str = "content";
 pub const TYPE_JOIN: &str = "join";
 pub const TYPE_UPDATE: &str = "update";
+pub const TYPE_EXIT: &str = "exit";
 pub const TYPE_ACCEPT_JOIN: &str = "accept_join";
 pub const TYPE_CREATE: &str = "create";
 pub const TYPE_DELETE: &str = "delete";

@@ -13,8 +13,8 @@ pub struct SpreadSheet {
 }
 
 impl SpreadSheet {
-    pub fn new(name: &str, username: &str) -> SpreadSheet {
-        let users = vec![username.to_string()];
+    pub fn new(name: &str, _username: &str) -> SpreadSheet {
+        let users = vec![];
 
         
         SpreadSheet {
@@ -73,6 +73,12 @@ impl File for SpreadSheet {
     fn add_user(&mut self, username: &str) {
         if !self.users.contains(&username.to_string()) {
             self.users.push(username.to_string());
+        }
+    }
+
+    fn remove_user(&mut self, username: &str) {
+        if let Some(pos) = self.users.iter().position(|x| x == username) {
+            self.users.remove(pos);
         }
     }
     
@@ -283,7 +289,7 @@ pub fn get_spreadsheet_users(router: &mut RedisRouter, file_name: &str) -> Resul
             }
             Ok(users)
         }
-        RespValue::Error(s) => {Ok(Vec::new())/* Err(MicroserviceError::RedisError(s)) */},
+        RespValue::Error(_) => {Ok(Vec::new())/* Err(MicroserviceError::RedisError(s)) */},
         _ => Err(MicroserviceError::UnexpectedRedisResponse),
     }
 }
