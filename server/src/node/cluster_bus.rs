@@ -10,6 +10,7 @@ use chrono::Utc;
 use cluster_protocol::{
     Message, gossip_entry::GossipEntry, message_data::MessageData, node_header::NodeHeader,
 };
+use encrypted_connection::encryption::{decrypt_message, encrypt_message};
 use protocol::serializer::Serializer;
 use uuid::Uuid;
 
@@ -35,7 +36,11 @@ const MIN_VOTES: u8 = 2; // Necesitamos al menos 2 votos para promovernos a mast
 fn send_meet(stream: &mut TcpStream, cluster_info: MutexGuard<ClusterInfo>) {
     let message_data = build_meet_message(cluster_info);
     let bytes = message_data.serialize();
-    let _ = stream.write_all(&bytes);
+    let msg = encrypt_message(&bytes)
+        .unwrap_or({
+            bytes
+        });
+    let _ = stream.write_all(&msg);
 }
 
 pub fn recv_pong(
@@ -47,10 +52,15 @@ pub fn recv_pong(
         .read(&mut buffer)
         .map_err(|_| CommandError::NoValueAssociated)?;
 
-    match Message::from_bytes(&buffer[..bytes]) {
+    let msg = decrypt_message(&buffer[..bytes])
+        .unwrap_or_else(|_| {
+            println!("Error al encriptar el mensaje");
+            buffer[..bytes].to_vec()
+        });
+    match Message::from_bytes(&msg) {
         Ok(msg) => Ok(msg),
         Err(e) => {
-            let raw = String::from_utf8_lossy(&buffer[..bytes]);
+            let raw = String::from_utf8_lossy(&msg);
             log_error!(
                 logger,
                 "Error parseando PONG: {} - Contenido crudo: {}",
@@ -314,7 +324,11 @@ fn send_pong(
         neighbors_ids.push(cluster_guard.get_node_id());
         let message_data = build_pong_message(cluster_guard);
         let bytes = message_data.serialize();
-        let _ = stream.write_all(&bytes);
+        let msg = encrypt_message(&bytes)
+            .unwrap_or({
+                bytes
+            });
+        let _ = stream.write_all(&msg);
     }
 
     neighbors_ids
@@ -480,7 +494,11 @@ fn handle_ping(
 
             let message_data = build_pong_message(guard);
             let bytes = message_data.serialize();
-            let _ = stream.write_all(&bytes);
+            let msg = encrypt_message(&bytes)
+                .unwrap_or({
+                    bytes
+                });
+            let _ = stream.write_all(&msg);
         }
         Err(_) => {
             log_error!(
@@ -1037,7 +1055,11 @@ fn handle_failover_auth_request(
             }
         };
 
-        if stream.write_all(&bytes).is_err() {
+        let msg = encrypt_message(&bytes)
+            .unwrap_or({
+                bytes
+            });
+        if stream.write_all(&msg).is_err() {
             log_error!(
                 logger,
                 "Error enviando FAILOVER_AUTH_ACK a {:?}",
@@ -1137,7 +1159,13 @@ pub fn handle_messages(
                     return;
                 }
 
-                match Message::from_bytes(&buf[..bytes_read]) {
+                let msg = decrypt_message(&buf[..bytes_read])
+                    .unwrap_or_else(|_| {
+                        println!("Error al encriptar el mensaje");  
+                        buf[..bytes_read].to_vec()
+                    });
+
+                match Message::from_bytes(&msg) {
                     Ok(message) => {
                         let node_id = message.header.node_id;
 
@@ -1194,7 +1222,11 @@ fn meet_replica(message: &Message, mut stream: &TcpStream, cluster: ClusterInfoR
     };
     let pong_message = build_pong_message(cluster_guard);
     let bytes = pong_message.serialize();
-    if let Err(e) = stream.write_all(&bytes) {
+    let msg = encrypt_message(&bytes)
+        .unwrap_or({
+            bytes
+        });
+    if let Err(e) = stream.write_all(&msg) {
         log_error!(logger, "Error enviando PONG a replica: {}", e);
     } else {
         log_info!(logger, "PONG enviado a replica");
@@ -1236,8 +1268,11 @@ fn ping_replica(cluster: &ClusterInfoReference, message: &Message, mut stream: &
 
     let pong_message = build_pong_message(cluster_guard);
     let bytes = pong_message.serialize();
-
-    if let Err(e) = stream.write_all(&bytes) {
+    let msg = encrypt_message(&bytes)
+        .unwrap_or({
+            bytes
+        });
+    if let Err(e) = stream.write_all(&msg) {
         log_error!(logger, "Error enviando PONG a replica: {}", e);
     } else {
         log_info!(logger, "PONG enviado a replica");
@@ -1259,8 +1294,13 @@ pub fn handle_replicas(
                     log_warning!(logger, "Empty connection");
                     return;
                 }
+                let msg = decrypt_message(&buf[..bytes_read])
+                    .unwrap_or_else(|_| {
+                        println!("Error al encriptar el mensaje");
+                        buf.to_vec()
+                    });
 
-                match Message::from_bytes(&buf[..bytes_read]) {
+                match Message::from_bytes(&msg) {
                     Ok(message) => match message.data {
                         MessageData::Meet { .. } => {
                             meet_replica(&message, &stream, cluster, logger.clone());

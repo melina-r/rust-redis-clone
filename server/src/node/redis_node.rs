@@ -13,6 +13,7 @@ use crate::{
     },
 };
 use crc16::{State, XMODEM};
+use encrypted_connection::encryption::encrypt_message;
 
 use super::hash_encoding::redis_hash_encoding;
 use hashdata::HashData;
@@ -255,7 +256,11 @@ impl Node {
             return None;
         }
         
-        if let Err(err) = stream.write_all(&bytes) {
+        let msg = encrypt_message(&bytes)
+            .unwrap_or({
+                bytes
+            });
+        if let Err(err) = stream.write_all(&msg) {
             log_error!(&logger, "Error enviando mensaje de meet al master: {}", err);
             return None;
         }

@@ -9,3 +9,5 @@ protocol = { path = "../protocol" }
 diff = { path = "../diff" }
 chrono = "0.4.41"
 crc16 = "0.4.0"
+rustls = "0.21"
+webpki-roots = "0.25"

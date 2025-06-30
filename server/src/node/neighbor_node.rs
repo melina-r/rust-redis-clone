@@ -5,6 +5,7 @@ use std::{
 
 use chrono::Utc;
 use cluster_protocol::node_header::NodeHeader;
+use encrypted_connection::encryption::encrypt_message;
 use uuid::Uuid;
 
 pub struct NeighborNode {
@@ -113,7 +114,12 @@ impl NeighborNode {
 
     pub fn send_message(&mut self, bytes: &[u8]) -> std::io::Result<()> {
         if let Some(socket) = self.socket.as_mut() {
-            socket.write_all(bytes)
+            let msg = encrypt_message(bytes)
+                .unwrap_or_else(|_| {
+                    println!("Error al encriptar el mensaje");
+                    bytes.to_vec()
+                });
+            socket.write_all(&msg)
         } else {
             Err(std::io::Error::new(
                 std::io::ErrorKind::NotConnected,

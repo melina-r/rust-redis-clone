@@ -10,6 +10,8 @@ pub mod cluster {
     use crate::node::redis_node::Node;
     use cluster_protocol::Message;
     use cluster_protocol::message_data::MessageData;
+    use encrypted_connection::encryption::decrypt_message;
+    use encrypted_connection::encryption::encrypt_message;
     use protocol::serializer::Serializer;
     use std::io::Read;
     use std::io::Write;
@@ -36,7 +38,12 @@ pub mod cluster {
     fn send_meet(stream: &mut TcpStream, cluster_info: MutexGuard<ClusterInfo>) {
         let message_data = cluster_bus::build_meet_message(cluster_info);
         let bytes = message_data.serialize();
-        let _ = stream.write_all(&bytes);
+        let msg = encrypt_message(&bytes)
+            .unwrap_or_else(|_| {
+                println!("Error al cifrar el mensaje MEET.");
+                bytes
+            });
+        let _ = stream.write_all(&msg);
     }
 
     pub fn recv_pong(
@@ -48,11 +55,16 @@ pub mod cluster {
             .read(&mut buffer)
             .map_err(|_| CommandError::NoValueAssociated)?;
         log_debug!(logger, "Bytes leídos para el pong del master: {}", bytes);
+        let msg = decrypt_message(&buffer[..bytes])
+            .unwrap_or_else(|_| {
+                log_error!(logger, "Error al descifrar el mensaje PONG");
+                buffer[..bytes].to_vec()
+            });
 
-        match Message::from_bytes(&buffer[..bytes]) {
+        match Message::from_bytes(&msg) {
             Ok(msg) => Ok(msg),
             Err(e) => {
-                let raw = String::from_utf8_lossy(&buffer[..bytes]);
+                let raw = String::from_utf8_lossy(&msg);
                 log_error!(
                     logger,
                     "Error parseando PONG: {} - Contenido crudo: {}",
