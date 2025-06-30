@@ -16,7 +16,7 @@ use uuid::Uuid;
 
 use crate::{
     commands::errors::CommandError,
-    logs::{log_debug, log_error, log_info, log_warning},
+    logs::{log_error, log_info, log_warning},
     node::{
         cluster_info::{ClusterInfo, ClusterInfoReference},
         master::Master,
@@ -338,13 +338,6 @@ fn meet_from_gossip(
             continue;
         }
 
-        log_debug!(
-            logger,
-            "Enviando MEET a uno del gossip entry: {}:{}",
-            gossip_entry.ip,
-            gossip_entry.port
-        );
-
         let _ = meet(
             &gossip_entry.ip.to_string(),
             gossip_entry.port,
@@ -407,13 +400,6 @@ fn update_master(
             neighbor.get_id()
         );
 
-        log_debug!(
-            &logger,
-            "Seteando master con id {} y addr {} update master",
-            neighbor.get_id(),
-            neighbor.get_addr()
-        );
-
         cluster.set_master_id(neighbor.get_id());
         cluster.set_master_ip(neighbor.get_ip());
         cluster.set_master_port(neighbor.get_port());
@@ -435,18 +421,6 @@ fn update_master_from_header(
             &logger,
             "Nodo vecino {:?} tiene un config_epoch mayor, convirtiéndonos en replica",
             header.node_id
-        );
-        log_debug!(
-            &logger,
-            "Master antrior: {} - Nuevo master: {}",
-            cluster.get_master_id().unwrap_or(Uuid::from_u128(0)),
-            header.node_id
-        );
-        log_debug!(
-            &logger,
-            "Seteando master con id {} y puerto {} update from header",
-            header.node_id,
-            header.port
         );
         cluster.set_master_id(header.node_id);
         cluster.set_master_ip(header.ip);
@@ -960,11 +934,6 @@ fn self_promote_to_master(cluster: ClusterInfoReference, logger: &Sender<Vec<u8>
     if let Ok(mut guard) = cluster.lock() {
         let bytes = ping_message.serialize();
         for neighbor_node in guard.get_mut_known_nodes().iter_mut() {
-            log_debug!(
-                logger,
-                "Enviando PING a nodo vecino: {}",
-                neighbor_node.get_addr()
-            );
             let _ = neighbor_node.send_message(&bytes);
         }
     }
@@ -980,10 +949,6 @@ fn check_conditions_for_failover(
         if cluster_guard.get_last_vote_epoch() < header.config_epoch
             && cluster_guard.get_config_epoch() <= header.config_epoch
         {
-            log_debug!(
-                logger,
-                "Condiciones para FAILOVER_AUTH_REQUEST cumplidas, falta ver si el master está caído"
-            );
             let master_fail = cluster_guard
                 .get_known_nodes()
                 .iter()
@@ -1112,9 +1077,10 @@ fn mark_node_as_disconnected(
                     );
                     master_failed = true;
                 } else {
-                    log_debug!(
+                    log_info!(
                         &logger,
-                        "El nodo desconectado NO es el master, no se inicia promoción"
+                        "Nodo vecino en la dirección {} se ha desconectado",
+                        addr
                     );
                 }
             }
@@ -1157,7 +1123,6 @@ pub fn handle_messages(
                         addr
                     );
                     mark_node_as_disconnected(addr, &logger, cluster);
-                    log_debug!(&logger, "SE CERRÓ EL NODO EN LA DIRECCIÓN {}", addr);
                     return;
                 }
 

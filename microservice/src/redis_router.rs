@@ -158,7 +158,6 @@ impl RedisRouter {
         let cluster_ips = self.cluster_ips.clone();
         println!("Buscando nuevo nodo principal entre: {:?}", cluster_ips);
         for addr in &cluster_ips {
-
             match self.cluster_nodes.get_mut(addr) {
                 Some(node) => {
                     // Si el nodo ya esta en la lista, no hacer nada
@@ -170,41 +169,41 @@ impl RedisRouter {
                             println!("Nodo encontrado: {}", addr);
                             found = true;
                             break; // Salimos del bucle si encontramos un nodo que devolvio neighbors. Asumimos que funciona
-                        },
+                        }
                         Err(_e) => {
                             continue; // Si hay un error al obtener los IPs, continuamos con el siguiente nodo
                         }
                     }
-                },
+                }
                 None => {
                     // Si no tenemos registrado un nodo con esa direccion, lo creamos y lo guardamos
                     /* let new_node = ClusterNode::new(addr)
-                    .map_err(|e| format!("Error al conectar con el nodo {}: {}", addr, e))?;
-                */
-                    match self.create_new_node(addr){
+                        .map_err(|e| format!("Error al conectar con el nodo {}: {}", addr, e))?;
+                    */
+                    match self.create_new_node(addr) {
                         Ok(_) => {
                             match self.cluster_nodes.get_mut(addr) {
                                 Some(mut new_node) => {
                                     match get_cluster_ips(&mut new_node) {
-                                    Ok(ips) => {
-                                        self.ip_current_node = addr.clone();
-                                        new_ips = ips;
-                                        println!("Nuevo nodo creado: {}", addr);
-                                        found = true;
-                                        //self.cluster_nodes.insert(addr.to_string(), new_node);
-                                        break;
-                                    },
-                                    Err(_e) => {
-                                        continue; // Si hay un error al obtener los IPs, continuamos con el siguiente nodo
+                                        Ok(ips) => {
+                                            self.ip_current_node = addr.clone();
+                                            new_ips = ips;
+                                            println!("Nuevo nodo creado: {}", addr);
+                                            found = true;
+                                            //self.cluster_nodes.insert(addr.to_string(), new_node);
+                                            break;
+                                        }
+                                        Err(_e) => {
+                                            continue; // Si hay un error al obtener los IPs, continuamos con el siguiente nodo
+                                        }
                                     }
                                 }
-                                },
                                 None => {
                                     continue;
                                     //return Err(RedisRouterError::NodeConnectionError(format!("No se pudo crear el nodo {}", addr)));
                                 }
                             }
-                        },
+                        }
                         Err(_e) => {
                             continue;
                             //return Err(RedisRouterError::NodeConnectionError(format!("Error al conectar con el nodo {}: {}", addr, e)));
@@ -220,7 +219,7 @@ impl RedisRouter {
                     self.cluster_ips.push(ip);
                 }
             }
-            println!( "Nuevo nodo principal encontrado: {}", self.ip_current_node);
+            println!("Nuevo nodo principal encontrado: {}", self.ip_current_node);
             println!("IPs del cluster actualizadas: {:?}", self.cluster_ips);
             Ok(())
         } else {

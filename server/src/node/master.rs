@@ -3,7 +3,7 @@ use std::{net::Ipv4Addr, sync::mpsc::Sender};
 use uuid::Uuid;
 
 use crate::{
-    logs::{log_debug, log_info},
+    logs::log_info,
     node::{cluster_info::ClusterInfoReference, redis_node::Node},
 };
 
@@ -59,6 +59,5 @@ impl Master {
         log_info!(log_channel, "Conectando al nodo maestro: {}", self.ip);
 
         let _ = Node::connect_to_master(cluster_info, log_channel.clone(), self.ip, self.port);
-        log_debug!(log_channel, "Conexion al nodo maestro establecida.");
     }
 }

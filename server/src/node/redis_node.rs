@@ -2,7 +2,6 @@ use crate::commands::cluster_commands::cluster::{launch_receive_thread, recv_pon
 use crate::commands::{
     errors::CommandError, list_commands::list::*, set_commands::set::*, string_commands::string::*,
 };
-use crate::logs::log_debug;
 use crate::{
     logs::{log_error, log_info},
     node::{
@@ -101,7 +100,6 @@ impl Node {
                 return;
             }
         };
-        log_debug!(&logger, "Seteando master con id {}", master_id);
         cluster_info.set_master_id(master_id);
     }
 
@@ -207,7 +205,6 @@ impl Node {
 
         let logger = self.get_logger().clone();
 
-        log_debug!(logger, "Enviando comando a todas las replicas");
         if let Ok(mut guard) = self.cluster_info.lock() {
             for replica in guard.get_mut_replicas().iter_mut() {
                 if let Err(e) = replica.tx_command(command) {
@@ -290,17 +287,6 @@ impl Node {
             };
 
         if let Ok(mut cluster) = cluster_info.lock() {
-            log_debug!(
-                &logger,
-                "Master neighbor creado con id: {}",
-                pong_message.header.node_id
-            );
-            log_debug!(
-                &logger,
-                "Seteando master con id {} y puerto {}",
-                pong_message.header.node_id,
-                pong_message.header.port
-            );
             cluster.set_master_id(pong_message.header.node_id);
 
             cluster.add_known_node(master_neighbor);
