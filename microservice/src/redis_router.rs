@@ -295,12 +295,14 @@ impl RedisRouter {
                                 }
                                 },
                                 None => {
-                                    return Err(RedisRouterError::NodeConnectionError(format!("No se pudo crear el nodo {}", addr)));
+                                    continue;
+                                    //return Err(RedisRouterError::NodeConnectionError(format!("No se pudo crear el nodo {}", addr)));
                                 }
                             }
                         },
                         Err(e) => {
-                            return Err(RedisRouterError::NodeConnectionError(format!("Error al conectar con el nodo {}: {}", addr, e)));
+                            continue;
+                            //return Err(RedisRouterError::NodeConnectionError(format!("Error al conectar con el nodo {}: {}", addr, e)));
                         }
                     }
                 }
