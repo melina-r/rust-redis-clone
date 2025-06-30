@@ -420,13 +420,8 @@ impl Node {
 
     /// Guarda en un archivo toda la informacion de los Hashlots
     pub fn save_to_file(&self) {
-        match write_node_hashmap_to_file(&self.hashslots, &self.json_file) {
-            Ok(_) => {
-                // println!("Data saved to file successfully");
-            }
-            Err(_) => {
-                println!("Error writing to file");
-            }
+        if write_node_hashmap_to_file(&self.hashslots, &self.json_file).is_err() {
+            println!("Error writing to file");
         }
     }
 
@@ -460,7 +455,8 @@ impl Node {
         }
 
         if !READ_COMMANDS.contains(command.as_str()) && !self.is_master() && allow_write {
-            println!(
+            log_info!(
+                self.get_logger(),
                 "No se puede ejecutar el comando {} en un nodo replica",
                 command
             );
