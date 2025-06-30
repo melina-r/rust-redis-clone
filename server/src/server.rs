@@ -387,6 +387,7 @@ impl Server {
         logger: &Sender<Vec<u8>>,
         controller: Arc<Mutex<ChannelController>>,
         id: &String,
+        node: Arc<Mutex<Node>>,
     ) {
         let mut buffer = [0; 2048];
         let mut bytes_read = read_from_stream(stream, &mut buffer, logger);
@@ -398,10 +399,11 @@ impl Server {
             };
 
             if let Ok(ctrl) = controller.lock() {
-                let response = Server::match_channel_command(data, ctrl, stream, logger, id);
-
-                if let Some(msg) = response {
-                    send_response(stream, msg, logger);
+                if let Ok(mut node) = node.lock() {
+                    let response = Server::match_channel_command(data, ctrl, stream, logger, id, &mut node);
+                    if let Some(msg) = response {
+                        send_response(stream, msg, logger);
+                    }
                 }
             }
             bytes_read = read_from_stream(stream, &mut buffer, logger);
@@ -474,7 +476,7 @@ impl Server {
                                 let msg: &str = "Interfaz de documentos. Ingrese su comando: ";
                                 let response = serializer.serialize_simple_string(msg);
                                 send_response(&mut stream, response, &logger);
-                                Server::handle_channels(&mut stream, &logger, controller, &id)
+                                Server::handle_channels(&mut stream, &logger, controller, &id, node)
                             }
                             "comandos" => {
                                 let msg: &str = "Interfaz de comando. Ingrese su comando: ";
@@ -540,6 +542,7 @@ impl Server {
         stream: &mut TcpStream,
         logger: &Sender<Vec<u8>>,
         id: &String,
+        node: &mut Node,
     ) -> Option<Vec<u8>> {
         let serializer = Serializer::new();
         let command = msg.remove(0);
@@ -547,6 +550,13 @@ impl Server {
         match command.as_str() {
             "ping" => Some(serializer.serialize_simple_string("Pong!")),
             "subscribe" => {
+                if let Err(e) = node.is_in_hashlot(&msg[0]) {
+                    println!("{}", &format!("{}", e));
+                    return Some(
+                        serializer
+                            .serialize_error(&format!("{}", e)),
+                    );
+                }
                 if subscribe(msg, controller, stream, id).is_err() {
                     return Some(
                         serializer
@@ -565,6 +575,12 @@ impl Server {
                 None
             }
             "publish" => {
+                if let Err(e) = node.is_in_hashlot(&msg[0]) {
+                    return Some(
+                        serializer
+                            .serialize_error(&format!("{}", e)),
+                    );
+                }
                 if publish_message(msg, controller).is_err() {
                     return Some(
                         serializer
