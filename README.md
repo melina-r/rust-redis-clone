@@ -36,7 +36,7 @@ cargo run
 ```
 Por cada cliente que se quiera lanzar en simultáneo.
 
-4 - Para ejecutar un cliente con interfaz gráfica es el mismo procedimiento,desde n la carpeta "graphic-interface" el comando:
+4 - Para ejecutar un cliente con interfaz gráfica es el mismo procedimiento, desde la carpeta "graphic-interface" el comando:
 ```
 cargo run
 ```
