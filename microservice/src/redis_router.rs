@@ -323,7 +323,12 @@ impl RedisRouter {
                 Ok(0) => {
                     /* TODO: aca habria que intentar ver cual es el nuevo nodo master.
                     El cluster_node dentro del router tiene todos los canales a los que se
-                    suscribio. Al nodo caido se lo puede obtener con self.cluster_nodes,get_mut(addr) o algo asi. */
+                    suscribio. Al nodo caido se lo puede obtener con self.cluster_nodes.get_mut(addr) o algo asi. 
+                    En cluster_ips deberian estar las ips de los nodos pertenecientes al cluster
+                    Habria que consultarles a los nodos vecinos haciendo un publish en alguno de los canales a los
+                    cuales estaba suscripto el anterior nodo, esto en loop hasta que nos devuelva un MOVED, que entiendo
+                    que ahi seria que ya existe un nuevo nodo master
+                    */
                     println!("Conexión cerrada por el servidor.");
                     break;
                 },
