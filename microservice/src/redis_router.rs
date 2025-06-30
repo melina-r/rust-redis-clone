@@ -1,16 +1,18 @@
-use std::{collections::HashMap, sync::mpsc::Receiver};
+use std::{collections::HashMap, io::Read, net::TcpStream, sync::{mpsc::{channel, Receiver, Sender}, Arc, Mutex}};
 
 use client::client::Client;
 
-use protocol::resp_value::RespValue;
+use protocol::{parser::Parser, resp_value::RespValue};
 
-use crate::{cluster_node::ClusterNode, redis_router_error::RedisRouterError};
+use crate::{cluster_node::{self, ClusterNode}, redis_router_error::RedisRouterError};
 
 pub struct RedisRouter {
     pub channels_client: Client,
     pub cluster_nodes: HashMap<String, ClusterNode>,
     pub ip_current_node: String,
     cluster_ips: Vec<String>,
+    global_sender: Sender<RespValue>,
+    pub global_receiver: Arc<Mutex<Receiver<RespValue>>>,
 }
 
 const ADDR_NODE_1: &str = "127.0.0.1:6379";
@@ -19,21 +21,27 @@ const ADDR_NODE_2: &str = "127.0.0.1:6389";
 impl RedisRouter {
 
     pub fn new() -> Result<RedisRouter, String> {
-        let main_node = ClusterNode::new(ADDR_NODE_1).map_err(|e| format!("Error al conectar con cluster: {}", e))?;
+        let mut main_node = ClusterNode::new(ADDR_NODE_1).map_err(|e| format!("Error al conectar con cluster: {}", e))?;
         let ip_current_node = main_node.get_addr();
-    
+        let channels_client_main_node = main_node.get_channels_stream();
+
         let mut cluster_nodes = HashMap::new();
         cluster_nodes.insert(
             main_node.get_addr(),
             main_node,
         );
 
+        let (global_sender, global_receiver) = channel();
+
         let mut router = RedisRouter {
             channels_client: Client::new(ADDR_NODE_1).ok_or("Fallo conexion a canales")?,
             cluster_nodes,
             ip_current_node: ip_current_node.clone(),
             cluster_ips: vec![ADDR_NODE_1.to_string(), ADDR_NODE_2.to_string()],
+            global_sender,
+            global_receiver: Arc::new(Mutex::new(global_receiver)),
         };
+        router.spawn_pubsub_listener(channels_client_main_node, ip_current_node.clone());
         
         router.start_channels_connection()?;
         Ok(router)
@@ -89,6 +97,7 @@ impl RedisRouter {
             Ok(node) => {
                 match node.send_channels_command(message) {
                     Ok(resp) => {
+                        println!("asdasdasd: {}", message);
                         match &resp {
                             RespValue::Error(e) => {
                                 let parts: Vec<&str> = e.split_whitespace().collect();
@@ -110,7 +119,9 @@ impl RedisRouter {
                     }
                 }
             },
-            Err(e) => Err(RedisRouterError::Error(e)),
+            Err(e) => {
+                Err(RedisRouterError::Error(e))
+            },
         }
     }
 
@@ -221,20 +232,24 @@ impl RedisRouter {
             self.ip_current_node = new_address.to_string();
             Ok(())
         } else {
-            let new_node = ClusterNode::new(new_address)
+            /* let new_node = ClusterNode::new(new_address)
                 .map_err(|_e| RedisRouterError::NodeConnectionError(new_address.to_string()))?;
             self.cluster_nodes.insert(new_address.to_string(), new_node);
+            self.ip_current_node = new_address.to_string(); */
+            self.create_new_node(new_address)?;
             self.ip_current_node = new_address.to_string();
             Ok(())
         }
     }
 
 
+
     pub fn find_new_main_node(&mut self) -> Result<(), RedisRouterError> {
         // Buscar un nuevo nodo principal
         let mut found = false;
         let mut new_ips = Vec::new();
-        for addr in &self.cluster_ips {
+        let cluster_ips = self.cluster_ips.clone();
+        for addr in &cluster_ips {
 
             match self.cluster_nodes.get_mut(addr) {
                 Some(node) => {
@@ -257,17 +272,25 @@ impl RedisRouter {
                     /* let new_node = ClusterNode::new(addr)
                     .map_err(|e| format!("Error al conectar con el nodo {}: {}", addr, e))?;
                 */
-                    match ClusterNode::new(addr){
-                        Ok(mut new_node) => {
-                            match get_cluster_ips(&mut new_node) {
-                                Ok(ips) => {
-                                    self.ip_current_node = addr.clone();
-                                    new_ips = ips;
-                                    found = true;
-                                    break;
+                    match self.create_new_node(addr){
+                        Ok(_) => {
+                            match self.cluster_nodes.get_mut(addr) {
+                                Some(mut new_node) => {
+                                    match get_cluster_ips(&mut new_node) {
+                                    Ok(ips) => {
+                                        self.ip_current_node = addr.clone();
+                                        new_ips = ips;
+                                        found = true;
+                                        //self.cluster_nodes.insert(addr.to_string(), new_node);
+                                        break;
+                                    },
+                                    Err(_e) => {
+                                        continue; // Si hay un error al obtener los IPs, continuamos con el siguiente nodo
+                                    }
+                                }
                                 },
-                                Err(_e) => {
-                                    continue; // Si hay un error al obtener los IPs, continuamos con el siguiente nodo
+                                None => {
+                                    return Err(RedisRouterError::NodeConnectionError(format!("No se pudo crear el nodo {}", addr)));
                                 }
                             }
                         },
@@ -287,7 +310,68 @@ impl RedisRouter {
         }
     }
 
-    
+    pub fn spawn_pubsub_listener(&mut self, mut stream: TcpStream, address: String) {
+    let mut sender_clone = self.global_sender.clone();
+
+    std::thread::spawn(move || {
+        println!("Iniciando listener de PUB/SUB en {}", address);
+        let mut parser = Parser::new();
+        let mut buffer = [0; 2048];
+
+        loop {
+            match stream.read(&mut buffer) {
+                Ok(0) => {
+                    /* TODO: aca habria que intentar ver cual es el nuevo nodo master.
+                    El cluster_node dentro del router tiene todos los canales a los que se
+                    suscribio. Al nodo caido se lo puede obtener con self.cluster_nodes,get_mut(addr) o algo asi. */
+                    println!("Conexión cerrada por el servidor.");
+                    break;
+                },
+                Ok(n) => {
+                    let parsed_response = parser.parse(&buffer[..n]);
+
+                    match parsed_response {
+                        Ok((resp_val, _)) => {
+                            // Enviar el mensaje parseado al canal global
+                            if let Err(e) = sender_clone.send(resp_val) {
+                                println!("Error al enviar el mensaje al canal global: {:?}", e);
+                                break;
+                            }
+                        },
+                        Err(e) => {
+                            println!("Error al parsear la respuesta: {:?}", e);
+                        }
+                    }
+                    // procesar todos los mensajes parseados
+                    /* while let Ok(Some(resp)) = parser.parse_message() {
+                        if let Err(e) = sender_clone.send(resp) {
+                            println!("Error al enviar el mensaje al canal global: {:?}", e);
+                            break;
+                        }
+                    } */
+                },
+                Err(e) => {
+                    println!("Error al leer del socket: {:?}", e);
+                    break;
+                }
+            }
+        }
+    });
+}
+
+
+    fn create_new_node(&mut self, addr: &str) -> Result<(), RedisRouterError> {
+        let mut new_node = ClusterNode::new(addr)
+            .map_err(|e| RedisRouterError::NodeConnectionError(format!("Error al conectar con el nodo {}: {}", addr, e)))?;
+        self.spawn_pubsub_listener(new_node.get_channels_stream(), addr.to_string());
+        self.cluster_nodes.insert(addr.to_string(), new_node);
+        Ok(())
+    }
+
+    pub fn get_pubsub_receiver(&self) -> Arc<Mutex<Receiver<RespValue>>> {
+        self.global_receiver.clone()
+    }
+
 }
 
 fn send_message(client: &mut Client, message: &str) -> Result<RespValue, String> {

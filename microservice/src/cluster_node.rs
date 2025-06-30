@@ -53,12 +53,12 @@ impl ClusterNode {
 
     pub fn send_channels_command(&mut self, message: &str) -> Result<RespValue, RedisRouterError> {
         match send_message(&mut self.channels_client, message) {
-            Ok(resp) => Ok(resp),
+            Ok(resp) => {
+                Ok(resp)
+            },
             Err(e) => {
-
-                self.connect_node().map_err(|_| RedisRouterError::NodeConnectionError(self.get_addr()))?;
-
                 println!("Error al enviar mensaje: {}", e);
+                self.connect_node().map_err(|_| RedisRouterError::NodeConnectionError(self.get_addr()))?;
                 send_message(&mut self.client, message).map_err(|_| RedisRouterError::NodeConnectionError(self.get_addr()))
             }
         }
@@ -99,19 +99,24 @@ fn start_commands_connection(client: &mut Client) -> Result<(), String> {
 
 fn start_channels_connection(client: &mut Client) -> Result<(), String> {
     match send_message(client, "channels") {
-        Ok(_) => Ok(()),
+        Ok(_) => {
+            println!("Conexión de canales establecida correctamente");
+            Ok(())
+        },
         Err(_) => Err("No se pudo establecer la conexión de canales".to_string()),
     }
 }
 
+
 fn send_message(client: &mut Client, message: &str) -> Result<RespValue, String> {
     // Enviar el mensaje
+    let stream = &mut client.stream.try_clone()
+        .map_err(|e| format!("Error al clonar el stream: {}", e))?;
     println!("Enviando mensaje: {}", message);
     client.send_message(message)
-        .map_err(|e| format!("Error al enviar mensaje: {}", e))?;
-
+    .map_err(|e| format!("Error al enviar mensaje: {}", e))?;
     // Leer la respuesta
-    match Client::get_response_resp_value(&mut client.stream) {
+    match Client::get_response_resp_value(stream) {
         Ok(Some(resp)) => Ok(resp),
         Ok(None) => Err("Conexión cerrada".to_string()),
         Err(e) => Err(format!("Error al obtener respuesta: {:?}", e)),

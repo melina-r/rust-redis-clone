@@ -67,69 +67,63 @@ impl Microservice {
     }
     
     pub fn start_pubsub_thread(&self, logger: Sender<Vec<u8>>) {
+    let files = self.files.clone();
+    let router = self.router.clone();
 
-        
-        let files = self.files.clone();
-        let router = self.router.clone();
-        let mut stream_clone = {
-            let mut router_guard = router.lock().unwrap();
-            /* log_info!(logger, "Suscribiendo a canal de control");
-            router_guard.subscribe_to_channel(CONTROL_CHANNEL_NAME)
-                .expect("Error al suscribirse al canal de control"); */
-            router_guard.get_channels_stream()
-            /* .try_clone()
-            .expect("falló el try_clone del TcpStream") */
-        };
-        
-        thread::spawn(move || {
-            let mut parser = Parser::new();
-            log_info!(logger, "Iniciando thread de PUB/SUB");
-            loop {
-                log_info!(logger, "Esperando mensajes en el canal de control...");
-                let mut data = [0; 2048];
-                match stream_clone.read(&mut data) {
-                    Ok(0) => {
-                        log_info!(logger, "Conexión cerrada por el servidor.");
-                        break;
-                    }, 
-                    Ok(value) => {
-                        log_info!(logger, "Recibidos {} bytes: ", value);
-                        let parsed_response = parser.parse(&data[..value]);
-                        match parsed_response {
-                            Ok((resp_val, _)) => {
-                                log_info!(logger, "Respuesta recibida: {:?}", resp_val);
-                                match resp_val {
-                                    RespValue::Array(Some(items)) if items.len() >= 3 => {
-                                        if let (RespValue::BulkString(Some(cmd)), RespValue::BulkString(Some(channel)), RespValue::BulkString(Some(msg))) = (&items[0], &items[1], &items[2]) {
-                                            if cmd == "message" {
-                                                // Aquí se maneja el mensaje recibido
-                                                if channel == CONTROL_CHANNEL_NAME {
-                                                    log_info!(logger, "[MENSAJE DE CANAL DE CONTROL] {}", msg);
-                                                    // Si es un mensaje de control, se maneja de forma especial
-                                                    control_channel_handler::handle_control_message(logger.clone(), files.clone(), router.clone(), msg);
-                                                } else {
-                                                    // Si es un mensaje de documento, se actualiza el documento correspondiente
-                                                    log_info!(logger, "[MENSAJE DE DOCUMENTO] Canal: {}, Contenido: {}", channel, msg);
-                                                    documents_channel_handler::handle_documents_message(logger.clone(), files.clone(), router.clone(), channel, msg);
-                                                }
-                                            }
-                                        }
-                                    }
-                                    _ => log_error!(logger, "Respuesta inesperada: {:?}", resp_val),
-                                }
-    
-                            },
-                            Err(e) => log_error!(logger, "Error al parsear la respuesta: {:?}", e),
+    let rx = {
+        let mut router_guard = router.lock().unwrap();
+        router_guard.get_pubsub_receiver().clone()
+    };
+
+    std::thread::spawn(move || {
+        log_info!(logger, "Iniciando thread de PUB/SUB");
+
+        let rx = rx.lock().unwrap();
+        for resp_val in rx.iter() {
+            log_info!(logger, "Respuesta recibida: {:?}", resp_val);
+
+            match resp_val {
+                RespValue::Array(Some(items)) if items.len() >= 3 => {
+                    if let (
+                        RespValue::BulkString(Some(cmd)),
+                        RespValue::BulkString(Some(channel)),
+                        RespValue::BulkString(Some(msg)),
+                    ) = (&items[0], &items[1], &items[2])
+                    {
+                        if cmd == "message" {
+                            if channel == CONTROL_CHANNEL_NAME {
+                                log_info!(logger, "[MENSAJE DE CONTROL] {}", msg);
+                                control_channel_handler::handle_control_message(
+                                    logger.clone(),
+                                    files.clone(),
+                                    router.clone(),
+                                    msg,
+                                );
+                            } else {
+                                log_info!(
+                                    logger,
+                                    "[MENSAJE DE DOCUMENTO] Canal: {}, Contenido: {}",
+                                    channel,
+                                    msg
+                                );
+                                documents_channel_handler::handle_documents_message(
+                                    logger.clone(),
+                                    files.clone(),
+                                    router.clone(),
+                                    channel,
+                                    msg,
+                                );
+                            }
                         }
                     }
-                    Err(e) => {
-                        log_error!(logger, "Error al leer del socket: {:?} (details: {})", e, e);
-                        break;
-                    }
                 }
+                _ => log_error!(logger, "Respuesta inesperada: {:?}", resp_val),
             }
-        });
-    }
+        }
+
+        log_info!(logger, "Receiver cerrado. Terminando thread de PUB/SUB.");
+    });
+}
 
     pub fn start_persistence_thread(&self, logger: Sender<Vec<u8>>) {
         let files = self.files.clone();

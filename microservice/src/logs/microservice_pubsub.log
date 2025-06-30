@@ -1,0 +1,3 @@
+30/06/2025 - 03:02:29 [INFO] Iniciando thread de PUB/SUB
+30/06/2025 - 03:02:29 [INFO] Respuesta recibida: Error("-MOVED 8687 127.0.0.1:6389")
+30/06/2025 - 03:02:29 [ERROR] Respuesta inesperada: Error("-MOVED 8687 127.0.0.1:6389")
