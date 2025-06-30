@@ -1,7 +1,8 @@
-use std::sync::mpsc::Receiver;
+use std::sync::{mpsc::Sender, mpsc::{self, Receiver}, Arc, Mutex};
 
 use eframe::egui;
 use microservice::redis_router::RedisRouter;
+use protocol::resp_value::RespValue;
 
 use crate::utils;
 
@@ -14,16 +15,17 @@ pub struct UserFormApp {
     show_password: bool,
     mensaje: Option<String>,
     redis_router: RedisRouter,
-    receiver: Receiver<String>
+    receiver: Arc<Mutex<Receiver<RespValue>>>,
+    ui_receiver: Receiver<Vec<String>>,
 
 }
 
 impl UserFormApp{
     pub fn new() -> Self{
-        let mut router = RedisRouter::new().unwrap();
-        let _ = router.subscribe_to_channel("control_channel");
-        let receiver = router.start_reading_responses();
-        Self {
+        let mut router = RedisRouter::new_one_channel("control_channel").unwrap();
+        let receiver = router.get_pubsub_receiver();
+        let (ui_sender, ui_receiver) = mpsc::channel::<Vec<String>>();     
+        let userform = Self {
             nombre: String::new(),
             mail: String::new(),
             username: String::new(),
@@ -32,8 +34,11 @@ impl UserFormApp{
             show_password: false,
             mensaje: None,
             receiver,
+            ui_receiver,
             redis_router: router,
-        }
+        };
+        userform.start_thread(ui_sender);
+        userform
     }
 
     fn check_condition(&mut self, value: &str, label: &str) -> bool{
@@ -65,17 +70,30 @@ impl UserFormApp{
         let instruction_vec = instruction.splitn(2, '|').collect::<Vec<&str>>();
         instruction_vec[0] == "user_registered" && instruction_vec[1] == self.username
     }
+
+    fn start_thread(&self, ui_sender: Sender<Vec<String>>){
+            let rx = {
+                    self.redis_router.get_pubsub_receiver().clone()
+                };
+
+            std::thread::spawn(move || {
+                let rx = rx.lock().unwrap();
+                for resp_val in rx.iter() {
+                    if let Some(value) = utils::parse_messsage(resp_val) { 
+                        let _ = ui_sender.send(value.clone());
+                    } 
+                } 
+            });
+        }
 }
 
 impl eframe::App for UserFormApp {
     fn update(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
-         while let Ok(msg) = self.receiver.try_recv() {
-            if let Some(value) = utils::parse_messsage(msg.clone()) {
-                match self.validate_new_user(value){
-                    true => {self.mensaje = Some("¡Usuario creado exitosamente!".to_string());
-                        self.clear_all();}
-                    false => (),
-                }
+        while let Ok(value) = self.ui_receiver.try_recv() {
+            match self.validate_new_user(value){
+                true => {self.mensaje = Some("¡Usuario creado exitosamente!".to_string());
+                    self.clear_all();}
+                false => (),
             }
         }
 

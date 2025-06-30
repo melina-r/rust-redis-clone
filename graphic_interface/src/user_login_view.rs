@@ -1,8 +1,9 @@
-use std::sync::mpsc::{Receiver,Sender};
+use std::sync::{mpsc::{self, Receiver, Sender}, Arc, Mutex};
 use crate::utils;
 use crate::user_register_view::UserFormApp;
 use eframe::egui::{self, Align, FontId, RichText, Ui};
 use microservice::redis_router::RedisRouter;
+use protocol::resp_value::RespValue;
 
 pub struct UsernameApp {
     username_input: String, 
@@ -10,7 +11,8 @@ pub struct UsernameApp {
     show_password: bool,
     redis_router: RedisRouter,
     mensaje: Option<String>,
-    receiver: Receiver<String>,
+    receiver: Arc<Mutex<Receiver<RespValue>>>,
+    ui_receiver: Receiver<Vec<String>>,
     sender_user_info: Sender<String>,
     state: AppState,
     
@@ -24,24 +26,27 @@ enum AppState {
 impl UsernameApp {
     
     pub fn new(sender_user_info: Sender<String>) -> Self {
-        let mut router = RedisRouter::new().unwrap();
-        let _ = router.subscribe_to_channel("control_channel");
-        let receiver = router.start_reading_responses();
-        Self {
+        let router = RedisRouter::new_one_channel("control_channel").unwrap();
+        let receiver = router.get_pubsub_receiver();
+        let (ui_sender, ui_receiver) = mpsc::channel::<Vec<String>>();     
+        let userlogin = Self {
             username_input: String::new(),
             password_input: String::new(),
             show_password: false,
             redis_router: router,
             mensaje: None,
             receiver,
+            ui_receiver,
             sender_user_info,
             state: AppState::Main,
-        }
+        };
+        userlogin.start_thread(ui_sender);
+        userlogin
     }
 
     fn send_login_request(&mut self, ui: &mut Ui) {
         let message = format!("login|{}|{}", self.username_input, self.password_input);
-        let _ = self.redis_router.publish_to_channel_without_response("control_channel", &message);
+        let _ = self.redis_router.publish_to_channel("control_channel", &message);
     }
 
     fn validate_login(&mut self, value: String) -> bool{
@@ -57,6 +62,21 @@ impl UsernameApp {
         }
         false
     }
+
+    fn start_thread(&self, ui_sender: Sender<Vec<String>>){
+            let rx = {
+                    self.redis_router.get_pubsub_receiver().clone()
+                };
+
+            std::thread::spawn(move || {
+                let rx = rx.lock().unwrap();
+                for resp_val in rx.iter() {
+                    if let Some(value) = utils::parse_messsage(resp_val) { 
+                        let _ = ui_sender.send(value.clone());
+                    } 
+                } 
+            });
+        }
 }
 
 
@@ -64,15 +84,14 @@ impl eframe::App for UsernameApp {
     fn update(&mut self, ctx: &egui::Context, frame: &mut eframe::Frame) {
         let mut next_state = None;
 
-        while let Ok(msg) = self.receiver.try_recv() {
-            if let Some(value) = utils::parse_messsage(msg.clone()) {
-                if value[2].contains(&self.username_input) && !self.username_input.is_empty(){ 
-                    if self.validate_login(value[2].clone()){
-                        ctx.send_viewport_cmd(egui::ViewportCommand::Close);
-                    }
+        while let Ok(value) = self.ui_receiver.try_recv() {
+            if value[2].contains(&self.username_input) && !self.username_input.is_empty(){ 
+                if self.validate_login(value[2].clone()){
+                    ctx.send_viewport_cmd(egui::ViewportCommand::Close);
                 }
             }
         }
+        
 
         match &mut self.state{
             AppState::Main => {egui::CentralPanel::default().show(ctx, |ui| {

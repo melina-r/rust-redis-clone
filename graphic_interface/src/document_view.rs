@@ -1,11 +1,13 @@
-use std::sync::mpsc::Receiver;
+use std::sync::{mpsc::{self, Receiver, Sender}, Arc, Mutex};
 use crate::utils;
 use diff::diff::*;
 use eframe::{egui, App, Frame};
 use microservice::redis_router::RedisRouter;
+use protocol::resp_value::RespValue;
 
 pub struct DocumentEditor {
-    response_receiver: Receiver<String>,
+    receiver: Arc<Mutex<Receiver<RespValue>>>,
+    ui_receiver: Receiver<Vec<String>>,
     last_response: String,
     content: String,
     diff_text: String,
@@ -17,13 +19,15 @@ pub struct DocumentEditor {
 
 impl DocumentEditor {
     pub fn new(user: String, name: String) -> Self{
-        let mut router = RedisRouter::new().unwrap();
+        let mut router = RedisRouter::new_one_channel(&name).unwrap();
         let _ = router.subscribe_to_channel(&name);
         let message = format!("join|{}", user);
+        let receiver = router.get_pubsub_receiver();
         router.publish_to_channel(&name, &message).unwrap();
-        let receiver = router.start_reading_responses();
-        Self {
-            response_receiver: receiver,
+        let (ui_sender, ui_receiver) = mpsc::channel::<Vec<String>>();        
+        let docx_app = Self {
+            receiver,
+            ui_receiver,
             last_response: String::new(),
             content: String::new(),
             diff_text: String::new(),
@@ -31,7 +35,9 @@ impl DocumentEditor {
             document_name: name.clone(),
             router,
             active_users: String::new(),
-        }
+        };
+        docx_app.start_thread(ui_sender);
+        docx_app
     }
 
     fn apply_diff(&mut self, message: Vec<String>) -> Option<()>{
@@ -51,13 +57,27 @@ impl DocumentEditor {
 
         Some(())
     }
+
+    fn start_thread(&self, ui_sender: Sender<Vec<String>>){
+            let rx = {
+                    self.router.get_pubsub_receiver().clone()
+                };
+
+            std::thread::spawn(move || {
+                let rx = rx.lock().unwrap();
+                for resp_val in rx.iter() {
+                    if let Some(value) = utils::parse_messsage(resp_val) { 
+                        let _ = ui_sender.send(value.clone());
+                    } 
+                } 
+            });
+        }
 }
 
 impl App for DocumentEditor {
     fn update(&mut self, ctx: &egui::Context, _frame: &mut Frame) {
-        while let Ok(msg) = self.response_receiver.try_recv() {
-            if let Some(value) = utils::parse_messsage(msg.clone()) {self.apply_diff(value);}
-            self.last_response = msg;
+        while let Ok(value) = self.ui_receiver.try_recv() {
+            self.apply_diff(value);
         }
 
         let old_content = self.content.clone();

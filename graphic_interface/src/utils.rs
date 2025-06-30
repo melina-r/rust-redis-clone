@@ -12,14 +12,9 @@ pub fn add_light_nigh_view_button(ctx: &egui::Context, ui: &mut Ui){
     }
 }
 
-pub fn parse_messsage(msg: String) -> Option<Vec<String>>{
-        let mut parser = Parser::new();
-        let parse_message =  match parser.parse(msg.as_bytes()){
-            Ok((parse,_)) => parse,
-            Err(_) => return None,
-        };
+pub fn parse_messsage(msg: RespValue) -> Option<Vec<String>>{
         let mut vec_msg: Vec<String> = Vec::new();
-        if let RespValue::Array(data) = parse_message{
+        if let RespValue::Array(data) = msg{
             match data{
                 Some(vec) => for element in vec{
                     if let RespValue::BulkString(Some(val)) = element{

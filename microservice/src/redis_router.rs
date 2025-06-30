@@ -1,4 +1,4 @@
-use std::{collections::HashMap, io::Read, net::TcpStream, sync::{mpsc::{channel, Receiver, Sender}, Arc, Mutex}};
+use std::{collections::{hash_set::SymmetricDifference, HashMap}, io::Read, net::TcpStream, sync::{mpsc::{channel, Receiver, Sender}, Arc, Mutex}};
 
 use client::client::Client;
 
@@ -44,6 +44,31 @@ impl RedisRouter {
         router.spawn_pubsub_listener(channels_client_main_node, ip_current_node.clone());
         
         router.start_channels_connection()?;
+        Ok(router)
+    }
+
+    pub fn new_one_channel(channel_to_subscribe: &str) -> Result<RedisRouter, String> {
+        let mut main_node = ClusterNode::new(ADDR_NODE_1).map_err(|e| format!("Error al conectar con cluster: {}", e))?;
+        let ip_current_node = main_node.get_addr();
+        let channels_client_main_node = main_node.get_channels_stream();
+
+        let mut cluster_nodes = HashMap::new();
+        cluster_nodes.insert(
+            main_node.get_addr(),
+            main_node,
+        );
+
+        let (global_sender, global_receiver) = channel();
+
+        let mut router = RedisRouter {
+            channels_client: Client::new(ADDR_NODE_1).ok_or("Fallo conexion a canales")?,
+            cluster_nodes,
+            ip_current_node: ip_current_node.clone(),
+            cluster_ips: vec![ADDR_NODE_1.to_string(), ADDR_NODE_2.to_string()],
+            global_sender,
+            global_receiver: Arc::new(Mutex::new(global_receiver)),
+        };
+        router.subscribe_to_channel(channel_to_subscribe)?;     
         Ok(router)
     }
 

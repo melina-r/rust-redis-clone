@@ -1,7 +1,8 @@
-use std::sync::mpsc::Receiver;
+use std::sync::{mpsc::{self, Receiver, Sender}, Arc, Mutex};
 
 use eframe::{egui::{self, FontId, TextEdit}, App, Frame};
-use microservice::redis_router::{self, RedisRouter};
+use microservice::redis_router::RedisRouter;
+use protocol::resp_value::RespValue;
 
 use crate::{document_view::DocumentEditor, spreadsheet_view::SpreadsheetApp, utils};
 
@@ -18,7 +19,8 @@ pub struct MainApp {
     documents: Vec<String>,
     spreadsheets: Vec<String>,
     user: String,
-    receiver: Receiver<String>,
+    receiver: Arc<Mutex<Receiver<RespValue>>>,
+    ui_receiver: Receiver<Vec<String>>,
     new_document_name: String,
     show_warning: bool,
     warning_message: String,
@@ -27,22 +29,26 @@ pub struct MainApp {
 
 impl MainApp {
     pub fn new(user: String) -> Self {
-        let mut router = RedisRouter::new().unwrap();
-        let _ = router.subscribe_to_channel("control_channel");
-        let receiver = router.start_reading_responses();
+        let mut router = RedisRouter::new_one_channel("control_channel").unwrap();
+        let receiver = router.get_pubsub_receiver();
         router.publish_to_channel_without_response("control_channel", "list_documents").unwrap();
-        Self {
+        let (ui_sender, ui_receiver) = mpsc::channel::<Vec<String>>();
+        let main_app = Self {
             state: AppState::Menu,
             redis_router: router,
             documents: Vec::new(),
             spreadsheets: Vec::new(),
             user,
             receiver,
+            ui_receiver,
             new_document_name: String::new(),
             show_warning: false,
             warning_message: String::new(),
             active_doc: String::new()
-        }
+        };
+        main_app.start_thread(ui_sender);
+        main_app
+        
     }
 
     fn actualizar_documentos(&mut self, message_vec: Vec<String>){
@@ -79,25 +85,36 @@ impl MainApp {
             self.redis_router.publish_to_channel_without_response("control_channel", &message).unwrap();
             self.new_document_name.clear();
             
-        }    
-    
+        }   
     }
-}
+
+        fn start_thread(&self, ui_sender: Sender<Vec<String>>){
+            let rx = {
+                    self.redis_router.get_pubsub_receiver().clone()
+                };
+
+            std::thread::spawn(move || {
+                let rx = rx.lock().unwrap();
+                for resp_val in rx.iter() {
+                    if let Some(value) = utils::parse_messsage(resp_val) { 
+                    if let Some(val) = value.clone().get(2){
+                        if val.contains("available_documents"){
+                            let _ = ui_sender.send(value.clone());
+                        }
+                    }    
+                    } 
+                } 
+            });
+        }
+    }
 
 impl App for MainApp {
     fn update(&mut self, ctx: &egui::Context, frame: &mut Frame) {
     // Temporal para el próximo estado
     let mut next_state = None;
-    
-    while let Ok(msg) = self.receiver.try_recv() {
-        println!("{msg}");
-        if let Some(value) = utils::parse_messsage(msg.clone()) { 
-            if let Some(val) = value.get(2){
-                if val.contains("available_documents"){
-                    self.actualizar_documentos(value)
-                }
-            }    
-        } 
+
+    while let Ok(value) = self.ui_receiver.try_recv() {
+        self.actualizar_documentos(value);
     }
 
     match &mut self.state {

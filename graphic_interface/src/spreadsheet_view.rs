@@ -1,7 +1,8 @@
-use std::{collections::HashMap, sync::mpsc::Receiver};
+use std::{collections::HashMap, sync::{mpsc::{self, Receiver, Sender}, Arc, Mutex}};
 use diff::diff::*;
 use eframe::egui;
 use microservice::redis_router::RedisRouter;
+use protocol::resp_value::RespValue;
 use crate::utils;
 
 type CellKey = (usize, usize);
@@ -65,8 +66,8 @@ struct Spreadsheet {
     cols: usize,
 }
 pub struct SpreadsheetApp {
-    response_receiver: Receiver<String>,
-    last_response: String,
+    receiver: Arc<Mutex<Receiver<RespValue>>>,
+    ui_receiver: Receiver<Vec<String>>,    last_response: String,
     sheet: Spreadsheet,
     diff_text: String,
     router: RedisRouter,
@@ -78,14 +79,15 @@ pub struct SpreadsheetApp {
 
 impl SpreadsheetApp {
     pub fn new(user: String, name: String) -> Self{
-        let mut router = RedisRouter::new().unwrap();
-        let _ = router.subscribe_to_channel_without_response(&name);
+        let mut router = RedisRouter::new_one_channel(&name).unwrap();
         let message = format!("join|{}", user);
         router.publish_to_channel_without_response(&name, &message).unwrap();
-        let receiver = router.start_reading_responses();
+        let receiver = router.get_pubsub_receiver();
+        let (ui_sender, ui_receiver) = mpsc::channel::<Vec<String>>();        
         let sheet = Spreadsheet { rows: 20, cols: 10, ..Default::default()}; 
-        Self {
-            response_receiver: receiver,
+        let doc_view = Self {
+            receiver,
+            ui_receiver,
             last_response: String::new(),
             sheet,
             diff_text: String::new(),
@@ -93,7 +95,9 @@ impl SpreadsheetApp {
             document_name: name.clone(),
             active_users: String::new(),
             router
-        }
+        };
+        doc_view.start_thread(ui_sender);
+        doc_view
     }
 
     fn apply_diff(&mut self, message: Vec<String>) -> Option<()>{
@@ -166,15 +170,27 @@ impl SpreadsheetApp {
 
     cell_map
 }
+fn start_thread(&self, ui_sender: Sender<Vec<String>>){
+            let rx = {
+                    self.router.get_pubsub_receiver().clone()
+                };
+
+            std::thread::spawn(move || {
+                let rx = rx.lock().unwrap();
+                for resp_val in rx.iter() {
+                    if let Some(value) = utils::parse_messsage(resp_val) { 
+                        let _ = ui_sender.send(value.clone());
+                    } 
+                } 
+            });
+        }
 }
 
 impl eframe::App for SpreadsheetApp {
     fn update(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
-        while let Ok(msg) = self.response_receiver.try_recv() {
-            if let Some(value) = utils::parse_messsage(msg.clone()) {self.apply_diff(value);}
-            self.last_response = msg;
+        while let Ok(value) = self.ui_receiver.try_recv() {
+            self.apply_diff(value);
         }
-
         egui::CentralPanel::default().show(ctx, |ui| {
             ui.heading("Hoja de cálculo simple");
             ui.separator();
