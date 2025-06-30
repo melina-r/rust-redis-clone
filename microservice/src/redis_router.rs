@@ -77,7 +77,7 @@ impl RedisRouter {
             Err(e) => {
                 println!("Error al obtener el nodo actual ACA: {}", e);
                 self.find_new_main_node()?;
-                return Err(RedisRouterError::Error(e));
+                Err(RedisRouterError::Error(e))
             }
         }
     }
@@ -134,7 +134,6 @@ impl RedisRouter {
     pub fn redirect(&mut self, new_address: &str) -> Result<(), RedisRouterError> {
         // Redirigir a un nuevo nodo
         if let Some(_node) = self.cluster_nodes.get_mut(new_address) {
-            //self.channels_client = node.client.clone();
             self.ip_current_node = new_address.to_string();
             Ok(())
         } else {
@@ -177,9 +176,6 @@ impl RedisRouter {
                 }
                 None => {
                     // Si no tenemos registrado un nodo con esa direccion, lo creamos y lo guardamos
-                    /* let new_node = ClusterNode::new(addr)
-                        .map_err(|e| format!("Error al conectar con el nodo {}: {}", addr, e))?;
-                    */
                     match self.create_new_node(addr) {
                         Ok(_) => {
                             match self.cluster_nodes.get_mut(addr) {
@@ -200,13 +196,11 @@ impl RedisRouter {
                                 }
                                 None => {
                                     continue;
-                                    //return Err(RedisRouterError::NodeConnectionError(format!("No se pudo crear el nodo {}", addr)));
                                 }
                             }
                         }
                         Err(_e) => {
                             continue;
-                            //return Err(RedisRouterError::NodeConnectionError(format!("Error al conectar con el nodo {}: {}", addr, e)));
                         }
                     }
                 }
