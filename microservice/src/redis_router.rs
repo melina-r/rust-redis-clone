@@ -82,7 +82,10 @@ impl RedisRouter {
                         }
                     },
                     Err(e) => {
-                        println!("HA PASADO ALGO MALO: {}", e);
+                        println!("Ocurrio un error al enviar comando: {}", e);
+                        println!("Buscando nuevo nodo principal...");
+                        self.find_new_main_node()?;
+                        self.send_command_message(message)?;
                         Err(e)
                     }
                 }
@@ -115,6 +118,8 @@ impl RedisRouter {
                     },
                     Err(e) => {
                         println!("HA PASADO ALGO MALO: {}", e);
+                        self.find_new_main_node()?;
+                        self.send_channels_message(message)?;
                         Err(e)
                     }
                 }

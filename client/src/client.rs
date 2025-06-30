@@ -53,7 +53,6 @@ impl Client {
         println!("enviando comando al servidor...");
         let data: Vec<String> = self.split_buffer(buffer);
         let req_bytes = self.serializer.serialize_bulk_strings_array(&data);
-
         self.stream.write_all(&req_bytes)?;
         Ok(())
     }

@@ -15,6 +15,7 @@ pub enum CommandError {
 }
 
 impl fmt::Display for CommandError {
+
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         let message = match self {
             CommandError::InvalidType => {

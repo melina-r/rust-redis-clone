@@ -582,7 +582,7 @@ impl Node {
             }
             "mset" => {
                 for (i, arg) in args.iter().enumerate().take(args.len() - 1) {
-                    if i & 2 == 0 {
+                    if i % 2 == 0 {
                         self.is_in_hashlot(arg)?;
                     }
                 }

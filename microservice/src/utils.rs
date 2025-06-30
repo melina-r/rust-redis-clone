@@ -4,7 +4,7 @@ use crate::spreadsheet::SpreadSheet;
 
 pub const DOCUMENTS_REDIS_KEY: &str = "documents";
 pub const SPREADSHEETS_REDIS_KEY: &str = "spreadsheets";
-pub const CONTROL_CHANNEL_NAME: &str = "contro";
+pub const CONTROL_CHANNEL_NAME: &str = "control_channel";
 pub const PROP_USERS_NAME: &str = "users";
 pub const PROP_CONTENT_NAME: &str = "content";
 pub const TYPE_JOIN: &str = "join";
