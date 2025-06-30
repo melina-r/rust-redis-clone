@@ -29,7 +29,8 @@ cargo run [DIRRECCION_DEL_CONFIG] replicaof=[IP_MASTER]:[PUERTO_REPLICAS_MASTER]
 3 - Ejecutar desde la carpeta "client" el comando:
 ```
 cargo run
-
+```
+```
 [IP_NODO]:[PUERTO_CLIENTES_NODO]
 ```
 Por cada cliente que se quiera lanzar en simultáneo.
