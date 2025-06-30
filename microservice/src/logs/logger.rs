@@ -9,7 +9,6 @@ pub struct Logger {
 }
 
 impl Logger {
-
     pub fn new(path: &str) -> Option<Logger> {
         let file = match OpenOptions::new().create(true).append(true).open(path) {
             Ok(f) => f,

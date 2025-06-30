@@ -19,5 +19,3 @@ version = "1.17.0"
 features = [
     "v4",
 ]
-rustls = "0.21"
-webpki-roots = "0.25"

@@ -15,7 +15,7 @@ use protocol::serializer::Serializer;
 use uuid::Uuid;
 
 use crate::{
-    commands::{errors::CommandError},
+    commands::errors::CommandError,
     logs::{log_debug, log_error, log_info, log_warning},
     node::{
         cluster_info::{ClusterInfo, ClusterInfoReference},
@@ -36,10 +36,7 @@ const MIN_VOTES: u8 = 2; // Necesitamos al menos 2 votos para promovernos a mast
 fn send_meet(stream: &mut TcpStream, cluster_info: MutexGuard<ClusterInfo>) {
     let message_data = build_meet_message(cluster_info);
     let bytes = message_data.serialize();
-    let msg = encrypt_message(&bytes)
-        .unwrap_or({
-            bytes
-        });
+    let msg = encrypt_message(&bytes).unwrap_or(bytes);
     let _ = stream.write_all(&msg);
 }
 
@@ -52,11 +49,10 @@ pub fn recv_pong(
         .read(&mut buffer)
         .map_err(|_| CommandError::NoValueAssociated)?;
 
-    let msg = decrypt_message(&buffer[..bytes])
-        .unwrap_or_else(|_| {
-            println!("Error al encriptar el mensaje");
-            buffer[..bytes].to_vec()
-        });
+    let msg = decrypt_message(&buffer[..bytes]).unwrap_or_else(|_| {
+        println!("Error al encriptar el mensaje");
+        buffer[..bytes].to_vec()
+    });
     match Message::from_bytes(&msg) {
         Ok(msg) => Ok(msg),
         Err(e) => {
@@ -324,10 +320,7 @@ fn send_pong(
         neighbors_ids.push(cluster_guard.get_node_id());
         let message_data = build_pong_message(cluster_guard);
         let bytes = message_data.serialize();
-        let msg = encrypt_message(&bytes)
-            .unwrap_or({
-                bytes
-            });
+        let msg = encrypt_message(&bytes).unwrap_or(bytes);
         let _ = stream.write_all(&msg);
     }
 
@@ -414,7 +407,12 @@ fn update_master(
             neighbor.get_id()
         );
 
-        log_debug!(&logger, "Seteando master con id {} y addr {} update master", neighbor.get_id(), neighbor.get_addr());
+        log_debug!(
+            &logger,
+            "Seteando master con id {} y addr {} update master",
+            neighbor.get_id(),
+            neighbor.get_addr()
+        );
 
         cluster.set_master_id(neighbor.get_id());
         cluster.set_master_ip(neighbor.get_ip());
@@ -438,11 +436,18 @@ fn update_master_from_header(
             "Nodo vecino {:?} tiene un config_epoch mayor, convirtiéndonos en replica",
             header.node_id
         );
-        log_debug!(&logger, "Master antrior: {} - Nuevo master: {}",
+        log_debug!(
+            &logger,
+            "Master antrior: {} - Nuevo master: {}",
             cluster.get_master_id().unwrap_or(Uuid::from_u128(0)),
             header.node_id
         );
-        log_debug!(&logger, "Seteando master con id {} y puerto {} update from header", header.node_id, header.port);
+        log_debug!(
+            &logger,
+            "Seteando master con id {} y puerto {} update from header",
+            header.node_id,
+            header.port
+        );
         cluster.set_master_id(header.node_id);
         cluster.set_master_ip(header.ip);
         cluster.set_master_port(header.port);
@@ -494,10 +499,7 @@ fn handle_ping(
 
             let message_data = build_pong_message(guard);
             let bytes = message_data.serialize();
-            let msg = encrypt_message(&bytes)
-                .unwrap_or({
-                    bytes
-                });
+            let msg = encrypt_message(&bytes).unwrap_or(bytes);
             let _ = stream.write_all(&msg);
         }
         Err(_) => {
@@ -522,9 +524,7 @@ fn handle_ping_message(
     cluster: ClusterInfoReference,
 ) {
     let new_master = match cluster.lock() {
-        Ok(cluster_guard) => {
-            update_master_from_header(cluster_guard, header, logger)
-        },
+        Ok(cluster_guard) => update_master_from_header(cluster_guard, header, logger),
         Err(_) => {
             log_error!(logger, "Error al lockear known_nodes para manejar el PING");
             return;
@@ -532,7 +532,12 @@ fn handle_ping_message(
     };
 
     if let Some(master) = new_master {
-        Node::connect_to_master(cluster.clone(), logger.clone(), master.get_ip(), master.get_port() + 1000);
+        Node::connect_to_master(
+            cluster.clone(),
+            logger.clone(),
+            master.get_ip(),
+            master.get_port() + 1000,
+        );
     }
 
     let neighbors_ids = handle_ping(&cluster, logger, stream, header);
@@ -883,7 +888,13 @@ fn start_failover_process(cluster: ClusterInfoReference, logger: &Sender<Vec<u8>
     }
 }
 
-fn remove_old_master(cluster: &ClusterInfoReference, logger: &Sender<Vec<u8>>, old_master_id: Option<Uuid>, my_slots: (u16, u16), my_id: Uuid) {
+fn remove_old_master(
+    cluster: &ClusterInfoReference,
+    logger: &Sender<Vec<u8>>,
+    old_master_id: Option<Uuid>,
+    my_slots: (u16, u16),
+    my_id: Uuid,
+) {
     if let Some(master_id) = old_master_id {
         if master_id != Uuid::from_u128(0) {
             if let Ok(mut guard) = cluster.lock() {
@@ -940,13 +951,7 @@ fn self_promote_to_master(cluster: ClusterInfoReference, logger: &Sender<Vec<u8>
         return;
     }
 
-    remove_old_master(
-        &cluster,
-        logger,
-        old_master_id,
-        my_slots,
-        my_id,
-    );
+    remove_old_master(&cluster, logger, old_master_id, my_slots, my_id);
 
     // abrir stream y lanzar hilo para replicas
     Node::connect_replicas(cluster.clone(), logger.clone(), ip, port + 1000);
@@ -1030,7 +1035,7 @@ fn handle_failover_auth_request(
         "Recibido FAILOVER_AUTH_REQUEST de {:?}",
         header.node_id
     );
-    
+
     let accept_request = check_conditions_for_failover(cluster, logger, header);
 
     if accept_request {
@@ -1055,10 +1060,7 @@ fn handle_failover_auth_request(
             }
         };
 
-        let msg = encrypt_message(&bytes)
-            .unwrap_or({
-                bytes
-            });
+        let msg = encrypt_message(&bytes).unwrap_or(bytes);
         if stream.write_all(&msg).is_err() {
             log_error!(
                 logger,
@@ -1159,11 +1161,10 @@ pub fn handle_messages(
                     return;
                 }
 
-                let msg = decrypt_message(&buf[..bytes_read])
-                    .unwrap_or_else(|_| {
-                        println!("Error al encriptar el mensaje");  
-                        buf[..bytes_read].to_vec()
-                    });
+                let msg = decrypt_message(&buf[..bytes_read]).unwrap_or_else(|_| {
+                    println!("Error al encriptar el mensaje");
+                    buf[..bytes_read].to_vec()
+                });
 
                 match Message::from_bytes(&msg) {
                     Ok(message) => {
@@ -1189,11 +1190,14 @@ pub fn handle_messages(
     }
 }
 
-fn meet_replica(message: &Message, mut stream: &TcpStream, cluster: ClusterInfoReference, logger: Sender<Vec<u8>>) {
+fn meet_replica(
+    message: &Message,
+    mut stream: &TcpStream,
+    cluster: ClusterInfoReference,
+    logger: Sender<Vec<u8>>,
+) {
     let new_replica = Replica::new(
-        &(message.header.ip.to_string()
-            + ":"
-            + &message.header.port.to_string()),
+        &(message.header.ip.to_string() + ":" + &message.header.port.to_string()),
         message.header.node_id,
         logger.clone(),
     );
@@ -1222,10 +1226,7 @@ fn meet_replica(message: &Message, mut stream: &TcpStream, cluster: ClusterInfoR
     };
     let pong_message = build_pong_message(cluster_guard);
     let bytes = pong_message.serialize();
-    let msg = encrypt_message(&bytes)
-        .unwrap_or({
-            bytes
-        });
+    let msg = encrypt_message(&bytes).unwrap_or(bytes);
     if let Err(e) = stream.write_all(&msg) {
         log_error!(logger, "Error enviando PONG a replica: {}", e);
     } else {
@@ -1233,7 +1234,12 @@ fn meet_replica(message: &Message, mut stream: &TcpStream, cluster: ClusterInfoR
     }
 }
 
-fn ping_replica(cluster: &ClusterInfoReference, message: &Message, mut stream: &TcpStream, logger: &Sender<Vec<u8>>) {
+fn ping_replica(
+    cluster: &ClusterInfoReference,
+    message: &Message,
+    mut stream: &TcpStream,
+    logger: &Sender<Vec<u8>>,
+) {
     let cluster_guard = match cluster.lock() {
         Ok(mut cluster_info) => {
             let known_nodes = cluster_info.get_mut_known_nodes();
@@ -1252,10 +1258,7 @@ fn ping_replica(cluster: &ClusterInfoReference, message: &Message, mut stream: &
                     known_nodes.push(neighbor);
                     log_info!(logger, "Replica agregada a NeighborNode");
                 } else {
-                    log_error!(
-                        logger,
-                        "Error creando NeighborNode desde header"
-                    );
+                    log_error!(logger, "Error creando NeighborNode desde header");
                 }
             }
             cluster_info
@@ -1268,10 +1271,7 @@ fn ping_replica(cluster: &ClusterInfoReference, message: &Message, mut stream: &
 
     let pong_message = build_pong_message(cluster_guard);
     let bytes = pong_message.serialize();
-    let msg = encrypt_message(&bytes)
-        .unwrap_or({
-            bytes
-        });
+    let msg = encrypt_message(&bytes).unwrap_or(bytes);
     if let Err(e) = stream.write_all(&msg) {
         log_error!(logger, "Error enviando PONG a replica: {}", e);
     } else {
@@ -1294,18 +1294,17 @@ pub fn handle_replicas(
                     log_warning!(logger, "Empty connection");
                     return;
                 }
-                let msg = decrypt_message(&buf[..bytes_read])
-                    .unwrap_or_else(|_| {
-                        println!("Error al encriptar el mensaje");
-                        buf.to_vec()
-                    });
+                let msg = decrypt_message(&buf[..bytes_read]).unwrap_or_else(|_| {
+                    println!("Error al encriptar el mensaje");
+                    buf.to_vec()
+                });
 
                 match Message::from_bytes(&msg) {
                     Ok(message) => match message.data {
                         MessageData::Meet { .. } => {
                             meet_replica(&message, &stream, cluster, logger.clone());
                         }
-                        MessageData::Ping { .. } => {   
+                        MessageData::Ping { .. } => {
                             ping_replica(&cluster, &message, &stream, &logger.clone());
                         }
                         _ => {

@@ -1,9 +1,8 @@
-use std::sync::mpsc;
-use graphic_interface::user_login_view::UsernameApp;
 use graphic_interface::menu_view::MainApp;
+use graphic_interface::user_login_view::UsernameApp;
+use std::sync::mpsc;
 
 fn main() -> Result<(), eframe::Error> {
-    
     let (tx, rx) = mpsc::channel();
     let app = UsernameApp::new(tx);
 
@@ -22,8 +21,6 @@ fn main() -> Result<(), eframe::Error> {
             Box::new(|_cc| Ok(Box::new(MainApp::new(username)))),
         )?;
     };
-    
+
     Ok(())
 }
-
-

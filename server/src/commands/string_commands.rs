@@ -302,9 +302,7 @@ pub mod string {
 
 #[cfg(test)]
 mod test {
-    use crate::{
-        commands::{errors::CommandError, set_commands::set::sadd},
-    };
+    use crate::commands::{errors::CommandError, set_commands::set::sadd};
     use hashdata::HashData;
     use std::{collections::HashMap, vec};
 
@@ -474,7 +472,10 @@ mod test {
         let mut hashslots = HashMap::new();
         let args_1 = vec!["mykey".to_string(), "Hello".to_string()];
         let _ = append(&mut hashslots, args_1);
-        let result = getset(&mut hashslots, vec!["mykey".to_string(), "World".to_string()])?;
+        let result = getset(
+            &mut hashslots,
+            vec!["mykey".to_string(), "World".to_string()],
+        )?;
 
         let result_as_string = String::from_utf8_lossy(&result);
         let element = hashslots.get("mykey").unwrap();
@@ -512,7 +513,10 @@ mod test {
         let mut hashslots = HashMap::new();
         let args_1 = vec!["mykey".to_string(), "Hello".to_string()];
         let _ = append(&mut hashslots, args_1);
-        let result = set(&mut hashslots, vec!["mykey".to_string(), "World".to_string()])?;
+        let result = set(
+            &mut hashslots,
+            vec!["mykey".to_string(), "World".to_string()],
+        )?;
 
         let result_as_string = String::from_utf8_lossy(&result);
         let element = hashslots.get("mykey").unwrap();
@@ -525,7 +529,10 @@ mod test {
     #[test]
     fn test16_set_to_a_non_existing_key() -> Result<(), CommandError> {
         let mut hashslots = HashMap::new();
-        let result = set(&mut hashslots, vec!["mykey".to_string(), "World".to_string()])?;
+        let result = set(
+            &mut hashslots,
+            vec!["mykey".to_string(), "World".to_string()],
+        )?;
 
         let result_as_string = String::from_utf8_lossy(&result);
         let element = hashslots.get("mykey").unwrap();
@@ -541,7 +548,10 @@ mod test {
         let mut hashslots = HashMap::new();
         let _ = sadd(&mut hashslots, vec!["mykey".to_string(), "a".to_string()]);
 
-        let result = set(&mut hashslots, vec!["mykey".to_string(), "World".to_string()])?;
+        let result = set(
+            &mut hashslots,
+            vec!["mykey".to_string(), "World".to_string()],
+        )?;
         let result_as_string = String::from_utf8_lossy(&result);
         let element = hashslots.get("mykey").unwrap();
 
@@ -743,7 +753,10 @@ mod test {
     #[test]
     fn test27_decr_with_a_valid_value_negative() -> Result<(), CommandError> {
         let mut hashslots = HashMap::new();
-        let _ = append(&mut hashslots, vec!["mykey".to_string(), "-100".to_string()]);
+        let _ = append(
+            &mut hashslots,
+            vec!["mykey".to_string(), "-100".to_string()],
+        );
 
         let result = decr(&mut hashslots, vec!["mykey".to_string()])?;
         let result_as_string = String::from_utf8_lossy(&result);
@@ -770,7 +783,10 @@ mod test {
     #[test]
     fn test29_decr_with_an_invalid_type() -> Result<(), CommandError> {
         let mut hashslots = HashMap::new();
-        let _ = sadd(&mut hashslots, vec!["mykey".to_string(), "-100".to_string()]);
+        let _ = sadd(
+            &mut hashslots,
+            vec!["mykey".to_string(), "-100".to_string()],
+        );
 
         let result = decr(&mut hashslots, vec!["mykey".to_string()]);
 
@@ -795,7 +811,10 @@ mod test {
     #[test]
     fn test31_incr_with_a_valid_value_negative() -> Result<(), CommandError> {
         let mut hashslots = HashMap::new();
-        let _ = append(&mut hashslots, vec!["mykey".to_string(), "-100".to_string()]);
+        let _ = append(
+            &mut hashslots,
+            vec!["mykey".to_string(), "-100".to_string()],
+        );
 
         let result = incr(&mut hashslots, vec!["mykey".to_string()])?;
         let result_as_string = String::from_utf8_lossy(&result);
@@ -822,7 +841,10 @@ mod test {
     #[test]
     fn test33_incr_with_an_invalid_type() -> Result<(), CommandError> {
         let mut hashslots = HashMap::new();
-        let _ = sadd(&mut hashslots, vec!["mykey".to_string(), "-100".to_string()]);
+        let _ = sadd(
+            &mut hashslots,
+            vec!["mykey".to_string(), "-100".to_string()],
+        );
 
         let result = incr(&mut hashslots, vec!["mykey".to_string()]);
 

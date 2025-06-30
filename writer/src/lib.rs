@@ -6,7 +6,10 @@ pub mod writer {
 
     /// Escribe el contenido del HashMap proporcionado en el archivo especificado en la constante FILE_PATH.
     /// Si el archivo no existe, lo crea.
-    pub fn write_node_hashmap_to_file(data: &HashMap<String, HashData>, path: &String) -> io::Result<()> {
+    pub fn write_node_hashmap_to_file(
+        data: &HashMap<String, HashData>,
+        path: &String,
+    ) -> io::Result<()> {
         let json = serialize_to_json(data);
         let mut file = OpenOptions::new()
             .write(true)
@@ -152,7 +155,6 @@ mod test {
         set.insert("elemento1".to_string());
         set.insert("elemento2".to_string());
         data.insert("clave3".to_string(), HashData::Set(set));
-
 
         let path = "node.json".to_string();
         write_node_hashmap_to_file(&data, &path).unwrap();

@@ -16,6 +16,7 @@ pub struct NodeHeader {
 }
 
 impl NodeHeader {
+    #![allow(clippy::too_many_arguments)]
     pub fn new(
         node_id: Uuid,
         ip: Ipv4Addr,

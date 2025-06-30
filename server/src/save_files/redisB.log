@@ -126,3 +126,7 @@
 30/06/2025 - 15:45:49 [DEBUG] Recibido comando para enviar a la replica en SEND COMMANDS
 30/06/2025 - 15:45:49 [INFO] Comando enviado a la replica
 30/06/2025 - 15:45:49 [INFO] Comando enviado a la replica
+30/06/2025 - 16:31:38 [INFO] Server conectado. Esperando conexiones...
+30/06/2025 - 16:31:38 [INFO] Abriendo un socket para replicas en 127.0.0.1:17389
+30/06/2025 - 16:31:38 [INFO] Nodo creado con ID: d15b5568-7757-4b74-9da5-bc92509e3a8d
+30/06/2025 - 16:31:38 [INFO] El nodo es MASTER. Aceptando conexiones de clientes.

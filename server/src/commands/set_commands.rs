@@ -334,7 +334,7 @@ pub mod set {
 
 #[cfg(test)]
 mod test {
-    use std::{collections::{HashMap, HashSet}};
+    use std::collections::{HashMap, HashSet};
 
     use crate::commands::errors::CommandError;
     use hashdata::HashData;
@@ -1257,4 +1257,3 @@ mod test {
         Ok(())
     }
 }
- 

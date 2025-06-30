@@ -1,8 +1,8 @@
-use aes_gcm::{Aes256Gcm, Key, Nonce}; 
 use aes_gcm::aead::{Aead, KeyInit, OsRng, rand_core::RngCore};
-use std::error::Error;
+use aes_gcm::{Aes256Gcm, Key, Nonce};
 use dotenvy::dotenv;
 use std::env;
+use std::error::Error;
 
 pub fn encrypt_message(message: &[u8]) -> Result<Vec<u8>, Box<dyn Error>> {
     let key_bytes = load_encryption_key().map_err(|e| e.to_string())?;
@@ -33,7 +33,8 @@ pub fn decrypt_message(encrypted: &[u8]) -> Result<Vec<u8>, Box<dyn Error>> {
 
     let key_bytes = load_encryption_key().map_err(|e| {
         println!("Error al cargar la clave de encriptación: {}", e);
-        e.to_string()})?;
+        e.to_string()
+    })?;
     let key = Key::<Aes256Gcm>::from_slice(&key_bytes);
 
     let cipher = Aes256Gcm::new(key);
@@ -41,15 +42,16 @@ pub fn decrypt_message(encrypted: &[u8]) -> Result<Vec<u8>, Box<dyn Error>> {
 
     let plaintext = cipher.decrypt(nonce, ciphertext).map_err(|e| {
         println!("Error al desencriptar el mensaje: {}", e);
-        e.to_string()})?;
+        e.to_string()
+    })?;
     Ok(plaintext)
 }
 
 pub fn load_encryption_key() -> Result<[u8; 32], String> {
-    dotenv().ok(); 
+    dotenv().ok();
 
-    let key_str = env::var("ENCRYPTION_KEY")
-        .map_err(|_| "ENCRYPTION_KEY no definida en .env".to_string())?;
+    let key_str =
+        env::var("ENCRYPTION_KEY").map_err(|_| "ENCRYPTION_KEY no definida en .env".to_string())?;
 
     let key_bytes = key_str.as_bytes();
 

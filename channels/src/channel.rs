@@ -34,11 +34,10 @@ impl Channel {
         for mut stream in self.subscribers.values() {
             let reply: [&String; 3] = [&"message".to_string(), &self.name, &message];
             let msg = serializer.serialize_bulk_strings_array_with_references(&reply);
-            let crypted_msg = encrypt_message(&msg)
-                .unwrap_or_else(|_| {
-                    println!("Error al cifrar el mensaje.");
-                    msg
-                });
+            let crypted_msg = encrypt_message(&msg).unwrap_or_else(|_| {
+                println!("Error al cifrar el mensaje.");
+                msg
+            });
             stream.write_all(&crypted_msg)?;
             if stream.flush().is_err() {
                 println!("Error al enviar la respuesta.")
@@ -70,12 +69,11 @@ impl Channel {
         let subs = subscriptions_count - 1;
         let reply: [&String; 3] = [&"unsubscribe".to_string(), &self.name, &subs.to_string()];
         let msg = serializer.serialize_bulk_strings_array_with_references(&reply);
-        let crypted_msg = encrypt_message(&msg)
-            .unwrap_or_else(|_| {
-                println!("Error al cifrar el mensaje.");
-                msg
-            });
-        stream.write_all(&crypted_msg).unwrap_or_else(| _| {
+        let crypted_msg = encrypt_message(&msg).unwrap_or_else(|_| {
+            println!("Error al cifrar el mensaje.");
+            msg
+        });
+        stream.write_all(&crypted_msg).unwrap_or_else(|_| {
             println!("Error al enviar la respuesta.");
         });
         if stream.flush().is_err() {
@@ -111,11 +109,10 @@ impl Channel {
             None => return Err(ChannelError::InvalidChannel.into()),
         };
 
-        let encrypted_msg = encrypt_message(&msg)
-            .unwrap_or_else(|_| {
-                println!("Error al cifrar el mensaje.");
-                msg
-            });
+        let encrypted_msg = encrypt_message(&msg).unwrap_or_else(|_| {
+            println!("Error al cifrar el mensaje.");
+            msg
+        });
         tcp.write_all(&encrypted_msg)?;
 
         if tcp.flush().is_err() {

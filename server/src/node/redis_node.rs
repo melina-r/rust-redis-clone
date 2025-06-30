@@ -1,7 +1,7 @@
+use crate::commands::cluster_commands::cluster::{launch_receive_thread, recv_pong};
 use crate::commands::{
     errors::CommandError, list_commands::list::*, set_commands::set::*, string_commands::string::*,
 };
-use crate::commands::cluster_commands::cluster::{launch_receive_thread, recv_pong};
 use crate::logs::log_debug;
 use crate::{
     logs::{log_error, log_info},
@@ -34,7 +34,8 @@ const COMMANDS: &str = "lpush rpush lpop rpop lmove lset lindex linsert ltrim ll
                             sadd scard sismember smembers sunion sinter sdiff smove spop srem 
                             append get getdel getrange getset set strlen mget mset incr decr";
 
-const READ_COMMANDS: &str = "lindex lrange llen smembers sunion sinter sdiff get getrange mget scard sismember";
+const READ_COMMANDS: &str =
+    "lindex lrange llen smembers sunion sinter sdiff get getrange mget scard sismember";
 pub struct Node {
     hashslots: HashMap<String, HashData>,
     logger: Sender<Vec<u8>>,
@@ -50,19 +51,19 @@ impl Node {
         starting_hashlot: u16,
         finishing_hashlot: u16,
         logger: Sender<Vec<u8>>,
-        master: Option<Master>, 
+        master: Option<Master>,
         json_file: String,
     ) -> Option<Node> {
         let hashslots: HashMap<String, HashData> = HashMap::new();
         let is_master = master.is_none();
-        
+
         let mut node = Node {
             hashslots,
             logger,
             cluster_info: Arc::new(Mutex::new(ClusterInfo::new(
                 Uuid::new_v4(), // Genera un nuevo UUID para el nodo
                 ip,
-                port,              
+                port,
                 (starting_hashlot, finishing_hashlot), // Asignación de hashslots
                 master,                                // Master inicial
             ))),
@@ -140,9 +141,7 @@ impl Node {
     /// Verifica si el nodo actual es master, si lo es su master_id será None.
     pub fn is_master(&self) -> bool {
         let cluster_info = match self.cluster_info.lock() {
-            Ok(info) => {
-                info
-            }
+            Ok(info) => info,
             Err(_) => {
                 // manejar error
                 return false;
@@ -208,10 +207,7 @@ impl Node {
 
         let logger = self.get_logger().clone();
 
-        log_debug!(
-            logger,
-            "Enviando comando a todas las replicas"
-        );
+        log_debug!(logger, "Enviando comando a todas las replicas");
         if let Ok(mut guard) = self.cluster_info.lock() {
             for replica in guard.get_mut_replicas().iter_mut() {
                 if let Err(e) = replica.tx_command(command) {
@@ -234,7 +230,12 @@ impl Node {
         }
     }
 
-    pub fn connect_to_master(cluster_info: ClusterInfoReference, logger: Sender<Vec<u8>>, ip: Ipv4Addr, port: u16) -> Option<TcpStream> {
+    pub fn connect_to_master(
+        cluster_info: ClusterInfoReference,
+        logger: Sender<Vec<u8>>,
+        ip: Ipv4Addr,
+        port: u16,
+    ) -> Option<TcpStream> {
         let addr = format!("{}:{}", ip, port);
         log_info!(&logger, "Conectando al socket del master en {}", addr);
 
@@ -247,19 +248,19 @@ impl Node {
         };
 
         let bytes: Vec<u8>;
-        
+
         if let Ok(cluster) = cluster_info.lock() {
             let message_data = cluster_bus::build_meet_message(cluster);
             bytes = message_data.serialize();
         } else {
-            log_error!(&logger, "No se pudo obtener el lock de cluster_info para enviar MEET");
+            log_error!(
+                &logger,
+                "No se pudo obtener el lock de cluster_info para enviar MEET"
+            );
             return None;
         }
-        
-        let msg = encrypt_message(&bytes)
-            .unwrap_or({
-                bytes
-            });
+
+        let msg = encrypt_message(&bytes).unwrap_or(bytes);
         if let Err(err) = stream.write_all(&msg) {
             log_error!(&logger, "Error enviando mensaje de meet al master: {}", err);
             return None;
@@ -275,18 +276,18 @@ impl Node {
         };
         log_info!(&logger, "PONG recibido del master");
 
-        let master_neighbor = match NeighborNode::from_header(
-            &pong_message.header,
-            &ip.to_string(),
-            port,
-            &stream,
-        ) {
-            Ok(neighbor) => neighbor,
-            Err(err) => {
-                log_error!(&logger, "Error creando NeighborNode desde el header: {}", err);
-                return None;
-            }
-        };
+        let master_neighbor =
+            match NeighborNode::from_header(&pong_message.header, &ip.to_string(), port, &stream) {
+                Ok(neighbor) => neighbor,
+                Err(err) => {
+                    log_error!(
+                        &logger,
+                        "Error creando NeighborNode desde el header: {}",
+                        err
+                    );
+                    return None;
+                }
+            };
 
         if let Ok(mut cluster) = cluster_info.lock() {
             log_debug!(
@@ -294,14 +295,22 @@ impl Node {
                 "Master neighbor creado con id: {}",
                 pong_message.header.node_id
             );
-            log_debug!(&logger, "Seteando master con id {} y puerto {}", pong_message.header.node_id, pong_message.header.port);
+            log_debug!(
+                &logger,
+                "Seteando master con id {} y puerto {}",
+                pong_message.header.node_id,
+                pong_message.header.port
+            );
             cluster.set_master_id(pong_message.header.node_id);
 
             cluster.add_known_node(master_neighbor);
 
             cluster.set_assigned_hashslots(pong_message.header.assigned_hashslots);
         } else {
-            log_error!(&logger, "No se pudo obtener el lock de cluster_info para agregar el master neighbor");
+            log_error!(
+                &logger,
+                "No se pudo obtener el lock de cluster_info para agregar el master neighbor"
+            );
             return None;
         }
 
@@ -318,7 +327,12 @@ impl Node {
         Some(stream)
     }
 
-    pub fn connect_replicas(cluster_info: ClusterInfoReference, logger: Sender<Vec<u8>>, ip: Ipv4Addr, port: u16) {
+    pub fn connect_replicas(
+        cluster_info: ClusterInfoReference,
+        logger: Sender<Vec<u8>>,
+        ip: Ipv4Addr,
+        port: u16,
+    ) {
         let addr = format!("{}:{}", ip, port);
         log_info!(&logger, "Abriendo un socket para replicas en {}", addr);
 
@@ -342,9 +356,13 @@ impl Node {
                         let logger_clone = logger.clone();
                         let cluster_clone = cluster_info.clone();
 
-                        let handle = thread::spawn(move || {                            
-                            cluster_bus::handle_replicas(&logger_clone.clone(), stream, cluster_clone);
-                        });  
+                        let handle = thread::spawn(move || {
+                            cluster_bus::handle_replicas(
+                                &logger_clone.clone(),
+                                stream,
+                                cluster_clone,
+                            );
+                        });
                         log_info!(
                             &logger.clone(),
                             "Termino el handle de la conexion a la replica: {:?}",
@@ -382,11 +400,7 @@ impl Node {
                 let cluster_clone = cluster_info_reference.clone();
 
                 if let Ok(value) = stream {
-                    cluster_bus::handle_cluster_bus(
-                        value,
-                        logger_clone,
-                        cluster_clone
-                    );
+                    cluster_bus::handle_cluster_bus(value, logger_clone, cluster_clone);
                 } else {
                     log_error!(&logger, "Hubo un error al recibir la conexión de un nodo.");
                 }
@@ -452,15 +466,18 @@ impl Node {
     pub fn execute_command(
         &mut self,
         command: String,
-        args: Vec<String>, 
+        args: Vec<String>,
         allow_write: bool,
     ) -> Result<Vec<u8>, CommandError> {
         if args.is_empty() {
             return Err(CommandError::InvalidArrayStringValue);
         }
 
-        if !READ_COMMANDS.contains(command.as_str()) && !self.is_master() && allow_write{
-            println!("No se puede ejecutar el comando {} en un nodo replica", command);
+        if !READ_COMMANDS.contains(command.as_str()) && !self.is_master() && allow_write {
+            println!(
+                "No se puede ejecutar el comando {} en un nodo replica",
+                command
+            );
             return Err(CommandError::InvalidCommand);
         }
 
@@ -623,17 +640,14 @@ impl Node {
         match self.cluster_info.lock() {
             Ok(cluster_info) => match cluster_info.check_hashslots(slot_position) {
                 true => Ok(()),
-                false => Err(Self::moved(
-                    &cluster_info,
-                    slot_position,
-                )),
+                false => Err(Self::moved(&cluster_info, slot_position)),
             },
             Err(_) => Err(CommandError::InvalidNodeClusterMessage),
         }
     }
 
-    pub fn search_hashtag(key: &String) -> Option<String> {
-        let mut key = key.clone();
+    pub fn search_hashtag(key: &str) -> Option<String> {
+        let mut key = key.to_owned();
         match key.find('{') {
             Some(open_bracket) => {
                 let mut substr = key.split_off(open_bracket + 1);
@@ -651,14 +665,12 @@ impl Node {
 
     pub fn moved(cluster_info: &MutexGuard<ClusterInfo>, slot_position: u16) -> CommandError {
         for neighbor in cluster_info.get_known_nodes().iter() {
-            if neighbor.check_hashslots(slot_position) && neighbor.get_master_id() == Some(Uuid::from_u128(0)){
-                return CommandError::MovedError(
-                    slot_position,
-                    neighbor.get_addr_for_moved(),
-                );
+            if neighbor.check_hashslots(slot_position)
+                && neighbor.get_master_id() == Some(Uuid::from_u128(0))
+            {
+                return CommandError::MovedError(slot_position, neighbor.get_addr_for_moved());
             }
         }
         CommandError::InvalidNodeClusterMessage
     }
 }
-

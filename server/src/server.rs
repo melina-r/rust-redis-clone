@@ -7,10 +7,10 @@ use crate::logs::{log_debug, log_error, log_info, log_warning};
 use crate::node::redis_node::Node;
 use crate::node::{self};
 use channels::channel_controller::ChannelController;
-use encrypted_connection::encryption::{decrypt_message, encrypt_message};
 use core::str;
+use encrypted_connection::encryption::{decrypt_message, encrypt_message};
 use node::master::Master;
-use protocol::parser::{self, Parser};
+use protocol::parser::Parser;
 use protocol::resp_value::RespValue;
 use protocol::serializer::Serializer;
 use server::config::config_struct::{Config, ConfigParameter};
@@ -74,7 +74,11 @@ impl Server {
         };
 
         let master = if let Some(master_addr) = replication {
-            log_info!(log_channel, "Iniciando replicación con el master: {}", master_addr);
+            log_info!(
+                log_channel,
+                "Iniciando replicación con el master: {}",
+                master_addr
+            );
             if let Some(master) = Server::create_master(master_addr, &log_channel) {
                 log_info!(log_channel, "Master creado correctamente.");
                 Some(master)
@@ -204,7 +208,11 @@ impl Server {
         };
 
         if let Ok(node_guard) = node.lock() {
-            log_debug!(logger, "Vamos a conectar al nodo master: {} dentro del start_replication del server", master.get_addr());
+            log_debug!(
+                logger,
+                "Vamos a conectar al nodo master: {} dentro del start_replication del server",
+                master.get_addr()
+            );
             master.connect_to_master(node_guard.get_cluster_info(), logger.clone());
         } else {
             log_error!(
@@ -359,7 +367,12 @@ impl Server {
         None
     }
 
-    fn handle_commands(stream: &mut TcpStream, logger: &Sender<Vec<u8>>, node: Arc<Mutex<Node>>, allow_write: bool) {
+    fn handle_commands(
+        stream: &mut TcpStream,
+        logger: &Sender<Vec<u8>>,
+        node: Arc<Mutex<Node>>,
+        allow_write: bool,
+    ) {
         let mut buffer = [0; 2048];
         let mut bytes_read = read_from_stream(stream, &mut buffer, logger);
         while bytes_read != 0 {
@@ -503,7 +516,12 @@ impl Server {
         });
     }
 
-    fn match_command(node: &mut Node, mut msg: Vec<String>, logger: &Sender<Vec<u8>>, allow_write: bool) -> Vec<u8> {
+    fn match_command(
+        node: &mut Node,
+        mut msg: Vec<String>,
+        logger: &Sender<Vec<u8>>,
+        allow_write: bool,
+    ) -> Vec<u8> {
         let serializer = Serializer::new();
         let command = msg.remove(0).to_ascii_lowercase();
         log_info!(logger, "Comando recibido: {}", command);
@@ -586,16 +604,15 @@ fn read_from_stream(
 ) -> usize {
     match stream.read(buffer) {
         Ok(value) => {
-            let msg = decrypt_message(&buffer[..value])
-                .unwrap_or_else(|_| {
-                    println!("Error al desencriptar el mensaje");
-                    buffer[..value].to_vec()
-                });
+            let msg = decrypt_message(&buffer[..value]).unwrap_or_else(|_| {
+                println!("Error al desencriptar el mensaje");
+                buffer[..value].to_vec()
+            });
             let msg_len = msg.len().min(buffer.len());
             buffer[..msg_len].copy_from_slice(&msg[..msg_len]);
 
             msg_len
-        },
+        }
         Err(_) => {
             log_error!(logger, "Hubo un error al leer del socket.");
             usize::MIN
@@ -604,7 +621,6 @@ fn read_from_stream(
 }
 
 fn send_response(stream: &mut TcpStream, response: Vec<u8>, logger: &Sender<Vec<u8>>) {
-    let mut parser = Parser::new();
     let msg = encrypt_message(&response).unwrap_or_else(|_| {
         println!("Error al encriptar el mensaje");
         response.clone()

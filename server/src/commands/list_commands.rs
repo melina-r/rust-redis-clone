@@ -589,13 +589,18 @@ pub mod list {
 
 #[cfg(test)]
 mod test {
-    use crate::{
-        commands::errors::CommandError, commands::list_commands::list::*,
-    };
+    use crate::{commands::errors::CommandError, commands::list_commands::list::*};
     use hashdata::HashData;
-    use std::{collections::{HashMap, VecDeque}, vec};
+    use std::{
+        collections::{HashMap, VecDeque},
+        vec,
+    };
 
-    fn compare_lists(hashslots: &mut HashMap<String, HashData>, key: String, elements: Vec<String>) {
+    fn compare_lists(
+        hashslots: &mut HashMap<String, HashData>,
+        key: String,
+        elements: Vec<String>,
+    ) {
         let mut list = VecDeque::new();
         let mut list_referencing = &mut list;
         if let Some(HashData::List(val)) = hashslots.get_mut(&key) {
@@ -944,7 +949,7 @@ mod test {
 
     #[test]
     fn test16_rpop_returns_nil_bulk_if_key_invalid() -> Result<(), CommandError> {
-                let mut hashslots = HashMap::new();
+        let mut hashslots = HashMap::new();
 
         let pop_message: Vec<String> = vec!["Herramientas".to_string(), "2".to_string()];
 
@@ -957,7 +962,7 @@ mod test {
 
     #[test]
     fn test17_lmove_pops_correctly_right() -> Result<(), CommandError> {
-                let mut hashslots = HashMap::new();
+        let mut hashslots = HashMap::new();
         let source_list: Vec<String> = vec![
             "Herramientas".to_string(),
             "pala".to_string(),
@@ -986,7 +991,7 @@ mod test {
 
     #[test]
     fn test18_lmove_pops_correctly_left() -> Result<(), CommandError> {
-                let mut hashslots = HashMap::new();
+        let mut hashslots = HashMap::new();
         let source_list: Vec<String> = vec![
             "Herramientas".to_string(),
             "pala".to_string(),
@@ -1016,7 +1021,7 @@ mod test {
 
     #[test]
     fn test19_lmove_pushes_correctly_right() -> Result<(), CommandError> {
-                let mut hashslots = HashMap::new();
+        let mut hashslots = HashMap::new();
         let source_list: Vec<String> = vec![
             "Herramientas".to_string(),
             "pala".to_string(),
@@ -1046,7 +1051,7 @@ mod test {
 
     #[test]
     fn test20_lmove_pushes_correctly_left() -> Result<(), CommandError> {
-                let mut hashslots = HashMap::new();
+        let mut hashslots = HashMap::new();
         let source_list: Vec<String> = vec![
             "Herramientas".to_string(),
             "pala".to_string(),
@@ -1079,7 +1084,7 @@ mod test {
     }
     #[test]
     fn test21_lmove_used_in_the_same_list() -> Result<(), CommandError> {
-                let mut hashslots = HashMap::new();
+        let mut hashslots = HashMap::new();
         let source_list: Vec<String> = vec![
             "Herramientas".to_string(),
             "pala".to_string(),
@@ -1110,7 +1115,7 @@ mod test {
 
     #[test]
     fn test22_lmove_returns_nil_on_non_existing_source() -> Result<(), CommandError> {
-                let mut hashslots = HashMap::new();
+        let mut hashslots = HashMap::new();
 
         let move_message: Vec<String> = vec![
             "Herramientas".to_string(),
@@ -1127,7 +1132,7 @@ mod test {
 
     #[test]
     fn test23_linsert_after_a_pivot() -> Result<(), CommandError> {
-                let mut hashslots = HashMap::new();
+        let mut hashslots = HashMap::new();
         let source_list: Vec<String> = vec![
             "Herramientas".to_string(),
             "pala".to_string(),
@@ -1159,7 +1164,7 @@ mod test {
 
     #[test]
     fn test24_linsert_before_a_pivot() -> Result<(), CommandError> {
-                let mut hashslots = HashMap::new();
+        let mut hashslots = HashMap::new();
         let source_list: Vec<String> = vec![
             "Herramientas".to_string(),
             "pala".to_string(),
@@ -1190,7 +1195,7 @@ mod test {
 
     #[test]
     fn test25_lindex_with_positive_index() -> Result<(), CommandError> {
-                let mut hashslots = HashMap::new();
+        let mut hashslots = HashMap::new();
         let source_list: Vec<String> = vec![
             "Herramientas".to_string(),
             "llave_allen".to_string(),
@@ -1210,7 +1215,7 @@ mod test {
 
     #[test]
     fn test26_lindex_with_negative_index() -> Result<(), CommandError> {
-                let mut hashslots = HashMap::new();
+        let mut hashslots = HashMap::new();
         let source_list: Vec<String> = vec![
             "Herramientas".to_string(),
             "llave_allen".to_string(),
@@ -1230,7 +1235,7 @@ mod test {
 
     #[test]
     fn test27_lindex_with_positive_out_of_bounds_index() -> Result<(), CommandError> {
-                let mut hashslots = HashMap::new();
+        let mut hashslots = HashMap::new();
         let source_list: Vec<String> = vec![
             "Herramientas".to_string(),
             "llave_allen".to_string(),
@@ -1250,7 +1255,7 @@ mod test {
 
     #[test]
     fn test28_lindex_with_negative_out_of_bounds_index() -> Result<(), CommandError> {
-                let mut hashslots = HashMap::new();
+        let mut hashslots = HashMap::new();
         let source_list: Vec<String> = vec![
             "Herramientas".to_string(),
             "llave_allen".to_string(),
@@ -1270,7 +1275,7 @@ mod test {
 
     #[test]
     fn test29_ltrim_with_positive_start_and_end() -> Result<(), CommandError> {
-                let mut hashslots = HashMap::new();
+        let mut hashslots = HashMap::new();
         let source_list: Vec<String> = vec![
             "Herramientas".to_string(),
             "llave_allen".to_string(),
@@ -1293,7 +1298,7 @@ mod test {
 
     #[test]
     fn test30_ltrim_with_negative_start_and_end() -> Result<(), CommandError> {
-                let mut hashslots = HashMap::new();
+        let mut hashslots = HashMap::new();
         let source_list: Vec<String> = vec![
             "Herramientas".to_string(),
             "llave_allen".to_string(),
@@ -1319,7 +1324,7 @@ mod test {
 
     #[test]
     fn test31_ltrim_removes_key_if_start_greater_than_end() -> Result<(), CommandError> {
-                let mut hashslots = HashMap::new();
+        let mut hashslots = HashMap::new();
         let source_list: Vec<String> = vec![
             "Herramientas".to_string(),
             "llave_allen".to_string(),
@@ -1341,7 +1346,7 @@ mod test {
 
     #[test]
     fn test32_ltrim_removes_key_if_start_greater_than_list_len() -> Result<(), CommandError> {
-                let mut hashslots = HashMap::new();
+        let mut hashslots = HashMap::new();
         let source_list: Vec<String> = vec![
             "Herramientas".to_string(),
             "llave_allen".to_string(),
@@ -1363,7 +1368,7 @@ mod test {
 
     #[test]
     fn test33_lrem_with_positive_count() -> Result<(), CommandError> {
-                let mut hashslots = HashMap::new();
+        let mut hashslots = HashMap::new();
         let source_list: Vec<String> = vec![
             "Herramientas".to_string(),
             "pala".to_string(),
@@ -1394,7 +1399,7 @@ mod test {
 
     #[test]
     fn test34_lrem_with_negative_count() -> Result<(), CommandError> {
-                let mut hashslots = HashMap::new();
+        let mut hashslots = HashMap::new();
         let source_list: Vec<String> = vec![
             "Herramientas".to_string(),
             "pala".to_string(),
@@ -1425,7 +1430,7 @@ mod test {
 
     #[test]
     fn test35_lrem_remove_all() -> Result<(), CommandError> {
-                let mut hashslots = HashMap::new();
+        let mut hashslots = HashMap::new();
         let source_list: Vec<String> = vec![
             "Herramientas".to_string(),
             "pala".to_string(),
@@ -1452,7 +1457,7 @@ mod test {
 
     #[test]
     fn test36_lrange_with_positive_start_and_end() -> Result<(), CommandError> {
-                let mut hashslots = HashMap::new();
+        let mut hashslots = HashMap::new();
         let source_list: Vec<String> = vec![
             "Herramientas".to_string(),
             "llave_allen".to_string(),
@@ -1482,7 +1487,7 @@ mod test {
 
     #[test]
     fn test37_lrange_with_negative_start_and_end() -> Result<(), CommandError> {
-                let mut hashslots = HashMap::new();
+        let mut hashslots = HashMap::new();
         let source_list: Vec<String> = vec![
             "Herramientas".to_string(),
             "llave_allen".to_string(),
@@ -1512,7 +1517,7 @@ mod test {
 
     #[test]
     fn test38_lrange_with_complete_range() -> Result<(), CommandError> {
-                let mut hashslots = HashMap::new();
+        let mut hashslots = HashMap::new();
         let source_list: Vec<String> = vec![
             "Herramientas".to_string(),
             "llave_allen".to_string(),
@@ -1536,4 +1541,3 @@ mod test {
         Ok(())
     }
 }
- 

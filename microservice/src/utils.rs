@@ -1,6 +1,9 @@
-use std::{collections::HashMap, sync::{Arc, Mutex}};
-use crate::{document::Document, file::File, redis_router::RedisRouter};
 use crate::spreadsheet::SpreadSheet;
+use crate::{document::Document, file::File, redis_router::RedisRouter};
+use std::{
+    collections::HashMap,
+    sync::{Arc, Mutex},
+};
 
 pub const DOCUMENTS_REDIS_KEY: &str = "documents";
 pub const SPREADSHEETS_REDIS_KEY: &str = "spreadsheets";

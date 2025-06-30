@@ -75,9 +75,9 @@ pub mod channel {
         let subscriptions_count = controller.get_subscriptions_count(id);
 
         for channel in controller.channels.values_mut() {
-            if channel.is_subscribed(id) && channel
-                    .remove_subscriber(id, subscriptions_count)
-                    .is_err() {
+            if channel.is_subscribed(id)
+                && channel.remove_subscriber(id, subscriptions_count).is_err()
+            {
                 println!("hubo un error al desubscribir al cliente: {}", id);
                 return Err(CommandError::InvalidCommand);
             }

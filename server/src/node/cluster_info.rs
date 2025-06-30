@@ -17,14 +17,14 @@ pub struct ClusterInfo {
     config_epoch: u64,
     assigned_hashslots: (u16, u16),
     master: Option<Master>,
-    known_nodes: Vec<NeighborNode>, 
+    known_nodes: Vec<NeighborNode>,
     replicas: Vec<Replica>,
     last_ping: u64, //String,
     last_pong: u64, //String,
-    last_vote_epoch: u64, 
+    last_vote_epoch: u64,
     link_state: bool,
     failover_auth_count: u8,
-    failover_auth_epoch: u64
+    failover_auth_epoch: u64,
 }
 
 impl ClusterInfo {
@@ -33,7 +33,7 @@ impl ClusterInfo {
         ip: Ipv4Addr,
         port: u16,
         assigned_hashslots: (u16, u16),
-        master: Option<Master>
+        master: Option<Master>,
     ) -> Self {
         ClusterInfo {
             node_id,
@@ -210,10 +210,7 @@ impl ClusterInfo {
         if let Some(master) = &mut self.master {
             master.set_port(master_port);
         } else {
-            self.master = Some(Master::new(
-                Ipv4Addr::UNSPECIFIED,
-                master_port,
-            ));
+            self.master = Some(Master::new(Ipv4Addr::UNSPECIFIED, master_port));
         }
     }
 
@@ -233,7 +230,11 @@ impl ClusterInfo {
     }
 
     pub fn add_replica(&mut self, replica: Replica) {
-        if self.replicas.iter().any(|r| r.get_node_id() == replica.get_node_id()) {
+        if self
+            .replicas
+            .iter()
+            .any(|r| r.get_node_id() == replica.get_node_id())
+        {
             return;
         }
         self.replicas.push(replica);

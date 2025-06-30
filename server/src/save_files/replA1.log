@@ -432,3 +432,47 @@
 30/06/2025 - 15:53:04 [WARN] Nodo 127.0.0.1:16397 está desconectado, no se enviará PING
 30/06/2025 - 15:53:04 [INFO] PONG recibido de nodo: 8b7202f2-51bc-459a-9c48-0da09c68bc6d
 30/06/2025 - 15:53:04 [INFO] PONG recibido de nodo: af8ef666-ac35-4a49-ada7-9933e5f1f2df
+30/06/2025 - 16:01:53 [INFO] Server conectado. Esperando conexiones...
+30/06/2025 - 16:01:53 [INFO] Iniciando replicación con el master: 127.0.0.1:17379
+30/06/2025 - 16:01:53 [INFO] A punto de conectar al nodo maestro: 127.0.0.1:17379
+30/06/2025 - 16:01:53 [INFO] Master creado correctamente.
+30/06/2025 - 16:01:53 [INFO] Nodo creado con ID: 5d12ce5d-71ab-4a3f-a63f-f935fcdca8de
+30/06/2025 - 16:01:53 [INFO] Escuchando comandos del master en el puerto de replicacion: 127.0.0.1:7378
+30/06/2025 - 16:01:53 [DEBUG] Vamos a conectar al nodo master: 127.0.0.1:17379 dentro del start_replication del server
+30/06/2025 - 16:01:53 [INFO] Conectando al nodo maestro: 127.0.0.1
+30/06/2025 - 16:01:53 [INFO] Conectando al socket del master en 127.0.0.1:17379
+30/06/2025 - 16:01:53 [INFO] Mensaje MEET enviado al master en 127.0.0.1:17379
+30/06/2025 - 16:01:53 [DEBUG] Bytes leídos para el pong del master: 86
+30/06/2025 - 16:01:53 [INFO] PONG recibido del master
+30/06/2025 - 16:01:53 [DEBUG] Master neighbor creado con id: 213b7aa9-d5a9-4966-a763-93b41e89bd0d
+30/06/2025 - 16:01:53 [DEBUG] Seteando master con id 213b7aa9-d5a9-4966-a763-93b41e89bd0d y puerto 16379
+30/06/2025 - 16:01:53 [DEBUG] Conexion al nodo maestro establecida.
+30/06/2025 - 16:01:53 [INFO] El nodo es REPLICA. No se deben aceptar conexiones de clientes.
+30/06/2025 - 16:01:53 [INFO] Hilo de recepción de mensajes iniciado
+30/06/2025 - 16:02:03 [INFO] Conexion establecida con el nodo maestro: 127.0.0.1:17379
+30/06/2025 - 16:02:03 [DEBUG] Pudimos conectar al nodo master.
+30/06/2025 - 16:02:04 [INFO] Comando recibido: neighbors
+30/06/2025 - 16:02:04 [INFO] Comando recibido: neighbors
+30/06/2025 - 16:02:04 [DEBUG] Obteniendo vecinos del nodo
+30/06/2025 - 16:02:04 [DEBUG] Vecinos obtenidos: ["REPLICA OF: 00000000-0000-0000-0000-000000000000 213b7aa9-d5a9-4966-a763-93b41e89bd0d 127.0.0.1:17379 0-5461 1751310113631 1751310113631 0"]
+30/06/2025 - 16:02:07 [INFO] Comando recibido: replicas
+30/06/2025 - 16:02:07 [INFO] Comando recibido: replicas
+30/06/2025 - 16:02:07 [DEBUG] Obteniendo réplicas del nodo
+30/06/2025 - 16:02:07 [DEBUG] No hay réplicas registradas
+30/06/2025 - 16:02:23 [INFO] PING enviado a 127.0.0.1:17379
+30/06/2025 - 16:02:23 [INFO] PONG recibido de nodo: 213b7aa9-d5a9-4966-a763-93b41e89bd0d
+30/06/2025 - 16:02:29 [INFO] Comando recibido: neighbos
+30/06/2025 - 16:02:29 [INFO] Comando recibido: neighbos
+30/06/2025 - 16:02:32 [INFO] Comando recibido: neighbors
+30/06/2025 - 16:02:32 [INFO] Comando recibido: neighbors
+30/06/2025 - 16:02:32 [DEBUG] Obteniendo vecinos del nodo
+30/06/2025 - 16:02:32 [DEBUG] Vecinos obtenidos: ["REPLICA OF: 00000000-0000-0000-0000-000000000000 213b7aa9-d5a9-4966-a763-93b41e89bd0d 127.0.0.1:17379 0-5461 1751310143629 1751310143619 0"]
+30/06/2025 - 16:02:44 [INFO] PING actualizado para nodo: 213b7aa9-d5a9-4966-a763-93b41e89bd0d
+30/06/2025 - 16:02:51 [ERROR] Hubo un error al leer del socket.
+30/06/2025 - 16:02:51 [WARN] Se ha cerrado la conexion con el cliente.
+30/06/2025 - 16:02:51 [DEBUG] Terminamos de manejar los comandos del nodo maestro.
+30/06/2025 - 16:02:51 [ERROR] Error leyendo del stream: Se ha forzado la interrupción de una conexión existente por el host remoto. (os error 10054)
+30/06/2025 - 16:02:51 [INFO] El nodo master se ha desconectado, iniciando proceso de promoción
+30/06/2025 - 16:02:51 [INFO] Iniciando proceso de failover
+30/06/2025 - 16:02:51 [INFO] Aumentamos el config_epoch para iniciar la elección: 1
+30/06/2025 - 16:02:51 [INFO] Esperamos un tiempo prudente para que todos los nodos se enteren que el master está caído.

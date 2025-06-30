@@ -10,14 +10,15 @@ pub struct ClusterNode {
 }
 
 impl ClusterNode {
-
     pub fn new(address: &str) -> Result<ClusterNode, String> {
         let parts: Vec<&str> = address.split(':').collect();
         if parts.len() != 2 {
             return Err("Dirección inválida, debe ser 'ip:port'".to_string());
         }
         let ip = parts[0].parse().map_err(|_| "IP inválida".to_string())?;
-        let port = parts[1].parse().map_err(|_| "Puerto inválido".to_string())?;
+        let port = parts[1]
+            .parse()
+            .map_err(|_| "Puerto inválido".to_string())?;
 
         let mut client = Client::new(address).ok_or("Fallo al crear el cliente".to_string())?;
         start_commands_connection(&mut client)?;
@@ -37,29 +38,28 @@ impl ClusterNode {
         match send_message(&mut self.client, message) {
             Ok(resp) => Ok(resp),
             Err(e) => {
-
-                self.connect_node().map_err(|_| RedisRouterError::NodeConnectionError(self.get_addr()))?;
+                self.connect_node()
+                    .map_err(|_| RedisRouterError::NodeConnectionError(self.get_addr()))?;
 
                 println!("Error al enviar comando: {}", e);
-                send_message(&mut self.client, message).map_err(|_| RedisRouterError::NodeConnectionError(self.get_addr()))
+                send_message(&mut self.client, message)
+                    .map_err(|_| RedisRouterError::NodeConnectionError(self.get_addr()))
             }
         }
     }
 
     pub fn connect_node(&mut self) -> Result<(), RedisRouterError> {
-
         let addr = self.get_addr();
 
-        let mut client = Client::new(&addr).ok_or(RedisRouterError::NodeConnectionError(addr.clone()))?;
-        // 
-        
+        let mut client =
+            Client::new(&addr).ok_or(RedisRouterError::NodeConnectionError(addr.clone()))?;
+        //
+
         let _ = start_commands_connection(&mut client);
         self.client = client;
 
         Ok(())
     }
-
-    
 }
 
 fn start_commands_connection(client: &mut Client) -> Result<(), String> {
@@ -72,7 +72,8 @@ fn start_commands_connection(client: &mut Client) -> Result<(), String> {
 fn send_message(client: &mut Client, message: &str) -> Result<RespValue, String> {
     // Enviar el mensaje
     println!("Enviando mensaje: {}", message);
-    client.send_message(message)
+    client
+        .send_message(message)
         .map_err(|e| format!("Error al enviar mensaje: {}", e))?;
 
     // Leer la respuesta

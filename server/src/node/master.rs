@@ -1,12 +1,10 @@
-use std::{
-    net::{Ipv4Addr},
-    sync::{mpsc::Sender},
-};
+use std::{net::Ipv4Addr, sync::mpsc::Sender};
 
 use uuid::Uuid;
 
 use crate::{
-    logs::{log_debug, log_info}, node::{cluster_info::ClusterInfoReference, redis_node::Node}
+    logs::{log_debug, log_info},
+    node::{cluster_info::ClusterInfoReference, redis_node::Node},
 };
 
 #[derive(Clone)]

@@ -12,7 +12,7 @@ pub struct GossipEntry {
     pub port: u16,
     pub last_ping_sent: u64,
     pub last_ping_received: u64,
-    pub link_state: u8
+    pub link_state: u8,
 }
 
 impl GossipEntry {
@@ -98,7 +98,7 @@ impl GossipEntry {
             port,
             last_ping_sent,
             last_ping_received,
-            link_state
+            link_state,
         })
     }
 }
