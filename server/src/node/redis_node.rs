@@ -587,7 +587,7 @@ impl Node {
             }
             "mset" => {
                 for (i, arg) in args.iter().enumerate().take(args.len() - 1) {
-                    if i & 2 == 0 {
+                    if i % 2 == 0 {
                         self.is_in_hashlot(arg)?;
                     }
                 }
@@ -651,7 +651,7 @@ impl Node {
 
     pub fn moved(cluster_info: &MutexGuard<ClusterInfo>, slot_position: u16) -> CommandError {
         for neighbor in cluster_info.get_known_nodes().iter() {
-            if neighbor.check_hashslots(slot_position) && neighbor.get_master_id() != Some(Uuid::from_u128(0)){
+            if neighbor.check_hashslots(slot_position) && neighbor.get_master_id() == Some(Uuid::from_u128(0)){
                 return CommandError::MovedError(
                     slot_position,
                     neighbor.get_addr_for_moved(),

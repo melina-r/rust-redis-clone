@@ -86,7 +86,6 @@ impl App for DocumentEditor {
                     &format!("update|{}|{}", self.user, self.diff_text),
                 ).unwrap();
             }
-            ui.label(self.diff_text.clone());
         });
     }
 }
