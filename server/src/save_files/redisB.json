@@ -1,3 +1,4 @@
 {
-
+  "{prueba2.docx}users": {"type": "Set", "value": ["felipe"]},
+  "{prueba2.docx}content": {"type": "Text", "value": "prueba2"}
 }

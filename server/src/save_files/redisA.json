@@ -1,3 +1,7 @@
 {
-  "98": {"type": "Set", "value": ["1", "123"]}
+  "{felipe}password": {"type": "Text", "value": "123"},
+  "spreadsheets": {"type": "List", "value": ["prueba.csv"]},
+  "{felipe}mail": {"type": "Text", "value": "0"},
+  "{felipe}name": {"type": "Text", "value": "felipe"},
+  "documents": {"type": "List", "value": ["ultima.docx", "prueba2.docx", "hola.docx"]}
 }

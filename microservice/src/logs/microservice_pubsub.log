@@ -1,0 +1,1090 @@
+30/06/2025 - 14:34:30 [INFO] Iniciando thread de PUB/SUB
+30/06/2025 - 14:34:30 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:34:56 [INFO] Recibidos 102 bytes: 
+30/06/2025 - 14:34:56 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("register|felipe|123|felipe|0"))]))
+30/06/2025 - 14:34:56 [INFO] [MENSAJE DE CANAL DE CONTROL] register|felipe|123|felipe|0
+30/06/2025 - 14:34:56 [INFO] Usuario creado con exito: felipe
+30/06/2025 - 14:34:56 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:34:56 [INFO] Recibidos 96 bytes: 
+30/06/2025 - 14:34:56 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("user_registered|felipe"))]))
+30/06/2025 - 14:34:56 [INFO] [MENSAJE DE CANAL DE CONTROL] user_registered|felipe
+30/06/2025 - 14:34:56 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:35:02 [INFO] Recibidos 89 bytes: 
+30/06/2025 - 14:35:02 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("login|felip|123"))]))
+30/06/2025 - 14:35:02 [INFO] [MENSAJE DE CANAL DE CONTROL] login|felip|123
+30/06/2025 - 14:35:02 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:35:02 [INFO] Recibidos 97 bytes: 
+30/06/2025 - 14:35:02 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("non_existent_user|felip"))]))
+30/06/2025 - 14:35:02 [INFO] [MENSAJE DE CANAL DE CONTROL] non_existent_user|felip
+30/06/2025 - 14:35:02 [WARN] Tipo de mensaje de control no reconocido: non_existent_user|felip
+30/06/2025 - 14:35:02 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:35:06 [INFO] Recibidos 90 bytes: 
+30/06/2025 - 14:35:06 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("login|felipe|123"))]))
+30/06/2025 - 14:35:06 [INFO] [MENSAJE DE CANAL DE CONTROL] login|felipe|123
+30/06/2025 - 14:35:06 [INFO] Login exitoso de usuario: felipe
+30/06/2025 - 14:35:06 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:35:06 [INFO] Recibidos 97 bytes: 
+30/06/2025 - 14:35:06 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("successful_login|felipe"))]))
+30/06/2025 - 14:35:06 [INFO] [MENSAJE DE CANAL DE CONTROL] successful_login|felipe
+30/06/2025 - 14:35:06 [WARN] Tipo de mensaje de control no reconocido: successful_login|felipe
+30/06/2025 - 14:35:06 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:35:07 [INFO] Recibidos 88 bytes: 
+30/06/2025 - 14:35:07 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("list_documents"))]))
+30/06/2025 - 14:35:07 [INFO] [MENSAJE DE CANAL DE CONTROL] list_documents
+30/06/2025 - 14:35:07 [INFO] Documentos presentes: 
+30/06/2025 - 14:35:07 [INFO] Enviando los documentos activos.
+30/06/2025 - 14:35:07 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:35:07 [INFO] Recibidos 94 bytes: 
+30/06/2025 - 14:35:07 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("available_documents|"))]))
+30/06/2025 - 14:35:07 [INFO] [MENSAJE DE CANAL DE CONTROL] available_documents|
+30/06/2025 - 14:35:07 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:35:16 [INFO] Recibidos 97 bytes: 
+30/06/2025 - 14:35:16 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("create|felipe|hola.docx"))]))
+30/06/2025 - 14:35:16 [INFO] [MENSAJE DE CANAL DE CONTROL] create|felipe|hola.docx
+30/06/2025 - 14:35:16 [INFO] Suscribiendo al canal del documento: hola.docx
+30/06/2025 - 14:35:16 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:35:16 [INFO] Recibidos 103 bytes: 
+30/06/2025 - 14:35:16 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("available_documents|hola.docx"))]))
+30/06/2025 - 14:35:16 [INFO] [MENSAJE DE CANAL DE CONTROL] available_documents|hola.docx
+30/06/2025 - 14:35:16 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:35:18 [INFO] Recibidos 78 bytes: 
+30/06/2025 - 14:35:18 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("hola.docx")), BulkString(Some("join|felipe"))]))
+30/06/2025 - 14:35:18 [INFO] [MENSAJE DE DOCUMENTO] Canal: hola.docx, Contenido: join|felipe
+30/06/2025 - 14:35:18 [INFO] Mensaje de documento recibido en canal "hola.docx": join|felipe
+30/06/2025 - 14:35:18 [INFO] Usuario 'felipe' quiere unirse al documento 'hola.docx'
+30/06/2025 - 14:35:18 [INFO] Usuario 'felipe' agregado al documento 'hola.docx'
+30/06/2025 - 14:35:18 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:35:19 [INFO] Recibidos 92 bytes: 
+30/06/2025 - 14:35:19 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("hola.docx")), BulkString(Some("update|felipe|INSERT:0:p-"))]))
+30/06/2025 - 14:35:19 [INFO] [MENSAJE DE DOCUMENTO] Canal: hola.docx, Contenido: update|felipe|INSERT:0:p-
+30/06/2025 - 14:35:19 [INFO] Mensaje de documento recibido en canal "hola.docx": update|felipe|INSERT:0:p-
+30/06/2025 - 14:35:19 [INFO] Contenido del documento 'hola.docx' actualizado: INSERT:0:p-
+30/06/2025 - 14:35:19 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:35:19 [INFO] Recibidos 92 bytes: 
+30/06/2025 - 14:35:19 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("hola.docx")), BulkString(Some("update|felipe|INSERT:1:r-"))]))
+30/06/2025 - 14:35:19 [INFO] [MENSAJE DE DOCUMENTO] Canal: hola.docx, Contenido: update|felipe|INSERT:1:r-
+30/06/2025 - 14:35:19 [INFO] Mensaje de documento recibido en canal "hola.docx": update|felipe|INSERT:1:r-
+30/06/2025 - 14:35:19 [INFO] Contenido del documento 'hola.docx' actualizado: INSERT:1:r-
+30/06/2025 - 14:35:19 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:35:19 [INFO] Recibidos 92 bytes: 
+30/06/2025 - 14:35:19 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("hola.docx")), BulkString(Some("update|felipe|INSERT:2:u-"))]))
+30/06/2025 - 14:35:19 [INFO] [MENSAJE DE DOCUMENTO] Canal: hola.docx, Contenido: update|felipe|INSERT:2:u-
+30/06/2025 - 14:35:19 [INFO] Mensaje de documento recibido en canal "hola.docx": update|felipe|INSERT:2:u-
+30/06/2025 - 14:35:19 [INFO] Contenido del documento 'hola.docx' actualizado: INSERT:2:u-
+30/06/2025 - 14:35:19 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:35:19 [INFO] Recibidos 92 bytes: 
+30/06/2025 - 14:35:19 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("hola.docx")), BulkString(Some("update|felipe|INSERT:3:e-"))]))
+30/06/2025 - 14:35:19 [INFO] [MENSAJE DE DOCUMENTO] Canal: hola.docx, Contenido: update|felipe|INSERT:3:e-
+30/06/2025 - 14:35:19 [INFO] Mensaje de documento recibido en canal "hola.docx": update|felipe|INSERT:3:e-
+30/06/2025 - 14:35:19 [INFO] Contenido del documento 'hola.docx' actualizado: INSERT:3:e-
+30/06/2025 - 14:35:19 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:35:19 [INFO] Recibidos 92 bytes: 
+30/06/2025 - 14:35:19 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("hola.docx")), BulkString(Some("update|felipe|INSERT:4:b-"))]))
+30/06/2025 - 14:35:19 [INFO] [MENSAJE DE DOCUMENTO] Canal: hola.docx, Contenido: update|felipe|INSERT:4:b-
+30/06/2025 - 14:35:19 [INFO] Mensaje de documento recibido en canal "hola.docx": update|felipe|INSERT:4:b-
+30/06/2025 - 14:35:19 [INFO] Contenido del documento 'hola.docx' actualizado: INSERT:4:b-
+30/06/2025 - 14:35:19 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:35:20 [INFO] Recibidos 92 bytes: 
+30/06/2025 - 14:35:20 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("hola.docx")), BulkString(Some("update|felipe|INSERT:5:a-"))]))
+30/06/2025 - 14:35:20 [INFO] [MENSAJE DE DOCUMENTO] Canal: hola.docx, Contenido: update|felipe|INSERT:5:a-
+30/06/2025 - 14:35:20 [INFO] Mensaje de documento recibido en canal "hola.docx": update|felipe|INSERT:5:a-
+30/06/2025 - 14:35:20 [INFO] Contenido del documento 'hola.docx' actualizado: INSERT:5:a-
+30/06/2025 - 14:35:20 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:35:21 [INFO] Recibidos 78 bytes: 
+30/06/2025 - 14:35:21 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("hola.docx")), BulkString(Some("exit|felipe"))]))
+30/06/2025 - 14:35:21 [INFO] [MENSAJE DE DOCUMENTO] Canal: hola.docx, Contenido: exit|felipe
+30/06/2025 - 14:35:21 [INFO] Mensaje de documento recibido en canal "hola.docx": exit|felipe
+30/06/2025 - 14:35:21 [INFO] Usuario 'felipe' salio del documento 'hola.docx'
+30/06/2025 - 14:35:21 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:35:21 [INFO] Recibidos 89 bytes: 
+30/06/2025 - 14:35:21 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("hola.docx")), BulkString(Some("active_document_users|"))]))
+30/06/2025 - 14:35:21 [INFO] [MENSAJE DE DOCUMENTO] Canal: hola.docx, Contenido: active_document_users|
+30/06/2025 - 14:35:21 [INFO] Mensaje de documento recibido en canal "hola.docx": active_document_users|
+30/06/2025 - 14:35:21 [WARN] Tipo de mensaje no reconocido: active_document_users|
+30/06/2025 - 14:35:21 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:37:02 [INFO] Recibidos 78 bytes: 
+30/06/2025 - 14:37:02 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("hola.docx")), BulkString(Some("join|felipe"))]))
+30/06/2025 - 14:37:02 [INFO] [MENSAJE DE DOCUMENTO] Canal: hola.docx, Contenido: join|felipe
+30/06/2025 - 14:37:02 [INFO] Mensaje de documento recibido en canal "hola.docx": join|felipe
+30/06/2025 - 14:37:02 [INFO] Usuario 'felipe' quiere unirse al documento 'hola.docx'
+30/06/2025 - 14:37:02 [INFO] Usuario 'felipe' agregado al documento 'hola.docx'
+30/06/2025 - 14:37:02 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:37:04 [INFO] Recibidos 92 bytes: 
+30/06/2025 - 14:37:04 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("hola.docx")), BulkString(Some("update|felipe|INSERT:6: -"))]))
+30/06/2025 - 14:37:04 [INFO] [MENSAJE DE DOCUMENTO] Canal: hola.docx, Contenido: update|felipe|INSERT:6: -
+30/06/2025 - 14:37:04 [INFO] Mensaje de documento recibido en canal "hola.docx": update|felipe|INSERT:6: -
+30/06/2025 - 14:37:04 [INFO] Contenido del documento 'hola.docx' actualizado: INSERT:6: -
+30/06/2025 - 14:37:04 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:37:04 [INFO] Recibidos 92 bytes: 
+30/06/2025 - 14:37:04 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("hola.docx")), BulkString(Some("update|felipe|INSERT:7:a-"))]))
+30/06/2025 - 14:37:04 [INFO] [MENSAJE DE DOCUMENTO] Canal: hola.docx, Contenido: update|felipe|INSERT:7:a-
+30/06/2025 - 14:37:04 [INFO] Mensaje de documento recibido en canal "hola.docx": update|felipe|INSERT:7:a-
+30/06/2025 - 14:37:04 [INFO] Contenido del documento 'hola.docx' actualizado: INSERT:7:a-
+30/06/2025 - 14:37:04 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:37:06 [INFO] Recibidos 78 bytes: 
+30/06/2025 - 14:37:06 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("hola.docx")), BulkString(Some("exit|felipe"))]))
+30/06/2025 - 14:37:06 [INFO] [MENSAJE DE DOCUMENTO] Canal: hola.docx, Contenido: exit|felipe
+30/06/2025 - 14:37:06 [INFO] Mensaje de documento recibido en canal "hola.docx": exit|felipe
+30/06/2025 - 14:37:06 [INFO] Usuario 'felipe' salio del documento 'hola.docx'
+30/06/2025 - 14:37:06 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:37:06 [INFO] Recibidos 89 bytes: 
+30/06/2025 - 14:37:06 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("hola.docx")), BulkString(Some("active_document_users|"))]))
+30/06/2025 - 14:37:06 [INFO] [MENSAJE DE DOCUMENTO] Canal: hola.docx, Contenido: active_document_users|
+30/06/2025 - 14:37:06 [INFO] Mensaje de documento recibido en canal "hola.docx": active_document_users|
+30/06/2025 - 14:37:06 [WARN] Tipo de mensaje no reconocido: active_document_users|
+30/06/2025 - 14:37:06 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:37:07 [INFO] Recibidos 78 bytes: 
+30/06/2025 - 14:37:07 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("hola.docx")), BulkString(Some("join|felipe"))]))
+30/06/2025 - 14:37:07 [INFO] [MENSAJE DE DOCUMENTO] Canal: hola.docx, Contenido: join|felipe
+30/06/2025 - 14:37:07 [INFO] Mensaje de documento recibido en canal "hola.docx": join|felipe
+30/06/2025 - 14:37:07 [INFO] Usuario 'felipe' quiere unirse al documento 'hola.docx'
+30/06/2025 - 14:37:07 [INFO] Usuario 'felipe' agregado al documento 'hola.docx'
+30/06/2025 - 14:37:07 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:37:16 [INFO] Recibidos 78 bytes: 
+30/06/2025 - 14:37:16 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("hola.docx")), BulkString(Some("exit|felipe"))]))
+30/06/2025 - 14:37:16 [INFO] [MENSAJE DE DOCUMENTO] Canal: hola.docx, Contenido: exit|felipe
+30/06/2025 - 14:37:16 [INFO] Mensaje de documento recibido en canal "hola.docx": exit|felipe
+30/06/2025 - 14:37:16 [INFO] Usuario 'felipe' salio del documento 'hola.docx'
+30/06/2025 - 14:37:16 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:37:16 [INFO] Recibidos 89 bytes: 
+30/06/2025 - 14:37:16 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("hola.docx")), BulkString(Some("active_document_users|"))]))
+30/06/2025 - 14:37:16 [INFO] [MENSAJE DE DOCUMENTO] Canal: hola.docx, Contenido: active_document_users|
+30/06/2025 - 14:37:16 [INFO] Mensaje de documento recibido en canal "hola.docx": active_document_users|
+30/06/2025 - 14:37:16 [WARN] Tipo de mensaje no reconocido: active_document_users|
+30/06/2025 - 14:37:16 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:37:17 [INFO] Recibidos 78 bytes: 
+30/06/2025 - 14:37:17 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("hola.docx")), BulkString(Some("join|felipe"))]))
+30/06/2025 - 14:37:17 [INFO] [MENSAJE DE DOCUMENTO] Canal: hola.docx, Contenido: join|felipe
+30/06/2025 - 14:37:17 [INFO] Mensaje de documento recibido en canal "hola.docx": join|felipe
+30/06/2025 - 14:37:17 [INFO] Usuario 'felipe' quiere unirse al documento 'hola.docx'
+30/06/2025 - 14:37:17 [INFO] Usuario 'felipe' agregado al documento 'hola.docx'
+30/06/2025 - 14:37:17 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:37:18 [INFO] Recibidos 92 bytes: 
+30/06/2025 - 14:37:18 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("hola.docx")), BulkString(Some("update|felipe|INSERT:8:v-"))]))
+30/06/2025 - 14:37:18 [INFO] [MENSAJE DE DOCUMENTO] Canal: hola.docx, Contenido: update|felipe|INSERT:8:v-
+30/06/2025 - 14:37:18 [INFO] Mensaje de documento recibido en canal "hola.docx": update|felipe|INSERT:8:v-
+30/06/2025 - 14:37:18 [INFO] Contenido del documento 'hola.docx' actualizado: INSERT:8:v-
+30/06/2025 - 14:37:18 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:37:19 [INFO] Recibidos 78 bytes: 
+30/06/2025 - 14:37:19 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("hola.docx")), BulkString(Some("exit|felipe"))]))
+30/06/2025 - 14:37:19 [INFO] [MENSAJE DE DOCUMENTO] Canal: hola.docx, Contenido: exit|felipe
+30/06/2025 - 14:37:19 [INFO] Mensaje de documento recibido en canal "hola.docx": exit|felipe
+30/06/2025 - 14:37:19 [INFO] Usuario 'felipe' salio del documento 'hola.docx'
+30/06/2025 - 14:37:19 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:37:19 [INFO] Recibidos 89 bytes: 
+30/06/2025 - 14:37:19 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("hola.docx")), BulkString(Some("active_document_users|"))]))
+30/06/2025 - 14:37:19 [INFO] [MENSAJE DE DOCUMENTO] Canal: hola.docx, Contenido: active_document_users|
+30/06/2025 - 14:37:19 [INFO] Mensaje de documento recibido en canal "hola.docx": active_document_users|
+30/06/2025 - 14:37:19 [WARN] Tipo de mensaje no reconocido: active_document_users|
+30/06/2025 - 14:37:19 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:37:20 [INFO] Recibidos 78 bytes: 
+30/06/2025 - 14:37:20 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("hola.docx")), BulkString(Some("join|felipe"))]))
+30/06/2025 - 14:37:20 [INFO] [MENSAJE DE DOCUMENTO] Canal: hola.docx, Contenido: join|felipe
+30/06/2025 - 14:37:20 [INFO] Mensaje de documento recibido en canal "hola.docx": join|felipe
+30/06/2025 - 14:37:20 [INFO] Usuario 'felipe' quiere unirse al documento 'hola.docx'
+30/06/2025 - 14:37:20 [INFO] Usuario 'felipe' agregado al documento 'hola.docx'
+30/06/2025 - 14:37:20 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:37:21 [INFO] Recibidos 78 bytes: 
+30/06/2025 - 14:37:21 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("hola.docx")), BulkString(Some("exit|felipe"))]))
+30/06/2025 - 14:37:21 [INFO] [MENSAJE DE DOCUMENTO] Canal: hola.docx, Contenido: exit|felipe
+30/06/2025 - 14:37:21 [INFO] Mensaje de documento recibido en canal "hola.docx": exit|felipe
+30/06/2025 - 14:37:21 [INFO] Usuario 'felipe' salio del documento 'hola.docx'
+30/06/2025 - 14:37:21 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:37:21 [INFO] Recibidos 89 bytes: 
+30/06/2025 - 14:37:21 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("hola.docx")), BulkString(Some("active_document_users|"))]))
+30/06/2025 - 14:37:21 [INFO] [MENSAJE DE DOCUMENTO] Canal: hola.docx, Contenido: active_document_users|
+30/06/2025 - 14:37:21 [INFO] Mensaje de documento recibido en canal "hola.docx": active_document_users|
+30/06/2025 - 14:37:21 [WARN] Tipo de mensaje no reconocido: active_document_users|
+30/06/2025 - 14:37:21 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:37:31 [INFO] Recibidos 98 bytes: 
+30/06/2025 - 14:37:31 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("create|felipe|prueba.csv"))]))
+30/06/2025 - 14:37:31 [INFO] [MENSAJE DE CANAL DE CONTROL] create|felipe|prueba.csv
+30/06/2025 - 14:37:31 [INFO] Suscribiendo al canal del documento: prueba.csv
+30/06/2025 - 14:37:31 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:37:31 [INFO] Recibidos 114 bytes: 
+30/06/2025 - 14:37:31 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("available_documents|prueba.csv|hola.docx"))]))
+30/06/2025 - 14:37:31 [INFO] [MENSAJE DE CANAL DE CONTROL] available_documents|prueba.csv|hola.docx
+30/06/2025 - 14:37:31 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:37:33 [INFO] Recibidos 80 bytes: 
+30/06/2025 - 14:37:33 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("prueba.csv")), BulkString(Some("join|felipe"))]))
+30/06/2025 - 14:37:33 [INFO] [MENSAJE DE DOCUMENTO] Canal: prueba.csv, Contenido: join|felipe
+30/06/2025 - 14:37:33 [INFO] Mensaje de documento recibido en canal "prueba.csv": join|felipe
+30/06/2025 - 14:37:33 [INFO] Usuario 'felipe' quiere unirse al documento 'prueba.csv'
+30/06/2025 - 14:37:33 [INFO] Usuario 'felipe' agregado al documento 'prueba.csv'
+30/06/2025 - 14:37:33 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:37:34 [INFO] Recibidos 100 bytes: 
+30/06/2025 - 14:37:34 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("prueba.csv")), BulkString(Some("update|felipe|<5:4|INSERT:0:a->"))]))
+30/06/2025 - 14:37:34 [INFO] [MENSAJE DE DOCUMENTO] Canal: prueba.csv, Contenido: update|felipe|<5:4|INSERT:0:a->
+30/06/2025 - 14:37:34 [INFO] Mensaje de documento recibido en canal "prueba.csv": update|felipe|<5:4|INSERT:0:a->
+30/06/2025 - 14:37:34 [INFO] Contenido del documento 'prueba.csv' actualizado: <5:4|INSERT:0:a->
+30/06/2025 - 14:37:34 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:37:34 [INFO] Recibidos 100 bytes: 
+30/06/2025 - 14:37:34 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("prueba.csv")), BulkString(Some("update|felipe|<5:4|INSERT:1:d->"))]))
+30/06/2025 - 14:37:34 [INFO] [MENSAJE DE DOCUMENTO] Canal: prueba.csv, Contenido: update|felipe|<5:4|INSERT:1:d->
+30/06/2025 - 14:37:34 [INFO] Mensaje de documento recibido en canal "prueba.csv": update|felipe|<5:4|INSERT:1:d->
+30/06/2025 - 14:37:34 [INFO] Contenido del documento 'prueba.csv' actualizado: <5:4|INSERT:1:d->
+30/06/2025 - 14:37:34 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:37:34 [INFO] Recibidos 100 bytes: 
+30/06/2025 - 14:37:34 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("prueba.csv")), BulkString(Some("update|felipe|<5:4|INSERT:2:s->"))]))
+30/06/2025 - 14:37:34 [INFO] [MENSAJE DE DOCUMENTO] Canal: prueba.csv, Contenido: update|felipe|<5:4|INSERT:2:s->
+30/06/2025 - 14:37:34 [INFO] Mensaje de documento recibido en canal "prueba.csv": update|felipe|<5:4|INSERT:2:s->
+30/06/2025 - 14:37:34 [INFO] Contenido del documento 'prueba.csv' actualizado: <5:4|INSERT:2:s->
+30/06/2025 - 14:37:34 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:37:36 [INFO] Recibidos 80 bytes: 
+30/06/2025 - 14:37:36 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("prueba.csv")), BulkString(Some("exit|felipe"))]))
+30/06/2025 - 14:37:36 [INFO] [MENSAJE DE DOCUMENTO] Canal: prueba.csv, Contenido: exit|felipe
+30/06/2025 - 14:37:36 [INFO] Mensaje de documento recibido en canal "prueba.csv": exit|felipe
+30/06/2025 - 14:37:36 [INFO] Usuario 'felipe' salio del documento 'prueba.csv'
+30/06/2025 - 14:37:36 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:37:36 [INFO] Recibidos 91 bytes: 
+30/06/2025 - 14:37:36 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("prueba.csv")), BulkString(Some("active_document_users|"))]))
+30/06/2025 - 14:37:36 [INFO] [MENSAJE DE DOCUMENTO] Canal: prueba.csv, Contenido: active_document_users|
+30/06/2025 - 14:37:36 [INFO] Mensaje de documento recibido en canal "prueba.csv": active_document_users|
+30/06/2025 - 14:37:36 [WARN] Tipo de mensaje no reconocido: active_document_users|
+30/06/2025 - 14:37:36 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:37:37 [INFO] Recibidos 80 bytes: 
+30/06/2025 - 14:37:37 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("prueba.csv")), BulkString(Some("join|felipe"))]))
+30/06/2025 - 14:37:37 [INFO] [MENSAJE DE DOCUMENTO] Canal: prueba.csv, Contenido: join|felipe
+30/06/2025 - 14:37:37 [INFO] Mensaje de documento recibido en canal "prueba.csv": join|felipe
+30/06/2025 - 14:37:37 [INFO] Usuario 'felipe' quiere unirse al documento 'prueba.csv'
+30/06/2025 - 14:37:37 [INFO] Usuario 'felipe' agregado al documento 'prueba.csv'
+30/06/2025 - 14:37:37 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:37:39 [INFO] Recibidos 80 bytes: 
+30/06/2025 - 14:37:39 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("prueba.csv")), BulkString(Some("exit|felipe"))]))
+30/06/2025 - 14:37:39 [INFO] [MENSAJE DE DOCUMENTO] Canal: prueba.csv, Contenido: exit|felipe
+30/06/2025 - 14:37:39 [INFO] Mensaje de documento recibido en canal "prueba.csv": exit|felipe
+30/06/2025 - 14:37:39 [INFO] Usuario 'felipe' salio del documento 'prueba.csv'
+30/06/2025 - 14:37:39 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:37:39 [INFO] Recibidos 91 bytes: 
+30/06/2025 - 14:37:39 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("prueba.csv")), BulkString(Some("active_document_users|"))]))
+30/06/2025 - 14:37:39 [INFO] [MENSAJE DE DOCUMENTO] Canal: prueba.csv, Contenido: active_document_users|
+30/06/2025 - 14:37:39 [INFO] Mensaje de documento recibido en canal "prueba.csv": active_document_users|
+30/06/2025 - 14:37:39 [WARN] Tipo de mensaje no reconocido: active_document_users|
+30/06/2025 - 14:37:39 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:38:38 [INFO] Recibidos 100 bytes: 
+30/06/2025 - 14:38:38 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("create|felipe|prueba2.docx"))]))
+30/06/2025 - 14:38:38 [INFO] [MENSAJE DE CANAL DE CONTROL] create|felipe|prueba2.docx
+30/06/2025 - 14:38:38 [INFO] Suscribiendo al canal del documento: prueba2.docx
+30/06/2025 - 14:38:38 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:38:38 [INFO] Recibidos 127 bytes: 
+30/06/2025 - 14:38:38 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("available_documents|prueba.csv|hola.docx|prueba2.docx"))]))
+30/06/2025 - 14:38:38 [INFO] [MENSAJE DE CANAL DE CONTROL] available_documents|prueba.csv|hola.docx|prueba2.docx
+30/06/2025 - 14:38:38 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:38:39 [INFO] Recibidos 82 bytes: 
+30/06/2025 - 14:38:39 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("prueba2.docx")), BulkString(Some("join|felipe"))]))
+30/06/2025 - 14:38:39 [INFO] [MENSAJE DE DOCUMENTO] Canal: prueba2.docx, Contenido: join|felipe
+30/06/2025 - 14:38:39 [INFO] Mensaje de documento recibido en canal "prueba2.docx": join|felipe
+30/06/2025 - 14:38:39 [INFO] Usuario 'felipe' quiere unirse al documento 'prueba2.docx'
+30/06/2025 - 14:38:39 [INFO] Usuario 'felipe' agregado al documento 'prueba2.docx'
+30/06/2025 - 14:38:39 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:38:40 [INFO] Recibidos 96 bytes: 
+30/06/2025 - 14:38:40 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("prueba2.docx")), BulkString(Some("update|felipe|INSERT:0:e-"))]))
+30/06/2025 - 14:38:40 [INFO] [MENSAJE DE DOCUMENTO] Canal: prueba2.docx, Contenido: update|felipe|INSERT:0:e-
+30/06/2025 - 14:38:40 [INFO] Mensaje de documento recibido en canal "prueba2.docx": update|felipe|INSERT:0:e-
+30/06/2025 - 14:38:40 [INFO] Contenido del documento 'prueba2.docx' actualizado: INSERT:0:e-
+30/06/2025 - 14:38:40 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:38:40 [INFO] Recibidos 96 bytes: 
+30/06/2025 - 14:38:40 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("prueba2.docx")), BulkString(Some("update|felipe|INSERT:1:s-"))]))
+30/06/2025 - 14:38:40 [INFO] [MENSAJE DE DOCUMENTO] Canal: prueba2.docx, Contenido: update|felipe|INSERT:1:s-
+30/06/2025 - 14:38:40 [INFO] Mensaje de documento recibido en canal "prueba2.docx": update|felipe|INSERT:1:s-
+30/06/2025 - 14:38:40 [INFO] Contenido del documento 'prueba2.docx' actualizado: INSERT:1:s-
+30/06/2025 - 14:38:40 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:38:40 [INFO] Recibidos 96 bytes: 
+30/06/2025 - 14:38:40 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("prueba2.docx")), BulkString(Some("update|felipe|INSERT:2:t-"))]))
+30/06/2025 - 14:38:40 [INFO] [MENSAJE DE DOCUMENTO] Canal: prueba2.docx, Contenido: update|felipe|INSERT:2:t-
+30/06/2025 - 14:38:40 [INFO] Mensaje de documento recibido en canal "prueba2.docx": update|felipe|INSERT:2:t-
+30/06/2025 - 14:38:40 [INFO] Contenido del documento 'prueba2.docx' actualizado: INSERT:2:t-
+30/06/2025 - 14:38:40 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:38:40 [INFO] Recibidos 96 bytes: 
+30/06/2025 - 14:38:40 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("prueba2.docx")), BulkString(Some("update|felipe|INSERT:3:o-"))]))
+30/06/2025 - 14:38:40 [INFO] [MENSAJE DE DOCUMENTO] Canal: prueba2.docx, Contenido: update|felipe|INSERT:3:o-
+30/06/2025 - 14:38:40 [INFO] Mensaje de documento recibido en canal "prueba2.docx": update|felipe|INSERT:3:o-
+30/06/2025 - 14:38:40 [INFO] Contenido del documento 'prueba2.docx' actualizado: INSERT:3:o-
+30/06/2025 - 14:38:40 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:38:40 [INFO] Recibidos 96 bytes: 
+30/06/2025 - 14:38:40 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("prueba2.docx")), BulkString(Some("update|felipe|INSERT:4: -"))]))
+30/06/2025 - 14:38:40 [INFO] [MENSAJE DE DOCUMENTO] Canal: prueba2.docx, Contenido: update|felipe|INSERT:4: -
+30/06/2025 - 14:38:40 [INFO] Mensaje de documento recibido en canal "prueba2.docx": update|felipe|INSERT:4: -
+30/06/2025 - 14:38:40 [INFO] Contenido del documento 'prueba2.docx' actualizado: INSERT:4: -
+30/06/2025 - 14:38:40 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:38:40 [INFO] Recibidos 96 bytes: 
+30/06/2025 - 14:38:40 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("prueba2.docx")), BulkString(Some("update|felipe|INSERT:5:e-"))]))
+30/06/2025 - 14:38:40 [INFO] [MENSAJE DE DOCUMENTO] Canal: prueba2.docx, Contenido: update|felipe|INSERT:5:e-
+30/06/2025 - 14:38:40 [INFO] Mensaje de documento recibido en canal "prueba2.docx": update|felipe|INSERT:5:e-
+30/06/2025 - 14:38:40 [INFO] Contenido del documento 'prueba2.docx' actualizado: INSERT:5:e-
+30/06/2025 - 14:38:40 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:38:41 [INFO] Recibidos 96 bytes: 
+30/06/2025 - 14:38:41 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("prueba2.docx")), BulkString(Some("update|felipe|INSERT:6: -"))]))
+30/06/2025 - 14:38:41 [INFO] [MENSAJE DE DOCUMENTO] Canal: prueba2.docx, Contenido: update|felipe|INSERT:6: -
+30/06/2025 - 14:38:41 [INFO] Mensaje de documento recibido en canal "prueba2.docx": update|felipe|INSERT:6: -
+30/06/2025 - 14:38:41 [INFO] Contenido del documento 'prueba2.docx' actualizado: INSERT:6: -
+30/06/2025 - 14:38:41 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:38:41 [INFO] Recibidos 96 bytes: 
+30/06/2025 - 14:38:41 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("prueba2.docx")), BulkString(Some("update|felipe|DELETE:6:1-"))]))
+30/06/2025 - 14:38:41 [INFO] [MENSAJE DE DOCUMENTO] Canal: prueba2.docx, Contenido: update|felipe|DELETE:6:1-
+30/06/2025 - 14:38:41 [INFO] Mensaje de documento recibido en canal "prueba2.docx": update|felipe|DELETE:6:1-
+30/06/2025 - 14:38:41 [INFO] Contenido del documento 'prueba2.docx' actualizado: DELETE:6:1-
+30/06/2025 - 14:38:41 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:38:41 [INFO] Recibidos 96 bytes: 
+30/06/2025 - 14:38:41 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("prueba2.docx")), BulkString(Some("update|felipe|INSERT:6:s-"))]))
+30/06/2025 - 14:38:41 [INFO] [MENSAJE DE DOCUMENTO] Canal: prueba2.docx, Contenido: update|felipe|INSERT:6:s-
+30/06/2025 - 14:38:41 [INFO] Mensaje de documento recibido en canal "prueba2.docx": update|felipe|INSERT:6:s-
+30/06/2025 - 14:38:41 [INFO] Contenido del documento 'prueba2.docx' actualizado: INSERT:6:s-
+30/06/2025 - 14:38:41 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:38:41 [INFO] Recibidos 96 bytes: 
+30/06/2025 - 14:38:41 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("prueba2.docx")), BulkString(Some("update|felipe|INSERT:7: -"))]))
+30/06/2025 - 14:38:41 [INFO] [MENSAJE DE DOCUMENTO] Canal: prueba2.docx, Contenido: update|felipe|INSERT:7: -
+30/06/2025 - 14:38:41 [INFO] Mensaje de documento recibido en canal "prueba2.docx": update|felipe|INSERT:7: -
+30/06/2025 - 14:38:41 [INFO] Contenido del documento 'prueba2.docx' actualizado: INSERT:7: -
+30/06/2025 - 14:38:41 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:38:41 [INFO] Recibidos 96 bytes: 
+30/06/2025 - 14:38:41 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("prueba2.docx")), BulkString(Some("update|felipe|INSERT:8:u-"))]))
+30/06/2025 - 14:38:41 [INFO] [MENSAJE DE DOCUMENTO] Canal: prueba2.docx, Contenido: update|felipe|INSERT:8:u-
+30/06/2025 - 14:38:41 [INFO] Mensaje de documento recibido en canal "prueba2.docx": update|felipe|INSERT:8:u-
+30/06/2025 - 14:38:41 [INFO] Contenido del documento 'prueba2.docx' actualizado: INSERT:8:u-
+30/06/2025 - 14:38:41 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:38:42 [INFO] Recibidos 96 bytes: 
+30/06/2025 - 14:38:42 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("prueba2.docx")), BulkString(Some("update|felipe|INSERT:9:n-"))]))
+30/06/2025 - 14:38:42 [INFO] [MENSAJE DE DOCUMENTO] Canal: prueba2.docx, Contenido: update|felipe|INSERT:9:n-
+30/06/2025 - 14:38:42 [INFO] Mensaje de documento recibido en canal "prueba2.docx": update|felipe|INSERT:9:n-
+30/06/2025 - 14:38:42 [INFO] Contenido del documento 'prueba2.docx' actualizado: INSERT:9:n-
+30/06/2025 - 14:38:42 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:38:42 [INFO] Recibidos 97 bytes: 
+30/06/2025 - 14:38:42 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("prueba2.docx")), BulkString(Some("update|felipe|INSERT:10:a-"))]))
+30/06/2025 - 14:38:42 [INFO] [MENSAJE DE DOCUMENTO] Canal: prueba2.docx, Contenido: update|felipe|INSERT:10:a-
+30/06/2025 - 14:38:42 [INFO] Mensaje de documento recibido en canal "prueba2.docx": update|felipe|INSERT:10:a-
+30/06/2025 - 14:38:42 [INFO] Contenido del documento 'prueba2.docx' actualizado: INSERT:10:a-
+30/06/2025 - 14:38:42 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:38:42 [INFO] Recibidos 97 bytes: 
+30/06/2025 - 14:38:42 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("prueba2.docx")), BulkString(Some("update|felipe|INSERT:11: -"))]))
+30/06/2025 - 14:38:42 [INFO] [MENSAJE DE DOCUMENTO] Canal: prueba2.docx, Contenido: update|felipe|INSERT:11: -
+30/06/2025 - 14:38:42 [INFO] Mensaje de documento recibido en canal "prueba2.docx": update|felipe|INSERT:11: -
+30/06/2025 - 14:38:42 [INFO] Contenido del documento 'prueba2.docx' actualizado: INSERT:11: -
+30/06/2025 - 14:38:42 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:38:42 [INFO] Recibidos 97 bytes: 
+30/06/2025 - 14:38:42 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("prueba2.docx")), BulkString(Some("update|felipe|INSERT:12:g-"))]))
+30/06/2025 - 14:38:42 [INFO] [MENSAJE DE DOCUMENTO] Canal: prueba2.docx, Contenido: update|felipe|INSERT:12:g-
+30/06/2025 - 14:38:42 [INFO] Mensaje de documento recibido en canal "prueba2.docx": update|felipe|INSERT:12:g-
+30/06/2025 - 14:38:42 [INFO] Contenido del documento 'prueba2.docx' actualizado: INSERT:12:g-
+30/06/2025 - 14:38:42 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:38:42 [INFO] Recibidos 97 bytes: 
+30/06/2025 - 14:38:42 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("prueba2.docx")), BulkString(Some("update|felipe|INSERT:13:r-"))]))
+30/06/2025 - 14:38:42 [INFO] [MENSAJE DE DOCUMENTO] Canal: prueba2.docx, Contenido: update|felipe|INSERT:13:r-
+30/06/2025 - 14:38:42 [INFO] Mensaje de documento recibido en canal "prueba2.docx": update|felipe|INSERT:13:r-
+30/06/2025 - 14:38:42 [INFO] Contenido del documento 'prueba2.docx' actualizado: INSERT:13:r-
+30/06/2025 - 14:38:42 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:38:42 [INFO] Recibidos 97 bytes: 
+30/06/2025 - 14:38:42 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("prueba2.docx")), BulkString(Some("update|felipe|INSERT:14:a-"))]))
+30/06/2025 - 14:38:42 [INFO] [MENSAJE DE DOCUMENTO] Canal: prueba2.docx, Contenido: update|felipe|INSERT:14:a-
+30/06/2025 - 14:38:42 [INFO] Mensaje de documento recibido en canal "prueba2.docx": update|felipe|INSERT:14:a-
+30/06/2025 - 14:38:42 [INFO] Contenido del documento 'prueba2.docx' actualizado: INSERT:14:a-
+30/06/2025 - 14:38:42 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:38:42 [INFO] Recibidos 97 bytes: 
+30/06/2025 - 14:38:42 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("prueba2.docx")), BulkString(Some("update|felipe|INSERT:15:n-"))]))
+30/06/2025 - 14:38:42 [INFO] [MENSAJE DE DOCUMENTO] Canal: prueba2.docx, Contenido: update|felipe|INSERT:15:n-
+30/06/2025 - 14:38:42 [INFO] Mensaje de documento recibido en canal "prueba2.docx": update|felipe|INSERT:15:n-
+30/06/2025 - 14:38:42 [INFO] Contenido del documento 'prueba2.docx' actualizado: INSERT:15:n-
+30/06/2025 - 14:38:42 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:38:42 [INFO] Recibidos 97 bytes: 
+30/06/2025 - 14:38:42 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("prueba2.docx")), BulkString(Some("update|felipe|INSERT:16: -"))]))
+30/06/2025 - 14:38:42 [INFO] [MENSAJE DE DOCUMENTO] Canal: prueba2.docx, Contenido: update|felipe|INSERT:16: -
+30/06/2025 - 14:38:42 [INFO] Mensaje de documento recibido en canal "prueba2.docx": update|felipe|INSERT:16: -
+30/06/2025 - 14:38:42 [INFO] Contenido del documento 'prueba2.docx' actualizado: INSERT:16: -
+30/06/2025 - 14:38:42 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:38:42 [INFO] Recibidos 97 bytes: 
+30/06/2025 - 14:38:42 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("prueba2.docx")), BulkString(Some("update|felipe|INSERT:17:p-"))]))
+30/06/2025 - 14:38:42 [INFO] [MENSAJE DE DOCUMENTO] Canal: prueba2.docx, Contenido: update|felipe|INSERT:17:p-
+30/06/2025 - 14:38:42 [INFO] Mensaje de documento recibido en canal "prueba2.docx": update|felipe|INSERT:17:p-
+30/06/2025 - 14:38:42 [INFO] Contenido del documento 'prueba2.docx' actualizado: INSERT:17:p-
+30/06/2025 - 14:38:42 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:38:43 [INFO] Recibidos 97 bytes: 
+30/06/2025 - 14:38:43 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("prueba2.docx")), BulkString(Some("update|felipe|INSERT:18:r-"))]))
+30/06/2025 - 14:38:43 [INFO] [MENSAJE DE DOCUMENTO] Canal: prueba2.docx, Contenido: update|felipe|INSERT:18:r-
+30/06/2025 - 14:38:43 [INFO] Mensaje de documento recibido en canal "prueba2.docx": update|felipe|INSERT:18:r-
+30/06/2025 - 14:38:43 [INFO] Contenido del documento 'prueba2.docx' actualizado: INSERT:18:r-
+30/06/2025 - 14:38:43 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:38:43 [INFO] Recibidos 97 bytes: 
+30/06/2025 - 14:38:43 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("prueba2.docx")), BulkString(Some("update|felipe|INSERT:19:u-"))]))
+30/06/2025 - 14:38:43 [INFO] [MENSAJE DE DOCUMENTO] Canal: prueba2.docx, Contenido: update|felipe|INSERT:19:u-
+30/06/2025 - 14:38:43 [INFO] Mensaje de documento recibido en canal "prueba2.docx": update|felipe|INSERT:19:u-
+30/06/2025 - 14:38:43 [INFO] Contenido del documento 'prueba2.docx' actualizado: INSERT:19:u-
+30/06/2025 - 14:38:43 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:38:43 [INFO] Recibidos 97 bytes: 
+30/06/2025 - 14:38:43 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("prueba2.docx")), BulkString(Some("update|felipe|INSERT:20:e-"))]))
+30/06/2025 - 14:38:43 [INFO] [MENSAJE DE DOCUMENTO] Canal: prueba2.docx, Contenido: update|felipe|INSERT:20:e-
+30/06/2025 - 14:38:43 [INFO] Mensaje de documento recibido en canal "prueba2.docx": update|felipe|INSERT:20:e-
+30/06/2025 - 14:38:43 [INFO] Contenido del documento 'prueba2.docx' actualizado: INSERT:20:e-
+30/06/2025 - 14:38:43 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:38:43 [INFO] Recibidos 97 bytes: 
+30/06/2025 - 14:38:43 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("prueba2.docx")), BulkString(Some("update|felipe|INSERT:21:b-"))]))
+30/06/2025 - 14:38:43 [INFO] [MENSAJE DE DOCUMENTO] Canal: prueba2.docx, Contenido: update|felipe|INSERT:21:b-
+30/06/2025 - 14:38:43 [INFO] Mensaje de documento recibido en canal "prueba2.docx": update|felipe|INSERT:21:b-
+30/06/2025 - 14:38:43 [INFO] Contenido del documento 'prueba2.docx' actualizado: INSERT:21:b-
+30/06/2025 - 14:38:43 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:38:43 [INFO] Recibidos 97 bytes: 
+30/06/2025 - 14:38:43 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("prueba2.docx")), BulkString(Some("update|felipe|INSERT:22:a-"))]))
+30/06/2025 - 14:38:43 [INFO] [MENSAJE DE DOCUMENTO] Canal: prueba2.docx, Contenido: update|felipe|INSERT:22:a-
+30/06/2025 - 14:38:43 [INFO] Mensaje de documento recibido en canal "prueba2.docx": update|felipe|INSERT:22:a-
+30/06/2025 - 14:38:43 [INFO] Contenido del documento 'prueba2.docx' actualizado: INSERT:22:a-
+30/06/2025 - 14:38:43 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:38:58 [INFO] Recibidos 82 bytes: 
+30/06/2025 - 14:38:58 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("prueba2.docx")), BulkString(Some("exit|felipe"))]))
+30/06/2025 - 14:38:58 [INFO] [MENSAJE DE DOCUMENTO] Canal: prueba2.docx, Contenido: exit|felipe
+30/06/2025 - 14:38:58 [INFO] Mensaje de documento recibido en canal "prueba2.docx": exit|felipe
+30/06/2025 - 14:38:58 [INFO] Usuario 'felipe' salio del documento 'prueba2.docx'
+30/06/2025 - 14:38:58 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:38:58 [INFO] Recibidos 93 bytes: 
+30/06/2025 - 14:38:58 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("prueba2.docx")), BulkString(Some("active_document_users|"))]))
+30/06/2025 - 14:38:58 [INFO] [MENSAJE DE DOCUMENTO] Canal: prueba2.docx, Contenido: active_document_users|
+30/06/2025 - 14:38:58 [INFO] Mensaje de documento recibido en canal "prueba2.docx": active_document_users|
+30/06/2025 - 14:38:58 [WARN] Tipo de mensaje no reconocido: active_document_users|
+30/06/2025 - 14:38:58 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:40:16 [INFO] Recibidos 82 bytes: 
+30/06/2025 - 14:40:16 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("prueba2.docx")), BulkString(Some("join|felipe"))]))
+30/06/2025 - 14:40:16 [INFO] [MENSAJE DE DOCUMENTO] Canal: prueba2.docx, Contenido: join|felipe
+30/06/2025 - 14:40:16 [INFO] Mensaje de documento recibido en canal "prueba2.docx": join|felipe
+30/06/2025 - 14:40:16 [INFO] Usuario 'felipe' quiere unirse al documento 'prueba2.docx'
+30/06/2025 - 14:40:24 [ERROR] Error al agregar usuario al documento 'prueba2.docx': Error al obtener respuesta: ParserError(InvalidCommand)
+30/06/2025 - 14:40:24 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:40:24 [INFO] Recibidos 113 bytes: 
+30/06/2025 - 14:40:24 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("prueba2.docx")), BulkString(Some("accept_join|felipe|esto es una gran prueba"))]))
+30/06/2025 - 14:40:24 [INFO] [MENSAJE DE DOCUMENTO] Canal: prueba2.docx, Contenido: accept_join|felipe|esto es una gran prueba
+30/06/2025 - 14:40:24 [INFO] Mensaje de documento recibido en canal "prueba2.docx": accept_join|felipe|esto es una gran prueba
+30/06/2025 - 14:40:24 [WARN] Tipo de mensaje no reconocido: accept_join|felipe|esto es una gran prueba
+30/06/2025 - 14:40:24 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:40:56 [INFO] Recibidos 90 bytes: 
+30/06/2025 - 14:40:56 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("login|felipe|123"))]))
+30/06/2025 - 14:40:56 [INFO] [MENSAJE DE CANAL DE CONTROL] login|felipe|123
+30/06/2025 - 14:44:09 [INFO] Iniciando thread de PUB/SUB
+30/06/2025 - 14:44:09 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:44:25 [INFO] Recibidos 90 bytes: 
+30/06/2025 - 14:44:25 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("login|felipe|123"))]))
+30/06/2025 - 14:44:25 [INFO] [MENSAJE DE CANAL DE CONTROL] login|felipe|123
+30/06/2025 - 14:44:25 [INFO] Login exitoso de usuario: felipe
+30/06/2025 - 14:44:25 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:44:25 [INFO] Recibidos 97 bytes: 
+30/06/2025 - 14:44:25 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("successful_login|felipe"))]))
+30/06/2025 - 14:44:25 [INFO] [MENSAJE DE CANAL DE CONTROL] successful_login|felipe
+30/06/2025 - 14:44:25 [WARN] Tipo de mensaje de control no reconocido: successful_login|felipe
+30/06/2025 - 14:44:25 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:44:27 [INFO] Recibidos 88 bytes: 
+30/06/2025 - 14:44:27 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("list_documents"))]))
+30/06/2025 - 14:44:27 [INFO] [MENSAJE DE CANAL DE CONTROL] list_documents
+30/06/2025 - 14:44:27 [INFO] Documentos presentes: prueba.csv|prueba2.docx|hola.docx
+30/06/2025 - 14:44:27 [INFO] Enviando los documentos activos.
+30/06/2025 - 14:44:27 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:44:27 [INFO] Recibidos 127 bytes: 
+30/06/2025 - 14:44:27 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("available_documents|prueba.csv|prueba2.docx|hola.docx"))]))
+30/06/2025 - 14:44:27 [INFO] [MENSAJE DE CANAL DE CONTROL] available_documents|prueba.csv|prueba2.docx|hola.docx
+30/06/2025 - 14:44:27 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:44:31 [INFO] Recibidos 78 bytes: 
+30/06/2025 - 14:44:31 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("hola.docx")), BulkString(Some("join|felipe"))]))
+30/06/2025 - 14:44:31 [INFO] [MENSAJE DE DOCUMENTO] Canal: hola.docx, Contenido: join|felipe
+30/06/2025 - 14:44:31 [INFO] Mensaje de documento recibido en canal "hola.docx": join|felipe
+30/06/2025 - 14:44:31 [INFO] Usuario 'felipe' quiere unirse al documento 'hola.docx'
+30/06/2025 - 14:44:31 [INFO] Usuario 'felipe' agregado al documento 'hola.docx'
+30/06/2025 - 14:44:31 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:44:34 [INFO] Recibidos 78 bytes: 
+30/06/2025 - 14:44:34 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("hola.docx")), BulkString(Some("exit|felipe"))]))
+30/06/2025 - 14:44:34 [INFO] [MENSAJE DE DOCUMENTO] Canal: hola.docx, Contenido: exit|felipe
+30/06/2025 - 14:44:34 [INFO] Mensaje de documento recibido en canal "hola.docx": exit|felipe
+30/06/2025 - 14:44:34 [INFO] Usuario 'felipe' salio del documento 'hola.docx'
+30/06/2025 - 14:44:34 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:44:34 [INFO] Recibidos 89 bytes: 
+30/06/2025 - 14:44:34 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("hola.docx")), BulkString(Some("active_document_users|"))]))
+30/06/2025 - 14:44:34 [INFO] [MENSAJE DE DOCUMENTO] Canal: hola.docx, Contenido: active_document_users|
+30/06/2025 - 14:44:34 [INFO] Mensaje de documento recibido en canal "hola.docx": active_document_users|
+30/06/2025 - 14:44:34 [WARN] Tipo de mensaje no reconocido: active_document_users|
+30/06/2025 - 14:44:34 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:44:35 [INFO] Recibidos 82 bytes: 
+30/06/2025 - 14:44:35 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("prueba2.docx")), BulkString(Some("join|felipe"))]))
+30/06/2025 - 14:44:35 [INFO] [MENSAJE DE DOCUMENTO] Canal: prueba2.docx, Contenido: join|felipe
+30/06/2025 - 14:44:35 [INFO] Mensaje de documento recibido en canal "prueba2.docx": join|felipe
+30/06/2025 - 14:44:35 [INFO] Usuario 'felipe' quiere unirse al documento 'prueba2.docx'
+30/06/2025 - 14:44:35 [INFO] Usuario 'felipe' agregado al documento 'prueba2.docx'
+30/06/2025 - 14:44:35 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:44:37 [INFO] Recibidos 82 bytes: 
+30/06/2025 - 14:44:37 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("prueba2.docx")), BulkString(Some("exit|felipe"))]))
+30/06/2025 - 14:44:37 [INFO] [MENSAJE DE DOCUMENTO] Canal: prueba2.docx, Contenido: exit|felipe
+30/06/2025 - 14:44:37 [INFO] Mensaje de documento recibido en canal "prueba2.docx": exit|felipe
+30/06/2025 - 14:44:37 [INFO] Usuario 'felipe' salio del documento 'prueba2.docx'
+30/06/2025 - 14:44:37 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:44:37 [INFO] Recibidos 93 bytes: 
+30/06/2025 - 14:44:37 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("prueba2.docx")), BulkString(Some("active_document_users|"))]))
+30/06/2025 - 14:44:37 [INFO] [MENSAJE DE DOCUMENTO] Canal: prueba2.docx, Contenido: active_document_users|
+30/06/2025 - 14:44:37 [INFO] Mensaje de documento recibido en canal "prueba2.docx": active_document_users|
+30/06/2025 - 14:44:37 [WARN] Tipo de mensaje no reconocido: active_document_users|
+30/06/2025 - 14:44:37 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:44:38 [INFO] Recibidos 80 bytes: 
+30/06/2025 - 14:44:38 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("prueba.csv")), BulkString(Some("join|felipe"))]))
+30/06/2025 - 14:44:38 [INFO] [MENSAJE DE DOCUMENTO] Canal: prueba.csv, Contenido: join|felipe
+30/06/2025 - 14:44:38 [INFO] Mensaje de documento recibido en canal "prueba.csv": join|felipe
+30/06/2025 - 14:44:38 [INFO] Usuario 'felipe' quiere unirse al documento 'prueba.csv'
+30/06/2025 - 14:44:38 [INFO] Usuario 'felipe' agregado al documento 'prueba.csv'
+30/06/2025 - 14:44:38 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:44:40 [INFO] Recibidos 80 bytes: 
+30/06/2025 - 14:44:40 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("prueba.csv")), BulkString(Some("exit|felipe"))]))
+30/06/2025 - 14:44:40 [INFO] [MENSAJE DE DOCUMENTO] Canal: prueba.csv, Contenido: exit|felipe
+30/06/2025 - 14:44:40 [INFO] Mensaje de documento recibido en canal "prueba.csv": exit|felipe
+30/06/2025 - 14:44:40 [INFO] Usuario 'felipe' salio del documento 'prueba.csv'
+30/06/2025 - 14:44:40 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:44:40 [INFO] Recibidos 91 bytes: 
+30/06/2025 - 14:44:40 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("prueba.csv")), BulkString(Some("active_document_users|"))]))
+30/06/2025 - 14:44:40 [INFO] [MENSAJE DE DOCUMENTO] Canal: prueba.csv, Contenido: active_document_users|
+30/06/2025 - 14:44:40 [INFO] Mensaje de documento recibido en canal "prueba.csv": active_document_users|
+30/06/2025 - 14:44:40 [WARN] Tipo de mensaje no reconocido: active_document_users|
+30/06/2025 - 14:44:40 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:44:41 [INFO] Recibidos 82 bytes: 
+30/06/2025 - 14:44:41 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("prueba2.docx")), BulkString(Some("join|felipe"))]))
+30/06/2025 - 14:44:41 [INFO] [MENSAJE DE DOCUMENTO] Canal: prueba2.docx, Contenido: join|felipe
+30/06/2025 - 14:44:41 [INFO] Mensaje de documento recibido en canal "prueba2.docx": join|felipe
+30/06/2025 - 14:44:41 [INFO] Usuario 'felipe' quiere unirse al documento 'prueba2.docx'
+30/06/2025 - 14:44:41 [INFO] Usuario 'felipe' agregado al documento 'prueba2.docx'
+30/06/2025 - 14:44:41 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:44:42 [INFO] Recibidos 97 bytes: 
+30/06/2025 - 14:44:42 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("prueba2.docx")), BulkString(Some("update|felipe|INSERT:19: -"))]))
+30/06/2025 - 14:44:42 [INFO] [MENSAJE DE DOCUMENTO] Canal: prueba2.docx, Contenido: update|felipe|INSERT:19: -
+30/06/2025 - 14:44:42 [INFO] Mensaje de documento recibido en canal "prueba2.docx": update|felipe|INSERT:19: -
+30/06/2025 - 14:44:42 [INFO] Contenido del documento 'prueba2.docx' actualizado: INSERT:19: -
+30/06/2025 - 14:44:42 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:44:43 [INFO] Recibidos 97 bytes: 
+30/06/2025 - 14:44:43 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("prueba2.docx")), BulkString(Some("update|felipe|INSERT:20:h-"))]))
+30/06/2025 - 14:44:43 [INFO] [MENSAJE DE DOCUMENTO] Canal: prueba2.docx, Contenido: update|felipe|INSERT:20:h-
+30/06/2025 - 14:44:43 [INFO] Mensaje de documento recibido en canal "prueba2.docx": update|felipe|INSERT:20:h-
+30/06/2025 - 14:44:43 [INFO] Contenido del documento 'prueba2.docx' actualizado: INSERT:20:h-
+30/06/2025 - 14:44:43 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:44:43 [INFO] Recibidos 97 bytes: 
+30/06/2025 - 14:44:43 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("prueba2.docx")), BulkString(Some("update|felipe|INSERT:21:o-"))]))
+30/06/2025 - 14:44:43 [INFO] [MENSAJE DE DOCUMENTO] Canal: prueba2.docx, Contenido: update|felipe|INSERT:21:o-
+30/06/2025 - 14:44:43 [INFO] Mensaje de documento recibido en canal "prueba2.docx": update|felipe|INSERT:21:o-
+30/06/2025 - 14:44:43 [INFO] Contenido del documento 'prueba2.docx' actualizado: INSERT:21:o-
+30/06/2025 - 14:44:43 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:44:43 [INFO] Recibidos 97 bytes: 
+30/06/2025 - 14:44:43 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("prueba2.docx")), BulkString(Some("update|felipe|INSERT:22:l-"))]))
+30/06/2025 - 14:44:43 [INFO] [MENSAJE DE DOCUMENTO] Canal: prueba2.docx, Contenido: update|felipe|INSERT:22:l-
+30/06/2025 - 14:44:43 [INFO] Mensaje de documento recibido en canal "prueba2.docx": update|felipe|INSERT:22:l-
+30/06/2025 - 14:44:43 [INFO] Contenido del documento 'prueba2.docx' actualizado: INSERT:22:l-
+30/06/2025 - 14:44:43 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:44:43 [INFO] Recibidos 97 bytes: 
+30/06/2025 - 14:44:43 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("prueba2.docx")), BulkString(Some("update|felipe|INSERT:23:a-"))]))
+30/06/2025 - 14:44:43 [INFO] [MENSAJE DE DOCUMENTO] Canal: prueba2.docx, Contenido: update|felipe|INSERT:23:a-
+30/06/2025 - 14:44:43 [INFO] Mensaje de documento recibido en canal "prueba2.docx": update|felipe|INSERT:23:a-
+30/06/2025 - 14:44:43 [INFO] Contenido del documento 'prueba2.docx' actualizado: INSERT:23:a-
+30/06/2025 - 14:44:43 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:44:45 [INFO] Recibidos 82 bytes: 
+30/06/2025 - 14:44:45 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("prueba2.docx")), BulkString(Some("exit|felipe"))]))
+30/06/2025 - 14:44:45 [INFO] [MENSAJE DE DOCUMENTO] Canal: prueba2.docx, Contenido: exit|felipe
+30/06/2025 - 14:44:45 [INFO] Mensaje de documento recibido en canal "prueba2.docx": exit|felipe
+30/06/2025 - 14:44:45 [INFO] Usuario 'felipe' salio del documento 'prueba2.docx'
+30/06/2025 - 14:44:45 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:44:45 [INFO] Recibidos 93 bytes: 
+30/06/2025 - 14:44:45 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("prueba2.docx")), BulkString(Some("active_document_users|"))]))
+30/06/2025 - 14:44:45 [INFO] [MENSAJE DE DOCUMENTO] Canal: prueba2.docx, Contenido: active_document_users|
+30/06/2025 - 14:44:45 [INFO] Mensaje de documento recibido en canal "prueba2.docx": active_document_users|
+30/06/2025 - 14:44:45 [WARN] Tipo de mensaje no reconocido: active_document_users|
+30/06/2025 - 14:44:45 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:44:46 [INFO] Recibidos 82 bytes: 
+30/06/2025 - 14:44:46 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("prueba2.docx")), BulkString(Some("join|felipe"))]))
+30/06/2025 - 14:44:46 [INFO] [MENSAJE DE DOCUMENTO] Canal: prueba2.docx, Contenido: join|felipe
+30/06/2025 - 14:44:46 [INFO] Mensaje de documento recibido en canal "prueba2.docx": join|felipe
+30/06/2025 - 14:44:46 [INFO] Usuario 'felipe' quiere unirse al documento 'prueba2.docx'
+30/06/2025 - 14:44:46 [INFO] Usuario 'felipe' agregado al documento 'prueba2.docx'
+30/06/2025 - 14:44:46 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:44:49 [INFO] Recibidos 82 bytes: 
+30/06/2025 - 14:44:49 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("prueba2.docx")), BulkString(Some("exit|felipe"))]))
+30/06/2025 - 14:44:49 [INFO] [MENSAJE DE DOCUMENTO] Canal: prueba2.docx, Contenido: exit|felipe
+30/06/2025 - 14:44:49 [INFO] Mensaje de documento recibido en canal "prueba2.docx": exit|felipe
+30/06/2025 - 14:44:49 [INFO] Usuario 'felipe' salio del documento 'prueba2.docx'
+30/06/2025 - 14:44:49 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:44:49 [INFO] Recibidos 93 bytes: 
+30/06/2025 - 14:44:49 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("prueba2.docx")), BulkString(Some("active_document_users|"))]))
+30/06/2025 - 14:44:49 [INFO] [MENSAJE DE DOCUMENTO] Canal: prueba2.docx, Contenido: active_document_users|
+30/06/2025 - 14:44:49 [INFO] Mensaje de documento recibido en canal "prueba2.docx": active_document_users|
+30/06/2025 - 14:44:49 [WARN] Tipo de mensaje no reconocido: active_document_users|
+30/06/2025 - 14:44:49 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:47:21 [INFO] Recibidos 78 bytes: 
+30/06/2025 - 14:47:21 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("hola.docx")), BulkString(Some("join|felipe"))]))
+30/06/2025 - 14:47:21 [INFO] [MENSAJE DE DOCUMENTO] Canal: hola.docx, Contenido: join|felipe
+30/06/2025 - 14:47:21 [INFO] Mensaje de documento recibido en canal "hola.docx": join|felipe
+30/06/2025 - 14:47:21 [INFO] Usuario 'felipe' quiere unirse al documento 'hola.docx'
+30/06/2025 - 14:47:23 [INFO] Usuario 'felipe' agregado al documento 'hola.docx'
+30/06/2025 - 14:47:23 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:47:23 [INFO] Recibidos 78 bytes: 
+30/06/2025 - 14:47:23 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("hola.docx")), BulkString(Some("exit|felipe"))]))
+30/06/2025 - 14:47:23 [INFO] [MENSAJE DE DOCUMENTO] Canal: hola.docx, Contenido: exit|felipe
+30/06/2025 - 14:47:23 [INFO] Mensaje de documento recibido en canal "hola.docx": exit|felipe
+30/06/2025 - 14:47:25 [INFO] Usuario 'felipe' salio del documento 'hola.docx'
+30/06/2025 - 14:47:25 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:47:25 [INFO] Recibidos 78 bytes: 
+30/06/2025 - 14:47:25 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("hola.docx")), BulkString(Some("join|felipe"))]))
+30/06/2025 - 14:47:25 [INFO] [MENSAJE DE DOCUMENTO] Canal: hola.docx, Contenido: join|felipe
+30/06/2025 - 14:47:25 [INFO] Mensaje de documento recibido en canal "hola.docx": join|felipe
+30/06/2025 - 14:47:25 [INFO] Usuario 'felipe' quiere unirse al documento 'hola.docx'
+30/06/2025 - 14:47:27 [INFO] Usuario 'felipe' agregado al documento 'hola.docx'
+30/06/2025 - 14:47:27 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:47:27 [INFO] Recibidos 94 bytes: 
+30/06/2025 - 14:47:27 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("hola.docx")), BulkString(Some("accept_join|felipe|pruebaav"))]))
+30/06/2025 - 14:47:27 [INFO] [MENSAJE DE DOCUMENTO] Canal: hola.docx, Contenido: accept_join|felipe|pruebaav
+30/06/2025 - 14:47:27 [INFO] Mensaje de documento recibido en canal "hola.docx": accept_join|felipe|pruebaav
+30/06/2025 - 14:47:27 [WARN] Tipo de mensaje no reconocido: accept_join|felipe|pruebaav
+30/06/2025 - 14:47:27 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:47:31 [INFO] Recibidos 78 bytes: 
+30/06/2025 - 14:47:31 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("hola.docx")), BulkString(Some("exit|felipe"))]))
+30/06/2025 - 14:47:31 [INFO] [MENSAJE DE DOCUMENTO] Canal: hola.docx, Contenido: exit|felipe
+30/06/2025 - 14:47:31 [INFO] Mensaje de documento recibido en canal "hola.docx": exit|felipe
+30/06/2025 - 14:47:35 [INFO] Usuario 'felipe' salio del documento 'hola.docx'
+30/06/2025 - 14:47:35 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:47:35 [INFO] Recibidos 82 bytes: 
+30/06/2025 - 14:47:35 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("prueba2.docx")), BulkString(Some("join|felipe"))]))
+30/06/2025 - 14:47:35 [INFO] [MENSAJE DE DOCUMENTO] Canal: prueba2.docx, Contenido: join|felipe
+30/06/2025 - 14:47:35 [INFO] Mensaje de documento recibido en canal "prueba2.docx": join|felipe
+30/06/2025 - 14:47:35 [INFO] Usuario 'felipe' quiere unirse al documento 'prueba2.docx'
+30/06/2025 - 14:47:37 [INFO] Usuario 'felipe' agregado al documento 'prueba2.docx'
+30/06/2025 - 14:47:37 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:47:37 [INFO] Recibidos 114 bytes: 
+30/06/2025 - 14:47:37 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("prueba2.docx")), BulkString(Some("accept_join|felipe|estoesunagranprueba hola"))]))
+30/06/2025 - 14:47:37 [INFO] [MENSAJE DE DOCUMENTO] Canal: prueba2.docx, Contenido: accept_join|felipe|estoesunagranprueba hola
+30/06/2025 - 14:47:37 [INFO] Mensaje de documento recibido en canal "prueba2.docx": accept_join|felipe|estoesunagranprueba hola
+30/06/2025 - 14:47:37 [WARN] Tipo de mensaje no reconocido: accept_join|felipe|estoesunagranprueba hola
+30/06/2025 - 14:47:37 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:47:51 [INFO] Recibidos 82 bytes: 
+30/06/2025 - 14:47:51 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("prueba2.docx")), BulkString(Some("exit|felipe"))]))
+30/06/2025 - 14:47:51 [INFO] [MENSAJE DE DOCUMENTO] Canal: prueba2.docx, Contenido: exit|felipe
+30/06/2025 - 14:47:52 [INFO] Mensaje de documento recibido en canal "prueba2.docx": exit|felipe
+30/06/2025 - 14:47:54 [INFO] Usuario 'felipe' salio del documento 'prueba2.docx'
+30/06/2025 - 14:47:54 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:47:54 [INFO] Recibidos 78 bytes: 
+30/06/2025 - 14:47:54 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("hola.docx")), BulkString(Some("join|felipe"))]))
+30/06/2025 - 14:47:54 [INFO] [MENSAJE DE DOCUMENTO] Canal: hola.docx, Contenido: join|felipe
+30/06/2025 - 14:47:54 [INFO] Mensaje de documento recibido en canal "hola.docx": join|felipe
+30/06/2025 - 14:47:54 [INFO] Usuario 'felipe' quiere unirse al documento 'hola.docx'
+30/06/2025 - 14:47:56 [INFO] Usuario 'felipe' agregado al documento 'hola.docx'
+30/06/2025 - 14:47:56 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:47:56 [INFO] Recibidos 94 bytes: 
+30/06/2025 - 14:47:56 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("hola.docx")), BulkString(Some("accept_join|felipe|pruebaav"))]))
+30/06/2025 - 14:47:56 [INFO] [MENSAJE DE DOCUMENTO] Canal: hola.docx, Contenido: accept_join|felipe|pruebaav
+30/06/2025 - 14:47:56 [INFO] Mensaje de documento recibido en canal "hola.docx": accept_join|felipe|pruebaav
+30/06/2025 - 14:47:56 [WARN] Tipo de mensaje no reconocido: accept_join|felipe|pruebaav
+30/06/2025 - 14:47:56 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:48:05 [INFO] Recibidos 92 bytes: 
+30/06/2025 - 14:48:05 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("hola.docx")), BulkString(Some("update|felipe|INSERT:8: -"))]))
+30/06/2025 - 14:48:05 [INFO] [MENSAJE DE DOCUMENTO] Canal: hola.docx, Contenido: update|felipe|INSERT:8: -
+30/06/2025 - 14:48:05 [INFO] Mensaje de documento recibido en canal "hola.docx": update|felipe|INSERT:8: -
+30/06/2025 - 14:48:06 [INFO] Contenido del documento 'hola.docx' actualizado: INSERT:8: -
+30/06/2025 - 14:48:06 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:48:06 [INFO] Recibidos 371 bytes: 
+30/06/2025 - 14:48:06 [ERROR] Error al parsear la respuesta: InvalidCommand
+30/06/2025 - 14:48:06 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:48:10 [INFO] Recibidos 78 bytes: 
+30/06/2025 - 14:48:10 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("hola.docx")), BulkString(Some("exit|felipe"))]))
+30/06/2025 - 14:48:10 [INFO] [MENSAJE DE DOCUMENTO] Canal: hola.docx, Contenido: exit|felipe
+30/06/2025 - 14:48:10 [INFO] Mensaje de documento recibido en canal "hola.docx": exit|felipe
+30/06/2025 - 14:48:12 [INFO] Usuario 'felipe' salio del documento 'hola.docx'
+30/06/2025 - 14:48:12 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:48:12 [INFO] Recibidos 89 bytes: 
+30/06/2025 - 14:48:12 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("hola.docx")), BulkString(Some("active_document_users|"))]))
+30/06/2025 - 14:48:12 [INFO] [MENSAJE DE DOCUMENTO] Canal: hola.docx, Contenido: active_document_users|
+30/06/2025 - 14:48:12 [INFO] Mensaje de documento recibido en canal "hola.docx": active_document_users|
+30/06/2025 - 14:48:12 [WARN] Tipo de mensaje no reconocido: active_document_users|
+30/06/2025 - 14:48:12 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:48:12 [INFO] Recibidos 82 bytes: 
+30/06/2025 - 14:48:12 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("prueba2.docx")), BulkString(Some("join|felipe"))]))
+30/06/2025 - 14:48:12 [INFO] [MENSAJE DE DOCUMENTO] Canal: prueba2.docx, Contenido: join|felipe
+30/06/2025 - 14:48:12 [INFO] Mensaje de documento recibido en canal "prueba2.docx": join|felipe
+30/06/2025 - 14:48:12 [INFO] Usuario 'felipe' quiere unirse al documento 'prueba2.docx'
+30/06/2025 - 14:48:14 [INFO] Usuario 'felipe' agregado al documento 'prueba2.docx'
+30/06/2025 - 14:48:14 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:48:37 [INFO] Recibidos 82 bytes: 
+30/06/2025 - 14:48:37 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("prueba2.docx")), BulkString(Some("exit|felipe"))]))
+30/06/2025 - 14:48:37 [INFO] [MENSAJE DE DOCUMENTO] Canal: prueba2.docx, Contenido: exit|felipe
+30/06/2025 - 14:48:37 [INFO] Mensaje de documento recibido en canal "prueba2.docx": exit|felipe
+30/06/2025 - 14:48:40 [INFO] Usuario 'felipe' salio del documento 'prueba2.docx'
+30/06/2025 - 14:48:40 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:48:40 [INFO] Recibidos 82 bytes: 
+30/06/2025 - 14:48:40 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("prueba2.docx")), BulkString(Some("join|felipe"))]))
+30/06/2025 - 14:48:40 [INFO] [MENSAJE DE DOCUMENTO] Canal: prueba2.docx, Contenido: join|felipe
+30/06/2025 - 14:48:40 [INFO] Mensaje de documento recibido en canal "prueba2.docx": join|felipe
+30/06/2025 - 14:48:40 [INFO] Usuario 'felipe' quiere unirse al documento 'prueba2.docx'
+30/06/2025 - 14:48:42 [INFO] Usuario 'felipe' agregado al documento 'prueba2.docx'
+30/06/2025 - 14:48:42 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:48:42 [INFO] Recibidos 114 bytes: 
+30/06/2025 - 14:48:42 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("prueba2.docx")), BulkString(Some("accept_join|felipe|estoesunagranprueba hola"))]))
+30/06/2025 - 14:48:42 [INFO] [MENSAJE DE DOCUMENTO] Canal: prueba2.docx, Contenido: accept_join|felipe|estoesunagranprueba hola
+30/06/2025 - 14:48:42 [INFO] Mensaje de documento recibido en canal "prueba2.docx": accept_join|felipe|estoesunagranprueba hola
+30/06/2025 - 14:48:42 [WARN] Tipo de mensaje no reconocido: accept_join|felipe|estoesunagranprueba hola
+30/06/2025 - 14:48:42 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:49:17 [INFO] Recibidos 98 bytes: 
+30/06/2025 - 14:49:17 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("register|test|123|test|0"))]))
+30/06/2025 - 14:49:17 [INFO] [MENSAJE DE CANAL DE CONTROL] register|test|123|test|0
+30/06/2025 - 14:50:58 [INFO] Iniciando thread de PUB/SUB
+30/06/2025 - 14:50:58 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:51:19 [INFO] Recibidos 88 bytes: 
+30/06/2025 - 14:51:19 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("login|test|123"))]))
+30/06/2025 - 14:51:19 [INFO] [MENSAJE DE CANAL DE CONTROL] login|test|123
+30/06/2025 - 14:51:19 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:51:19 [INFO] Recibidos 96 bytes: 
+30/06/2025 - 14:51:19 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("non_existent_user|test"))]))
+30/06/2025 - 14:51:19 [INFO] [MENSAJE DE CANAL DE CONTROL] non_existent_user|test
+30/06/2025 - 14:51:19 [WARN] Tipo de mensaje de control no reconocido: non_existent_user|test
+30/06/2025 - 14:51:19 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:51:23 [INFO] Recibidos 90 bytes: 
+30/06/2025 - 14:51:23 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("login|felipe|123"))]))
+30/06/2025 - 14:51:23 [INFO] [MENSAJE DE CANAL DE CONTROL] login|felipe|123
+30/06/2025 - 14:51:23 [INFO] Login exitoso de usuario: felipe
+30/06/2025 - 14:51:23 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:51:23 [INFO] Recibidos 97 bytes: 
+30/06/2025 - 14:51:23 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("successful_login|felipe"))]))
+30/06/2025 - 14:51:23 [INFO] [MENSAJE DE CANAL DE CONTROL] successful_login|felipe
+30/06/2025 - 14:51:23 [WARN] Tipo de mensaje de control no reconocido: successful_login|felipe
+30/06/2025 - 14:51:23 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:51:24 [INFO] Recibidos 88 bytes: 
+30/06/2025 - 14:51:24 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("list_documents"))]))
+30/06/2025 - 14:51:24 [INFO] [MENSAJE DE CANAL DE CONTROL] list_documents
+30/06/2025 - 14:51:24 [INFO] Documentos presentes: hola.docx|prueba2.docx|prueba.csv
+30/06/2025 - 14:51:24 [INFO] Enviando los documentos activos.
+30/06/2025 - 14:51:24 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:51:24 [INFO] Recibidos 127 bytes: 
+30/06/2025 - 14:51:24 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("available_documents|hola.docx|prueba2.docx|prueba.csv"))]))
+30/06/2025 - 14:51:24 [INFO] [MENSAJE DE CANAL DE CONTROL] available_documents|hola.docx|prueba2.docx|prueba.csv
+30/06/2025 - 14:51:24 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:51:26 [INFO] Recibidos 78 bytes: 
+30/06/2025 - 14:51:26 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("hola.docx")), BulkString(Some("join|felipe"))]))
+30/06/2025 - 14:51:26 [INFO] [MENSAJE DE DOCUMENTO] Canal: hola.docx, Contenido: join|felipe
+30/06/2025 - 14:51:26 [INFO] Mensaje de documento recibido en canal "hola.docx": join|felipe
+30/06/2025 - 14:51:26 [INFO] Usuario 'felipe' quiere unirse al documento 'hola.docx'
+30/06/2025 - 14:51:26 [INFO] Usuario 'felipe' agregado al documento 'hola.docx'
+30/06/2025 - 14:51:26 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:51:29 [INFO] Recibidos 78 bytes: 
+30/06/2025 - 14:51:29 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("hola.docx")), BulkString(Some("exit|felipe"))]))
+30/06/2025 - 14:51:29 [INFO] [MENSAJE DE DOCUMENTO] Canal: hola.docx, Contenido: exit|felipe
+30/06/2025 - 14:51:29 [INFO] Mensaje de documento recibido en canal "hola.docx": exit|felipe
+30/06/2025 - 14:51:29 [INFO] Usuario 'felipe' salio del documento 'hola.docx'
+30/06/2025 - 14:51:29 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:51:29 [INFO] Recibidos 89 bytes: 
+30/06/2025 - 14:51:29 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("hola.docx")), BulkString(Some("active_document_users|"))]))
+30/06/2025 - 14:51:29 [INFO] [MENSAJE DE DOCUMENTO] Canal: hola.docx, Contenido: active_document_users|
+30/06/2025 - 14:51:29 [INFO] Mensaje de documento recibido en canal "hola.docx": active_document_users|
+30/06/2025 - 14:51:29 [WARN] Tipo de mensaje no reconocido: active_document_users|
+30/06/2025 - 14:51:29 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:51:30 [INFO] Recibidos 82 bytes: 
+30/06/2025 - 14:51:30 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("prueba2.docx")), BulkString(Some("join|felipe"))]))
+30/06/2025 - 14:51:30 [INFO] [MENSAJE DE DOCUMENTO] Canal: prueba2.docx, Contenido: join|felipe
+30/06/2025 - 14:51:30 [INFO] Mensaje de documento recibido en canal "prueba2.docx": join|felipe
+30/06/2025 - 14:51:30 [INFO] Usuario 'felipe' quiere unirse al documento 'prueba2.docx'
+30/06/2025 - 14:51:30 [INFO] Usuario 'felipe' agregado al documento 'prueba2.docx'
+30/06/2025 - 14:51:30 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:51:31 [INFO] Recibidos 97 bytes: 
+30/06/2025 - 14:51:31 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("prueba2.docx")), BulkString(Some("update|felipe|INSERT:24: -"))]))
+30/06/2025 - 14:51:31 [INFO] [MENSAJE DE DOCUMENTO] Canal: prueba2.docx, Contenido: update|felipe|INSERT:24: -
+30/06/2025 - 14:51:31 [INFO] Mensaje de documento recibido en canal "prueba2.docx": update|felipe|INSERT:24: -
+30/06/2025 - 14:51:31 [INFO] Contenido del documento 'prueba2.docx' actualizado: INSERT:24: -
+30/06/2025 - 14:51:31 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:51:31 [INFO] Recibidos 97 bytes: 
+30/06/2025 - 14:51:31 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("prueba2.docx")), BulkString(Some("update|felipe|INSERT:25:a-"))]))
+30/06/2025 - 14:51:31 [INFO] [MENSAJE DE DOCUMENTO] Canal: prueba2.docx, Contenido: update|felipe|INSERT:25:a-
+30/06/2025 - 14:51:31 [INFO] Mensaje de documento recibido en canal "prueba2.docx": update|felipe|INSERT:25:a-
+30/06/2025 - 14:51:31 [INFO] Contenido del documento 'prueba2.docx' actualizado: INSERT:25:a-
+30/06/2025 - 14:51:31 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:51:33 [INFO] Recibidos 82 bytes: 
+30/06/2025 - 14:51:33 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("prueba2.docx")), BulkString(Some("exit|felipe"))]))
+30/06/2025 - 14:51:33 [INFO] [MENSAJE DE DOCUMENTO] Canal: prueba2.docx, Contenido: exit|felipe
+30/06/2025 - 14:51:33 [INFO] Mensaje de documento recibido en canal "prueba2.docx": exit|felipe
+30/06/2025 - 14:51:33 [INFO] Usuario 'felipe' salio del documento 'prueba2.docx'
+30/06/2025 - 14:51:33 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:51:33 [INFO] Recibidos 93 bytes: 
+30/06/2025 - 14:51:33 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("prueba2.docx")), BulkString(Some("active_document_users|"))]))
+30/06/2025 - 14:51:33 [INFO] [MENSAJE DE DOCUMENTO] Canal: prueba2.docx, Contenido: active_document_users|
+30/06/2025 - 14:51:33 [INFO] Mensaje de documento recibido en canal "prueba2.docx": active_document_users|
+30/06/2025 - 14:51:33 [WARN] Tipo de mensaje no reconocido: active_document_users|
+30/06/2025 - 14:51:33 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:51:34 [INFO] Recibidos 82 bytes: 
+30/06/2025 - 14:51:34 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("prueba2.docx")), BulkString(Some("join|felipe"))]))
+30/06/2025 - 14:51:34 [INFO] [MENSAJE DE DOCUMENTO] Canal: prueba2.docx, Contenido: join|felipe
+30/06/2025 - 14:51:34 [INFO] Mensaje de documento recibido en canal "prueba2.docx": join|felipe
+30/06/2025 - 14:51:34 [INFO] Usuario 'felipe' quiere unirse al documento 'prueba2.docx'
+30/06/2025 - 14:51:34 [INFO] Usuario 'felipe' agregado al documento 'prueba2.docx'
+30/06/2025 - 14:51:34 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:51:36 [INFO] Recibidos 82 bytes: 
+30/06/2025 - 14:51:36 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("prueba2.docx")), BulkString(Some("exit|felipe"))]))
+30/06/2025 - 14:51:36 [INFO] [MENSAJE DE DOCUMENTO] Canal: prueba2.docx, Contenido: exit|felipe
+30/06/2025 - 14:51:36 [INFO] Mensaje de documento recibido en canal "prueba2.docx": exit|felipe
+30/06/2025 - 14:51:36 [INFO] Usuario 'felipe' salio del documento 'prueba2.docx'
+30/06/2025 - 14:51:36 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 14:51:36 [INFO] Recibidos 93 bytes: 
+30/06/2025 - 14:51:36 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("prueba2.docx")), BulkString(Some("active_document_users|"))]))
+30/06/2025 - 14:51:36 [INFO] [MENSAJE DE DOCUMENTO] Canal: prueba2.docx, Contenido: active_document_users|
+30/06/2025 - 14:51:36 [INFO] Mensaje de documento recibido en canal "prueba2.docx": active_document_users|
+30/06/2025 - 14:51:36 [WARN] Tipo de mensaje no reconocido: active_document_users|
+30/06/2025 - 14:51:36 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 15:14:38 [INFO] Iniciando thread de PUB/SUB
+30/06/2025 - 15:14:38 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 15:14:57 [INFO] Recibidos 90 bytes: 
+30/06/2025 - 15:14:57 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("login|felipe|123"))]))
+30/06/2025 - 15:14:57 [INFO] [MENSAJE DE CANAL DE CONTROL] login|felipe|123
+30/06/2025 - 15:14:57 [INFO] Login exitoso de usuario: felipe
+30/06/2025 - 15:14:57 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 15:14:57 [INFO] Recibidos 97 bytes: 
+30/06/2025 - 15:14:57 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("successful_login|felipe"))]))
+30/06/2025 - 15:14:57 [INFO] [MENSAJE DE CANAL DE CONTROL] successful_login|felipe
+30/06/2025 - 15:14:57 [WARN] Tipo de mensaje de control no reconocido: successful_login|felipe
+30/06/2025 - 15:14:57 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 15:14:58 [INFO] Recibidos 88 bytes: 
+30/06/2025 - 15:14:58 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("list_documents"))]))
+30/06/2025 - 15:14:58 [INFO] [MENSAJE DE CANAL DE CONTROL] list_documents
+30/06/2025 - 15:14:58 [INFO] Documentos presentes: prueba2.docx|prueba.csv|hola.docx
+30/06/2025 - 15:14:58 [INFO] Enviando los documentos activos.
+30/06/2025 - 15:14:58 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 15:14:58 [INFO] Recibidos 127 bytes: 
+30/06/2025 - 15:14:58 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("available_documents|prueba2.docx|prueba.csv|hola.docx"))]))
+30/06/2025 - 15:14:58 [INFO] [MENSAJE DE CANAL DE CONTROL] available_documents|prueba2.docx|prueba.csv|hola.docx
+30/06/2025 - 15:14:58 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 15:15:06 [INFO] Recibidos 99 bytes: 
+30/06/2025 - 15:15:06 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("create|felipe|ultima.docx"))]))
+30/06/2025 - 15:15:06 [INFO] [MENSAJE DE CANAL DE CONTROL] create|felipe|ultima.docx
+30/06/2025 - 15:15:06 [INFO] Suscribiendo al canal del documento: ultima.docx
+30/06/2025 - 15:15:06 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 15:15:06 [INFO] Recibidos 139 bytes: 
+30/06/2025 - 15:15:06 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("available_documents|hola.docx|prueba2.docx|prueba.csv|ultima.docx"))]))
+30/06/2025 - 15:15:06 [INFO] [MENSAJE DE CANAL DE CONTROL] available_documents|hola.docx|prueba2.docx|prueba.csv|ultima.docx
+30/06/2025 - 15:15:06 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 15:15:07 [INFO] Recibidos 78 bytes: 
+30/06/2025 - 15:15:07 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("hola.docx")), BulkString(Some("join|felipe"))]))
+30/06/2025 - 15:15:07 [INFO] [MENSAJE DE DOCUMENTO] Canal: hola.docx, Contenido: join|felipe
+30/06/2025 - 15:15:07 [INFO] Mensaje de documento recibido en canal "hola.docx": join|felipe
+30/06/2025 - 15:15:07 [INFO] Usuario 'felipe' quiere unirse al documento 'hola.docx'
+30/06/2025 - 15:15:07 [INFO] Usuario 'felipe' agregado al documento 'hola.docx'
+30/06/2025 - 15:15:07 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 15:15:10 [INFO] Recibidos 78 bytes: 
+30/06/2025 - 15:15:10 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("hola.docx")), BulkString(Some("exit|felipe"))]))
+30/06/2025 - 15:15:10 [INFO] [MENSAJE DE DOCUMENTO] Canal: hola.docx, Contenido: exit|felipe
+30/06/2025 - 15:15:10 [INFO] Mensaje de documento recibido en canal "hola.docx": exit|felipe
+30/06/2025 - 15:15:10 [INFO] Usuario 'felipe' salio del documento 'hola.docx'
+30/06/2025 - 15:15:10 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 15:15:10 [INFO] Recibidos 89 bytes: 
+30/06/2025 - 15:15:10 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("hola.docx")), BulkString(Some("active_document_users|"))]))
+30/06/2025 - 15:15:10 [INFO] [MENSAJE DE DOCUMENTO] Canal: hola.docx, Contenido: active_document_users|
+30/06/2025 - 15:15:10 [INFO] Mensaje de documento recibido en canal "hola.docx": active_document_users|
+30/06/2025 - 15:15:10 [WARN] Tipo de mensaje no reconocido: active_document_users|
+30/06/2025 - 15:15:10 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 15:15:11 [INFO] Recibidos 78 bytes: 
+30/06/2025 - 15:15:11 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("hola.docx")), BulkString(Some("join|felipe"))]))
+30/06/2025 - 15:15:11 [INFO] [MENSAJE DE DOCUMENTO] Canal: hola.docx, Contenido: join|felipe
+30/06/2025 - 15:15:11 [INFO] Mensaje de documento recibido en canal "hola.docx": join|felipe
+30/06/2025 - 15:15:11 [INFO] Usuario 'felipe' quiere unirse al documento 'hola.docx'
+30/06/2025 - 15:15:11 [INFO] Usuario 'felipe' agregado al documento 'hola.docx'
+30/06/2025 - 15:15:11 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 15:15:12 [INFO] Recibidos 78 bytes: 
+30/06/2025 - 15:15:12 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("hola.docx")), BulkString(Some("exit|felipe"))]))
+30/06/2025 - 15:15:12 [INFO] [MENSAJE DE DOCUMENTO] Canal: hola.docx, Contenido: exit|felipe
+30/06/2025 - 15:15:12 [INFO] Mensaje de documento recibido en canal "hola.docx": exit|felipe
+30/06/2025 - 15:15:12 [INFO] Usuario 'felipe' salio del documento 'hola.docx'
+30/06/2025 - 15:15:12 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 15:15:12 [INFO] Recibidos 89 bytes: 
+30/06/2025 - 15:15:12 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("hola.docx")), BulkString(Some("active_document_users|"))]))
+30/06/2025 - 15:15:12 [INFO] [MENSAJE DE DOCUMENTO] Canal: hola.docx, Contenido: active_document_users|
+30/06/2025 - 15:15:12 [INFO] Mensaje de documento recibido en canal "hola.docx": active_document_users|
+30/06/2025 - 15:15:12 [WARN] Tipo de mensaje no reconocido: active_document_users|
+30/06/2025 - 15:15:12 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 15:15:13 [INFO] Recibidos 81 bytes: 
+30/06/2025 - 15:15:13 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("ultima.docx")), BulkString(Some("join|felipe"))]))
+30/06/2025 - 15:15:13 [INFO] [MENSAJE DE DOCUMENTO] Canal: ultima.docx, Contenido: join|felipe
+30/06/2025 - 15:15:13 [INFO] Mensaje de documento recibido en canal "ultima.docx": join|felipe
+30/06/2025 - 15:15:13 [INFO] Usuario 'felipe' quiere unirse al documento 'ultima.docx'
+30/06/2025 - 15:15:13 [INFO] Usuario 'felipe' agregado al documento 'ultima.docx'
+30/06/2025 - 15:15:13 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 15:15:14 [INFO] Recibidos 95 bytes: 
+30/06/2025 - 15:15:14 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("ultima.docx")), BulkString(Some("update|felipe|INSERT:0:h-"))]))
+30/06/2025 - 15:15:14 [INFO] [MENSAJE DE DOCUMENTO] Canal: ultima.docx, Contenido: update|felipe|INSERT:0:h-
+30/06/2025 - 15:15:14 [INFO] Mensaje de documento recibido en canal "ultima.docx": update|felipe|INSERT:0:h-
+30/06/2025 - 15:15:14 [INFO] Contenido del documento 'ultima.docx' actualizado: INSERT:0:h-
+30/06/2025 - 15:15:14 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 15:15:14 [INFO] Recibidos 95 bytes: 
+30/06/2025 - 15:15:14 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("ultima.docx")), BulkString(Some("update|felipe|INSERT:1:o-"))]))
+30/06/2025 - 15:15:14 [INFO] [MENSAJE DE DOCUMENTO] Canal: ultima.docx, Contenido: update|felipe|INSERT:1:o-
+30/06/2025 - 15:15:14 [INFO] Mensaje de documento recibido en canal "ultima.docx": update|felipe|INSERT:1:o-
+30/06/2025 - 15:15:14 [INFO] Contenido del documento 'ultima.docx' actualizado: INSERT:1:o-
+30/06/2025 - 15:15:14 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 15:15:14 [INFO] Recibidos 95 bytes: 
+30/06/2025 - 15:15:14 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("ultima.docx")), BulkString(Some("update|felipe|INSERT:2:l-"))]))
+30/06/2025 - 15:15:14 [INFO] [MENSAJE DE DOCUMENTO] Canal: ultima.docx, Contenido: update|felipe|INSERT:2:l-
+30/06/2025 - 15:15:14 [INFO] Mensaje de documento recibido en canal "ultima.docx": update|felipe|INSERT:2:l-
+30/06/2025 - 15:15:14 [INFO] Contenido del documento 'ultima.docx' actualizado: INSERT:2:l-
+30/06/2025 - 15:15:14 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 15:15:14 [INFO] Recibidos 95 bytes: 
+30/06/2025 - 15:15:14 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("ultima.docx")), BulkString(Some("update|felipe|INSERT:3:a-"))]))
+30/06/2025 - 15:15:14 [INFO] [MENSAJE DE DOCUMENTO] Canal: ultima.docx, Contenido: update|felipe|INSERT:3:a-
+30/06/2025 - 15:15:14 [INFO] Mensaje de documento recibido en canal "ultima.docx": update|felipe|INSERT:3:a-
+30/06/2025 - 15:15:14 [INFO] Contenido del documento 'ultima.docx' actualizado: INSERT:3:a-
+30/06/2025 - 15:15:14 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 15:15:15 [INFO] Recibidos 95 bytes: 
+30/06/2025 - 15:15:15 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("ultima.docx")), BulkString(Some("update|felipe|INSERT:4: -"))]))
+30/06/2025 - 15:15:15 [INFO] [MENSAJE DE DOCUMENTO] Canal: ultima.docx, Contenido: update|felipe|INSERT:4: -
+30/06/2025 - 15:15:15 [INFO] Mensaje de documento recibido en canal "ultima.docx": update|felipe|INSERT:4: -
+30/06/2025 - 15:15:15 [INFO] Contenido del documento 'ultima.docx' actualizado: INSERT:4: -
+30/06/2025 - 15:15:15 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 15:15:16 [INFO] Recibidos 95 bytes: 
+30/06/2025 - 15:15:16 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("ultima.docx")), BulkString(Some("update|felipe|INSERT:5:p-"))]))
+30/06/2025 - 15:15:16 [INFO] [MENSAJE DE DOCUMENTO] Canal: ultima.docx, Contenido: update|felipe|INSERT:5:p-
+30/06/2025 - 15:15:16 [INFO] Mensaje de documento recibido en canal "ultima.docx": update|felipe|INSERT:5:p-
+30/06/2025 - 15:15:16 [INFO] Contenido del documento 'ultima.docx' actualizado: INSERT:5:p-
+30/06/2025 - 15:15:16 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 15:15:16 [INFO] Recibidos 95 bytes: 
+30/06/2025 - 15:15:16 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("ultima.docx")), BulkString(Some("update|felipe|INSERT:6:u-"))]))
+30/06/2025 - 15:15:16 [INFO] [MENSAJE DE DOCUMENTO] Canal: ultima.docx, Contenido: update|felipe|INSERT:6:u-
+30/06/2025 - 15:15:16 [INFO] Mensaje de documento recibido en canal "ultima.docx": update|felipe|INSERT:6:u-
+30/06/2025 - 15:15:16 [INFO] Contenido del documento 'ultima.docx' actualizado: INSERT:6:u-
+30/06/2025 - 15:15:16 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 15:15:16 [INFO] Recibidos 95 bytes: 
+30/06/2025 - 15:15:16 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("ultima.docx")), BulkString(Some("update|felipe|INSERT:7:e-"))]))
+30/06/2025 - 15:15:16 [INFO] [MENSAJE DE DOCUMENTO] Canal: ultima.docx, Contenido: update|felipe|INSERT:7:e-
+30/06/2025 - 15:15:16 [INFO] Mensaje de documento recibido en canal "ultima.docx": update|felipe|INSERT:7:e-
+30/06/2025 - 15:15:16 [INFO] Contenido del documento 'ultima.docx' actualizado: INSERT:7:e-
+30/06/2025 - 15:15:16 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 15:15:16 [INFO] Recibidos 95 bytes: 
+30/06/2025 - 15:15:16 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("ultima.docx")), BulkString(Some("update|felipe|INSERT:8:b-"))]))
+30/06/2025 - 15:15:16 [INFO] [MENSAJE DE DOCUMENTO] Canal: ultima.docx, Contenido: update|felipe|INSERT:8:b-
+30/06/2025 - 15:15:16 [INFO] Mensaje de documento recibido en canal "ultima.docx": update|felipe|INSERT:8:b-
+30/06/2025 - 15:15:16 [INFO] Contenido del documento 'ultima.docx' actualizado: INSERT:8:b-
+30/06/2025 - 15:15:16 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 15:15:16 [INFO] Recibidos 95 bytes: 
+30/06/2025 - 15:15:16 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("ultima.docx")), BulkString(Some("update|felipe|INSERT:9:a-"))]))
+30/06/2025 - 15:15:16 [INFO] [MENSAJE DE DOCUMENTO] Canal: ultima.docx, Contenido: update|felipe|INSERT:9:a-
+30/06/2025 - 15:15:16 [INFO] Mensaje de documento recibido en canal "ultima.docx": update|felipe|INSERT:9:a-
+30/06/2025 - 15:15:16 [INFO] Contenido del documento 'ultima.docx' actualizado: INSERT:9:a-
+30/06/2025 - 15:15:16 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 15:15:19 [INFO] Recibidos 81 bytes: 
+30/06/2025 - 15:15:19 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("ultima.docx")), BulkString(Some("exit|felipe"))]))
+30/06/2025 - 15:15:19 [INFO] [MENSAJE DE DOCUMENTO] Canal: ultima.docx, Contenido: exit|felipe
+30/06/2025 - 15:15:19 [INFO] Mensaje de documento recibido en canal "ultima.docx": exit|felipe
+30/06/2025 - 15:15:19 [INFO] Usuario 'felipe' salio del documento 'ultima.docx'
+30/06/2025 - 15:15:19 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 15:15:19 [INFO] Recibidos 92 bytes: 
+30/06/2025 - 15:15:19 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("ultima.docx")), BulkString(Some("active_document_users|"))]))
+30/06/2025 - 15:15:19 [INFO] [MENSAJE DE DOCUMENTO] Canal: ultima.docx, Contenido: active_document_users|
+30/06/2025 - 15:15:19 [INFO] Mensaje de documento recibido en canal "ultima.docx": active_document_users|
+30/06/2025 - 15:15:19 [WARN] Tipo de mensaje no reconocido: active_document_users|
+30/06/2025 - 15:15:19 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 15:15:20 [INFO] Recibidos 81 bytes: 
+30/06/2025 - 15:15:20 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("ultima.docx")), BulkString(Some("join|felipe"))]))
+30/06/2025 - 15:15:20 [INFO] [MENSAJE DE DOCUMENTO] Canal: ultima.docx, Contenido: join|felipe
+30/06/2025 - 15:15:20 [INFO] Mensaje de documento recibido en canal "ultima.docx": join|felipe
+30/06/2025 - 15:15:20 [INFO] Usuario 'felipe' quiere unirse al documento 'ultima.docx'
+30/06/2025 - 15:15:20 [INFO] Usuario 'felipe' agregado al documento 'ultima.docx'
+30/06/2025 - 15:15:20 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 15:15:32 [INFO] Recibidos 81 bytes: 
+30/06/2025 - 15:15:32 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("ultima.docx")), BulkString(Some("exit|felipe"))]))
+30/06/2025 - 15:15:32 [INFO] [MENSAJE DE DOCUMENTO] Canal: ultima.docx, Contenido: exit|felipe
+30/06/2025 - 15:15:32 [INFO] Mensaje de documento recibido en canal "ultima.docx": exit|felipe
+30/06/2025 - 15:15:32 [INFO] Usuario 'felipe' salio del documento 'ultima.docx'
+30/06/2025 - 15:15:32 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 15:15:32 [INFO] Recibidos 92 bytes: 
+30/06/2025 - 15:15:32 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("ultima.docx")), BulkString(Some("active_document_users|"))]))
+30/06/2025 - 15:15:32 [INFO] [MENSAJE DE DOCUMENTO] Canal: ultima.docx, Contenido: active_document_users|
+30/06/2025 - 15:15:32 [INFO] Mensaje de documento recibido en canal "ultima.docx": active_document_users|
+30/06/2025 - 15:15:32 [WARN] Tipo de mensaje no reconocido: active_document_users|
+30/06/2025 - 15:15:32 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 15:15:33 [INFO] Recibidos 82 bytes: 
+30/06/2025 - 15:15:33 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("prueba2.docx")), BulkString(Some("join|felipe"))]))
+30/06/2025 - 15:15:33 [INFO] [MENSAJE DE DOCUMENTO] Canal: prueba2.docx, Contenido: join|felipe
+30/06/2025 - 15:15:33 [INFO] Mensaje de documento recibido en canal "prueba2.docx": join|felipe
+30/06/2025 - 15:15:33 [INFO] Usuario 'felipe' quiere unirse al documento 'prueba2.docx'
+30/06/2025 - 15:15:33 [INFO] Usuario 'felipe' agregado al documento 'prueba2.docx'
+30/06/2025 - 15:15:33 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 15:15:35 [INFO] Recibidos 97 bytes: 
+30/06/2025 - 15:15:35 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("prueba2.docx")), BulkString(Some("update|felipe|DELETE:0:24-"))]))
+30/06/2025 - 15:15:35 [INFO] [MENSAJE DE DOCUMENTO] Canal: prueba2.docx, Contenido: update|felipe|DELETE:0:24-
+30/06/2025 - 15:15:35 [INFO] Mensaje de documento recibido en canal "prueba2.docx": update|felipe|DELETE:0:24-
+30/06/2025 - 15:15:35 [INFO] Contenido del documento 'prueba2.docx' actualizado: DELETE:0:24-
+30/06/2025 - 15:15:35 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 15:15:37 [INFO] Recibidos 96 bytes: 
+30/06/2025 - 15:15:37 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("prueba2.docx")), BulkString(Some("update|felipe|INSERT:0:p-"))]))
+30/06/2025 - 15:15:37 [INFO] [MENSAJE DE DOCUMENTO] Canal: prueba2.docx, Contenido: update|felipe|INSERT:0:p-
+30/06/2025 - 15:15:37 [INFO] Mensaje de documento recibido en canal "prueba2.docx": update|felipe|INSERT:0:p-
+30/06/2025 - 15:15:37 [INFO] Contenido del documento 'prueba2.docx' actualizado: INSERT:0:p-
+30/06/2025 - 15:15:37 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 15:15:37 [INFO] Recibidos 96 bytes: 
+30/06/2025 - 15:15:37 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("prueba2.docx")), BulkString(Some("update|felipe|INSERT:1:r-"))]))
+30/06/2025 - 15:15:37 [INFO] [MENSAJE DE DOCUMENTO] Canal: prueba2.docx, Contenido: update|felipe|INSERT:1:r-
+30/06/2025 - 15:15:37 [INFO] Mensaje de documento recibido en canal "prueba2.docx": update|felipe|INSERT:1:r-
+30/06/2025 - 15:15:37 [INFO] Contenido del documento 'prueba2.docx' actualizado: INSERT:1:r-
+30/06/2025 - 15:15:37 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 15:15:38 [INFO] Recibidos 96 bytes: 
+30/06/2025 - 15:15:38 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("prueba2.docx")), BulkString(Some("update|felipe|INSERT:2:u-"))]))
+30/06/2025 - 15:15:38 [INFO] [MENSAJE DE DOCUMENTO] Canal: prueba2.docx, Contenido: update|felipe|INSERT:2:u-
+30/06/2025 - 15:15:38 [INFO] Mensaje de documento recibido en canal "prueba2.docx": update|felipe|INSERT:2:u-
+30/06/2025 - 15:15:38 [INFO] Contenido del documento 'prueba2.docx' actualizado: INSERT:2:u-
+30/06/2025 - 15:15:38 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 15:15:38 [INFO] Recibidos 96 bytes: 
+30/06/2025 - 15:15:38 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("prueba2.docx")), BulkString(Some("update|felipe|INSERT:3:e-"))]))
+30/06/2025 - 15:15:38 [INFO] [MENSAJE DE DOCUMENTO] Canal: prueba2.docx, Contenido: update|felipe|INSERT:3:e-
+30/06/2025 - 15:15:38 [INFO] Mensaje de documento recibido en canal "prueba2.docx": update|felipe|INSERT:3:e-
+30/06/2025 - 15:15:38 [INFO] Contenido del documento 'prueba2.docx' actualizado: INSERT:3:e-
+30/06/2025 - 15:15:38 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 15:15:38 [INFO] Recibidos 96 bytes: 
+30/06/2025 - 15:15:38 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("prueba2.docx")), BulkString(Some("update|felipe|INSERT:4:b-"))]))
+30/06/2025 - 15:15:38 [INFO] [MENSAJE DE DOCUMENTO] Canal: prueba2.docx, Contenido: update|felipe|INSERT:4:b-
+30/06/2025 - 15:15:38 [INFO] Mensaje de documento recibido en canal "prueba2.docx": update|felipe|INSERT:4:b-
+30/06/2025 - 15:15:38 [INFO] Contenido del documento 'prueba2.docx' actualizado: INSERT:4:b-
+30/06/2025 - 15:15:38 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 15:15:38 [INFO] Recibidos 96 bytes: 
+30/06/2025 - 15:15:38 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("prueba2.docx")), BulkString(Some("update|felipe|INSERT:5:a-"))]))
+30/06/2025 - 15:15:38 [INFO] [MENSAJE DE DOCUMENTO] Canal: prueba2.docx, Contenido: update|felipe|INSERT:5:a-
+30/06/2025 - 15:15:38 [INFO] Mensaje de documento recibido en canal "prueba2.docx": update|felipe|INSERT:5:a-
+30/06/2025 - 15:15:38 [INFO] Contenido del documento 'prueba2.docx' actualizado: INSERT:5:a-
+30/06/2025 - 15:15:38 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 15:15:38 [INFO] Recibidos 96 bytes: 
+30/06/2025 - 15:15:38 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("prueba2.docx")), BulkString(Some("update|felipe|INSERT:6: -"))]))
+30/06/2025 - 15:15:38 [INFO] [MENSAJE DE DOCUMENTO] Canal: prueba2.docx, Contenido: update|felipe|INSERT:6: -
+30/06/2025 - 15:15:38 [INFO] Mensaje de documento recibido en canal "prueba2.docx": update|felipe|INSERT:6: -
+30/06/2025 - 15:15:38 [INFO] Contenido del documento 'prueba2.docx' actualizado: INSERT:6: -
+30/06/2025 - 15:15:38 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 15:15:38 [INFO] Recibidos 96 bytes: 
+30/06/2025 - 15:15:38 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("prueba2.docx")), BulkString(Some("update|felipe|INSERT:7:2-"))]))
+30/06/2025 - 15:15:38 [INFO] [MENSAJE DE DOCUMENTO] Canal: prueba2.docx, Contenido: update|felipe|INSERT:7:2-
+30/06/2025 - 15:15:38 [INFO] Mensaje de documento recibido en canal "prueba2.docx": update|felipe|INSERT:7:2-
+30/06/2025 - 15:15:38 [INFO] Contenido del documento 'prueba2.docx' actualizado: INSERT:7:2-
+30/06/2025 - 15:15:38 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 15:15:41 [INFO] Recibidos 82 bytes: 
+30/06/2025 - 15:15:41 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("prueba2.docx")), BulkString(Some("exit|felipe"))]))
+30/06/2025 - 15:15:41 [INFO] [MENSAJE DE DOCUMENTO] Canal: prueba2.docx, Contenido: exit|felipe
+30/06/2025 - 15:15:41 [INFO] Mensaje de documento recibido en canal "prueba2.docx": exit|felipe
+30/06/2025 - 15:15:41 [INFO] Usuario 'felipe' salio del documento 'prueba2.docx'
+30/06/2025 - 15:15:41 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 15:15:41 [INFO] Recibidos 93 bytes: 
+30/06/2025 - 15:15:41 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("prueba2.docx")), BulkString(Some("active_document_users|"))]))
+30/06/2025 - 15:15:41 [INFO] [MENSAJE DE DOCUMENTO] Canal: prueba2.docx, Contenido: active_document_users|
+30/06/2025 - 15:15:41 [INFO] Mensaje de documento recibido en canal "prueba2.docx": active_document_users|
+30/06/2025 - 15:15:41 [WARN] Tipo de mensaje no reconocido: active_document_users|
+30/06/2025 - 15:15:41 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 15:15:42 [INFO] Recibidos 81 bytes: 
+30/06/2025 - 15:15:42 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("ultima.docx")), BulkString(Some("join|felipe"))]))
+30/06/2025 - 15:15:42 [INFO] [MENSAJE DE DOCUMENTO] Canal: ultima.docx, Contenido: join|felipe
+30/06/2025 - 15:15:42 [INFO] Mensaje de documento recibido en canal "ultima.docx": join|felipe
+30/06/2025 - 15:15:42 [INFO] Usuario 'felipe' quiere unirse al documento 'ultima.docx'
+30/06/2025 - 15:15:42 [INFO] Usuario 'felipe' agregado al documento 'ultima.docx'
+30/06/2025 - 15:15:42 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 15:15:43 [INFO] Recibidos 81 bytes: 
+30/06/2025 - 15:15:43 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("ultima.docx")), BulkString(Some("exit|felipe"))]))
+30/06/2025 - 15:15:43 [INFO] [MENSAJE DE DOCUMENTO] Canal: ultima.docx, Contenido: exit|felipe
+30/06/2025 - 15:15:43 [INFO] Mensaje de documento recibido en canal "ultima.docx": exit|felipe
+30/06/2025 - 15:15:43 [INFO] Usuario 'felipe' salio del documento 'ultima.docx'
+30/06/2025 - 15:15:43 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 15:15:43 [INFO] Recibidos 92 bytes: 
+30/06/2025 - 15:15:43 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("ultima.docx")), BulkString(Some("active_document_users|"))]))
+30/06/2025 - 15:15:43 [INFO] [MENSAJE DE DOCUMENTO] Canal: ultima.docx, Contenido: active_document_users|
+30/06/2025 - 15:15:43 [INFO] Mensaje de documento recibido en canal "ultima.docx": active_document_users|
+30/06/2025 - 15:15:43 [WARN] Tipo de mensaje no reconocido: active_document_users|
+30/06/2025 - 15:15:43 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 15:15:44 [INFO] Recibidos 82 bytes: 
+30/06/2025 - 15:15:44 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("prueba2.docx")), BulkString(Some("join|felipe"))]))
+30/06/2025 - 15:15:44 [INFO] [MENSAJE DE DOCUMENTO] Canal: prueba2.docx, Contenido: join|felipe
+30/06/2025 - 15:15:44 [INFO] Mensaje de documento recibido en canal "prueba2.docx": join|felipe
+30/06/2025 - 15:15:44 [INFO] Usuario 'felipe' quiere unirse al documento 'prueba2.docx'
+30/06/2025 - 15:15:45 [INFO] Usuario 'felipe' agregado al documento 'prueba2.docx'
+30/06/2025 - 15:15:45 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 15:31:56 [INFO] Iniciando thread de PUB/SUB
+30/06/2025 - 15:31:56 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 15:41:13 [INFO] Iniciando thread de PUB/SUB
+30/06/2025 - 15:41:13 [INFO] Esperando mensajes en el canal de control...
+30/06/2025 - 15:45:39 [INFO] Iniciando thread de PUB/SUB
+30/06/2025 - 15:45:39 [INFO] Esperando mensajes en el canal de control...

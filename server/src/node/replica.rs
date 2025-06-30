@@ -106,11 +106,7 @@ impl Replica {
             log_info!(logger, "Conectado a la replica en {}", addr);
             while let Ok(command) = channel.recv() {
                 log_debug!(logger, "Recibido comando para enviar a la replica en SEND COMMANDS");
-                let msg = encrypt_message(&command)
-                    .unwrap_or({
-                        command
-                    });
-                if let Err(e) = stream.write_all(&msg) {
+                if let Err(e) = stream.write_all(&command) {
                     log_error!(logger, "Error enviando comando a la replica: {}", e);
                     break;
                 }
