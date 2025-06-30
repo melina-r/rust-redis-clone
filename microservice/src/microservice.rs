@@ -4,7 +4,8 @@ use protocol::{
     parser::Parser, resp_value::RespValue,
 };
 
-use crate::{document::{self}, logs::{log_error, log_info, logger::Logger}, redis_router::RedisRouter, spreadsheet::{self}, user_manager::UserManager, utils::ArcMutexFilesHashmap};
+use encrypted_connection::encryption::decrypt_message;
+use crate::{document::{self}, logs::{log_error, log_info, logger::Logger}, redis_router::RedisRouter, spreadsheet::{self}, utils::ArcMutexFilesHashmap};
 use crate::utils::{CONTROL_CHANNEL_NAME, LOG_PUBSUB_FILE, LOG_PERSISTENCE_FILE};
 use crate::pubsub_handlers::control_channel_handler;
 use crate::pubsub_handlers::documents_channel_handler;
@@ -94,7 +95,11 @@ impl Microservice {
                     }, 
                     Ok(value) => {
                         log_info!(logger, "Recibidos {} bytes: ", value);
-                        let parsed_response = parser.parse(&data[..value]);
+                        let msg = decrypt_message(&data[..value])
+                        .unwrap_or_else(|_| {
+                            data[..value].to_vec()
+                        });
+                        let parsed_response = parser.parse(&msg);
                         match parsed_response {
                             Ok((resp_val, _)) => {
                                 log_info!(logger, "Respuesta recibida: {:?}", resp_val);
