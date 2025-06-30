@@ -18,6 +18,7 @@ cargo build
 
 ### Como correr
 Para iniciar el servidor por interfaz de consola se debe:
+
 1 - Ejecutar un nodo master, desde la carpeta "server" el comando:
 ```
 cargo run [DIRRECCION_DEL_CONFIG]
