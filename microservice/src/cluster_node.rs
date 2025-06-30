@@ -53,7 +53,6 @@ impl ClusterNode {
 
         let mut client =
             Client::new(&addr).ok_or(RedisRouterError::NodeConnectionError(addr.clone()))?;
-        //
 
         let _ = start_commands_connection(&mut client);
         self.client = client;

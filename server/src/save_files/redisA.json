@@ -1,7 +1,0 @@
-{
-  "documents": {"type": "List", "value": ["ultima.docx", "prueba2.docx", "hola.docx"]},
-  "{felipe}name": {"type": "Text", "value": "felipe"},
-  "{felipe}mail": {"type": "Text", "value": "0"},
-  "{felipe}password": {"type": "Text", "value": "123"},
-  "spreadsheets": {"type": "List", "value": ["prueba.csv"]}
-}

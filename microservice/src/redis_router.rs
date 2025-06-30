@@ -74,7 +74,11 @@ impl RedisRouter {
                     Err(e)
                 }
             },
-            Err(e) => Err(RedisRouterError::Error(e)),
+            Err(e) => {
+                println!("Error al obtener el nodo actual ACA: {}", e);
+                self.find_new_main_node()?;
+                return Err(RedisRouterError::Error(e));
+            }
         }
     }
 
@@ -151,67 +155,76 @@ impl RedisRouter {
         // Buscar un nuevo nodo principal
         let mut found = false;
         let mut new_ips = Vec::new();
-        for addr in &self.cluster_ips.clone() {
+        let cluster_ips = self.cluster_ips.clone();
+        println!("Buscando nuevo nodo principal entre: {:?}", cluster_ips);
+        for addr in &cluster_ips {
+
             match self.cluster_nodes.get_mut(addr) {
                 Some(node) => {
-                    // Si el nodo ya está en la lista, no hacer nada
+                    // Si el nodo ya esta en la lista, no hacer nada
                     match get_cluster_ips(node) {
                         Ok(ips) => {
                             //self.cluster_ips = ips;
                             self.ip_current_node = addr.clone();
                             new_ips = ips;
+                            println!("Nodo encontrado: {}", addr);
                             found = true;
                             break; // Salimos del bucle si encontramos un nodo que devolvio neighbors. Asumimos que funciona
-                        }
+                        },
                         Err(_e) => {
                             continue; // Si hay un error al obtener los IPs, continuamos con el siguiente nodo
                         }
                     }
-                }
+                },
                 None => {
                     // Si no tenemos registrado un nodo con esa direccion, lo creamos y lo guardamos
                     /* let new_node = ClusterNode::new(addr)
-                        .map_err(|e| format!("Error al conectar con el nodo {}: {}", addr, e))?;
-                    */
-                    match self.create_new_node(addr) {
+                    .map_err(|e| format!("Error al conectar con el nodo {}: {}", addr, e))?;
+                */
+                    match self.create_new_node(addr){
                         Ok(_) => {
                             match self.cluster_nodes.get_mut(addr) {
-                                Some(new_node) => {
-                                    match get_cluster_ips(new_node) {
-                                        Ok(ips) => {
-                                            self.ip_current_node = addr.clone();
-                                            new_ips = ips;
-                                            found = true;
-                                            //self.cluster_nodes.insert(addr.to_string(), new_node);
-                                            break;
-                                        }
-                                        Err(_e) => {
-                                            continue; // Si hay un error al obtener los IPs, continuamos con el siguiente nodo
-                                        }
+                                Some(mut new_node) => {
+                                    match get_cluster_ips(&mut new_node) {
+                                    Ok(ips) => {
+                                        self.ip_current_node = addr.clone();
+                                        new_ips = ips;
+                                        println!("Nuevo nodo creado: {}", addr);
+                                        found = true;
+                                        //self.cluster_nodes.insert(addr.to_string(), new_node);
+                                        break;
+                                    },
+                                    Err(_e) => {
+                                        continue; // Si hay un error al obtener los IPs, continuamos con el siguiente nodo
                                     }
                                 }
+                                },
                                 None => {
-                                    return Err(RedisRouterError::NodeConnectionError(format!(
-                                        "No se pudo crear el nodo {}",
-                                        addr
-                                    )));
+                                    continue;
+                                    //return Err(RedisRouterError::NodeConnectionError(format!("No se pudo crear el nodo {}", addr)));
                                 }
                             }
-                        }
-                        Err(e) => {
-                            return Err(RedisRouterError::NodeConnectionError(format!(
-                                "Error al conectar con el nodo {}: {}",
-                                addr, e
-                            )));
+                        },
+                        Err(_e) => {
+                            continue;
+                            //return Err(RedisRouterError::NodeConnectionError(format!("Error al conectar con el nodo {}: {}", addr, e)));
                         }
                     }
                 }
             }
         }
         if found {
-            self.cluster_ips = new_ips;
+            // Evitar elementos repetidos en cluster_ips
+            for ip in new_ips {
+                if !self.cluster_ips.contains(&ip) {
+                    self.cluster_ips.push(ip);
+                }
+            }
+            println!( "Nuevo nodo principal encontrado: {}", self.ip_current_node);
+            println!("IPs del cluster actualizadas: {:?}", self.cluster_ips);
             Ok(())
         } else {
+            println!("No se pudo encontrar un nuevo nodo principal");
             Err(RedisRouterError::CannotFindNewNode)
         }
     }
@@ -230,7 +243,7 @@ impl RedisRouter {
 
 fn send_message(client: &mut Client, message: &str) -> Result<RespValue, String> {
     // Enviar el mensaje
-    println!("Enviando mensaje con espuesta: {}", message);
+    println!("Enviando mensaje con repuesta: {}", message);
     client
         .send_message(message)
         .map_err(|e| format!("Error al enviar mensaje: {}", e))?;
@@ -260,14 +273,21 @@ fn get_cluster_ips(node: &mut ClusterNode) -> Result<Vec<String>, RedisRouterErr
                 .filter_map(|item| {
                     match item {
                         RespValue::BulkString(Some(s)) => {
+                            println!("Procesando item");
                             let parts: Vec<&str> = s.split_whitespace().collect();
-                            if let Some(addr_str) = parts.first() {
-                                let addr_parts: Vec<&str> = addr_str.split(':').collect();
-                                if addr_parts.len() == 2 {
-                                    let ip = addr_parts[0];
-                                    if let Ok(cluster_port) = addr_parts[1].parse::<u16>() {
-                                        let client_port = cluster_port.saturating_sub(10000); // evita overflow
-                                        return Some(format!("{}:{}", ip, client_port));
+                            if Some(&"00000000-0000-0000-0000-000000000000") == parts.get(2) {
+                                if let Some(addr_str) = parts.get(4) {
+                                    let addr_parts: Vec<&str> = addr_str.split(':').collect();
+                                    if addr_parts.len() == 2 {
+                                        let ip = addr_parts[0];
+                                        if let Ok(cluster_port) = addr_parts[1].parse::<u16>() {
+                                            let client_port = cluster_port.saturating_sub(10000); // evita overflow
+                                            println!(
+                                                "IP obtenida: {}, Puerto cliente: {}",
+                                                ip, client_port
+                                            );
+                                            return Some(format!("{}:{}", ip, client_port));
+                                        }
                                     }
                                 }
                             }
