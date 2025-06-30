@@ -7,10 +7,10 @@ use crate::logs::{log_debug, log_error, log_info, log_warning};
 use crate::node::redis_node::Node;
 use crate::node::{self};
 use channels::channel_controller::ChannelController;
-use encrypted_connection::encryption::decrypt_message;
+use encrypted_connection::encryption::{decrypt_message, encrypt_message};
 use core::str;
 use node::master::Master;
-use protocol::parser::Parser;
+use protocol::parser::{self, Parser};
 use protocol::resp_value::RespValue;
 use protocol::serializer::Serializer;
 use server::config::config_struct::{Config, ConfigParameter};
@@ -588,10 +588,12 @@ fn read_from_stream(
         Ok(value) => {
             let msg = decrypt_message(&buffer[..value])
                 .unwrap_or_else(|_| {
+                    println!("Error al desencriptar el mensaje");
                     buffer[..value].to_vec()
                 });
             let msg_len = msg.len().min(buffer.len());
             buffer[..msg_len].copy_from_slice(&msg[..msg_len]);
+
             msg_len
         },
         Err(_) => {
@@ -602,7 +604,13 @@ fn read_from_stream(
 }
 
 fn send_response(stream: &mut TcpStream, response: Vec<u8>, logger: &Sender<Vec<u8>>) {
-    if stream.write_all(&response /* .as_bytes() */).is_err() {
+    let mut parser = Parser::new();
+    let msg = encrypt_message(&response).unwrap_or_else(|_| {
+        println!("Error al encriptar el mensaje");
+        response.clone()
+    });
+
+    if stream.write_all(&msg /* .as_bytes() */).is_err() {
         log_error!(logger, "Error al enviar la respuesta: {:?}", response);
         return;
     }

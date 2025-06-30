@@ -116,6 +116,7 @@ impl NeighborNode {
         if let Some(socket) = self.socket.as_mut() {
             let msg = encrypt_message(bytes)
                 .unwrap_or_else(|_| {
+                    println!("Error al encriptar el mensaje");
                     bytes.to_vec()
                 });
             socket.write_all(&msg)

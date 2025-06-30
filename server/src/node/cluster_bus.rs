@@ -54,6 +54,7 @@ pub fn recv_pong(
 
     let msg = decrypt_message(&buffer[..bytes])
         .unwrap_or_else(|_| {
+            println!("Error al encriptar el mensaje");
             buffer[..bytes].to_vec()
         });
     match Message::from_bytes(&msg) {
@@ -1160,6 +1161,7 @@ pub fn handle_messages(
 
                 let msg = decrypt_message(&buf[..bytes_read])
                     .unwrap_or_else(|_| {
+                        println!("Error al encriptar el mensaje");  
                         buf[..bytes_read].to_vec()
                     });
 
@@ -1294,6 +1296,7 @@ pub fn handle_replicas(
                 }
                 let msg = decrypt_message(&buf[..bytes_read])
                     .unwrap_or_else(|_| {
+                        println!("Error al encriptar el mensaje");
                         buf.to_vec()
                     });
 

@@ -111,3 +111,52 @@
 27/06/2025 - 22:16:04 [ERROR] Error al leer del stream: Se ha forzado la interrupción de una conexión existente por el host remoto. (os error 10054)
 27/06/2025 - 22:16:04 [ERROR] Error enviando PING a 127.0.0.1:16378: Se ha forzado la interrupción de una conexión existente por el host remoto. (os error 10054)
 27/06/2025 - 22:16:04 [ERROR] Error enviando PING a 127.0.0.1:16377: Se ha forzado la interrupción de una conexión existente por el host remoto. (os error 10054)
+29/06/2025 - 21:13:33 [INFO] Server conectado. Esperando conexiones...
+29/06/2025 - 21:13:33 [INFO] Abriendo un socket para replicas en 127.0.0.1:17379
+29/06/2025 - 21:13:33 [INFO] Nodo creado con ID: b0b61e45-fc09-4ccb-993e-468bf1658f14
+29/06/2025 - 21:13:33 [INFO] El nodo es MASTER. Aceptando conexiones de clientes.
+29/06/2025 - 21:13:48 [INFO] Conexión establecida
+29/06/2025 - 21:13:48 [INFO] A punto de lanzar el thread del cliente: 1751242428071848220
+29/06/2025 - 21:13:52 [INFO] Comando recibido: neighbors
+29/06/2025 - 21:13:52 [DEBUG] Enviando comando a todas las replicas
+29/06/2025 - 21:13:52 [INFO] Comando recibido: neighbors
+29/06/2025 - 21:13:52 [DEBUG] Obteniendo vecinos del nodo
+29/06/2025 - 21:13:52 [DEBUG] No hay vecinos registrados
+29/06/2025 - 21:17:09 [INFO] Server conectado. Esperando conexiones...
+29/06/2025 - 21:17:09 [INFO] Abriendo un socket para replicas en 127.0.0.1:17379
+29/06/2025 - 21:17:09 [INFO] Nodo creado con ID: 7450f41e-8008-418b-abb7-e22c1aa74154
+29/06/2025 - 21:17:09 [INFO] El nodo es MASTER. Aceptando conexiones de clientes.
+29/06/2025 - 21:17:19 [INFO] Conexión establecida
+29/06/2025 - 21:17:19 [INFO] A punto de lanzar el thread del cliente: 1751242639376829340
+29/06/2025 - 21:17:36 [INFO] Comando recibido: neighbors
+29/06/2025 - 21:17:36 [DEBUG] Enviando comando a todas las replicas
+29/06/2025 - 21:17:36 [INFO] Comando recibido: neighbors
+29/06/2025 - 21:17:36 [DEBUG] Obteniendo vecinos del nodo
+29/06/2025 - 21:17:36 [DEBUG] No hay vecinos registrados
+29/06/2025 - 21:17:51 [INFO] Comando recibido: sadd
+29/06/2025 - 21:17:51 [DEBUG] Enviando comando a todas las replicas
+29/06/2025 - 21:17:51 [INFO] Comando recibido: sadd
+29/06/2025 - 21:18:08 [WARN] Se ha cerrado la conexion con el cliente.
+29/06/2025 - 21:18:08 [INFO] Cliente 1751242639376829340 desconectado. Direccion: 127.0.0.1:44598
+29/06/2025 - 21:22:44 [INFO] Server conectado. Esperando conexiones...
+29/06/2025 - 21:22:44 [INFO] Abriendo un socket para replicas en 127.0.0.1:17379
+29/06/2025 - 21:22:44 [INFO] Nodo creado con ID: 2ef7a924-96ee-4645-8e67-b8a1f4fe5db2
+29/06/2025 - 21:22:44 [INFO] El nodo es MASTER. Aceptando conexiones de clientes.
+29/06/2025 - 21:22:51 [INFO] Conexión establecida
+29/06/2025 - 21:22:51 [INFO] A punto de lanzar el thread del cliente: 1751242971930926207
+29/06/2025 - 21:22:56 [INFO] Comando recibido: neighbors
+29/06/2025 - 21:22:56 [DEBUG] Enviando comando a todas las replicas
+29/06/2025 - 21:22:56 [INFO] Comando recibido: neighbors
+29/06/2025 - 21:22:56 [DEBUG] Obteniendo vecinos del nodo
+29/06/2025 - 21:22:56 [DEBUG] No hay vecinos registrados
+29/06/2025 - 21:24:42 [INFO] Server conectado. Esperando conexiones...
+29/06/2025 - 21:24:42 [INFO] Abriendo un socket para replicas en 127.0.0.1:17379
+29/06/2025 - 21:24:42 [INFO] Nodo creado con ID: 72cca235-8b0e-462a-a31c-839c2ce8502e
+29/06/2025 - 21:24:42 [INFO] El nodo es MASTER. Aceptando conexiones de clientes.
+29/06/2025 - 21:24:51 [INFO] Conexión establecida
+29/06/2025 - 21:24:51 [INFO] A punto de lanzar el thread del cliente: 1751243091019460891
+29/06/2025 - 21:24:55 [INFO] Comando recibido: neighbors
+29/06/2025 - 21:24:55 [DEBUG] Enviando comando a todas las replicas
+29/06/2025 - 21:24:55 [INFO] Comando recibido: neighbors
+29/06/2025 - 21:24:55 [DEBUG] Obteniendo vecinos del nodo
+29/06/2025 - 21:24:55 [DEBUG] No hay vecinos registrados
