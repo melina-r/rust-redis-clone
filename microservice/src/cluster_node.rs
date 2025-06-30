@@ -7,6 +7,8 @@ pub struct ClusterNode {
     ip: std::net::Ipv4Addr,
     port: u16,
     client: Client,
+    pub channels_client: Client,
+    subscribed_channels: Vec<String>,
 }
 
 impl ClusterNode {
@@ -21,8 +23,11 @@ impl ClusterNode {
 
         let mut client = Client::new(address).ok_or("Fallo al crear el cliente".to_string())?;
         start_commands_connection(&mut client)?;
-
-        Ok(ClusterNode { ip, port, client })
+        
+        let mut channels_client = Client::new(address).ok_or("Fallo al crear el cliente de canales".to_string())?;
+        start_channels_connection(&mut channels_client)?;
+ 
+        Ok(ClusterNode { ip, port, client, channels_client, subscribed_channels: Vec::new() })
     }
 
     pub fn get_addr(&self) -> String {
@@ -46,6 +51,19 @@ impl ClusterNode {
         }
     }
 
+    pub fn send_channels_command(&mut self, message: &str) -> Result<RespValue, RedisRouterError> {
+        match send_message(&mut self.channels_client, message) {
+            Ok(resp) => Ok(resp),
+            Err(e) => {
+
+                self.connect_node().map_err(|_| RedisRouterError::NodeConnectionError(self.get_addr()))?;
+
+                println!("Error al enviar mensaje: {}", e);
+                send_message(&mut self.client, message).map_err(|_| RedisRouterError::NodeConnectionError(self.get_addr()))
+            }
+        }
+    }
+
     pub fn connect_node(&mut self) -> Result<(), RedisRouterError> {
 
         let addr = self.get_addr();
@@ -59,6 +77,16 @@ impl ClusterNode {
         Ok(())
     }
 
+    pub fn add_known_channel(&mut self, channel: String) {
+        if !self.subscribed_channels.contains(&channel) {
+            self.subscribed_channels.push(channel);
+        }
+    }
+
+    pub fn get_channels_stream(&mut self) -> std::net::TcpStream {
+        self.channels_client.stream.try_clone()
+            .expect("Error al clonar el stream de canales")
+    }
     
 }
 
@@ -66,6 +94,13 @@ fn start_commands_connection(client: &mut Client) -> Result<(), String> {
     match send_message(client, "comandos") {
         Ok(_) => Ok(()),
         Err(_) => Err("No se pudo establecer la conexión de comandos".to_string()),
+    }
+}
+
+fn start_channels_connection(client: &mut Client) -> Result<(), String> {
+    match send_message(client, "channels") {
+        Ok(_) => Ok(()),
+        Err(_) => Err("No se pudo establecer la conexión de canales".to_string()),
     }
 }
 

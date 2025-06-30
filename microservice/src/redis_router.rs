@@ -82,33 +82,131 @@ impl RedisRouter {
             Err(e) => Err(RedisRouterError::Error(e)),
         }
     }
+    
+    pub fn send_channels_message(&mut self, message: &str) -> Result<RespValue, RedisRouterError> {
+        println!("Enviando comando de canal: {}", message);
+        match self.get_current_node() {
+            Ok(node) => {
+                match node.send_channels_command(message) {
+                    Ok(resp) => {
+                        match &resp {
+                            RespValue::Error(e) => {
+                                let parts: Vec<&str> = e.split_whitespace().collect();
+                                println!("Error de Redis: {}", e);
+                                if let Some(&"-MOVED") = parts.first() {
+                                    if let Some(&new_address) = parts.get(2) {
+                                        self.redirect(new_address)?;
+                                        return self.send_channels_message(message);
+                                    }
+                                }
+                                Ok(resp)
+                            }
+                            _ => Ok(resp),
+                        }
+                    },
+                    Err(e) => {
+                        println!("HA PASADO ALGO MALO: {}", e);
+                        Err(e)
+                    }
+                }
+            },
+            Err(e) => Err(RedisRouterError::Error(e)),
+        }
+    }
 
-    pub fn subscribe_to_channel(&mut self, channel: &str) -> Result<RespValue, String> {
+
+    /* pub fn subscribe_to_channel(&mut self, channel: &str) -> Result<RespValue, String> {
         let subscribe = format!("subscribe {}", channel);
         println!("{}", subscribe);
         send_message(&mut self.channels_client, &format!("subscribe {}", channel))
+    } */
+    pub fn subscribe_to_channel(&mut self, channel: &str) -> Result<RespValue, String> {
+        let subscribe = format!("subscribe {}", channel);
+        println!("{}", subscribe);
+        let message = format!("subscribe {}", channel);
+        match self.send_channels_message(&message) {
+            Ok(resp) => {
+                match self.get_current_node() {
+                    Ok(node) => {
+                        node.add_known_channel(channel.to_string());
+                        Ok(resp)
+                    },
+                    Err(e) => Err(RedisRouterError::Error(e.to_string()).to_string()),
+                }
+            },
+            Err(e) => Err(RedisRouterError::Error(e.to_string()).to_string()),
+        }
     }
+
+
+    /* pub fn subscribe_to_channel_without_response(&mut self, channel: &str) -> Result<(), String> {
+        let subscribe = format!("subscribe {}", channel);
+        println!("{}", subscribe);
+        send_message_without_response(&mut self.channels_client, &format!("subscribe {}", channel))
+    } */
 
     pub fn subscribe_to_channel_without_response(&mut self, channel: &str) -> Result<(), String> {
         let subscribe = format!("subscribe {}", channel);
         println!("{}", subscribe);
-        send_message_without_response(&mut self.channels_client, &format!("subscribe {}", channel))
+        let message = format!("subscribe {}", channel);
+        match self.send_channels_message(&message) {
+            Ok(resp) => {
+                match self.get_current_node() {
+                    Ok(node) => {
+                        node.add_known_channel(channel.to_string());
+                        Ok(())
+                    },
+                    Err(e) => Err(RedisRouterError::Error(e.to_string()).to_string()),
+                }
+            },
+            Err(e) => Err(RedisRouterError::Error(e.to_string()).to_string()),
+        }
     }
 
     pub fn start_reading_responses(&self) -> Receiver<String>{
         self.channels_client.read_responses_with_receiver()
     }
 
-    pub fn publish_to_channel(&mut self, channel: &str, message: &str) -> Result<RespValue, String> {
+    /* pub fn publish_to_channel(&mut self, channel: &str, message: &str) -> Result<RespValue, String> {
         let to_print = format!("publish {} {}", channel, message);
         println!("{}", to_print);
         send_message(&mut self.channels_client, &format!("publish {} {}", channel, message))
+    } */
+    pub fn publish_to_channel(&mut self, channel: &str, message: &str) -> Result<RespValue, String> {
+        let publish_message = format!("publish {} {}", channel, message);
+        println!("{}", publish_message);
+        match self.send_channels_message(&publish_message) {
+            Ok(resp) => {
+                match self.get_current_node() {
+                    Ok(node) => {
+                        Ok(resp)
+                    },
+                    Err(e) => Err(RedisRouterError::Error(e.to_string()).to_string()),
+                }
+            },
+            Err(e) => Err(RedisRouterError::Error(e.to_string()).to_string()),
+        }
     }
     
-    pub fn publish_to_channel_without_response(&mut self, channel: &str, message: &str) -> Result<(), String> {
+    /* pub fn publish_to_channel_without_response(&mut self, channel: &str, message: &str) -> Result<(), String> {
         let to_print = format!("publish {} {}", channel, message);
         println!("{}", to_print);
         send_message_without_response(&mut self.channels_client, &format!("publish {} {}", channel, message))
+    } */
+    pub fn publish_to_channel_without_response(&mut self, channel: &str, message: &str) -> Result<(), String> {
+        let publish_message = format!("publish {} {}", channel, message);
+        println!("{}", publish_message);
+        match self.send_channels_message(&publish_message) {
+            Ok(_) => {
+                match self.get_current_node() {
+                    Ok(node) => {
+                        Ok(())
+                    },
+                    Err(e) => Err(RedisRouterError::Error(e.to_string()).to_string()),
+                }
+            },
+            Err(e) => Err(RedisRouterError::Error(e.to_string()).to_string()),
+        }
     }
 
     pub fn get_channels_stream(&mut self) -> std::net::TcpStream {
