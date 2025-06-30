@@ -3,7 +3,7 @@ use crate::commands::channels::channel::{
 };
 use crate::commands::cluster_commands::cluster::*;
 use crate::commands::errors::CommandError;
-use crate::logs::{log_debug, log_error, log_info, log_warning};
+use crate::logs::{log_error, log_info, log_warning};
 use crate::node::redis_node::Node;
 use crate::node::{self};
 use channels::channel_controller::ChannelController;
@@ -27,7 +27,6 @@ use std::{
     time::{SystemTime, UNIX_EPOCH},
 };
 
-//const SERVER_ADDR: &str = "127.0.0.1:6379";
 const ALLOWED_COMMANDS: &str =
     "lpush rpush lpop rpop lset lindex linsert ltrim llen lmove lrem lrange 
                                 sadd scard sdiff sinter sismember smembers smove spop srem sunion
@@ -208,9 +207,9 @@ impl Server {
         };
 
         if let Ok(node_guard) = node.lock() {
-            log_debug!(
+            log_info!(
                 logger,
-                "Vamos a conectar al nodo master: {} dentro del start_replication del server",
+                "Vamos a conectar al nodo master: {}",
                 master.get_addr()
             );
             master.connect_to_master(node_guard.get_cluster_info(), logger.clone());
@@ -234,9 +233,7 @@ impl Server {
                             master_addr
                         );
 
-                        log_debug!(log, "Pudimos conectar al nodo master.");
                         Server::handle_commands(&mut master_stream, &log, node.clone(), false);
-                        log_debug!(log, "Terminamos de manejar los comandos del nodo maestro.");
                     }
                     Err(e) => {
                         log_error!(
@@ -382,7 +379,6 @@ impl Server {
             };
 
             log_info!(logger, "Comando recibido: {}", data[0]);
-            println!("DEBUG: Comando recibido: {}", data[0]);
             if let Ok(mut node) = node.lock() {
                 node.broadcast_command(buffer.as_ref());
                 let response = Server::match_command(&mut node, data, logger, allow_write);
@@ -626,7 +622,7 @@ fn send_response(stream: &mut TcpStream, response: Vec<u8>, logger: &Sender<Vec<
         response.clone()
     });
 
-    if stream.write_all(&msg /* .as_bytes() */).is_err() {
+    if stream.write_all(&msg).is_err() {
         log_error!(logger, "Error al enviar la respuesta: {:?}", response);
         return;
     }

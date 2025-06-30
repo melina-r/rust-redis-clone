@@ -6,7 +6,7 @@ use std::{
 
 use uuid::Uuid;
 
-use crate::logs::{log_debug, log_error, log_info};
+use crate::logs::{log_error, log_info};
 
 pub struct Replica {
     node_id: Uuid,
@@ -91,10 +91,6 @@ impl Replica {
 
     pub fn send_commands(addr: String, channel: Receiver<Vec<u8>>, logger: Sender<Vec<u8>>) {
         let _handler = std::thread::spawn(move || {
-            log_debug!(
-                logger,
-                "Hilo de envio de comandos a la replica iniciado. ESPERAMOS 500 ms"
-            );
             std::thread::sleep(std::time::Duration::from_millis(10000));
 
             let mut stream = match TcpStream::connect(addr) {
@@ -115,10 +111,6 @@ impl Replica {
             };
             log_info!(logger, "Conectado a la replica en {}", addr);
             while let Ok(command) = channel.recv() {
-                log_debug!(
-                    logger,
-                    "Recibido comando para enviar a la replica en SEND COMMANDS"
-                );
                 if let Err(e) = stream.write_all(&command) {
                     log_error!(logger, "Error enviando comando a la replica: {}", e);
                     break;
