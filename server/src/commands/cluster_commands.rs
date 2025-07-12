@@ -10,13 +10,15 @@ pub mod cluster {
     use crate::node::redis_node::Node;
     use cluster_protocol::Message;
     use cluster_protocol::message_data::MessageData;
+    use encrypted_connection::encryption::decrypt_message;
+    use encrypted_connection::encryption::encrypt_message;
     use protocol::serializer::Serializer;
     use std::io::Read;
     use std::io::Write;
     use std::net::TcpStream;
-    use std::thread;
     use std::sync::MutexGuard;
     use std::sync::mpsc::Sender;
+    use std::thread;
 
     fn connect_to_node(
         ip: &str,
@@ -36,7 +38,11 @@ pub mod cluster {
     fn send_meet(stream: &mut TcpStream, cluster_info: MutexGuard<ClusterInfo>) {
         let message_data = cluster_bus::build_meet_message(cluster_info);
         let bytes = message_data.serialize();
-        let _ = stream.write_all(&bytes);
+        let msg = encrypt_message(&bytes).unwrap_or_else(|_| {
+            println!("Error al cifrar el mensaje MEET.");
+            bytes
+        });
+        let _ = stream.write_all(&msg);
     }
 
     pub fn recv_pong(
@@ -48,11 +54,15 @@ pub mod cluster {
             .read(&mut buffer)
             .map_err(|_| CommandError::NoValueAssociated)?;
         log_debug!(logger, "Bytes leídos para el pong del master: {}", bytes);
+        let msg = decrypt_message(&buffer[..bytes]).unwrap_or_else(|_| {
+            log_error!(logger, "Error al descifrar el mensaje PONG");
+            buffer[..bytes].to_vec()
+        });
 
-        match Message::from_bytes(&buffer[..bytes]) {
+        match Message::from_bytes(&msg) {
             Ok(msg) => Ok(msg),
             Err(e) => {
-                let raw = String::from_utf8_lossy(&buffer[..bytes]);
+                let raw = String::from_utf8_lossy(&msg);
                 log_error!(
                     logger,
                     "Error parseando PONG: {} - Contenido crudo: {}",
@@ -70,9 +80,12 @@ pub mod cluster {
         node: &mut Node,
         logger: &Sender<Vec<u8>>,
     ) -> Result<TcpStream, CommandError> {
-
         if let Ok(cluster) = node.get_cluster_info().lock() {
-            if cluster.get_known_nodes().iter().any(|n| n.get_addr() == format!("{}:{}", ip, port)) {
+            if cluster
+                .get_known_nodes()
+                .iter()
+                .any(|n| n.get_addr() == format!("{}:{}", ip, port))
+            {
                 log_error!(logger, "Ya somos vecinos de {}:{}", ip, port);
                 return Err(CommandError::InvalidCommand);
             }
@@ -91,14 +104,17 @@ pub mod cluster {
             .lock()
             .map_err(|_| CommandError::NoValueAssociated)?;
 
-        
         send_meet(&mut stream, cluster_info);
 
         log_info!(logger, "Conexión establecida con el nodo {}:{}", ip, port);
         Ok(stream)
     }
 
-    pub fn launch_receive_thread(cluster_info: ClusterInfoReference, logger: &Sender<Vec<u8>>, stream: TcpStream) {
+    pub fn launch_receive_thread(
+        cluster_info: ClusterInfoReference,
+        logger: &Sender<Vec<u8>>,
+        stream: TcpStream,
+    ) {
         let cluster_info = cluster_info.clone();
         let logger = logger.clone();
         thread::spawn(move || {
@@ -118,7 +134,12 @@ pub mod cluster {
 
         let logger = node.get_logger().clone();
 
-        log_debug!(logger, "Vamos a entrar a star_conection con {}:{}", ip, port);
+        log_debug!(
+            logger,
+            "Vamos a entrar a star_conection con {}:{}",
+            ip,
+            port
+        );
         // Iniciar conexión con el nodo
         let mut stream = start_conection(&ip, port, node, &logger)?;
 
@@ -135,7 +156,6 @@ pub mod cluster {
                     log_error!(logger, "Error creando NeighborNode: {}", e);
                     CommandError::NoValueAssociated
                 })?;
-            
 
             log_debug!(logger, "Vamos a agregar el vecino");
             node.add_neighbor(neighbor);
@@ -165,9 +185,7 @@ pub mod cluster {
                 let ids: Vec<String> = cluster
                     .get_known_nodes()
                     .iter()
-                    .map(|neighbor| {
-                        neighbor.string()
-                    })
+                    .map(|neighbor| neighbor.string())
                     .collect();
                 log_debug!(node.get_logger(), "Vecinos obtenidos: {:?}", ids);
                 let serializer = Serializer::new();
@@ -185,7 +203,8 @@ pub mod cluster {
                     log_debug!(node.get_logger(), "No hay réplicas registradas");
                     return Ok(Vec::new());
                 }
-                let ids: Vec<String> = guard.get_replicas()
+                let ids: Vec<String> = guard
+                    .get_replicas()
                     .iter()
                     .map(|repl| format!("{}", repl.get_node_id()))
                     .collect();

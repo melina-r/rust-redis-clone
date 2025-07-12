@@ -1,6 +1,7 @@
 use std::collections::HashMap;
 use std::{io::Write, net::TcpStream};
 
+use encrypted_connection::encryption::encrypt_message;
 use protocol::serializer::Serializer;
 
 use crate::errors::ChannelError;
@@ -33,8 +34,11 @@ impl Channel {
         for mut stream in self.subscribers.values() {
             let reply: [&String; 3] = [&"message".to_string(), &self.name, &message];
             let msg = serializer.serialize_bulk_strings_array_with_references(&reply);
-
-            stream.write_all(&msg)?;
+            let crypted_msg = encrypt_message(&msg).unwrap_or_else(|_| {
+                println!("Error al cifrar el mensaje.");
+                msg
+            });
+            stream.write_all(&crypted_msg)?;
             if stream.flush().is_err() {
                 println!("Error al enviar la respuesta.")
             }
@@ -65,10 +69,12 @@ impl Channel {
         let subs = subscriptions_count - 1;
         let reply: [&String; 3] = [&"unsubscribe".to_string(), &self.name, &subs.to_string()];
         let msg = serializer.serialize_bulk_strings_array_with_references(&reply);
-
-        stream.write_all(&msg).unwrap_or_else(| _| {
+        let crypted_msg = encrypt_message(&msg).unwrap_or_else(|_| {
+            println!("Error al cifrar el mensaje.");
+            msg
+        });
+        stream.write_all(&crypted_msg).unwrap_or_else(|_| {
             println!("Error al enviar la respuesta.");
-            return;
         });
         if stream.flush().is_err() {
             println!("Error al enviar la respuesta.")
@@ -102,7 +108,12 @@ impl Channel {
             Some(val) => val,
             None => return Err(ChannelError::InvalidChannel.into()),
         };
-        tcp.write_all(&msg)?;
+
+        let encrypted_msg = encrypt_message(&msg).unwrap_or_else(|_| {
+            println!("Error al cifrar el mensaje.");
+            msg
+        });
+        tcp.write_all(&encrypted_msg)?;
 
         if tcp.flush().is_err() {
             println!("Error al enviar la respuesta.")

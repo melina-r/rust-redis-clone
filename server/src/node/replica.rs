@@ -6,7 +6,7 @@ use std::{
 
 use uuid::Uuid;
 
-use crate::logs::{log_debug, log_error, log_info};
+use crate::logs::{log_error, log_info};
 
 pub struct Replica {
     node_id: Uuid,
@@ -74,7 +74,11 @@ impl Replica {
 
     pub fn tx_command(&mut self, command: &[u8]) -> std::io::Result<()> {
         if let Err(err) = self.tx_channel.send(command.to_vec()) {
-            log_error!(self.logger, "Error al enviar el comando al channel: {}", err);
+            log_error!(
+                self.logger,
+                "Error al enviar el comando al channel: {}",
+                err
+            );
             return Err(std::io::Error::new(
                 std::io::ErrorKind::Other,
                 "Failed to send command",
@@ -86,15 +90,17 @@ impl Replica {
     }
 
     pub fn send_commands(addr: String, channel: Receiver<Vec<u8>>, logger: Sender<Vec<u8>>) {
-        let logger_clone = logger.clone();
-        let handler = std::thread::spawn(move || {
-            log_debug!(logger, "Hilo de envio de comandos a la replica iniciado. ESPERAMOS 500 ms");
+        let _handler = std::thread::spawn(move || {
             std::thread::sleep(std::time::Duration::from_millis(10000));
 
             let mut stream = match TcpStream::connect(addr) {
                 Ok(value) => value,
                 Err(e) => {
-                    log_error!(logger, "No se pudo conectar a la replica en SEND COMMANDS: {}", e);
+                    log_error!(
+                        logger,
+                        "No se pudo conectar a la replica en SEND COMMANDS: {}",
+                        e
+                    );
                     return;
                 }
             };
@@ -105,7 +111,6 @@ impl Replica {
             };
             log_info!(logger, "Conectado a la replica en {}", addr);
             while let Ok(command) = channel.recv() {
-                log_debug!(logger, "Recibido comando para enviar a la replica en SEND COMMANDS");
                 if let Err(e) = stream.write_all(&command) {
                     log_error!(logger, "Error enviando comando a la replica: {}", e);
                     break;
@@ -113,10 +118,5 @@ impl Replica {
                 log_info!(logger, "Comando enviado a la replica");
             }
         });
-/*         if let Err(e) = handler.join() {
-            log_error!(logger_clone, "Error al unir el hilo de envio de comandos a la replica: {:?}", e);
-        } else {
-            log_info!(logger_clone, "Hilo de envio de comandos a la replica finalizado.");
-        } */
     }
 }

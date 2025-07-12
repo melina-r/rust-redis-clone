@@ -1,8 +1,18 @@
 #[derive(Debug, PartialEq)]
 pub enum DiffOp {
-    Insert { pos: usize, text: String },
-    Delete { pos: usize, len: usize },
-    Replace { pos: usize, old: String, new: String },
+    Insert {
+        pos: usize,
+        text: String,
+    },
+    Delete {
+        pos: usize,
+        len: usize,
+    },
+    Replace {
+        pos: usize,
+        old: String,
+        new: String,
+    },
 }
 
 fn escape(text: &str) -> String {
@@ -128,8 +138,6 @@ fn lcs_length(old_text: &[char], new_text: &[char]) -> Vec<Vec<i32>> {
     lcs_length
 }
 
-
-
 pub fn apply_diff_ops_lcs(base: &str, ops: &[DiffOp]) -> String {
     let mut chars: Vec<char> = base.chars().collect();
 
@@ -170,7 +178,7 @@ pub fn apply_diff_ops_lcs(base: &str, ops: &[DiffOp]) -> String {
     chars.into_iter().collect()
 }
 
-    pub fn parse_vec_diff_ops_to_string(ops: &[DiffOp]) -> String {
+pub fn parse_vec_diff_ops_to_string(ops: &[DiffOp]) -> String {
     let mut string = String::new();
     for op in ops {
         match op {
@@ -260,11 +268,11 @@ pub fn parse_string_to_vec_diff_ops(input: &str) -> Vec<DiffOp> {
 
 #[cfg(test)]
 
-mod test{
+mod test {
     use crate::diff::*;
 
     #[test]
-    fn test01_diff_between_two_equals_slices_return_empty_vec(){
+    fn test01_diff_between_two_equals_slices_return_empty_vec() {
         let old = "This text is a text that is going to be equals to the other text in this test";
         let new = "This text is a text that is going to be equals to the other text in this test";
 
@@ -274,24 +282,29 @@ mod test{
     }
 
     #[test]
-    fn test02_diff_returns_correctly_diff_vec_with_size_4(){
+    fn test02_diff_returns_correctly_diff_vec_with_size_4() {
         let old = "This text is a text that is going to be equals to the other text in this test";
-        //notice that we added "not " in the new text so the vec diff must have 4 DiffOp Insertions 
-        let new = "This text is not a text that is going to be equals to the other text in this test";
+        //notice that we added "not " in the new text so the vec diff must have 4 DiffOp Insertions
+        let new =
+            "This text is not a text that is going to be equals to the other text in this test";
 
         let diff_vec = lcs_diff(old, new);
 
-        assert_eq!(diff_vec, vec![DiffOp::Insert {
-            pos: 12,
-            text: " not".to_string()
-        }]);
+        assert_eq!(
+            diff_vec,
+            vec![DiffOp::Insert {
+                pos: 12,
+                text: " not".to_string()
+            }]
+        );
     }
 
     #[test]
-    fn test03_diff_correctly_makes_replace_operation(){
+    fn test03_diff_correctly_makes_replace_operation() {
         let old = "This text is a text that is going to be equals to the other text in this test";
-        //notice that we added "not " in the new text so the vec diff must have 4 DiffOp Insertions 
-        let new = "This text is a replace that is going to be equals to the other text in this test";
+        //notice that we added "not " in the new text so the vec diff must have 4 DiffOp Insertions
+        let new =
+            "This text is a replace that is going to be equals to the other text in this test";
 
         let diff_vec = lcs_diff(old, new);
 
@@ -300,9 +313,9 @@ mod test{
     }
 
     #[test]
-    fn test04_diff_correctly_makes_delete_operation(){
+    fn test04_diff_correctly_makes_delete_operation() {
         let old = "This text is a text that is going to be equals to the other text in this test";
-        //notice that we added "not " in the new text so the vec diff must have 4 DiffOp Insertions 
+        //notice that we added "not " in the new text so the vec diff must have 4 DiffOp Insertions
         let new = "This text is going to be equals to the other text in this test";
 
         let diff_vec = lcs_diff(old, new);
@@ -312,9 +325,9 @@ mod test{
     }
 
     #[test]
-    fn test05_diff_correctly_makes_insert_operation(){
+    fn test05_diff_correctly_makes_insert_operation() {
         let old = "This text is going to be equals to the other text in this test";
-        //notice that we added "not " in the new text so the vec diff must have 4 DiffOp Insertions 
+        //notice that we added "not " in the new text so the vec diff must have 4 DiffOp Insertions
         let new = "This text is going to be (SURPRISE TEXT) equals to (HERE TOO) the other text in this test";
 
         let diff_vec = lcs_diff(old, new);
@@ -325,10 +338,10 @@ mod test{
     }
 
     #[test]
-    fn test06_diff_correctly_makes_multiple_operation(){
+    fn test06_diff_correctly_makes_multiple_operation() {
         let old = "This text is going to be the longest test in this test-suit, because in this one we have to do 
         insert, replace and delete operations";
-        //notice that we added "not " in the new text so the vec diff must have 4 DiffOp Insertions 
+        //notice that we added "not " in the new text so the vec diff must have 4 DiffOp Insertions
         let new = "This text is in this test-suit, cause in this one it have to perform another operations";
         let diff_vec = lcs_diff(old, new);
 
@@ -337,10 +350,10 @@ mod test{
     }
 
     #[test]
-    fn test07_diff_correctly_deletes_in_both_sides(){
+    fn test07_diff_correctly_deletes_in_both_sides() {
         let old = "This text is going to be the longest test in this test-suit, because in this one we have to do 
         insert, replace and delete operations";
-        //notice that we added "not " in the new text so the vec diff must have 4 DiffOp Insertions 
+        //notice that we added "not " in the new text so the vec diff must have 4 DiffOp Insertions
         let new = "longest test in this test-suit, because in this one we have to do 
         insert, replace";
         let diff_vec = lcs_diff(old, new);

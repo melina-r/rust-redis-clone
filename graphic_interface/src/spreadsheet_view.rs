@@ -1,36 +1,30 @@
-use std::{collections::HashMap, sync::mpsc::Receiver};
+use crate::utils;
 use diff::diff::*;
 use eframe::egui;
 use microservice::redis_router::RedisRouter;
-use crate::utils;
+use std::{collections::HashMap, sync::mpsc::Receiver};
 
 type CellKey = (usize, usize);
 
-#[derive(Clone)]
+#[derive(Clone, Default)]
 struct Cell {
     raw: String,
-    raw_evaluated: String,       
-    display: String,   
-}
-
-impl Default for Cell {
-    fn default() -> Self {
-        Self {
-            raw: String::new(),
-            raw_evaluated: String::new(),
-            display: String::new(),
-        }
-    }
+    raw_evaluated: String,
+    display: String,
 }
 
 impl Cell {
     pub fn new(raw: String) -> Self {
         let raw_evaluated = Self::evaluate(&raw);
-        Self { raw, raw_evaluated: raw_evaluated.clone(), display: raw_evaluated }
+        Self {
+            raw,
+            raw_evaluated: raw_evaluated.clone(),
+            display: raw_evaluated,
+        }
     }
 
     fn evaluate(input: &String) -> String {
-        if input.starts_with('=') {
+        if input.strip_prefix('=').is_some() {
             match meval::eval_str(&input[1..]) {
                 Ok(result) => result.to_string(),
                 Err(_) => "ERROR".to_string(),
@@ -47,11 +41,12 @@ impl Cell {
             } else {
                 self.raw_evaluated = "ERROR".to_string();
             }
-        }else{
+        } else {
             self.raw_evaluated = self.raw.clone();
         }
     }
 
+    #[allow(dead_code)]
     pub fn set_raw(&mut self, raw: String) {
         self.raw = raw.clone();
         self.display = Self::evaluate(&raw);
@@ -75,15 +70,20 @@ pub struct SpreadsheetApp {
     user: String,
 }
 
-
 impl SpreadsheetApp {
-    pub fn new(user: String, name: String) -> Self{
+    pub fn new(user: String, name: String) -> Self {
         let mut router = RedisRouter::new().unwrap();
         let _ = router.subscribe_to_channel_without_response(&name);
         let message = format!("join|{}", user);
-        router.publish_to_channel_without_response(&name, &message).unwrap();
+        router
+            .publish_to_channel_without_response(&name, &message)
+            .unwrap();
         let receiver = router.start_reading_responses();
-        let sheet = Spreadsheet { rows: 20, cols: 10, ..Default::default()}; 
+        let sheet = Spreadsheet {
+            rows: 20,
+            cols: 10,
+            ..Default::default()
+        };
         Self {
             response_receiver: receiver,
             last_response: String::new(),
@@ -92,22 +92,27 @@ impl SpreadsheetApp {
             user,
             document_name: name.clone(),
             active_users: String::new(),
-            router
+            router,
         }
     }
 
-    fn apply_diff(&mut self, message: Vec<String>) -> Option<()>{
+    fn apply_diff(&mut self, message: Vec<String>) -> Option<()> {
         let instruction: &String = message.get(2)?;
         let instruction_vec = instruction.splitn(3, '|').collect::<Vec<&str>>();
-        match instruction_vec[0]{
-            "update" => if instruction_vec[1] != self.user{
-                let (key,diff_ops) = self.parse_update_content(instruction_vec[2].to_string());
-                if let Some(cell) = self.sheet.cells.get_mut(&key) { 
-                    cell.raw = apply_diff_ops_lcs(cell.raw.as_str(), &diff_ops);
-                    cell.evaluate_itself();}
-            },
-            "accept_join" => {self.sheet.cells = self.parse_complete_sheet(instruction_vec[2].to_string());
-                            self.active_users = instruction_vec[1].to_string()},
+        match instruction_vec[0] {
+            "update" => {
+                if instruction_vec[1] != self.user {
+                    let (key, diff_ops) = self.parse_update_content(instruction_vec[2].to_string());
+                    if let Some(cell) = self.sheet.cells.get_mut(&key) {
+                        cell.raw = apply_diff_ops_lcs(cell.raw.as_str(), &diff_ops);
+                        cell.evaluate_itself();
+                    }
+                }
+            }
+            "accept_join" => {
+                self.sheet.cells = self.parse_complete_sheet(instruction_vec[2].to_string());
+                self.active_users = instruction_vec[1].to_string()
+            }
             "active_document_users" => self.active_users = instruction_vec[1].to_string(),
             &_ => return None,
         }
@@ -115,63 +120,64 @@ impl SpreadsheetApp {
         Some(())
     }
 
-    fn parse_update_content(&self, message: String) -> ((usize,usize), Vec<DiffOp>){
+    fn parse_update_content(&self, message: String) -> ((usize, usize), Vec<DiffOp>) {
         let message = message[1..message.len() - 1].to_string();
         let mut parts = message.splitn(2, '|');
         let key_part = parts.next().unwrap();
         let diff_part = parts.next().unwrap().to_string();
         let mut keys = key_part.splitn(2, ':');
-        
+
         let row = keys.next().unwrap().parse::<usize>().ok().unwrap();
         let col = keys.next().unwrap().parse::<usize>().ok().unwrap();
 
         let diff_ops = parse_string_to_vec_diff_ops(&diff_part);
 
         ((row, col), diff_ops)
-    }  
+    }
 
-    fn parse_complete_sheet(&self, mut message:String) -> HashMap<CellKey, Cell>{
+    fn parse_complete_sheet(&self, mut message: String) -> HashMap<CellKey, Cell> {
         let mut resultado = Vec::new();
 
-    while !message.is_empty() {
+        while !message.is_empty() {
+            if let Some(pos) = message.find(",<") {
+                let celda = message[..pos].to_string();
+                message = message.split_off(pos + 2); //quitamos <,
 
-        if let Some(pos) = message.find(",<") {
-            let celda = message[..pos].to_string();
-            message = message.split_off(pos + 2); //quitamos <,
-
-            if let Some(end_pos) = message.find(">,") {
-                let contenido = message[..end_pos].to_string();
-                message = message.split_off(end_pos + 2); // quitamos >,
-                resultado.push((celda, contenido));
+                if let Some(end_pos) = message.find(">,") {
+                    let contenido = message[..end_pos].to_string();
+                    message = message.split_off(end_pos + 2); // quitamos >,
+                    resultado.push((celda, contenido));
+                } else {
+                    let contenido = message.trim_end_matches('>').to_string();
+                    resultado.push((celda, contenido));
+                    break;
+                }
             } else {
-                let contenido = message.trim_end_matches('>').to_string();
-                resultado.push((celda, contenido));
                 break;
             }
-        } else {
-            break;
         }
+        let mut cell_map: HashMap<CellKey, Cell> = HashMap::new();
+
+        for (celda, contenido) in resultado {
+            let mut keys = celda.splitn(2, ':');
+            let row = keys.next().unwrap().parse::<usize>().ok().unwrap();
+            let col = keys.next().unwrap().parse::<usize>().ok().unwrap();
+
+            let cell = Cell::new(contenido);
+
+            cell_map.insert((row, col), cell);
+        }
+
+        cell_map
     }
-    let mut cell_map: HashMap<CellKey, Cell>  = HashMap::new();
-
-    for (celda, contenido) in resultado {
-        let mut keys = celda.splitn(2, ':');
-        let row = keys.next().unwrap().parse::<usize>().ok().unwrap();
-        let col = keys.next().unwrap().parse::<usize>().ok().unwrap();
-
-        let cell = Cell::new(contenido);
-
-        cell_map.insert((row,col),cell);
-    }
-
-    cell_map
-}
 }
 
 impl eframe::App for SpreadsheetApp {
     fn update(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
         while let Ok(msg) = self.response_receiver.try_recv() {
-            if let Some(value) = utils::parse_messsage(msg.clone()) {self.apply_diff(value);}
+            if let Some(value) = utils::parse_messsage(msg.clone()) {
+                self.apply_diff(value);
+            }
             self.last_response = msg;
         }
 
@@ -200,11 +206,7 @@ impl eframe::App for SpreadsheetApp {
                             ui.label(format!("{}", row + 1));
                             for col in 0..self.sheet.cols {
                                 let key = (row, col);
-                                let cell = self
-                                    .sheet
-                                    .cells
-                                    .entry(key)
-                                    .or_default();
+                                let cell = self.sheet.cells.entry(key).or_default();
                                 let temp_buffer = cell.raw.clone();
 
                                 let response = egui::TextEdit::singleline(&mut cell.display)
@@ -216,19 +218,23 @@ impl eframe::App for SpreadsheetApp {
                                     let vec_diff = lcs_diff(&temp_buffer, &cell.raw);
                                     self.diff_text = parse_vec_diff_ops_to_string(&vec_diff);
                                     let cell_position = format!("{}:{}", key.0, key.1);
-                                    self.router.publish_to_channel_without_response(
-                                        &self.document_name,
-                                        &format!("update|{}|<{}|{}>", self.user, cell_position, self.diff_text),
-                                    ).unwrap();
+                                    self.router
+                                        .publish_to_channel_without_response(
+                                            &self.document_name,
+                                            &format!(
+                                                "update|{}|<{}|{}>",
+                                                self.user, cell_position, self.diff_text
+                                            ),
+                                        )
+                                        .unwrap();
                                 }
 
                                 cell.evaluate_itself();
-                                if !response.response.has_focus(){
+                                if !response.response.has_focus() {
                                     cell.display = cell.raw_evaluated.clone();
-                                }else{
+                                } else {
                                     cell.display = cell.raw.clone();
                                 }
-
                             }
                             ui.end_row();
                         }

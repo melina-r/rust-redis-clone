@@ -1,13 +1,23 @@
-use std::{collections::{HashMap}, io::Read, sync::{mpsc::Sender, Arc, Mutex}, thread};
-
-use protocol::{
-    parser::Parser, resp_value::RespValue,
+use std::{
+    collections::HashMap,
+    io::Read,
+    sync::{Arc, Mutex, mpsc::Sender},
+    thread,
 };
 
-use crate::{document::{self}, logs::{log_error, log_info, logger::Logger}, redis_router::RedisRouter, spreadsheet::{self}, user_manager::UserManager, utils::ArcMutexFilesHashmap};
-use crate::utils::{CONTROL_CHANNEL_NAME, LOG_PUBSUB_FILE, LOG_PERSISTENCE_FILE};
+use protocol::{parser::Parser, resp_value::RespValue};
+
 use crate::pubsub_handlers::control_channel_handler;
 use crate::pubsub_handlers::documents_channel_handler;
+use crate::utils::{CONTROL_CHANNEL_NAME, LOG_PERSISTENCE_FILE, LOG_PUBSUB_FILE};
+use crate::{
+    document::{self},
+    logs::{log_error, log_info, logger::Logger},
+    redis_router::RedisRouter,
+    spreadsheet::{self},
+    utils::ArcMutexFilesHashmap,
+};
+use encrypted_connection::encryption::decrypt_message;
 
 type ArcMutexRedisRouter = Arc<Mutex<RedisRouter>>;
 pub struct Microservice {
@@ -16,21 +26,20 @@ pub struct Microservice {
 }
 
 impl Microservice {
-
     pub fn new() -> Result<Microservice, String> {
         println!("Iniciando microservicio...");
         let mut router = RedisRouter::new()?; // devuelve None si falla
-        
+
         let files = Arc::new(Mutex::new(HashMap::new()));
 
         {
             let mut files_locked = files.lock().unwrap();
-            
+
             document::get_existing_files(&mut router, &mut files_locked)
-            .map_err(|e| format!("Error al obtener archivos existentes: {}", e))?;
+                .map_err(|e| format!("Error al obtener archivos existentes: {}", e))?;
 
             spreadsheet::get_existing_files(&mut router, &mut files_locked)
-            .map_err(|e| format!("Error al obtener hojas de cálculo existentes: {}", e))?;
+                .map_err(|e| format!("Error al obtener hojas de cálculo existentes: {}", e))?;
 
             for file_name in files_locked.keys() {
                 if let Err(e) = router.subscribe_to_channel(file_name) {
@@ -38,10 +47,9 @@ impl Microservice {
                 }
             }
         }
-        
-        
 
-        router.subscribe_to_channel(CONTROL_CHANNEL_NAME)
+        router
+            .subscribe_to_channel(CONTROL_CHANNEL_NAME)
             .map_err(|e| format!("Error al suscribirse al canal de control: {}", e))?;
 
         let pubsub_logger = Logger::new(LOG_PUBSUB_FILE)
@@ -51,24 +59,19 @@ impl Microservice {
         let persistence_logger = Logger::new(LOG_PERSISTENCE_FILE)
             .ok_or("Error al crear el logger para thread de channels")?;
         let persistence_logger_channel = persistence_logger.get_log_channel();
-        
+
         let ms = Microservice {
             router: Arc::new(Mutex::new(router)),
-            files
+            files,
         };
-
-
 
         ms.start_pubsub_thread(pubsub_logger_channel);
         ms.start_persistence_thread(persistence_logger_channel);
 
         Ok(ms)
-        
     }
-    
-    pub fn start_pubsub_thread(&self, logger: Sender<Vec<u8>>) {
 
-        
+    pub fn start_pubsub_thread(&self, logger: Sender<Vec<u8>>) {
         let files = self.files.clone();
         let router = self.router.clone();
         let mut stream_clone = {
@@ -80,7 +83,7 @@ impl Microservice {
             /* .try_clone()
             .expect("falló el try_clone del TcpStream") */
         };
-        
+
         thread::spawn(move || {
             let mut parser = Parser::new();
             log_info!(logger, "Iniciando thread de PUB/SUB");
@@ -91,25 +94,46 @@ impl Microservice {
                     Ok(0) => {
                         log_info!(logger, "Conexión cerrada por el servidor.");
                         break;
-                    }, 
+                    }
                     Ok(value) => {
                         log_info!(logger, "Recibidos {} bytes: ", value);
-                        let parsed_response = parser.parse(&data[..value]);
+                        let msg = decrypt_message(&data[..value])
+                            .unwrap_or_else(|_| data[..value].to_vec());
+                        let parsed_response = parser.parse(&msg);
                         match parsed_response {
                             Ok((resp_val, _)) => {
                                 log_info!(logger, "Respuesta recibida: {:?}", resp_val);
                                 match resp_val {
                                     RespValue::Array(Some(items)) if items.len() >= 3 => {
-                                        if let (RespValue::BulkString(Some(cmd)), RespValue::BulkString(Some(channel)), RespValue::BulkString(Some(msg))) = (&items[0], &items[1], &items[2]) {
+                                        if let (
+                                            RespValue::BulkString(Some(cmd)),
+                                            RespValue::BulkString(Some(channel)),
+                                            RespValue::BulkString(Some(msg)),
+                                        ) = (&items[0], &items[1], &items[2])
+                                        {
                                             if cmd == "message" {
                                                 // Aquí se maneja el mensaje recibido
                                                 if channel == CONTROL_CHANNEL_NAME {
-                                                    log_info!(logger, "[MENSAJE DE CANAL DE CONTROL] {}", msg);
+                                                    log_info!(
+                                                        logger,
+                                                        "[MENSAJE DE CANAL DE CONTROL] {}",
+                                                        msg
+                                                    );
                                                     // Si es un mensaje de control, se maneja de forma especial
-                                                    control_channel_handler::handle_control_message(logger.clone(), files.clone(), router.clone(), msg);
+                                                    control_channel_handler::handle_control_message(
+                                                        logger.clone(),
+                                                        files.clone(),
+                                                        router.clone(),
+                                                        msg,
+                                                    );
                                                 } else {
                                                     // Si es un mensaje de documento, se actualiza el documento correspondiente
-                                                    log_info!(logger, "[MENSAJE DE DOCUMENTO] Canal: {}, Contenido: {}", channel, msg);
+                                                    log_info!(
+                                                        logger,
+                                                        "[MENSAJE DE DOCUMENTO] Canal: {}, Contenido: {}",
+                                                        channel,
+                                                        msg
+                                                    );
                                                     documents_channel_handler::handle_documents_message(logger.clone(), files.clone(), router.clone(), channel, msg);
                                                 }
                                             }
@@ -117,8 +141,7 @@ impl Microservice {
                                     }
                                     _ => log_error!(logger, "Respuesta inesperada: {:?}", resp_val),
                                 }
-    
-                            },
+                            }
                             Err(e) => log_error!(logger, "Error al parsear la respuesta: {:?}", e),
                         }
                     }
@@ -152,6 +175,4 @@ impl Microservice {
             }
         });
     }
-
-
 }

@@ -17,20 +17,29 @@ cargo build
 ```
 
 ### Como correr
-Para ejecutar un cliente por interfaz de consola se debe:
-1 - Ejecutar desde la carpeta "server" el comando:
+Para iniciar el servidor por interfaz de consola se debe:
+
+1 - Ejecutar un nodo master, desde la carpeta "server" el comando:
+```
+cargo run [DIRRECCION_DEL_CONFIG]
+```
+2 - Ejecutar un nodo replica desde la carpeta "server" el comando:
+```
+cargo run [DIRRECCION_DEL_CONFIG] replicaof=[IP_MASTER]:[PUERTO_REPLICAS_MASTER]
+```
+3 - Ejecutar desde la carpeta "client" el comando:
 ```
 cargo run
 ```
-2 - Ejecutar desde la carpeta "client" el comando:
 ```
-cargo run
+[IP_NODO]:[PUERTO_CLIENTES_NODO]
 ```
 Por cada cliente que se quiera lanzar en simultáneo.
 
-
-Para ejecutar un cliente con interfaz gráfica es el mismo procedimiento, con la diferencia de que el paso 2 debe realizarse en la carpeta "graphic-interface".
-
+4 - Para ejecutar un cliente con interfaz gráfica es el mismo procedimiento, desde la carpeta "graphic-interface" el comando:
+```
+cargo run
+```
 
 ## Como testear
 Se debe testear cada crate por separado. Para esto en cada se debe ubicar en cada una de las carpetas y relizar el comando:

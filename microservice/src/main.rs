@@ -9,7 +9,8 @@ fn main() {
         }
     };
 
-    loop { //TODO: sacar este loop, me sirvio por ahora pero no me gusta jaja, es por un error que me tiraba al leer del socket
+    loop {
+        //TODO: sacar este loop, me sirvio por ahora pero no me gusta jaja, es por un error que me tiraba al leer del socket
         std::thread::sleep(std::time::Duration::from_secs(1));
     }
 }

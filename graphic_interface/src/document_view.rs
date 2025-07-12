@@ -1,8 +1,8 @@
-use std::sync::mpsc::Receiver;
 use crate::utils;
 use diff::diff::*;
-use eframe::{egui, App, Frame};
+use eframe::{App, Frame, egui};
 use microservice::redis_router::RedisRouter;
+use std::sync::mpsc::Receiver;
 
 pub struct DocumentEditor {
     response_receiver: Receiver<String>,
@@ -12,11 +12,11 @@ pub struct DocumentEditor {
     router: RedisRouter,
     document_name: String,
     user: String,
-    active_users: String
+    active_users: String,
 }
 
 impl DocumentEditor {
-    pub fn new(user: String, name: String) -> Self{
+    pub fn new(user: String, name: String) -> Self {
         let mut router = RedisRouter::new().unwrap();
         let _ = router.subscribe_to_channel(&name);
         let message = format!("join|{}", user);
@@ -34,17 +34,21 @@ impl DocumentEditor {
         }
     }
 
-    fn apply_diff(&mut self, message: Vec<String>) -> Option<()>{
+    fn apply_diff(&mut self, message: Vec<String>) -> Option<()> {
         let instruction: &String = message.get(2)?;
         let instruction_vec = instruction.splitn(3, '|').collect::<Vec<&str>>();
         println!("{instruction}");
-        match instruction_vec[0]{
-            "update" => if instruction_vec[1] != self.user{
-                let diff_ops = parse_string_to_vec_diff_ops(instruction_vec[2]);
-                self.content = apply_diff_ops_lcs(self.content.as_str(), &diff_ops)
-            },
-            "accept_join" => {self.content = instruction_vec[2].to_string();
-                self.active_users = instruction_vec[1].to_string()},
+        match instruction_vec[0] {
+            "update" => {
+                if instruction_vec[1] != self.user {
+                    let diff_ops = parse_string_to_vec_diff_ops(instruction_vec[2]);
+                    self.content = apply_diff_ops_lcs(self.content.as_str(), &diff_ops)
+                }
+            }
+            "accept_join" => {
+                self.content = instruction_vec[2].to_string();
+                self.active_users = instruction_vec[1].to_string()
+            }
             "active_document_users" => self.active_users = instruction_vec[1].to_string(),
             &_ => return None,
         }
@@ -56,7 +60,9 @@ impl DocumentEditor {
 impl App for DocumentEditor {
     fn update(&mut self, ctx: &egui::Context, _frame: &mut Frame) {
         while let Ok(msg) = self.response_receiver.try_recv() {
-            if let Some(value) = utils::parse_messsage(msg.clone()) {self.apply_diff(value);}
+            if let Some(value) = utils::parse_messsage(msg.clone()) {
+                self.apply_diff(value);
+            }
             self.last_response = msg;
         }
 
@@ -77,16 +83,17 @@ impl App for DocumentEditor {
                     .font(egui::TextStyle::Monospace)
                     .desired_rows(25)
                     .desired_width(f32::INFINITY),
-            );            
+            );
             if response.changed() {
                 let vec_diff = lcs_diff(&old_content, self.content.as_str());
                 self.diff_text = parse_vec_diff_ops_to_string(&vec_diff);
-                self.router.publish_to_channel_without_response(
-                    &self.document_name,
-                    &format!("update|{}|{}", self.user, self.diff_text),
-                ).unwrap();
+                self.router
+                    .publish_to_channel_without_response(
+                        &self.document_name,
+                        &format!("update|{}|{}", self.user, self.diff_text),
+                    )
+                    .unwrap();
             }
-            ui.label(self.diff_text.clone());
         });
     }
 }

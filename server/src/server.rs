@@ -1,12 +1,15 @@
-use crate::commands::channels::channel::{publish_message, subscribe, unsubscribe, unsubscribe_for_all};
+use crate::commands::channels::channel::{
+    publish_message, subscribe, unsubscribe, unsubscribe_for_all,
+};
 use crate::commands::cluster_commands::cluster::*;
 use crate::commands::errors::CommandError;
-use crate::logs::{log_debug, log_error, log_info, log_warning};
-use crate::node::{self};
+use crate::logs::{log_error, log_info, log_warning};
 use crate::node::redis_node::Node;
+use crate::node::{self};
 use channels::channel_controller::ChannelController;
-use node::master::Master;
 use core::str;
+use encrypted_connection::encryption::{decrypt_message, encrypt_message};
+use node::master::Master;
 use protocol::parser::Parser;
 use protocol::resp_value::RespValue;
 use protocol::serializer::Serializer;
@@ -24,13 +27,10 @@ use std::{
     time::{SystemTime, UNIX_EPOCH},
 };
 
-//const SERVER_ADDR: &str = "127.0.0.1:6379";
 const ALLOWED_COMMANDS: &str =
     "lpush rpush lpop rpop lset lindex linsert ltrim llen lmove lrem lrange 
                                 sadd scard sdiff sinter sismember smembers smove spop srem sunion
                                 append get getdel getrange getset set strlen mget mset incr decr";
-
-
 
 pub struct Server {
     listener: TcpListener,
@@ -72,47 +72,24 @@ impl Server {
             }
         };
 
-        let channel_controller = Arc::new(Mutex::new(ChannelController::new()));
-
-        let mut master = None;
-        let mut master_clone = None;
-        let master_ip;
-        let master_port;
-        if let Some(master_addr) = replication {
-            let mut parts = master_addr.split(':');
-            master_ip = match parts.next() {
-                Some(ip) => Ipv4Addr::from_str(ip).ok()?,
-                None => {
-                    log_error!(
-                        log_channel,
-                        "No se pudo obtener la IP de la replica: {}",
-                        master_addr
-                    );
-                    return None;
-                }
-            };
-            master_port = match parts.next() {
-                Some(port_str) => port_str.parse::<u16>().ok()?,
-                None => {
-                    log_error!(
-                        log_channel,
-                        "No se pudo obtener el puerto de la replica: {}",
-                        master_addr
-                    );
-                    return None;
-                }
-            };
-
+        let master = if let Some(master_addr) = replication {
             log_info!(
                 log_channel,
-                "A punto de conectar al nodo maestro: {}:{}",
-                master_ip,
-                master_port
+                "Iniciando replicación con el master: {}",
+                master_addr
             );
-            let master_instance = Master::new(master_ip, master_port);
-            master_clone = Some(master_instance.clone());
-            master = Some(master_instance);
-        }
+            if let Some(master) = Server::create_master(master_addr, &log_channel) {
+                log_info!(log_channel, "Master creado correctamente.");
+                Some(master)
+            } else {
+                log_error!(log_channel, "No se pudo crear el master.");
+                None
+            }
+        } else {
+            None
+        };
+
+        let channel_controller = Arc::new(Mutex::new(ChannelController::new()));
 
         let node = match Node::new(
             Server::read_usize_value(config.get_for_server("node_port".to_string())).unwrap(),
@@ -120,10 +97,12 @@ impl Server {
             Server::read_usize_value(config.get_for_server("node_starting_hashlot".to_string()))?,
             Server::read_usize_value(config.get_for_server("node_finishing_hashlot".to_string()))?,
             log_channel.clone(),
-            master, Server::read_string_value(config.get_for_server("persistencia".to_string()))?,
+            master.clone(),
+            Server::read_string_value(config.get_for_server("persistencia".to_string()))?,
         ) {
-            Some(node) => {
+            Some(mut node) => {
                 log_info!(log_channel, "Nodo creado con ID: {}", node.get_id());
+                node.load_from_file();
                 Arc::new(Mutex::new(node))
             }
             None => {
@@ -132,38 +111,15 @@ impl Server {
             }
         };
 
-        let mut master_stream: TcpStream;
-        if let Some(master) = master_clone {
-            let log_repl = log_channel.clone();
+        if replication.is_some() {
             let node_repl = Arc::clone(&node);
 
-            if let Ok(guard) = node.lock() {
-                master_stream = match master.start_replication(
-                    ip,
-                    port,
-                    guard.get_cluster_info(),
-                    log_repl.clone()
-                ) {
-                    Some(stream) => stream,
-                    None => {
-                        log_error!(log_repl, "No se pudo conectar al nodo maestro.");
-                        println!("[ERR] No se pudo conectar al nodo maestro.");
-                        return None;
-                    }
-                };
+            if let Some(master) = master {
+                Server::start_replication(ip, port, node_repl.clone(), &master, &log_channel);
             } else {
-                log_error!(log_repl, "No se pudo bloquear el nodo para iniciar la replicación.");
+                log_error!(&log_channel, "No se encontró el nodo master.");
                 return None;
             }
-            
-
-            let handler = thread::spawn(move || {
-                log_info!(
-                    &log_repl,
-                    "Iniciando el thread de comandos del nodo maestro."
-                );
-                Server::handle_commands(&mut master_stream, &log_repl, node_repl);
-            });
         }
 
         Some(Server {
@@ -172,6 +128,124 @@ impl Server {
             channel_controller,
             log_channel: log_node,
         })
+    }
+
+    fn create_master(master_addr: &str, log_channel: &Sender<Vec<u8>>) -> Option<Master> {
+        let mut parts = master_addr.split(':');
+        let master_ip = match parts.next() {
+            Some(ip) => Ipv4Addr::from_str(ip).ok()?,
+            None => {
+                log_error!(
+                    log_channel,
+                    "No se pudo obtener la IP del master: {}",
+                    master_addr
+                );
+                return None;
+            }
+        };
+        let master_port = match parts.next() {
+            Some(port_str) => port_str.parse::<u16>().ok()?,
+            None => {
+                log_error!(
+                    log_channel,
+                    "No se pudo obtener el puerto del master: {}",
+                    master_addr
+                );
+                return None;
+            }
+        };
+
+        log_info!(
+            log_channel,
+            "A punto de conectar al nodo maestro: {}:{}",
+            master_ip,
+            master_port
+        );
+        let master_instance = Master::new(master_ip, master_port);
+        Some(master_instance)
+    }
+
+    fn open_replication_port(
+        self_ip: Ipv4Addr,
+        self_port: u16,
+        logger: &Sender<Vec<u8>>,
+    ) -> Option<TcpListener> {
+        let port_replication = self_port + 1000;
+        match TcpListener::bind((self_ip, port_replication)) {
+            Ok(stream) => {
+                log_info!(
+                    logger,
+                    "Escuchando comandos del master en el puerto de replicacion: {}:{}",
+                    self_ip,
+                    port_replication
+                );
+                Some(stream)
+            }
+            Err(_) => {
+                log_error!(logger, "No se pudo levantar el puerto de replicacion.");
+                None
+            }
+        }
+    }
+
+    fn start_replication(
+        self_ip: Ipv4Addr,
+        self_port: u16,
+        node: Arc<Mutex<Node>>,
+        master: &Master,
+        logger: &Sender<Vec<u8>>,
+    ) {
+        let listener = match Server::open_replication_port(self_ip, self_port, logger) {
+            Some(listener) => listener,
+            None => {
+                log_error!(
+                    logger,
+                    "No se pudo abrir el puerto de recepción de comandos."
+                );
+                return;
+            }
+        };
+
+        if let Ok(node_guard) = node.lock() {
+            log_info!(
+                logger,
+                "Vamos a conectar al nodo master: {}",
+                master.get_addr()
+            );
+            master.connect_to_master(node_guard.get_cluster_info(), logger.clone());
+        } else {
+            log_error!(
+                logger,
+                "No se pudo bloquear el nodo para iniciar la replicación."
+            );
+            return;
+        }
+
+        let log = logger.clone();
+        let master_addr = master.get_addr();
+        thread::spawn(move || {
+            for stream_recieved in listener.incoming() {
+                match stream_recieved {
+                    Ok(mut master_stream) => {
+                        log_info!(
+                            log,
+                            "Conexion establecida con el nodo maestro: {}",
+                            master_addr
+                        );
+
+                        Server::handle_commands(&mut master_stream, &log, node.clone(), false);
+                    }
+                    Err(e) => {
+                        log_error!(
+                            log,
+                            "No se pudo establecer la conexion con el nodo maestro. Error: {}",
+                            e
+                        );
+                        continue;
+                    }
+                }
+            }
+        });
     }
 
     fn read_ip_value(mut values: Vec<ConfigParameter>) -> Option<Ipv4Addr> {
@@ -205,15 +279,23 @@ impl Server {
     }
 
     pub fn accept_clients(&self) {
-        if let Ok(node) =self.node.lock() {
+        if let Ok(node) = self.node.lock() {
             if node.is_master() {
-                log_info!(self.log_channel, "El nodo es MASTER. Aceptando conexiones de clientes.");
+                log_info!(
+                    self.log_channel,
+                    "El nodo es MASTER. Aceptando conexiones de clientes."
+                );
             } else {
-                log_info!(self.log_channel, "El nodo es REPLICA. No se deben aceptar conexiones de clientes.");
-                //return;
+                log_info!(
+                    self.log_channel,
+                    "El nodo es REPLICA. No se deben aceptar conexiones de clientes."
+                );
             }
         } else {
-            log_error!(self.log_channel, "No se pudo bloquear el nodo para aceptar clientes.");
+            log_error!(
+                self.log_channel,
+                "No se pudo bloquear el nodo para aceptar clientes."
+            );
             return;
         }
 
@@ -237,7 +319,6 @@ impl Server {
             match v {
                 RespValue::BulkString(Some(s)) => data.push(s),
                 _ => {
-                    // formato inválido
                     let e = serializer
                         .serialize_error("El Redis Server debe recibir un array de bulk strings");
                     let _ = stream.write_all(&e);
@@ -283,7 +364,12 @@ impl Server {
         None
     }
 
-    fn handle_commands(stream: &mut TcpStream, logger: &Sender<Vec<u8>>, node: Arc<Mutex<Node>>) {
+    fn handle_commands(
+        stream: &mut TcpStream,
+        logger: &Sender<Vec<u8>>,
+        node: Arc<Mutex<Node>>,
+        allow_write: bool,
+    ) {
         let mut buffer = [0; 2048];
         let mut bytes_read = read_from_stream(stream, &mut buffer, logger);
         while bytes_read != 0 {
@@ -293,15 +379,15 @@ impl Server {
             };
 
             log_info!(logger, "Comando recibido: {}", data[0]);
-            println!("DEBUG: Comando recibido: {}", data[0]);
             if let Ok(mut node) = node.lock() {
                 node.broadcast_command(buffer.as_ref());
-                let response = Server::match_command(&mut node, data, logger);      
+                let response = Server::match_command(&mut node, data, logger, allow_write);
                 node.save_to_file();
                 send_response(stream, response, logger);
             }
             bytes_read = read_from_stream(stream, &mut buffer, logger);
         }
+        log_warning!(logger, "Se ha cerrado la conexion con el cliente.");
     }
 
     fn handle_channels(
@@ -331,7 +417,11 @@ impl Server {
         if let Ok(ctrl) = controller.lock() {
             let _ = unsubscribe_for_all(ctrl, id);
         }
-        log_warning!(logger, "Se ha cerrado la conexion de canales con el cliente {}", id);
+        log_warning!(
+            logger,
+            "Se ha cerrado la conexion de canales con el cliente {}",
+            id
+        );
     }
 
     fn generate_id() -> String {
@@ -378,7 +468,7 @@ impl Server {
                     id,
                     client_addr
                 );
-                Server::handle_commands(&mut stream, &logger, node)
+                Server::handle_commands(&mut stream, &logger, node, true)
             } else {
                 match Server::handle_parser(&buffer, &mut stream, &logger) {
                     Some(data) => {
@@ -398,7 +488,7 @@ impl Server {
                                 let msg: &str = "Interfaz de comando. Ingrese su comando: ";
                                 let response = serializer.serialize_simple_string(msg);
                                 send_response(&mut stream, response, &logger);
-                                Server::handle_commands(&mut stream, &logger, node)
+                                Server::handle_commands(&mut stream, &logger, node, true)
                             }
                             _ => {
                                 let error: &str = "No ingresó ningún comando válido. Adios!";
@@ -422,7 +512,12 @@ impl Server {
         });
     }
 
-    fn match_command(node: &mut Node, mut msg: Vec<String>, logger: &Sender<Vec<u8>>) -> Vec<u8> {
+    fn match_command(
+        node: &mut Node,
+        mut msg: Vec<String>,
+        logger: &Sender<Vec<u8>>,
+        allow_write: bool,
+    ) -> Vec<u8> {
         let serializer = Serializer::new();
         let command = msg.remove(0).to_ascii_lowercase();
         log_info!(logger, "Comando recibido: {}", command);
@@ -441,11 +536,9 @@ impl Server {
                 Err(e) => serializer.serialize_error(e.to_string().as_str()),
             },
             _ => match ALLOWED_COMMANDS.contains(&command) {
-                true => {
-                    match node.execute_command(command, msg) {
-                        Ok(response) => response,
-                        Err(e) => serializer.serialize_error(e.to_string().as_str()),
-                    }
+                true => match node.execute_command(command, msg, allow_write) {
+                    Ok(response) => response,
+                    Err(e) => serializer.serialize_error(e.to_string().as_str()),
                 },
                 false => {
                     serializer.serialize_error(CommandError::InvalidCommand.to_string().as_str())
@@ -506,7 +599,16 @@ fn read_from_stream(
     logger: &Sender<Vec<u8>>,
 ) -> usize {
     match stream.read(buffer) {
-        Ok(value) => value,
+        Ok(value) => {
+            let msg = decrypt_message(&buffer[..value]).unwrap_or_else(|_| {
+                println!("Error al desencriptar el mensaje");
+                buffer[..value].to_vec()
+            });
+            let msg_len = msg.len().min(buffer.len());
+            buffer[..msg_len].copy_from_slice(&msg[..msg_len]);
+
+            msg_len
+        }
         Err(_) => {
             log_error!(logger, "Hubo un error al leer del socket.");
             usize::MIN
@@ -515,7 +617,12 @@ fn read_from_stream(
 }
 
 fn send_response(stream: &mut TcpStream, response: Vec<u8>, logger: &Sender<Vec<u8>>) {
-    if stream.write_all(&response /* .as_bytes() */).is_err() {
+    let msg = encrypt_message(&response).unwrap_or_else(|_| {
+        println!("Error al encriptar el mensaje");
+        response.clone()
+    });
+
+    if stream.write_all(&msg).is_err() {
         log_error!(logger, "Error al enviar la respuesta: {:?}", response);
         return;
     }

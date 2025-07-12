@@ -1,10 +1,11 @@
 use std::{
     io::Write,
-    net::{Ipv4Addr, TcpStream, SocketAddr},
+    net::{Ipv4Addr, SocketAddr, TcpStream},
 };
 
 use chrono::Utc;
 use cluster_protocol::node_header::NodeHeader;
+use encrypted_connection::encryption::encrypt_message;
 use uuid::Uuid;
 
 pub struct NeighborNode {
@@ -23,6 +24,7 @@ pub struct NeighborNode {
 }
 
 impl NeighborNode {
+    #![allow(clippy::too_many_arguments)]
     pub fn new(
         id: Uuid,
         ip: Ipv4Addr,
@@ -60,11 +62,9 @@ impl NeighborNode {
     pub fn get_socket_addr(&self) -> SocketAddr {
         if let Some(socket) = &self.socket {
             match socket.peer_addr() {
-                Ok(addr) => {
-                    addr
-                },
+                Ok(addr) => addr,
                 Err(_) => SocketAddr::new(std::net::IpAddr::V4(self.ip), self.port),
-            } 
+            }
         } else {
             SocketAddr::new(std::net::IpAddr::V4(self.ip), self.port)
         }
@@ -93,7 +93,7 @@ impl NeighborNode {
     pub fn get_last_ping_sent(&self) -> u64 {
         self.last_ping_sent
     }
-    
+
     pub fn get_link_state(&self) -> bool {
         self.link_state
     }
@@ -113,7 +113,11 @@ impl NeighborNode {
 
     pub fn send_message(&mut self, bytes: &[u8]) -> std::io::Result<()> {
         if let Some(socket) = self.socket.as_mut() {
-            socket.write_all(bytes)
+            let msg = encrypt_message(bytes).unwrap_or_else(|_| {
+                println!("Error al encriptar el mensaje");
+                bytes.to_vec()
+            });
+            socket.write_all(&msg)
         } else {
             Err(std::io::Error::new(
                 std::io::ErrorKind::NotConnected,
@@ -185,7 +189,7 @@ impl NeighborNode {
             Utc::now().timestamp_millis() as u64,
             Utc::now().timestamp_millis() as u64,
             header.config_epoch,
-            header.state == 1, 
+            header.state == 1,
             header.master_id,
             header.master_ip,
             header.master_port,
@@ -200,7 +204,7 @@ impl NeighborNode {
         if header.config_epoch > self.config_epoch {
             self.config_epoch = header.config_epoch;
         }
-        self.link_state = header.state == 1; 
+        self.link_state = header.state == 1;
         self.master_id = header.master_id;
         self.master_ip = header.master_ip;
         self.master_port = header.master_port;
