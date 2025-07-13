@@ -179,8 +179,8 @@ impl RedisRouter {
                     match self.create_new_node(addr) {
                         Ok(_) => {
                             match self.cluster_nodes.get_mut(addr) {
-                                Some(mut new_node) => {
-                                    match get_cluster_ips(&mut new_node) {
+                                Some(new_node) => {
+                                    match get_cluster_ips(new_node) {
                                         Ok(ips) => {
                                             self.ip_current_node = addr.clone();
                                             new_ips = ips;

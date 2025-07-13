@@ -1,4 +1,4 @@
-use crate::utils;
+use crate::{errors::GraphicInterfaceError, utils};
 use diff::diff::*;
 use eframe::egui;
 use microservice::redis_router::RedisRouter;
@@ -71,20 +71,24 @@ pub struct SpreadsheetApp {
 }
 
 impl SpreadsheetApp {
-    pub fn new(user: String, name: String) -> Self {
-        let mut router = RedisRouter::new().unwrap();
+    pub fn new(user: String, name: String) -> Result<Self, GraphicInterfaceError> {
+        let mut router = match RedisRouter::new(){
+            Ok(redis_router) => redis_router,
+            Err(_) => return Err(GraphicInterfaceError::CantOpenRedisRouter),
+        };
         let _ = router.subscribe_to_channel_without_response(&name);
         let message = format!("join|{}", user);
-        router
-            .publish_to_channel_without_response(&name, &message)
-            .unwrap();
+        match router.publish_to_channel_without_response(&name, &message){
+            Ok(_) => (),
+            Err(e) => println!("{}",e),
+        }
         let receiver = router.start_reading_responses();
         let sheet = Spreadsheet {
             rows: 20,
             cols: 10,
             ..Default::default()
         };
-        Self {
+        Ok(Self {
             response_receiver: receiver,
             last_response: String::new(),
             sheet,
@@ -93,7 +97,7 @@ impl SpreadsheetApp {
             document_name: name.clone(),
             active_users: String::new(),
             router,
-        }
+        })
     }
 
     fn apply_diff(&mut self, message: Vec<String>) -> Option<()> {
@@ -102,10 +106,11 @@ impl SpreadsheetApp {
         match instruction_vec[0] {
             "update" => {
                 if instruction_vec[1] != self.user {
-                    let (key, diff_ops) = self.parse_update_content(instruction_vec[2].to_string());
-                    if let Some(cell) = self.sheet.cells.get_mut(&key) {
-                        cell.raw = apply_diff_ops_lcs(cell.raw.as_str(), &diff_ops);
-                        cell.evaluate_itself();
+                    if let Some((key, diff_ops)) = self.parse_update_content(instruction_vec[2].to_string()){
+                        if let Some(cell) = self.sheet.cells.get_mut(&key) {
+                            cell.raw = apply_diff_ops_lcs(cell.raw.as_str(), &diff_ops);
+                            cell.evaluate_itself();
+                        }
                     }
                 }
             }
@@ -120,19 +125,19 @@ impl SpreadsheetApp {
         Some(())
     }
 
-    fn parse_update_content(&self, message: String) -> ((usize, usize), Vec<DiffOp>) {
+    fn parse_update_content(&self, message: String) -> Option<((usize, usize), Vec<DiffOp>)> {
         let message = message[1..message.len() - 1].to_string();
-        let mut parts = message.splitn(2, '|');
-        let key_part = parts.next().unwrap();
-        let diff_part = parts.next().unwrap().to_string();
+        let (key_part,diff_part) = message.split_once('|')?;
+
         let mut keys = key_part.splitn(2, ':');
 
-        let row = keys.next().unwrap().parse::<usize>().ok().unwrap();
-        let col = keys.next().unwrap().parse::<usize>().ok().unwrap();
+        let row = keys.next().and_then(|s| s.parse::<usize>().ok())?;
 
-        let diff_ops = parse_string_to_vec_diff_ops(&diff_part);
+        let col = keys.next().and_then(|s| s.parse::<usize>().ok())?;
 
-        ((row, col), diff_ops)
+        let diff_ops = parse_string_to_vec_diff_ops(diff_part);
+
+        Some(((row, col), diff_ops))
     }
 
     fn parse_complete_sheet(&self, mut message: String) -> HashMap<CellKey, Cell> {
@@ -160,11 +165,18 @@ impl SpreadsheetApp {
 
         for (celda, contenido) in resultado {
             let mut keys = celda.splitn(2, ':');
-            let row = keys.next().unwrap().parse::<usize>().ok().unwrap();
-            let col = keys.next().unwrap().parse::<usize>().ok().unwrap();
+
+            let row = match keys.next().and_then(|s| s.parse::<usize>().ok()) {
+                Some(r) => r,
+                None => continue,
+            };
+
+            let col = match keys.next().and_then(|s| s.parse::<usize>().ok()) {
+                Some(c) => c,
+                None => continue,
+            };
 
             let cell = Cell::new(contenido);
-
             cell_map.insert((row, col), cell);
         }
 
@@ -218,15 +230,17 @@ impl eframe::App for SpreadsheetApp {
                                     let vec_diff = lcs_diff(&temp_buffer, &cell.raw);
                                     self.diff_text = parse_vec_diff_ops_to_string(&vec_diff);
                                     let cell_position = format!("{}:{}", key.0, key.1);
-                                    self.router
+                                    if self.router
                                         .publish_to_channel_without_response(
                                             &self.document_name,
                                             &format!(
                                                 "update|{}|<{}|{}>",
                                                 self.user, cell_position, self.diff_text
                                             ),
-                                        )
-                                        .unwrap();
+                                        ).is_err(){
+                                            println!("Error al enviar actualización de contenido");
+                                        }
+
                                 }
 
                                 cell.evaluate_itself();

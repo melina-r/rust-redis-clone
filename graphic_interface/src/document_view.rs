@@ -1,4 +1,4 @@
-use crate::utils;
+use crate::{errors::GraphicInterfaceError, utils};
 use diff::diff::*;
 use eframe::{App, Frame, egui};
 use microservice::redis_router::RedisRouter;
@@ -16,13 +16,18 @@ pub struct DocumentEditor {
 }
 
 impl DocumentEditor {
-    pub fn new(user: String, name: String) -> Self {
-        let mut router = RedisRouter::new().unwrap();
-        let _ = router.subscribe_to_channel(&name);
+    pub fn new(user: String, name: String) -> Result<Self, GraphicInterfaceError> {
+        let mut router = match RedisRouter::new(){
+            Ok(redis_router) => redis_router,
+            Err(_) => return Err(GraphicInterfaceError::CantOpenRedisRouter),
+        };        let _ = router.subscribe_to_channel(&name);
         let message = format!("join|{}", user);
-        router.publish_to_channel(&name, &message).unwrap();
+        match router.publish_to_channel_without_response(&name, &message){
+            Ok(_) => (),
+            Err(e) => println!("{}",e),
+        }
         let receiver = router.start_reading_responses();
-        Self {
+        Ok(Self {
             response_receiver: receiver,
             last_response: String::new(),
             content: String::new(),
@@ -31,7 +36,7 @@ impl DocumentEditor {
             document_name: name.clone(),
             router,
             active_users: String::new(),
-        }
+        })
     }
 
     fn apply_diff(&mut self, message: Vec<String>) -> Option<()> {
@@ -87,12 +92,9 @@ impl App for DocumentEditor {
             if response.changed() {
                 let vec_diff = lcs_diff(&old_content, self.content.as_str());
                 self.diff_text = parse_vec_diff_ops_to_string(&vec_diff);
-                self.router
-                    .publish_to_channel_without_response(
-                        &self.document_name,
-                        &format!("update|{}|{}", self.user, self.diff_text),
-                    )
-                    .unwrap();
+                if self.router.publish_to_channel_without_response(&self.document_name,&format!("update|{}|{}", self.user, self.diff_text),).is_err(){
+                    println!("Error al enviar actualización de contenido");
+                }
             }
         });
     }
