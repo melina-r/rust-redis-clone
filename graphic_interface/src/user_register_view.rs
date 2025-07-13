@@ -3,7 +3,7 @@ use std::sync::mpsc::Receiver;
 use eframe::egui;
 use microservice::redis_router::RedisRouter;
 
-use crate::utils;
+use crate::{errors::GraphicInterfaceError, utils};
 
 pub struct UserFormApp {
     nombre: String,
@@ -17,18 +17,14 @@ pub struct UserFormApp {
     receiver: Receiver<String>,
 }
 
-impl Default for UserFormApp {
-    fn default() -> Self {
-        Self::new()
-    }
-}
-
 impl UserFormApp {
-    pub fn new() -> Self {
-        let mut router = RedisRouter::new().unwrap();
-        let _ = router.subscribe_to_channel("control_channel");
+    pub fn new() -> Result<Self, GraphicInterfaceError> {
+        let mut router = match RedisRouter::new(){
+            Ok(redis_router) => redis_router,
+            Err(_) => return Err(GraphicInterfaceError::CantOpenRedisRouter),
+        };          let _ = router.subscribe_to_channel("control_channel");
         let receiver = router.start_reading_responses();
-        Self {
+        Ok(Self {
             nombre: String::new(),
             mail: String::new(),
             username: String::new(),
@@ -38,7 +34,7 @@ impl UserFormApp {
             mensaje: None,
             receiver,
             redis_router: router,
-        }
+        })
     }
 
     fn check_condition(&mut self, value: &str, label: &str) -> bool {

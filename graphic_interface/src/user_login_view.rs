@@ -1,4 +1,4 @@
-use crate::user_register_view::UserFormApp;
+use crate::{errors::GraphicInterfaceError, user_register_view::UserFormApp};
 use crate::utils;
 use eframe::egui::{self, Align, FontId, RichText, Ui};
 use microservice::redis_router::RedisRouter;
@@ -21,11 +21,14 @@ enum AppState {
 }
 
 impl UsernameApp {
-    pub fn new(sender_user_info: Sender<String>) -> Self {
-        let mut router = RedisRouter::new().unwrap();
+    pub fn new(sender_user_info: Sender<String>) -> Result<Self, GraphicInterfaceError> {
+        let mut router = match RedisRouter::new(){
+            Ok(redis_router) => redis_router,
+            Err(_) => return Err(GraphicInterfaceError::CantOpenRedisRouter),
+        };        
         let _ = router.subscribe_to_channel("control_channel");
         let receiver = router.start_reading_responses();
-        Self {
+        Ok(Self {
             username_input: String::new(),
             password_input: String::new(),
             show_password: false,
@@ -34,7 +37,7 @@ impl UsernameApp {
             receiver,
             sender_user_info,
             state: AppState::Main,
-        }
+        })
     }
 
     fn send_login_request(&mut self, _ui: &mut Ui) {
@@ -154,8 +157,14 @@ impl eframe::App for UsernameApp {
                                     ui.add_space(10.0);
 
                                     if ui.link("¿No tenés cuenta? Registrate").clicked() {
+                                        let user_form= match UserFormApp::new(){
+                                            Ok(user_form) => user_form,
+                                            Err(e) => {e.print();
+                                            ui.ctx().send_viewport_cmd(egui::ViewportCommand::Close);
+                                            return;
+                                        },}; 
                                         next_state =
-                                            Some(AppState::UserRegister(UserFormApp::new()));
+                                            Some(AppState::UserRegister(user_form));
                                     }
 
                                     if let Some(msg) = &self.mensaje {
