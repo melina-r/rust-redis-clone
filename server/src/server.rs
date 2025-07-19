@@ -21,7 +21,7 @@ use std::sync::mpsc::Sender;
 use std::sync::{Arc, Mutex};
 use std::{
     io::{Read, Write},
-    net::{Shutdown, TcpListener, TcpStream},
+    net::{TcpListener, TcpStream},
     sync::MutexGuard,
     thread::{self},
     time::{SystemTime, UNIX_EPOCH},
@@ -346,67 +346,6 @@ impl Server {
         }
 
         None
-    }
-
-    fn handle_commands(
-        stream: &mut TcpStream,
-        logger: &Sender<Vec<u8>>,
-        node: Arc<Mutex<Node>>,
-        allow_write: bool,
-    ) {
-        let mut buffer = [0; 2048];
-        let mut bytes_read = read_from_stream(stream, &mut buffer, logger);
-        while bytes_read != 0 {
-            let data = match Server::handle_parser(&buffer, stream, logger) {
-                Some(value) => value,
-                None => return,
-            };
-
-            log_info!(logger, "Comando recibido: {}", data[0]);
-            if let Ok(mut node) = node.lock() {
-                node.broadcast_command(buffer.as_ref());
-                let response = Server::match_command(&mut node, data, logger, allow_write);
-                node.save_to_file();
-                send_response(stream, response, logger);
-            }
-            bytes_read = read_from_stream(stream, &mut buffer, logger);
-        }
-        log_warning!(logger, "Se ha cerrado la conexion con el cliente.");
-    }
-
-    fn handle_channels(
-        stream: &mut TcpStream,
-        logger: &Sender<Vec<u8>>,
-        controller: Arc<Mutex<ChannelController>>,
-        id: &String,
-    ) {
-        let mut buffer = [0; 2048];
-        let mut bytes_read = read_from_stream(stream, &mut buffer, logger);
-
-        while bytes_read != 0 {
-            let data = match Server::handle_parser(&buffer, stream, logger) {
-                Some(value) => value,
-                None => return,
-            };
-
-            if let Ok(ctrl) = controller.lock() {
-                let response = Server::match_channel_command(data, ctrl, stream, logger, id);
-
-                if let Some(msg) = response {
-                    send_response(stream, msg, logger);
-                }
-            }
-            bytes_read = read_from_stream(stream, &mut buffer, logger);
-        }
-
-        if let Ok(ctrl) = controller.lock() {
-            let _ = unsubscribe_for_all(ctrl, id);
-        }
-        log_warning!(
-            logger,
-            "Se ha cerrado la conexion de canales con el cliente {}",
-            id
-        );
     }
 
     fn generate_id() -> String {

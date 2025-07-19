@@ -1,4 +1,3 @@
-use crate::commands::channels::channel::publish_message;
 use crate::commands::cluster_commands::cluster::{launch_receive_thread, recv_pong};
 use crate::commands::{
     errors::CommandError, list_commands::list::*, set_commands::set::*, string_commands::string::*,
@@ -12,7 +11,6 @@ use crate::{
         neighbor_node::NeighborNode,
     },
 };
-use channels::channel_controller::ChannelController;
 use crc16::{State, XMODEM};
 use encrypted_connection::encryption::encrypt_message;
 
