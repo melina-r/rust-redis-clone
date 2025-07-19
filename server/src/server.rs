@@ -28,7 +28,7 @@ use std::{
 };
 
 const ALLOWED_COMMANDS: &str =
-    "lpush rpush lpop rpop lset lindex linsert ltrim llen lmove lrem lrange 
+    "lpush rpush lpop rpop lset lindex linsert ltrim llen lmove lrem lrange
                                 sadd scard sdiff sinter sismember smembers smove spop srem sunion
                                 append get getdel getrange getset set strlen mget mset incr decr";
 
@@ -414,6 +414,7 @@ impl Server {
             }
             bytes_read = read_from_stream(stream, &mut buffer, logger);
         }
+
         if let Ok(ctrl) = controller.lock() {
             let _ = unsubscribe_for_all(ctrl, id);
         }
@@ -440,75 +441,66 @@ impl Server {
 
         log_info!(&logger, "A punto de lanzar el thread del cliente: {}", id);
 
-        let client_addr = match stream.peer_addr() {
-            Ok(addr) => addr.to_string(),
-            Err(_) => "Desconocido".to_string(),
-        };
-        let master_addr = if let Ok(node_ref) = node.lock() {
-            if let Some(addr) = node_ref.get_master_addr() {
-                addr
+        let allow_write = if let Ok(node_ref) = node.lock() {
+            if let Some(master_addr) = node_ref.get_master_addr() {
+                println!(
+                    "MASTER: {}",
+                    master_addr
+                );
+                false // si encontramos un master significa que no somos master y no podemos escribir
             } else {
-                "N/A".to_string()
+                println!("No hay master, se permite escritura.");
+                true
             }
         } else {
-            "N/A".to_string()
+            println!("No se pudo bloquear el nodo para verificar el master.");
+            true
         };
 
         thread::spawn(move || {
             let mut buffer = [0; 2048];
-            let bytes_read = read_from_stream(&stream, &mut buffer, &logger);
-            if bytes_read == 0 {
-                return;
-            }
+            let mut bytes_read = read_from_stream(&stream, &mut buffer, &logger);
 
-            if client_addr == master_addr {
-                log_info!(
-                    &logger,
-                    "Cliente {} conectado como MASTER. Direccion: {}",
-                    id,
-                    client_addr
-                );
-                Server::handle_commands(&mut stream, &logger, node, true)
-            } else {
-                match Server::handle_parser(&buffer, &mut stream, &logger) {
-                    Some(data) => {
-                        let comm = match data.first() {
-                            Some(value) => value,
-                            None => return,
-                        };
-                        let serializer: Serializer = Serializer::new();
-                        match comm.as_str() {
-                            "channels" => {
-                                let msg: &str = "Interfaz de documentos. Ingrese su comando: ";
-                                let response = serializer.serialize_simple_string(msg);
-                                send_response(&mut stream, response, &logger);
-                                Server::handle_channels(&mut stream, &logger, controller, &id)
-                            }
-                            "comandos" => {
-                                let msg: &str = "Interfaz de comando. Ingrese su comando: ";
-                                let response = serializer.serialize_simple_string(msg);
-                                send_response(&mut stream, response, &logger);
-                                Server::handle_commands(&mut stream, &logger, node, true)
-                            }
-                            _ => {
-                                let error: &str = "No ingresó ningún comando válido. Adios!";
-                                let response = serializer.serialize_simple_string(error);
-                                send_response(&mut stream, response, &logger);
+            while bytes_read != 0 {
+                let data = match Server::handle_parser(&buffer, &mut stream, &logger) {
+                    Some(value) => value,
+                    None => return,
+                };
+
+                if let Ok(ctrl) = controller.lock() {
+                    let command = &data[0];
+                    let mut response: Option<Vec<u8>> = None;
+                    match command.as_str() {
+                        "subscribe" | "unsubscribe" | "publish" => {
+                            response = Server::match_channel_command(data, ctrl, &mut stream, &logger, &id);
+                        }
+                        _ => {
+                            log_info!(logger, "Comando recibido: {}", data[0]);
+                            if let Ok(mut node) = node.lock() {
+                                node.broadcast_command(buffer.as_ref());
+                                response = Some(Server::match_command(&mut node, data, &logger, allow_write));
+                                node.save_to_file();
                             }
                         }
                     }
-                    None => return,
-                };
+
+                    if let Some(msg) = response {
+                        send_response(&mut stream, msg, &logger);
+                    }
+                }
+
+                bytes_read = read_from_stream(&stream, &mut buffer, &logger);
             }
 
-            let _ = stream.shutdown(Shutdown::Both);
-
-            log_info!(
-                &logger,
-                "Cliente {} desconectado. Direccion: {}",
-                id,
-                client_addr
+            if let Ok(ctrl) = controller.lock() {
+                let _ = unsubscribe_for_all(ctrl, &id);
+            }
+            log_warning!(
+                logger,
+                "Se ha cerrado la conexion de canales con el cliente {}",
+                id
             );
+
         });
     }
 
