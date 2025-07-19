@@ -1,3 +1,4 @@
+use crate::commands::channels::channel::publish_message;
 use crate::commands::cluster_commands::cluster::{launch_receive_thread, recv_pong};
 use crate::commands::{
     errors::CommandError, list_commands::list::*, set_commands::set::*, string_commands::string::*,
@@ -11,6 +12,7 @@ use crate::{
         neighbor_node::NeighborNode,
     },
 };
+use channels::channel_controller::ChannelController;
 use crc16::{State, XMODEM};
 use encrypted_connection::encryption::encrypt_message;
 
@@ -30,11 +32,12 @@ use uuid::Uuid;
 use writer::writer::*;
 
 const COMMANDS: &str = "lpush rpush lpop rpop lmove lset lindex linsert ltrim llen lrem lrange
-                            sadd scard sismember smembers sunion sinter sdiff smove spop srem 
+                            sadd scard sismember smembers sunion sinter sdiff smove spop srem
                             append get getdel getrange getset set strlen mget mset incr decr";
 
 const READ_COMMANDS: &str =
-    "lindex lrange llen smembers sunion sinter sdiff get getrange mget scard sismember";
+    "lindex lrange llen smembers sunion sinter sdiff get getrange mget scard sismember publish";
+
 pub struct Node {
     hashslots: HashMap<String, HashData>,
     logger: Sender<Vec<u8>>,
@@ -454,7 +457,7 @@ impl Node {
             return Err(CommandError::InvalidArrayStringValue);
         }
 
-        if !READ_COMMANDS.contains(command.as_str()) && !self.is_master() && allow_write {
+        if !READ_COMMANDS.contains(command.as_str()) && !self.is_master() && !allow_write {
             log_info!(
                 self.get_logger(),
                 "No se puede ejecutar el comando {} en un nodo replica",

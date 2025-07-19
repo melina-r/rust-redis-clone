@@ -115,7 +115,7 @@ impl Server {
             let node_repl = Arc::clone(&node);
 
             if let Some(master) = master {
-                Server::start_replication(ip, port, node_repl.clone(), &master, &log_channel);
+                Server::start_replication(ip, port, node_repl.clone(), channel_controller.clone(), &master, &log_channel);
             } else {
                 log_error!(&log_channel, "No se encontró el nodo master.");
                 return None;
@@ -192,6 +192,7 @@ impl Server {
         self_ip: Ipv4Addr,
         self_port: u16,
         node: Arc<Mutex<Node>>,
+        controller: Arc<Mutex<ChannelController>>,
         master: &Master,
         logger: &Sender<Vec<u8>>,
     ) {
@@ -223,17 +224,18 @@ impl Server {
 
         let log = logger.clone();
         let master_addr = master.get_addr();
+
         thread::spawn(move || {
             for stream_recieved in listener.incoming() {
                 match stream_recieved {
-                    Ok(mut master_stream) => {
+                    Ok(master_stream) => {
                         log_info!(
-                            log,
+                            log.clone(),
                             "Conexion establecida con el nodo maestro: {}",
                             master_addr
                         );
 
-                        Server::handle_commands(&mut master_stream, &log, node.clone(), false);
+                        Server::handle_connection(node.clone(), controller.clone(), master_stream, log.clone(), true);
                     }
                     Err(e) => {
                         log_error!(
@@ -275,30 +277,12 @@ impl Server {
     fn conect_client(&self, stream: TcpStream) {
         log_info!(self.log_channel, "Conexión establecida");
         let logger = self.log_channel.clone();
-        self.handle_connection(stream, logger);
+        let node = Arc::clone(&self.node);
+        let controller = Arc::clone(&self.channel_controller);
+        Server::handle_connection(node, controller, stream, logger, false);
     }
 
     pub fn accept_clients(&self) {
-        if let Ok(node) = self.node.lock() {
-            if node.is_master() {
-                log_info!(
-                    self.log_channel,
-                    "El nodo es MASTER. Aceptando conexiones de clientes."
-                );
-            } else {
-                log_info!(
-                    self.log_channel,
-                    "El nodo es REPLICA. No se deben aceptar conexiones de clientes."
-                );
-            }
-        } else {
-            log_error!(
-                self.log_channel,
-                "No se pudo bloquear el nodo para aceptar clientes."
-            );
-            return;
-        }
-
         for stream in self.listener.incoming() {
             match stream {
                 Ok(val) => {
@@ -433,29 +417,12 @@ impl Server {
         }
     }
 
-    fn handle_connection(&self, mut stream: TcpStream, logger: Sender<Vec<u8>>) {
-        let node = Arc::clone(&self.node); // Clonar la referencia compartida
-
-        let controller = self.channel_controller.clone();
+    fn handle_connection(node: Arc<Mutex<Node>>, controller: Arc<Mutex<ChannelController>>, mut stream: TcpStream, logger: Sender<Vec<u8>>, allow_write: bool) {
         let id = Server::generate_id();
 
         log_info!(&logger, "A punto de lanzar el thread del cliente: {}", id);
 
-        let allow_write = if let Ok(node_ref) = node.lock() {
-            if let Some(master_addr) = node_ref.get_master_addr() {
-                println!(
-                    "MASTER: {}",
-                    master_addr
-                );
-                false // si encontramos un master significa que no somos master y no podemos escribir
-            } else {
-                println!("No hay master, se permite escritura.");
-                true
-            }
-        } else {
-            println!("No se pudo bloquear el nodo para verificar el master.");
-            true
-        };
+        println!("Permitir escritura: {}", allow_write);
 
         thread::spawn(move || {
             let mut buffer = [0; 2048];
@@ -470,8 +437,14 @@ impl Server {
                 if let Ok(ctrl) = controller.lock() {
                     let command = &data[0];
                     let mut response: Option<Vec<u8>> = None;
+
                     match command.as_str() {
                         "subscribe" | "unsubscribe" | "publish" => {
+                            if command == "publish" {
+                                if let Ok(mut node) = node.lock() {
+                                    node.broadcast_command(buffer.as_ref());
+                                }
+                            }
                             response = Server::match_channel_command(data, ctrl, &mut stream, &logger, &id);
                         }
                         _ => {

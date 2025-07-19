@@ -16,6 +16,7 @@ pub struct RedisRouter {
 const ADDR_NODE_1: &str = "127.0.0.1:6379";
 const ADDR_NODE_2: &str = "127.0.0.1:6389";
 
+
 impl RedisRouter {
     pub fn new() -> Result<RedisRouter, String> {
         let main_node = ClusterNode::new(ADDR_NODE_1)

@@ -1,0 +1,1073 @@
+19/07/2025 - 15:07:27 [INFO] Server conectado. Esperando conexiones...
+19/07/2025 - 15:07:27 [INFO] Iniciando replicación con el master: 127.0.0.1:17379
+19/07/2025 - 15:07:27 [INFO] A punto de conectar al nodo maestro: 127.0.0.1:17379
+19/07/2025 - 15:07:27 [INFO] Master creado correctamente.
+19/07/2025 - 15:07:27 [INFO] Nodo creado con ID: a9ea9bae-8758-4129-8a37-16b610fdf969
+19/07/2025 - 15:07:27 [INFO] Escuchando comandos del master en el puerto de replicacion: 127.0.0.1:7378
+19/07/2025 - 15:07:27 [INFO] Vamos a conectar al nodo master: 127.0.0.1:17379
+19/07/2025 - 15:07:27 [INFO] Conectando al nodo maestro: 127.0.0.1
+19/07/2025 - 15:07:27 [INFO] Conectando al socket del master en 127.0.0.1:17379
+19/07/2025 - 15:07:27 [INFO] Mensaje MEET enviado al master en 127.0.0.1:17379
+19/07/2025 - 15:07:27 [DEBUG] Bytes leídos para el pong del master: 86
+19/07/2025 - 15:07:27 [INFO] PONG recibido del master
+19/07/2025 - 15:07:27 [INFO] El nodo es REPLICA. No se deben aceptar conexiones de clientes.
+19/07/2025 - 15:07:27 [INFO] Hilo de recepción de mensajes iniciado
+19/07/2025 - 15:07:37 [INFO] Conexion establecida con el nodo maestro: 127.0.0.1:17379
+19/07/2025 - 15:07:57 [INFO] PING enviado a 127.0.0.1:17379
+19/07/2025 - 15:07:57 [INFO] PONG recibido de nodo: ee6255c8-150b-4e48-9d7d-c9dde8b42280
+19/07/2025 - 15:08:05 [INFO] Conexion aceptada
+19/07/2025 - 15:08:05 [INFO] Nodo agregado: 46a4ad75-4507-498b-8e23-c933fe7fb17a
+19/07/2025 - 15:08:26 [INFO] PING actualizado para nodo: ee6255c8-150b-4e48-9d7d-c9dde8b42280
+19/07/2025 - 15:08:27 [INFO] PING enviado a 127.0.0.1:17379
+19/07/2025 - 15:08:27 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 15:08:27 [INFO] PONG recibido de nodo: ee6255c8-150b-4e48-9d7d-c9dde8b42280
+19/07/2025 - 15:08:27 [INFO] PONG recibido de nodo: 46a4ad75-4507-498b-8e23-c933fe7fb17a
+19/07/2025 - 15:08:28 [INFO] Comando recibido: neighbors
+19/07/2025 - 15:08:28 [INFO] Comando recibido: neighbors
+19/07/2025 - 15:08:28 [DEBUG] Obteniendo vecinos del nodo
+19/07/2025 - 15:08:28 [DEBUG] Vecinos obtenidos: ["REPLICA OF: 00000000-0000-0000-0000-000000000000 ee6255c8-150b-4e48-9d7d-c9dde8b42280 127.0.0.1:17379 0-5461 1752948507049 1752948507048 0", "REPLICA OF: ee6255c8-150b-4e48-9d7d-c9dde8b42280 46a4ad75-4507-498b-8e23-c933fe7fb17a 127.0.0.1:16377 0-5461 1752948507049 1752948507048 0"]
+19/07/2025 - 15:08:35 [INFO] PING actualizado para nodo: 46a4ad75-4507-498b-8e23-c933fe7fb17a
+19/07/2025 - 15:08:36 [INFO] Comando recibido: meet
+19/07/2025 - 15:08:36 [INFO] Comando recibido: meet
+19/07/2025 - 15:08:36 [DEBUG] Vamos a entrar a star_conection con 127.0.0.1:6389
+19/07/2025 - 15:08:36 [INFO] Conectando al nodo 127.0.0.1:6389
+19/07/2025 - 15:08:36 [INFO] Conexión establecida con el nodo 127.0.0.1:6389
+19/07/2025 - 15:08:36 [DEBUG] Vamos a esperar un PONG del nodo 127.0.0.1:6389
+19/07/2025 - 15:08:36 [DEBUG] Bytes leídos para el pong del master: 50
+19/07/2025 - 15:08:36 [ERROR] Error parseando PONG: Incomplete message - Contenido crudo: -ERR Invalid Command
+
+19/07/2025 - 15:08:45 [INFO] Comando recibido: meet
+19/07/2025 - 15:08:45 [INFO] Comando recibido: meet
+19/07/2025 - 15:08:45 [DEBUG] Vamos a entrar a star_conection con 127.0.0.1:16389
+19/07/2025 - 15:08:45 [INFO] Conectando al nodo 127.0.0.1:16389
+19/07/2025 - 15:08:45 [INFO] Conexión establecida con el nodo 127.0.0.1:16389
+19/07/2025 - 15:08:45 [DEBUG] Vamos a esperar un PONG del nodo 127.0.0.1:16389
+19/07/2025 - 15:08:45 [INFO] Conexion aceptada
+19/07/2025 - 15:08:45 [DEBUG] Bytes leídos para el pong del master: 203
+19/07/2025 - 15:08:45 [INFO] Mensaje PONG recibido correctamente
+19/07/2025 - 15:08:45 [DEBUG] Vamos a agregar el vecino
+19/07/2025 - 15:08:45 [INFO] Nodo vecino agregado: cd8db03f-645d-4034-a178-f56ee4ca5532
+19/07/2025 - 15:08:45 [DEBUG] Vamos a lanzar el hilo de recepción de mensajes
+19/07/2025 - 15:08:45 [INFO] Hilo de recepción de mensajes iniciado
+19/07/2025 - 15:08:45 [WARN] Llego un MEET de un nodo ya conocido: cd8db03f-645d-4034-a178-f56ee4ca5532
+19/07/2025 - 15:08:48 [INFO] Comando recibido: neighbors
+19/07/2025 - 15:08:48 [INFO] Comando recibido: neighbors
+19/07/2025 - 15:08:48 [DEBUG] Obteniendo vecinos del nodo
+19/07/2025 - 15:08:48 [DEBUG] Vecinos obtenidos: ["REPLICA OF: 00000000-0000-0000-0000-000000000000 ee6255c8-150b-4e48-9d7d-c9dde8b42280 127.0.0.1:17379 0-5461 1752948507049 1752948507048 0", "REPLICA OF: ee6255c8-150b-4e48-9d7d-c9dde8b42280 46a4ad75-4507-498b-8e23-c933fe7fb17a 127.0.0.1:16377 0-5461 1752948515800 1752948507048 0", "REPLICA OF: 00000000-0000-0000-0000-000000000000 cd8db03f-645d-4034-a178-f56ee4ca5532 127.0.0.1:16389 5462-10923 1752948525653 1752948525653 0"]
+19/07/2025 - 15:08:56 [INFO] Comando recibido: meet
+19/07/2025 - 15:08:56 [INFO] Comando recibido: meet
+19/07/2025 - 15:08:56 [DEBUG] Vamos a entrar a star_conection con 127.0.0.1:16399
+19/07/2025 - 15:08:56 [INFO] Conectando al nodo 127.0.0.1:16399
+19/07/2025 - 15:08:56 [INFO] Conexión establecida con el nodo 127.0.0.1:16399
+19/07/2025 - 15:08:56 [DEBUG] Vamos a esperar un PONG del nodo 127.0.0.1:16399
+19/07/2025 - 15:08:56 [INFO] Conexion aceptada
+19/07/2025 - 15:08:56 [DEBUG] Bytes leídos para el pong del master: 164
+19/07/2025 - 15:08:56 [INFO] Mensaje PONG recibido correctamente
+19/07/2025 - 15:08:56 [DEBUG] Vamos a agregar el vecino
+19/07/2025 - 15:08:56 [INFO] Nodo vecino agregado: b4218fa3-ae56-4151-a5ac-d48fd345e0b7
+19/07/2025 - 15:08:56 [DEBUG] Vamos a lanzar el hilo de recepción de mensajes
+19/07/2025 - 15:08:56 [INFO] Hilo de recepción de mensajes iniciado
+19/07/2025 - 15:08:56 [WARN] Llego un MEET de un nodo ya conocido: b4218fa3-ae56-4151-a5ac-d48fd345e0b7
+19/07/2025 - 15:08:56 [INFO] PING actualizado para nodo: ee6255c8-150b-4e48-9d7d-c9dde8b42280
+19/07/2025 - 15:08:57 [INFO] PING enviado a 127.0.0.1:17379
+19/07/2025 - 15:08:57 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 15:08:57 [INFO] PING enviado a 127.0.0.1:16389
+19/07/2025 - 15:08:57 [INFO] PING enviado a 127.0.0.1:16399
+19/07/2025 - 15:08:57 [INFO] PONG recibido de nodo: ee6255c8-150b-4e48-9d7d-c9dde8b42280
+19/07/2025 - 15:08:57 [INFO] PONG recibido de nodo: 46a4ad75-4507-498b-8e23-c933fe7fb17a
+19/07/2025 - 15:08:57 [INFO] PONG recibido de nodo: cd8db03f-645d-4034-a178-f56ee4ca5532
+19/07/2025 - 15:08:57 [INFO] PONG recibido de nodo: b4218fa3-ae56-4151-a5ac-d48fd345e0b7
+19/07/2025 - 15:09:00 [INFO] Comando recibido: neighbors
+19/07/2025 - 15:09:00 [INFO] Comando recibido: neighbors
+19/07/2025 - 15:09:00 [DEBUG] Obteniendo vecinos del nodo
+19/07/2025 - 15:09:00 [DEBUG] Vecinos obtenidos: ["REPLICA OF: 00000000-0000-0000-0000-000000000000 ee6255c8-150b-4e48-9d7d-c9dde8b42280 127.0.0.1:17379 0-5461 1752948537050 1752948537049 0", "REPLICA OF: ee6255c8-150b-4e48-9d7d-c9dde8b42280 46a4ad75-4507-498b-8e23-c933fe7fb17a 127.0.0.1:16377 0-5461 1752948537050 1752948537050 0", "REPLICA OF: 00000000-0000-0000-0000-000000000000 cd8db03f-645d-4034-a178-f56ee4ca5532 127.0.0.1:16389 5462-10923 1752948537051 1752948537050 0", "REPLICA OF: 00000000-0000-0000-0000-000000000000 b4218fa3-ae56-4151-a5ac-d48fd345e0b7 127.0.0.1:16399 10924-16383 1752948537051 1752948537050 0"]
+19/07/2025 - 15:09:01 [INFO] PING actualizado para nodo: b4218fa3-ae56-4151-a5ac-d48fd345e0b7
+19/07/2025 - 15:09:05 [INFO] PING actualizado para nodo: 46a4ad75-4507-498b-8e23-c933fe7fb17a
+19/07/2025 - 15:09:14 [INFO] PING actualizado para nodo: cd8db03f-645d-4034-a178-f56ee4ca5532
+19/07/2025 - 15:09:26 [INFO] PING actualizado para nodo: ee6255c8-150b-4e48-9d7d-c9dde8b42280
+19/07/2025 - 15:09:27 [INFO] PING enviado a 127.0.0.1:17379
+19/07/2025 - 15:09:27 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 15:09:27 [INFO] PING enviado a 127.0.0.1:16389
+19/07/2025 - 15:09:27 [INFO] PING enviado a 127.0.0.1:16399
+19/07/2025 - 15:09:27 [INFO] PONG recibido de nodo: ee6255c8-150b-4e48-9d7d-c9dde8b42280
+19/07/2025 - 15:09:27 [INFO] PONG recibido de nodo: 46a4ad75-4507-498b-8e23-c933fe7fb17a
+19/07/2025 - 15:09:27 [INFO] PONG recibido de nodo: cd8db03f-645d-4034-a178-f56ee4ca5532
+19/07/2025 - 15:09:27 [INFO] PONG recibido de nodo: b4218fa3-ae56-4151-a5ac-d48fd345e0b7
+19/07/2025 - 15:09:31 [INFO] PING actualizado para nodo: b4218fa3-ae56-4151-a5ac-d48fd345e0b7
+19/07/2025 - 15:09:35 [INFO] PING actualizado para nodo: 46a4ad75-4507-498b-8e23-c933fe7fb17a
+19/07/2025 - 15:09:44 [INFO] PING actualizado para nodo: cd8db03f-645d-4034-a178-f56ee4ca5532
+19/07/2025 - 15:09:56 [INFO] PING actualizado para nodo: ee6255c8-150b-4e48-9d7d-c9dde8b42280
+19/07/2025 - 15:09:57 [INFO] PING enviado a 127.0.0.1:17379
+19/07/2025 - 15:09:57 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 15:09:57 [INFO] PING enviado a 127.0.0.1:16389
+19/07/2025 - 15:09:57 [INFO] PING enviado a 127.0.0.1:16399
+19/07/2025 - 15:09:57 [INFO] PONG recibido de nodo: ee6255c8-150b-4e48-9d7d-c9dde8b42280
+19/07/2025 - 15:09:57 [INFO] PONG recibido de nodo: 46a4ad75-4507-498b-8e23-c933fe7fb17a
+19/07/2025 - 15:09:57 [INFO] PONG recibido de nodo: cd8db03f-645d-4034-a178-f56ee4ca5532
+19/07/2025 - 15:09:57 [INFO] PONG recibido de nodo: b4218fa3-ae56-4151-a5ac-d48fd345e0b7
+19/07/2025 - 15:10:01 [INFO] PING actualizado para nodo: b4218fa3-ae56-4151-a5ac-d48fd345e0b7
+19/07/2025 - 15:10:05 [INFO] PING actualizado para nodo: 46a4ad75-4507-498b-8e23-c933fe7fb17a
+19/07/2025 - 15:10:14 [INFO] PING actualizado para nodo: cd8db03f-645d-4034-a178-f56ee4ca5532
+19/07/2025 - 15:10:26 [INFO] PING actualizado para nodo: ee6255c8-150b-4e48-9d7d-c9dde8b42280
+19/07/2025 - 15:10:27 [INFO] PING enviado a 127.0.0.1:17379
+19/07/2025 - 15:10:27 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 15:10:27 [INFO] PING enviado a 127.0.0.1:16389
+19/07/2025 - 15:10:27 [INFO] PING enviado a 127.0.0.1:16399
+19/07/2025 - 15:10:27 [INFO] PONG recibido de nodo: ee6255c8-150b-4e48-9d7d-c9dde8b42280
+19/07/2025 - 15:10:27 [INFO] PONG recibido de nodo: 46a4ad75-4507-498b-8e23-c933fe7fb17a
+19/07/2025 - 15:10:27 [INFO] PONG recibido de nodo: cd8db03f-645d-4034-a178-f56ee4ca5532
+19/07/2025 - 15:10:27 [INFO] PONG recibido de nodo: b4218fa3-ae56-4151-a5ac-d48fd345e0b7
+19/07/2025 - 15:10:31 [INFO] PING actualizado para nodo: b4218fa3-ae56-4151-a5ac-d48fd345e0b7
+19/07/2025 - 15:10:35 [INFO] PING actualizado para nodo: 46a4ad75-4507-498b-8e23-c933fe7fb17a
+19/07/2025 - 15:10:37 [ERROR] Error leyendo del stream: Se ha forzado la interrupción de una conexión existente por el host remoto. (os error 10054)
+19/07/2025 - 15:10:37 [ERROR] Error leyendo del stream: Se ha forzado la interrupción de una conexión existente por el host remoto. (os error 10054)
+19/07/2025 - 15:10:37 [INFO] Nodo vecino en la dirección 127.0.0.1:16399 se ha desconectado
+19/07/2025 - 15:10:38 [ERROR] Error leyendo del stream: Se ha forzado la interrupción de una conexión existente por el host remoto. (os error 10054)
+19/07/2025 - 15:10:38 [ERROR] Error leyendo del stream: Se ha forzado la interrupción de una conexión existente por el host remoto. (os error 10054)
+19/07/2025 - 15:10:38 [INFO] Nodo vecino en la dirección 127.0.0.1:16389 se ha desconectado
+19/07/2025 - 15:10:41 [ERROR] Error leyendo del stream: Se ha forzado la interrupción de una conexión existente por el host remoto. (os error 10054)
+19/07/2025 - 15:10:41 [INFO] Nodo vecino en la dirección 127.0.0.1:54550 se ha desconectado
+19/07/2025 - 15:30:27 [INFO] Server conectado. Esperando conexiones...
+19/07/2025 - 15:30:27 [INFO] Iniciando replicación con el master: 127.0.0.1:17379
+19/07/2025 - 15:30:27 [INFO] A punto de conectar al nodo maestro: 127.0.0.1:17379
+19/07/2025 - 15:30:27 [INFO] Master creado correctamente.
+19/07/2025 - 15:30:27 [INFO] Nodo creado con ID: 69a17aeb-5b35-43ed-8854-99cf0d8ad95b
+19/07/2025 - 15:30:27 [INFO] Escuchando comandos del master en el puerto de replicacion: 127.0.0.1:7378
+19/07/2025 - 15:30:27 [INFO] Vamos a conectar al nodo master: 127.0.0.1:17379
+19/07/2025 - 15:30:27 [INFO] Conectando al nodo maestro: 127.0.0.1
+19/07/2025 - 15:30:27 [INFO] Conectando al socket del master en 127.0.0.1:17379
+19/07/2025 - 15:30:27 [INFO] Mensaje MEET enviado al master en 127.0.0.1:17379
+19/07/2025 - 15:30:27 [DEBUG] Bytes leídos para el pong del master: 86
+19/07/2025 - 15:30:27 [INFO] PONG recibido del master
+19/07/2025 - 15:30:27 [INFO] El nodo es REPLICA. No se deben aceptar conexiones de clientes.
+19/07/2025 - 15:30:27 [INFO] Hilo de recepción de mensajes iniciado
+19/07/2025 - 15:30:37 [INFO] Conexion establecida con el nodo maestro: 127.0.0.1:17379
+19/07/2025 - 15:30:57 [INFO] PING enviado a 127.0.0.1:17379
+19/07/2025 - 15:30:57 [INFO] PONG recibido de nodo: c68d8300-02bf-4abf-a76c-ab313eb0caf9
+19/07/2025 - 15:30:58 [INFO] Comando recibido: sadd
+19/07/2025 - 15:30:58 [INFO] Comando recibido: sadd
+19/07/2025 - 15:31:00 [INFO] Conexion aceptada
+19/07/2025 - 15:31:00 [INFO] Nodo agregado: ee2cde4f-00fe-4561-b0d5-9ba2cb6cb9f4
+19/07/2025 - 15:31:21 [INFO] PING actualizado para nodo: c68d8300-02bf-4abf-a76c-ab313eb0caf9
+19/07/2025 - 15:31:27 [INFO] PING enviado a 127.0.0.1:17379
+19/07/2025 - 15:31:27 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 15:31:27 [INFO] PONG recibido de nodo: c68d8300-02bf-4abf-a76c-ab313eb0caf9
+19/07/2025 - 15:31:27 [INFO] PONG recibido de nodo: ee2cde4f-00fe-4561-b0d5-9ba2cb6cb9f4
+19/07/2025 - 15:31:30 [INFO] Comando recibido: sadd
+19/07/2025 - 15:31:30 [INFO] Comando recibido: sadd
+19/07/2025 - 15:31:30 [INFO] PING actualizado para nodo: ee2cde4f-00fe-4561-b0d5-9ba2cb6cb9f4
+19/07/2025 - 15:31:41 [INFO] Comando recibido: smembers
+19/07/2025 - 15:31:41 [INFO] Comando recibido: smembers
+19/07/2025 - 15:31:51 [INFO] PING actualizado para nodo: c68d8300-02bf-4abf-a76c-ab313eb0caf9
+19/07/2025 - 15:31:57 [INFO] PING enviado a 127.0.0.1:17379
+19/07/2025 - 15:31:57 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 15:31:57 [INFO] PONG recibido de nodo: c68d8300-02bf-4abf-a76c-ab313eb0caf9
+19/07/2025 - 15:31:57 [INFO] PONG recibido de nodo: ee2cde4f-00fe-4561-b0d5-9ba2cb6cb9f4
+19/07/2025 - 15:32:00 [INFO] PING actualizado para nodo: ee2cde4f-00fe-4561-b0d5-9ba2cb6cb9f4
+19/07/2025 - 15:32:21 [INFO] PING actualizado para nodo: c68d8300-02bf-4abf-a76c-ab313eb0caf9
+19/07/2025 - 15:32:27 [INFO] PING enviado a 127.0.0.1:17379
+19/07/2025 - 15:32:27 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 15:32:27 [INFO] PONG recibido de nodo: c68d8300-02bf-4abf-a76c-ab313eb0caf9
+19/07/2025 - 15:32:27 [INFO] PONG recibido de nodo: ee2cde4f-00fe-4561-b0d5-9ba2cb6cb9f4
+19/07/2025 - 15:32:30 [INFO] PING actualizado para nodo: ee2cde4f-00fe-4561-b0d5-9ba2cb6cb9f4
+19/07/2025 - 15:32:37 [INFO] Comando recibido: exiy
+19/07/2025 - 15:32:37 [INFO] Comando recibido: exiy
+19/07/2025 - 15:32:51 [INFO] PING actualizado para nodo: c68d8300-02bf-4abf-a76c-ab313eb0caf9
+19/07/2025 - 15:32:53 [ERROR] Error leyendo del stream: Se ha forzado la interrupción de una conexión existente por el host remoto. (os error 10054)
+19/07/2025 - 15:32:53 [INFO] Nodo vecino en la dirección 127.0.0.1:55750 se ha desconectado
+19/07/2025 - 15:44:00 [INFO] Server conectado. Esperando conexiones...
+19/07/2025 - 15:44:00 [INFO] Iniciando replicación con el master: 127.0.0.1:17379
+19/07/2025 - 15:44:00 [INFO] A punto de conectar al nodo maestro: 127.0.0.1:17379
+19/07/2025 - 15:44:00 [INFO] Master creado correctamente.
+19/07/2025 - 15:44:00 [INFO] Nodo creado con ID: ee98192f-19cf-4dbb-bfbb-01604f22505d
+19/07/2025 - 15:44:00 [INFO] Escuchando comandos del master en el puerto de replicacion: 127.0.0.1:7378
+19/07/2025 - 15:44:00 [INFO] Vamos a conectar al nodo master: 127.0.0.1:17379
+19/07/2025 - 15:44:00 [INFO] Conectando al nodo maestro: 127.0.0.1
+19/07/2025 - 15:44:00 [INFO] Conectando al socket del master en 127.0.0.1:17379
+19/07/2025 - 15:44:00 [INFO] Mensaje MEET enviado al master en 127.0.0.1:17379
+19/07/2025 - 15:44:00 [DEBUG] Bytes leídos para el pong del master: 86
+19/07/2025 - 15:44:00 [INFO] PONG recibido del master
+19/07/2025 - 15:44:00 [INFO] El nodo es REPLICA. No se deben aceptar conexiones de clientes.
+19/07/2025 - 15:44:00 [INFO] Hilo de recepción de mensajes iniciado
+19/07/2025 - 15:44:10 [INFO] Conexion establecida con el nodo maestro: 127.0.0.1:17379
+19/07/2025 - 15:44:30 [INFO] PING enviado a 127.0.0.1:17379
+19/07/2025 - 15:44:30 [INFO] PONG recibido de nodo: b004c856-b2be-40ff-a2a5-e043375454db
+19/07/2025 - 15:44:33 [INFO] Conexion aceptada
+19/07/2025 - 15:44:33 [INFO] Nodo agregado: 7b2a8fa4-952e-4fc4-814f-3da6a6586c1e
+19/07/2025 - 15:44:40 [INFO] Comando recibido: neighbors
+19/07/2025 - 15:44:40 [INFO] Comando recibido: neighbors
+19/07/2025 - 15:44:40 [DEBUG] Obteniendo vecinos del nodo
+19/07/2025 - 15:44:40 [DEBUG] Vecinos obtenidos: ["REPLICA OF: 00000000-0000-0000-0000-000000000000 b004c856-b2be-40ff-a2a5-e043375454db 127.0.0.1:17379 0-5461 1752950670566 1752950670564 0", "REPLICA OF: b004c856-b2be-40ff-a2a5-e043375454db 7b2a8fa4-952e-4fc4-814f-3da6a6586c1e 127.0.0.1:16377 0-5461 1752950673062 1752950673062 0"]
+19/07/2025 - 15:44:49 [INFO] Comando recibido: meet
+19/07/2025 - 15:44:49 [INFO] Comando recibido: meet
+19/07/2025 - 15:44:49 [DEBUG] Vamos a entrar a star_conection con 127.0.0.1:16389
+19/07/2025 - 15:44:49 [INFO] Conectando al nodo 127.0.0.1:16389
+19/07/2025 - 15:44:49 [INFO] Conexión establecida con el nodo 127.0.0.1:16389
+19/07/2025 - 15:44:49 [DEBUG] Vamos a esperar un PONG del nodo 127.0.0.1:16389
+19/07/2025 - 15:44:49 [DEBUG] Bytes leídos para el pong del master: 203
+19/07/2025 - 15:44:49 [INFO] Conexion aceptada
+19/07/2025 - 15:44:49 [INFO] Mensaje PONG recibido correctamente
+19/07/2025 - 15:44:49 [DEBUG] Vamos a agregar el vecino
+19/07/2025 - 15:44:49 [INFO] Nodo vecino agregado: 2933a19f-43c4-44ad-833a-c65276fabb58
+19/07/2025 - 15:44:49 [DEBUG] Vamos a lanzar el hilo de recepción de mensajes
+19/07/2025 - 15:44:49 [INFO] Hilo de recepción de mensajes iniciado
+19/07/2025 - 15:44:49 [WARN] Llego un MEET de un nodo ya conocido: 2933a19f-43c4-44ad-833a-c65276fabb58
+19/07/2025 - 15:44:55 [INFO] Comando recibido: meet
+19/07/2025 - 15:44:55 [INFO] Comando recibido: meet
+19/07/2025 - 15:44:55 [DEBUG] Vamos a entrar a star_conection con 127.0.0.1:16399
+19/07/2025 - 15:44:55 [INFO] Conectando al nodo 127.0.0.1:16399
+19/07/2025 - 15:44:55 [INFO] Conexión establecida con el nodo 127.0.0.1:16399
+19/07/2025 - 15:44:55 [DEBUG] Vamos a esperar un PONG del nodo 127.0.0.1:16399
+19/07/2025 - 15:44:55 [DEBUG] Bytes leídos para el pong del master: 164
+19/07/2025 - 15:44:55 [INFO] Mensaje PONG recibido correctamente
+19/07/2025 - 15:44:55 [DEBUG] Vamos a agregar el vecino
+19/07/2025 - 15:44:55 [INFO] Nodo vecino agregado: 32c9cd82-f951-414e-b3e6-d5f46e7a0cc4
+19/07/2025 - 15:44:55 [DEBUG] Vamos a lanzar el hilo de recepción de mensajes
+19/07/2025 - 15:44:55 [INFO] Hilo de recepción de mensajes iniciado
+19/07/2025 - 15:44:57 [INFO] PING actualizado para nodo: b004c856-b2be-40ff-a2a5-e043375454db
+19/07/2025 - 15:45:00 [INFO] Comando recibido: neighbors
+19/07/2025 - 15:45:00 [INFO] Comando recibido: neighbors
+19/07/2025 - 15:45:00 [DEBUG] Obteniendo vecinos del nodo
+19/07/2025 - 15:45:00 [DEBUG] Vecinos obtenidos: ["REPLICA OF: 00000000-0000-0000-0000-000000000000 b004c856-b2be-40ff-a2a5-e043375454db 127.0.0.1:17379 0-5461 1752950697834 1752950670564 0", "REPLICA OF: b004c856-b2be-40ff-a2a5-e043375454db 7b2a8fa4-952e-4fc4-814f-3da6a6586c1e 127.0.0.1:16377 0-5461 1752950673062 1752950673062 0", "REPLICA OF: 00000000-0000-0000-0000-000000000000 2933a19f-43c4-44ad-833a-c65276fabb58 127.0.0.1:16389 5462-10923 1752950689248 1752950689248 0", "REPLICA OF: 00000000-0000-0000-0000-000000000000 32c9cd82-f951-414e-b3e6-d5f46e7a0cc4 127.0.0.1:16399 10924-16383 1752950695527 1752950695527 0"]
+19/07/2025 - 15:45:00 [INFO] PING enviado a 127.0.0.1:17379
+19/07/2025 - 15:45:00 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 15:45:00 [INFO] PING enviado a 127.0.0.1:16389
+19/07/2025 - 15:45:00 [INFO] PING enviado a 127.0.0.1:16399
+19/07/2025 - 15:45:00 [INFO] PONG recibido de nodo: b004c856-b2be-40ff-a2a5-e043375454db
+19/07/2025 - 15:45:00 [INFO] PONG recibido de nodo: 7b2a8fa4-952e-4fc4-814f-3da6a6586c1e
+19/07/2025 - 15:45:00 [INFO] PONG recibido de nodo: 2933a19f-43c4-44ad-833a-c65276fabb58
+19/07/2025 - 15:45:00 [INFO] PONG recibido de nodo: 32c9cd82-f951-414e-b3e6-d5f46e7a0cc4
+19/07/2025 - 15:45:03 [INFO] PING actualizado para nodo: 7b2a8fa4-952e-4fc4-814f-3da6a6586c1e
+19/07/2025 - 15:45:06 [INFO] PING actualizado para nodo: 2933a19f-43c4-44ad-833a-c65276fabb58
+19/07/2025 - 15:45:10 [INFO] PING actualizado para nodo: 32c9cd82-f951-414e-b3e6-d5f46e7a0cc4
+19/07/2025 - 15:45:27 [INFO] PING actualizado para nodo: b004c856-b2be-40ff-a2a5-e043375454db
+19/07/2025 - 15:45:30 [INFO] PING enviado a 127.0.0.1:17379
+19/07/2025 - 15:45:30 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 15:45:30 [INFO] PING enviado a 127.0.0.1:16389
+19/07/2025 - 15:45:30 [INFO] PING enviado a 127.0.0.1:16399
+19/07/2025 - 15:45:30 [INFO] PONG recibido de nodo: b004c856-b2be-40ff-a2a5-e043375454db
+19/07/2025 - 15:45:30 [INFO] PONG recibido de nodo: 7b2a8fa4-952e-4fc4-814f-3da6a6586c1e
+19/07/2025 - 15:45:30 [INFO] PONG recibido de nodo: 2933a19f-43c4-44ad-833a-c65276fabb58
+19/07/2025 - 15:45:30 [INFO] PONG recibido de nodo: 32c9cd82-f951-414e-b3e6-d5f46e7a0cc4
+19/07/2025 - 15:45:33 [INFO] PING actualizado para nodo: 7b2a8fa4-952e-4fc4-814f-3da6a6586c1e
+19/07/2025 - 15:45:36 [INFO] PING actualizado para nodo: 2933a19f-43c4-44ad-833a-c65276fabb58
+19/07/2025 - 15:45:40 [INFO] PING actualizado para nodo: 32c9cd82-f951-414e-b3e6-d5f46e7a0cc4
+19/07/2025 - 15:45:57 [INFO] PING actualizado para nodo: b004c856-b2be-40ff-a2a5-e043375454db
+19/07/2025 - 15:46:00 [INFO] PING enviado a 127.0.0.1:17379
+19/07/2025 - 15:46:00 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 15:46:00 [INFO] PING enviado a 127.0.0.1:16389
+19/07/2025 - 15:46:00 [INFO] PING enviado a 127.0.0.1:16399
+19/07/2025 - 15:46:00 [INFO] PONG recibido de nodo: b004c856-b2be-40ff-a2a5-e043375454db
+19/07/2025 - 15:46:00 [INFO] PONG recibido de nodo: 7b2a8fa4-952e-4fc4-814f-3da6a6586c1e
+19/07/2025 - 15:46:00 [INFO] PONG recibido de nodo: 2933a19f-43c4-44ad-833a-c65276fabb58
+19/07/2025 - 15:46:00 [INFO] PONG recibido de nodo: 32c9cd82-f951-414e-b3e6-d5f46e7a0cc4
+19/07/2025 - 15:46:03 [INFO] PING actualizado para nodo: 7b2a8fa4-952e-4fc4-814f-3da6a6586c1e
+19/07/2025 - 15:46:06 [INFO] PING actualizado para nodo: 2933a19f-43c4-44ad-833a-c65276fabb58
+19/07/2025 - 15:46:10 [INFO] PING actualizado para nodo: 32c9cd82-f951-414e-b3e6-d5f46e7a0cc4
+19/07/2025 - 15:46:27 [INFO] PING actualizado para nodo: b004c856-b2be-40ff-a2a5-e043375454db
+19/07/2025 - 15:46:30 [INFO] PING enviado a 127.0.0.1:17379
+19/07/2025 - 15:46:30 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 15:46:30 [INFO] PING enviado a 127.0.0.1:16389
+19/07/2025 - 15:46:30 [INFO] PING enviado a 127.0.0.1:16399
+19/07/2025 - 15:46:30 [INFO] PONG recibido de nodo: b004c856-b2be-40ff-a2a5-e043375454db
+19/07/2025 - 15:46:30 [INFO] PONG recibido de nodo: 7b2a8fa4-952e-4fc4-814f-3da6a6586c1e
+19/07/2025 - 15:46:30 [INFO] PONG recibido de nodo: 2933a19f-43c4-44ad-833a-c65276fabb58
+19/07/2025 - 15:46:30 [INFO] PONG recibido de nodo: 32c9cd82-f951-414e-b3e6-d5f46e7a0cc4
+19/07/2025 - 15:46:33 [INFO] PING actualizado para nodo: 7b2a8fa4-952e-4fc4-814f-3da6a6586c1e
+19/07/2025 - 15:46:36 [INFO] PING actualizado para nodo: 2933a19f-43c4-44ad-833a-c65276fabb58
+19/07/2025 - 15:46:40 [INFO] PING actualizado para nodo: 32c9cd82-f951-414e-b3e6-d5f46e7a0cc4
+19/07/2025 - 15:46:57 [INFO] Conexión establecida
+19/07/2025 - 15:46:57 [INFO] A punto de lanzar el thread del cliente: 1752950817780860000
+19/07/2025 - 15:46:57 [INFO] PING actualizado para nodo: b004c856-b2be-40ff-a2a5-e043375454db
+19/07/2025 - 15:47:00 [INFO] PING enviado a 127.0.0.1:17379
+19/07/2025 - 15:47:00 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 15:47:00 [INFO] PING enviado a 127.0.0.1:16389
+19/07/2025 - 15:47:00 [INFO] PING enviado a 127.0.0.1:16399
+19/07/2025 - 15:47:00 [INFO] PONG recibido de nodo: b004c856-b2be-40ff-a2a5-e043375454db
+19/07/2025 - 15:47:00 [INFO] PONG recibido de nodo: 7b2a8fa4-952e-4fc4-814f-3da6a6586c1e
+19/07/2025 - 15:47:00 [INFO] PONG recibido de nodo: 2933a19f-43c4-44ad-833a-c65276fabb58
+19/07/2025 - 15:47:00 [INFO] PONG recibido de nodo: 32c9cd82-f951-414e-b3e6-d5f46e7a0cc4
+19/07/2025 - 15:47:03 [INFO] PING actualizado para nodo: 7b2a8fa4-952e-4fc4-814f-3da6a6586c1e
+19/07/2025 - 15:47:06 [INFO] PING actualizado para nodo: 2933a19f-43c4-44ad-833a-c65276fabb58
+19/07/2025 - 15:47:07 [INFO] Comando de canal recibido: publish
+19/07/2025 - 15:47:10 [INFO] PING actualizado para nodo: 32c9cd82-f951-414e-b3e6-d5f46e7a0cc4
+19/07/2025 - 15:47:27 [INFO] PING actualizado para nodo: b004c856-b2be-40ff-a2a5-e043375454db
+19/07/2025 - 15:47:29 [INFO] Comando de canal recibido: publish
+19/07/2025 - 15:47:30 [INFO] PING enviado a 127.0.0.1:17379
+19/07/2025 - 15:47:30 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 15:47:30 [INFO] PING enviado a 127.0.0.1:16389
+19/07/2025 - 15:47:30 [INFO] PING enviado a 127.0.0.1:16399
+19/07/2025 - 15:47:30 [INFO] PONG recibido de nodo: b004c856-b2be-40ff-a2a5-e043375454db
+19/07/2025 - 15:47:30 [INFO] PONG recibido de nodo: 7b2a8fa4-952e-4fc4-814f-3da6a6586c1e
+19/07/2025 - 15:47:30 [INFO] PONG recibido de nodo: 2933a19f-43c4-44ad-833a-c65276fabb58
+19/07/2025 - 15:47:30 [INFO] PONG recibido de nodo: 32c9cd82-f951-414e-b3e6-d5f46e7a0cc4
+19/07/2025 - 15:47:33 [INFO] PING actualizado para nodo: 7b2a8fa4-952e-4fc4-814f-3da6a6586c1e
+19/07/2025 - 15:47:36 [INFO] PING actualizado para nodo: 2933a19f-43c4-44ad-833a-c65276fabb58
+19/07/2025 - 15:47:40 [INFO] PING actualizado para nodo: 32c9cd82-f951-414e-b3e6-d5f46e7a0cc4
+19/07/2025 - 15:47:57 [INFO] PING actualizado para nodo: b004c856-b2be-40ff-a2a5-e043375454db
+19/07/2025 - 15:48:00 [INFO] PING enviado a 127.0.0.1:17379
+19/07/2025 - 15:48:00 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 15:48:00 [INFO] PING enviado a 127.0.0.1:16389
+19/07/2025 - 15:48:00 [INFO] PING enviado a 127.0.0.1:16399
+19/07/2025 - 15:48:00 [INFO] PONG recibido de nodo: b004c856-b2be-40ff-a2a5-e043375454db
+19/07/2025 - 15:48:00 [INFO] PONG recibido de nodo: 7b2a8fa4-952e-4fc4-814f-3da6a6586c1e
+19/07/2025 - 15:48:00 [INFO] PONG recibido de nodo: 2933a19f-43c4-44ad-833a-c65276fabb58
+19/07/2025 - 15:48:00 [INFO] PONG recibido de nodo: 32c9cd82-f951-414e-b3e6-d5f46e7a0cc4
+19/07/2025 - 15:48:03 [INFO] PING actualizado para nodo: 7b2a8fa4-952e-4fc4-814f-3da6a6586c1e
+19/07/2025 - 15:48:06 [INFO] PING actualizado para nodo: 2933a19f-43c4-44ad-833a-c65276fabb58
+19/07/2025 - 15:48:10 [INFO] PING actualizado para nodo: 32c9cd82-f951-414e-b3e6-d5f46e7a0cc4
+19/07/2025 - 15:48:27 [INFO] PING actualizado para nodo: b004c856-b2be-40ff-a2a5-e043375454db
+19/07/2025 - 15:48:30 [INFO] PING enviado a 127.0.0.1:17379
+19/07/2025 - 15:48:30 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 15:48:30 [INFO] PING enviado a 127.0.0.1:16389
+19/07/2025 - 15:48:30 [INFO] PING enviado a 127.0.0.1:16399
+19/07/2025 - 15:48:30 [INFO] PONG recibido de nodo: b004c856-b2be-40ff-a2a5-e043375454db
+19/07/2025 - 15:48:30 [INFO] PONG recibido de nodo: 7b2a8fa4-952e-4fc4-814f-3da6a6586c1e
+19/07/2025 - 15:48:30 [INFO] PONG recibido de nodo: 32c9cd82-f951-414e-b3e6-d5f46e7a0cc4
+19/07/2025 - 15:48:30 [INFO] PONG recibido de nodo: 2933a19f-43c4-44ad-833a-c65276fabb58
+19/07/2025 - 15:48:33 [INFO] PING actualizado para nodo: 7b2a8fa4-952e-4fc4-814f-3da6a6586c1e
+19/07/2025 - 15:48:35 [WARN] Se ha cerrado la conexion de canales con el cliente 1752950817780860000
+19/07/2025 - 15:48:36 [INFO] PING actualizado para nodo: 2933a19f-43c4-44ad-833a-c65276fabb58
+19/07/2025 - 15:48:40 [INFO] PING actualizado para nodo: 32c9cd82-f951-414e-b3e6-d5f46e7a0cc4
+19/07/2025 - 15:48:48 [INFO] Conexión establecida
+19/07/2025 - 15:48:48 [INFO] A punto de lanzar el thread del cliente: 1752950928756224600
+19/07/2025 - 15:48:54 [INFO] Comando de canal recibido: subscribe
+19/07/2025 - 15:48:57 [INFO] PING actualizado para nodo: b004c856-b2be-40ff-a2a5-e043375454db
+19/07/2025 - 15:49:00 [INFO] PING enviado a 127.0.0.1:17379
+19/07/2025 - 15:49:00 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 15:49:00 [INFO] PING enviado a 127.0.0.1:16389
+19/07/2025 - 15:49:00 [INFO] PING enviado a 127.0.0.1:16399
+19/07/2025 - 15:49:00 [INFO] PONG recibido de nodo: b004c856-b2be-40ff-a2a5-e043375454db
+19/07/2025 - 15:49:00 [INFO] PONG recibido de nodo: 7b2a8fa4-952e-4fc4-814f-3da6a6586c1e
+19/07/2025 - 15:49:00 [INFO] PONG recibido de nodo: 2933a19f-43c4-44ad-833a-c65276fabb58
+19/07/2025 - 15:49:00 [INFO] PONG recibido de nodo: 32c9cd82-f951-414e-b3e6-d5f46e7a0cc4
+19/07/2025 - 15:49:03 [INFO] PING actualizado para nodo: 7b2a8fa4-952e-4fc4-814f-3da6a6586c1e
+19/07/2025 - 15:49:06 [INFO] PING actualizado para nodo: 2933a19f-43c4-44ad-833a-c65276fabb58
+19/07/2025 - 15:49:10 [INFO] PING actualizado para nodo: 32c9cd82-f951-414e-b3e6-d5f46e7a0cc4
+19/07/2025 - 15:49:22 [ERROR] Hubo un error al leer del socket.
+19/07/2025 - 15:49:22 [WARN] Se ha cerrado la conexion de canales con el cliente 1752950928756224600
+19/07/2025 - 15:49:27 [INFO] PING actualizado para nodo: b004c856-b2be-40ff-a2a5-e043375454db
+19/07/2025 - 15:49:30 [INFO] PING enviado a 127.0.0.1:17379
+19/07/2025 - 15:49:30 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 15:49:30 [INFO] PING enviado a 127.0.0.1:16389
+19/07/2025 - 15:49:30 [INFO] PING enviado a 127.0.0.1:16399
+19/07/2025 - 15:49:30 [INFO] PONG recibido de nodo: b004c856-b2be-40ff-a2a5-e043375454db
+19/07/2025 - 15:49:30 [INFO] PONG recibido de nodo: 7b2a8fa4-952e-4fc4-814f-3da6a6586c1e
+19/07/2025 - 15:49:30 [INFO] PONG recibido de nodo: 2933a19f-43c4-44ad-833a-c65276fabb58
+19/07/2025 - 15:49:30 [INFO] PONG recibido de nodo: 32c9cd82-f951-414e-b3e6-d5f46e7a0cc4
+19/07/2025 - 15:49:33 [INFO] PING actualizado para nodo: 7b2a8fa4-952e-4fc4-814f-3da6a6586c1e
+19/07/2025 - 15:49:36 [INFO] PING actualizado para nodo: 2933a19f-43c4-44ad-833a-c65276fabb58
+19/07/2025 - 15:49:40 [INFO] PING actualizado para nodo: 32c9cd82-f951-414e-b3e6-d5f46e7a0cc4
+19/07/2025 - 15:49:50 [ERROR] Error leyendo del stream: Se ha forzado la interrupción de una conexión existente por el host remoto. (os error 10054)
+19/07/2025 - 15:49:50 [INFO] Nodo vecino en la dirección 127.0.0.1:16399 se ha desconectado
+19/07/2025 - 15:49:54 [ERROR] Error leyendo del stream: Se ha forzado la interrupción de una conexión existente por el host remoto. (os error 10054)
+19/07/2025 - 15:49:54 [ERROR] Error leyendo del stream: Se ha forzado la interrupción de una conexión existente por el host remoto. (os error 10054)
+19/07/2025 - 15:49:54 [INFO] Nodo vecino en la dirección 127.0.0.1:16389 se ha desconectado
+19/07/2025 - 15:49:57 [INFO] PING actualizado para nodo: b004c856-b2be-40ff-a2a5-e043375454db
+19/07/2025 - 15:49:58 [ERROR] Error leyendo del stream: Se ha forzado la interrupción de una conexión existente por el host remoto. (os error 10054)
+19/07/2025 - 15:49:58 [INFO] Nodo vecino en la dirección 127.0.0.1:56333 se ha desconectado
+19/07/2025 - 16:05:17 [INFO] Server conectado. Esperando conexiones...
+19/07/2025 - 16:05:17 [INFO] Iniciando replicación con el master: 127.0.0.1:17379
+19/07/2025 - 16:05:17 [INFO] A punto de conectar al nodo maestro: 127.0.0.1:17379
+19/07/2025 - 16:05:17 [INFO] Master creado correctamente.
+19/07/2025 - 16:05:17 [INFO] Nodo creado con ID: e55559fc-0d57-4ce1-b897-909a3ea68bc9
+19/07/2025 - 16:05:17 [INFO] Escuchando comandos del master en el puerto de replicacion: 127.0.0.1:7378
+19/07/2025 - 16:05:17 [INFO] Vamos a conectar al nodo master: 127.0.0.1:17379
+19/07/2025 - 16:05:17 [INFO] Conectando al nodo maestro: 127.0.0.1
+19/07/2025 - 16:05:17 [INFO] Conectando al socket del master en 127.0.0.1:17379
+19/07/2025 - 16:05:17 [INFO] Mensaje MEET enviado al master en 127.0.0.1:17379
+19/07/2025 - 16:05:17 [DEBUG] Bytes leídos para el pong del master: 86
+19/07/2025 - 16:05:17 [INFO] PONG recibido del master
+19/07/2025 - 16:05:17 [INFO] El nodo es REPLICA. No se deben aceptar conexiones de clientes.
+19/07/2025 - 16:05:17 [INFO] Hilo de recepción de mensajes iniciado
+19/07/2025 - 16:05:27 [INFO] Conexion establecida con el nodo maestro: 127.0.0.1:17379
+19/07/2025 - 16:05:47 [INFO] PING enviado a 127.0.0.1:17379
+19/07/2025 - 16:05:47 [INFO] PONG recibido de nodo: f9042a59-15e6-43c5-a344-a7c5e3e03490
+19/07/2025 - 16:05:52 [INFO] Conexion aceptada
+19/07/2025 - 16:05:52 [INFO] Nodo agregado: 4014a33f-c982-4fee-ae89-0d02b45bf9db
+19/07/2025 - 16:06:16 [INFO] PING actualizado para nodo: f9042a59-15e6-43c5-a344-a7c5e3e03490
+19/07/2025 - 16:06:17 [INFO] PING enviado a 127.0.0.1:17379
+19/07/2025 - 16:06:17 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:06:17 [INFO] PONG recibido de nodo: f9042a59-15e6-43c5-a344-a7c5e3e03490
+19/07/2025 - 16:06:17 [INFO] PONG recibido de nodo: 4014a33f-c982-4fee-ae89-0d02b45bf9db
+19/07/2025 - 16:06:22 [INFO] PING actualizado para nodo: 4014a33f-c982-4fee-ae89-0d02b45bf9db
+19/07/2025 - 16:06:31 [INFO] Conexión establecida
+19/07/2025 - 16:06:31 [INFO] A punto de lanzar el thread del cliente: 1752951991714150800
+19/07/2025 - 16:06:46 [INFO] PING actualizado para nodo: f9042a59-15e6-43c5-a344-a7c5e3e03490
+19/07/2025 - 16:06:47 [INFO] PING enviado a 127.0.0.1:17379
+19/07/2025 - 16:06:47 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:06:47 [INFO] PONG recibido de nodo: f9042a59-15e6-43c5-a344-a7c5e3e03490
+19/07/2025 - 16:06:47 [INFO] PONG recibido de nodo: 4014a33f-c982-4fee-ae89-0d02b45bf9db
+19/07/2025 - 16:06:52 [INFO] Comando de canal recibido: subscribe
+19/07/2025 - 16:06:52 [INFO] PING actualizado para nodo: 4014a33f-c982-4fee-ae89-0d02b45bf9db
+19/07/2025 - 16:07:16 [INFO] PING actualizado para nodo: f9042a59-15e6-43c5-a344-a7c5e3e03490
+19/07/2025 - 16:07:17 [INFO] PING enviado a 127.0.0.1:17379
+19/07/2025 - 16:07:17 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:07:17 [INFO] PONG recibido de nodo: f9042a59-15e6-43c5-a344-a7c5e3e03490
+19/07/2025 - 16:07:17 [INFO] PONG recibido de nodo: 4014a33f-c982-4fee-ae89-0d02b45bf9db
+19/07/2025 - 16:07:19 [INFO] Comando recibido: publish
+19/07/2025 - 16:07:19 [INFO] Comando recibido: publish
+19/07/2025 - 16:07:22 [INFO] PING actualizado para nodo: 4014a33f-c982-4fee-ae89-0d02b45bf9db
+19/07/2025 - 16:07:46 [INFO] PING actualizado para nodo: f9042a59-15e6-43c5-a344-a7c5e3e03490
+19/07/2025 - 16:07:47 [INFO] PING enviado a 127.0.0.1:17379
+19/07/2025 - 16:07:47 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:07:47 [INFO] PONG recibido de nodo: f9042a59-15e6-43c5-a344-a7c5e3e03490
+19/07/2025 - 16:07:47 [INFO] PONG recibido de nodo: 4014a33f-c982-4fee-ae89-0d02b45bf9db
+19/07/2025 - 16:07:52 [INFO] PING actualizado para nodo: 4014a33f-c982-4fee-ae89-0d02b45bf9db
+19/07/2025 - 16:08:16 [INFO] PING actualizado para nodo: f9042a59-15e6-43c5-a344-a7c5e3e03490
+19/07/2025 - 16:08:17 [INFO] PING enviado a 127.0.0.1:17379
+19/07/2025 - 16:08:17 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:08:17 [INFO] PONG recibido de nodo: f9042a59-15e6-43c5-a344-a7c5e3e03490
+19/07/2025 - 16:08:17 [INFO] PONG recibido de nodo: 4014a33f-c982-4fee-ae89-0d02b45bf9db
+19/07/2025 - 16:08:22 [INFO] PING actualizado para nodo: 4014a33f-c982-4fee-ae89-0d02b45bf9db
+19/07/2025 - 16:08:46 [INFO] PING actualizado para nodo: f9042a59-15e6-43c5-a344-a7c5e3e03490
+19/07/2025 - 16:08:47 [INFO] PING enviado a 127.0.0.1:17379
+19/07/2025 - 16:08:47 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:08:47 [INFO] PONG recibido de nodo: f9042a59-15e6-43c5-a344-a7c5e3e03490
+19/07/2025 - 16:08:47 [INFO] PONG recibido de nodo: 4014a33f-c982-4fee-ae89-0d02b45bf9db
+19/07/2025 - 16:08:52 [INFO] PING actualizado para nodo: 4014a33f-c982-4fee-ae89-0d02b45bf9db
+19/07/2025 - 16:09:16 [INFO] PING actualizado para nodo: f9042a59-15e6-43c5-a344-a7c5e3e03490
+19/07/2025 - 16:09:17 [INFO] PING enviado a 127.0.0.1:17379
+19/07/2025 - 16:09:17 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:09:17 [INFO] PONG recibido de nodo: f9042a59-15e6-43c5-a344-a7c5e3e03490
+19/07/2025 - 16:09:17 [INFO] PONG recibido de nodo: 4014a33f-c982-4fee-ae89-0d02b45bf9db
+19/07/2025 - 16:09:22 [INFO] PING actualizado para nodo: 4014a33f-c982-4fee-ae89-0d02b45bf9db
+19/07/2025 - 16:09:46 [INFO] PING actualizado para nodo: f9042a59-15e6-43c5-a344-a7c5e3e03490
+19/07/2025 - 16:09:47 [INFO] PING enviado a 127.0.0.1:17379
+19/07/2025 - 16:09:47 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:09:47 [INFO] PONG recibido de nodo: f9042a59-15e6-43c5-a344-a7c5e3e03490
+19/07/2025 - 16:09:47 [INFO] PONG recibido de nodo: 4014a33f-c982-4fee-ae89-0d02b45bf9db
+19/07/2025 - 16:09:52 [INFO] PING actualizado para nodo: 4014a33f-c982-4fee-ae89-0d02b45bf9db
+19/07/2025 - 16:10:16 [INFO] PING actualizado para nodo: f9042a59-15e6-43c5-a344-a7c5e3e03490
+19/07/2025 - 16:10:17 [INFO] PING enviado a 127.0.0.1:17379
+19/07/2025 - 16:10:17 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:10:17 [INFO] PONG recibido de nodo: f9042a59-15e6-43c5-a344-a7c5e3e03490
+19/07/2025 - 16:10:17 [INFO] PONG recibido de nodo: 4014a33f-c982-4fee-ae89-0d02b45bf9db
+19/07/2025 - 16:10:22 [INFO] PING actualizado para nodo: 4014a33f-c982-4fee-ae89-0d02b45bf9db
+19/07/2025 - 16:10:46 [INFO] PING actualizado para nodo: f9042a59-15e6-43c5-a344-a7c5e3e03490
+19/07/2025 - 16:10:47 [INFO] PING enviado a 127.0.0.1:17379
+19/07/2025 - 16:10:47 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:10:47 [INFO] PONG recibido de nodo: f9042a59-15e6-43c5-a344-a7c5e3e03490
+19/07/2025 - 16:10:47 [INFO] PONG recibido de nodo: 4014a33f-c982-4fee-ae89-0d02b45bf9db
+19/07/2025 - 16:10:52 [INFO] PING actualizado para nodo: 4014a33f-c982-4fee-ae89-0d02b45bf9db
+19/07/2025 - 16:11:16 [INFO] PING actualizado para nodo: f9042a59-15e6-43c5-a344-a7c5e3e03490
+19/07/2025 - 16:11:17 [INFO] PING enviado a 127.0.0.1:17379
+19/07/2025 - 16:11:17 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:11:17 [INFO] PONG recibido de nodo: f9042a59-15e6-43c5-a344-a7c5e3e03490
+19/07/2025 - 16:11:17 [INFO] PONG recibido de nodo: 4014a33f-c982-4fee-ae89-0d02b45bf9db
+19/07/2025 - 16:11:22 [INFO] PING actualizado para nodo: 4014a33f-c982-4fee-ae89-0d02b45bf9db
+19/07/2025 - 16:11:46 [INFO] PING actualizado para nodo: f9042a59-15e6-43c5-a344-a7c5e3e03490
+19/07/2025 - 16:11:47 [INFO] PING enviado a 127.0.0.1:17379
+19/07/2025 - 16:11:47 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:11:47 [INFO] PONG recibido de nodo: f9042a59-15e6-43c5-a344-a7c5e3e03490
+19/07/2025 - 16:11:47 [INFO] PONG recibido de nodo: 4014a33f-c982-4fee-ae89-0d02b45bf9db
+19/07/2025 - 16:11:52 [INFO] PING actualizado para nodo: 4014a33f-c982-4fee-ae89-0d02b45bf9db
+19/07/2025 - 16:12:16 [INFO] PING actualizado para nodo: f9042a59-15e6-43c5-a344-a7c5e3e03490
+19/07/2025 - 16:12:17 [INFO] PING enviado a 127.0.0.1:17379
+19/07/2025 - 16:12:17 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:12:17 [INFO] PONG recibido de nodo: f9042a59-15e6-43c5-a344-a7c5e3e03490
+19/07/2025 - 16:12:17 [INFO] PONG recibido de nodo: 4014a33f-c982-4fee-ae89-0d02b45bf9db
+19/07/2025 - 16:12:22 [INFO] PING actualizado para nodo: 4014a33f-c982-4fee-ae89-0d02b45bf9db
+19/07/2025 - 16:12:46 [INFO] PING actualizado para nodo: f9042a59-15e6-43c5-a344-a7c5e3e03490
+19/07/2025 - 16:12:47 [INFO] PING enviado a 127.0.0.1:17379
+19/07/2025 - 16:12:47 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:12:47 [INFO] PONG recibido de nodo: f9042a59-15e6-43c5-a344-a7c5e3e03490
+19/07/2025 - 16:12:47 [INFO] PONG recibido de nodo: 4014a33f-c982-4fee-ae89-0d02b45bf9db
+19/07/2025 - 16:12:52 [INFO] PING actualizado para nodo: 4014a33f-c982-4fee-ae89-0d02b45bf9db
+19/07/2025 - 16:13:10 [ERROR] Hubo un error al leer del socket.
+19/07/2025 - 16:13:10 [WARN] Se ha cerrado la conexion de canales con el cliente 1752951991714150800
+19/07/2025 - 16:13:16 [INFO] PING actualizado para nodo: f9042a59-15e6-43c5-a344-a7c5e3e03490
+19/07/2025 - 16:13:17 [INFO] PING enviado a 127.0.0.1:17379
+19/07/2025 - 16:13:17 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:13:17 [INFO] PONG recibido de nodo: f9042a59-15e6-43c5-a344-a7c5e3e03490
+19/07/2025 - 16:13:17 [INFO] PONG recibido de nodo: 4014a33f-c982-4fee-ae89-0d02b45bf9db
+19/07/2025 - 16:13:21 [ERROR] Error leyendo del stream: Se ha forzado la interrupción de una conexión existente por el host remoto. (os error 10054)
+19/07/2025 - 16:13:21 [INFO] Nodo vecino en la dirección 127.0.0.1:57144 se ha desconectado
+19/07/2025 - 16:29:39 [INFO] Server conectado. Esperando conexiones...
+19/07/2025 - 16:29:39 [INFO] Iniciando replicación con el master: 127.0.0.1:17379
+19/07/2025 - 16:29:39 [INFO] A punto de conectar al nodo maestro: 127.0.0.1:17379
+19/07/2025 - 16:29:39 [INFO] Master creado correctamente.
+19/07/2025 - 16:29:39 [INFO] Nodo creado con ID: 1616a913-3844-46ed-8b75-cc5a47f90838
+19/07/2025 - 16:29:39 [INFO] Escuchando comandos del master en el puerto de replicacion: 127.0.0.1:7378
+19/07/2025 - 16:29:39 [INFO] Vamos a conectar al nodo master: 127.0.0.1:17379
+19/07/2025 - 16:29:39 [INFO] Conectando al nodo maestro: 127.0.0.1
+19/07/2025 - 16:29:39 [INFO] Conectando al socket del master en 127.0.0.1:17379
+19/07/2025 - 16:29:39 [INFO] Mensaje MEET enviado al master en 127.0.0.1:17379
+19/07/2025 - 16:29:39 [DEBUG] Bytes leídos para el pong del master: 86
+19/07/2025 - 16:29:39 [INFO] PONG recibido del master
+19/07/2025 - 16:29:39 [INFO] El nodo es REPLICA. No se deben aceptar conexiones de clientes.
+19/07/2025 - 16:29:39 [INFO] Hilo de recepción de mensajes iniciado
+19/07/2025 - 16:29:49 [INFO] Conexion establecida con el nodo maestro: 127.0.0.1:17379
+19/07/2025 - 16:29:49 [INFO] A punto de lanzar el thread del cliente: 1752953389703900300
+19/07/2025 - 16:30:09 [INFO] PING enviado a 127.0.0.1:17379
+19/07/2025 - 16:30:09 [INFO] PONG recibido de nodo: 426f9923-df1b-49d4-9173-ce005101e152
+19/07/2025 - 16:30:10 [INFO] Conexión establecida
+19/07/2025 - 16:30:10 [INFO] A punto de lanzar el thread del cliente: 1752953410006868100
+19/07/2025 - 16:30:13 [INFO] Comando de canal recibido: subscribe
+19/07/2025 - 16:30:17 [INFO] Conexion aceptada
+19/07/2025 - 16:30:17 [INFO] Nodo agregado: 7f0b32af-28f1-45ee-8b9a-f24264ec669c
+19/07/2025 - 16:30:32 [INFO] PING actualizado para nodo: 426f9923-df1b-49d4-9173-ce005101e152
+19/07/2025 - 16:30:35 [INFO] Comando de canal recibido: publish
+19/07/2025 - 16:30:39 [INFO] PING enviado a 127.0.0.1:17379
+19/07/2025 - 16:30:39 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:30:39 [INFO] PONG recibido de nodo: 426f9923-df1b-49d4-9173-ce005101e152
+19/07/2025 - 16:30:39 [INFO] PONG recibido de nodo: 7f0b32af-28f1-45ee-8b9a-f24264ec669c
+19/07/2025 - 16:30:47 [INFO] PING actualizado para nodo: 7f0b32af-28f1-45ee-8b9a-f24264ec669c
+19/07/2025 - 16:31:02 [INFO] PING actualizado para nodo: 426f9923-df1b-49d4-9173-ce005101e152
+19/07/2025 - 16:31:09 [INFO] PING enviado a 127.0.0.1:17379
+19/07/2025 - 16:31:09 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:31:09 [INFO] PONG recibido de nodo: 426f9923-df1b-49d4-9173-ce005101e152
+19/07/2025 - 16:31:09 [INFO] PONG recibido de nodo: 7f0b32af-28f1-45ee-8b9a-f24264ec669c
+19/07/2025 - 16:31:17 [INFO] PING actualizado para nodo: 7f0b32af-28f1-45ee-8b9a-f24264ec669c
+19/07/2025 - 16:31:32 [INFO] Comando recibido: sadd
+19/07/2025 - 16:31:32 [INFO] Comando recibido: sadd
+19/07/2025 - 16:31:32 [INFO] No se puede ejecutar el comando sadd en un nodo replica
+19/07/2025 - 16:31:32 [INFO] PING actualizado para nodo: 426f9923-df1b-49d4-9173-ce005101e152
+19/07/2025 - 16:31:36 [INFO] Comando recibido: smembers
+19/07/2025 - 16:31:36 [INFO] Comando recibido: smembers
+19/07/2025 - 16:31:39 [INFO] PING enviado a 127.0.0.1:17379
+19/07/2025 - 16:31:39 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:31:39 [INFO] PONG recibido de nodo: 426f9923-df1b-49d4-9173-ce005101e152
+19/07/2025 - 16:31:39 [INFO] PONG recibido de nodo: 7f0b32af-28f1-45ee-8b9a-f24264ec669c
+19/07/2025 - 16:31:47 [INFO] PING actualizado para nodo: 7f0b32af-28f1-45ee-8b9a-f24264ec669c
+19/07/2025 - 16:32:02 [INFO] PING actualizado para nodo: 426f9923-df1b-49d4-9173-ce005101e152
+19/07/2025 - 16:32:09 [INFO] PING enviado a 127.0.0.1:17379
+19/07/2025 - 16:32:09 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:32:09 [INFO] PONG recibido de nodo: 426f9923-df1b-49d4-9173-ce005101e152
+19/07/2025 - 16:32:09 [INFO] PONG recibido de nodo: 7f0b32af-28f1-45ee-8b9a-f24264ec669c
+19/07/2025 - 16:32:17 [INFO] PING actualizado para nodo: 7f0b32af-28f1-45ee-8b9a-f24264ec669c
+19/07/2025 - 16:32:32 [INFO] PING actualizado para nodo: 426f9923-df1b-49d4-9173-ce005101e152
+19/07/2025 - 16:32:39 [INFO] PING enviado a 127.0.0.1:17379
+19/07/2025 - 16:32:39 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:32:39 [INFO] PONG recibido de nodo: 426f9923-df1b-49d4-9173-ce005101e152
+19/07/2025 - 16:32:39 [INFO] PONG recibido de nodo: 7f0b32af-28f1-45ee-8b9a-f24264ec669c
+19/07/2025 - 16:32:45 [INFO] Comando recibido: smembers
+19/07/2025 - 16:32:45 [INFO] Comando recibido: smembers
+19/07/2025 - 16:32:47 [INFO] PING actualizado para nodo: 7f0b32af-28f1-45ee-8b9a-f24264ec669c
+19/07/2025 - 16:33:02 [INFO] PING actualizado para nodo: 426f9923-df1b-49d4-9173-ce005101e152
+19/07/2025 - 16:33:04 [INFO] Comando recibido: smembers
+19/07/2025 - 16:33:04 [INFO] Comando recibido: smembers
+19/07/2025 - 16:33:09 [INFO] PING enviado a 127.0.0.1:17379
+19/07/2025 - 16:33:09 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:33:09 [INFO] PONG recibido de nodo: 426f9923-df1b-49d4-9173-ce005101e152
+19/07/2025 - 16:33:09 [INFO] PONG recibido de nodo: 7f0b32af-28f1-45ee-8b9a-f24264ec669c
+19/07/2025 - 16:33:17 [INFO] PING actualizado para nodo: 7f0b32af-28f1-45ee-8b9a-f24264ec669c
+19/07/2025 - 16:33:32 [INFO] PING actualizado para nodo: 426f9923-df1b-49d4-9173-ce005101e152
+19/07/2025 - 16:33:39 [INFO] PING enviado a 127.0.0.1:17379
+19/07/2025 - 16:33:39 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:33:39 [INFO] PONG recibido de nodo: 426f9923-df1b-49d4-9173-ce005101e152
+19/07/2025 - 16:33:39 [INFO] PONG recibido de nodo: 7f0b32af-28f1-45ee-8b9a-f24264ec669c
+19/07/2025 - 16:33:47 [INFO] PING actualizado para nodo: 7f0b32af-28f1-45ee-8b9a-f24264ec669c
+19/07/2025 - 16:34:02 [INFO] PING actualizado para nodo: 426f9923-df1b-49d4-9173-ce005101e152
+19/07/2025 - 16:34:09 [INFO] PING enviado a 127.0.0.1:17379
+19/07/2025 - 16:34:09 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:34:09 [INFO] PONG recibido de nodo: 426f9923-df1b-49d4-9173-ce005101e152
+19/07/2025 - 16:34:09 [INFO] PONG recibido de nodo: 7f0b32af-28f1-45ee-8b9a-f24264ec669c
+19/07/2025 - 16:34:17 [INFO] PING actualizado para nodo: 7f0b32af-28f1-45ee-8b9a-f24264ec669c
+19/07/2025 - 16:34:32 [INFO] PING actualizado para nodo: 426f9923-df1b-49d4-9173-ce005101e152
+19/07/2025 - 16:34:39 [INFO] PING enviado a 127.0.0.1:17379
+19/07/2025 - 16:34:39 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:34:39 [INFO] PONG recibido de nodo: 426f9923-df1b-49d4-9173-ce005101e152
+19/07/2025 - 16:34:39 [INFO] PONG recibido de nodo: 7f0b32af-28f1-45ee-8b9a-f24264ec669c
+19/07/2025 - 16:34:47 [INFO] PING actualizado para nodo: 7f0b32af-28f1-45ee-8b9a-f24264ec669c
+19/07/2025 - 16:35:02 [INFO] PING actualizado para nodo: 426f9923-df1b-49d4-9173-ce005101e152
+19/07/2025 - 16:35:09 [INFO] PING enviado a 127.0.0.1:17379
+19/07/2025 - 16:35:09 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:35:09 [INFO] PONG recibido de nodo: 426f9923-df1b-49d4-9173-ce005101e152
+19/07/2025 - 16:35:09 [INFO] PONG recibido de nodo: 7f0b32af-28f1-45ee-8b9a-f24264ec669c
+19/07/2025 - 16:35:17 [INFO] PING actualizado para nodo: 7f0b32af-28f1-45ee-8b9a-f24264ec669c
+19/07/2025 - 16:35:32 [INFO] PING actualizado para nodo: 426f9923-df1b-49d4-9173-ce005101e152
+19/07/2025 - 16:35:39 [INFO] PING enviado a 127.0.0.1:17379
+19/07/2025 - 16:35:39 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:35:39 [INFO] PONG recibido de nodo: 426f9923-df1b-49d4-9173-ce005101e152
+19/07/2025 - 16:35:39 [INFO] PONG recibido de nodo: 7f0b32af-28f1-45ee-8b9a-f24264ec669c
+19/07/2025 - 16:35:47 [INFO] PING actualizado para nodo: 7f0b32af-28f1-45ee-8b9a-f24264ec669c
+19/07/2025 - 16:36:02 [INFO] PING actualizado para nodo: 426f9923-df1b-49d4-9173-ce005101e152
+19/07/2025 - 16:36:09 [INFO] PING enviado a 127.0.0.1:17379
+19/07/2025 - 16:36:09 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:36:09 [INFO] PONG recibido de nodo: 426f9923-df1b-49d4-9173-ce005101e152
+19/07/2025 - 16:36:09 [INFO] PONG recibido de nodo: 7f0b32af-28f1-45ee-8b9a-f24264ec669c
+19/07/2025 - 16:36:17 [INFO] PING actualizado para nodo: 7f0b32af-28f1-45ee-8b9a-f24264ec669c
+19/07/2025 - 16:36:32 [INFO] PING actualizado para nodo: 426f9923-df1b-49d4-9173-ce005101e152
+19/07/2025 - 16:36:39 [INFO] PING enviado a 127.0.0.1:17379
+19/07/2025 - 16:36:39 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:36:39 [INFO] PONG recibido de nodo: 426f9923-df1b-49d4-9173-ce005101e152
+19/07/2025 - 16:36:39 [INFO] PONG recibido de nodo: 7f0b32af-28f1-45ee-8b9a-f24264ec669c
+19/07/2025 - 16:36:47 [INFO] PING actualizado para nodo: 7f0b32af-28f1-45ee-8b9a-f24264ec669c
+19/07/2025 - 16:37:02 [INFO] PING actualizado para nodo: 426f9923-df1b-49d4-9173-ce005101e152
+19/07/2025 - 16:37:09 [INFO] PING enviado a 127.0.0.1:17379
+19/07/2025 - 16:37:09 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:37:09 [INFO] PONG recibido de nodo: 426f9923-df1b-49d4-9173-ce005101e152
+19/07/2025 - 16:37:09 [INFO] PONG recibido de nodo: 7f0b32af-28f1-45ee-8b9a-f24264ec669c
+19/07/2025 - 16:37:17 [INFO] PING actualizado para nodo: 7f0b32af-28f1-45ee-8b9a-f24264ec669c
+19/07/2025 - 16:37:32 [INFO] PING actualizado para nodo: 426f9923-df1b-49d4-9173-ce005101e152
+19/07/2025 - 16:37:39 [INFO] PING enviado a 127.0.0.1:17379
+19/07/2025 - 16:37:39 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:37:39 [INFO] PONG recibido de nodo: 426f9923-df1b-49d4-9173-ce005101e152
+19/07/2025 - 16:37:39 [INFO] PONG recibido de nodo: 7f0b32af-28f1-45ee-8b9a-f24264ec669c
+19/07/2025 - 16:37:47 [INFO] PING actualizado para nodo: 7f0b32af-28f1-45ee-8b9a-f24264ec669c
+19/07/2025 - 16:38:02 [INFO] PING actualizado para nodo: 426f9923-df1b-49d4-9173-ce005101e152
+19/07/2025 - 16:38:04 [ERROR] Hubo un error al leer del socket.
+19/07/2025 - 16:38:04 [WARN] Se ha cerrado la conexion de canales con el cliente 1752953410006868100
+19/07/2025 - 16:38:09 [INFO] PING enviado a 127.0.0.1:17379
+19/07/2025 - 16:38:09 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:38:09 [INFO] PONG recibido de nodo: 426f9923-df1b-49d4-9173-ce005101e152
+19/07/2025 - 16:38:09 [INFO] PONG recibido de nodo: 7f0b32af-28f1-45ee-8b9a-f24264ec669c
+19/07/2025 - 16:38:17 [ERROR] Error leyendo del stream: Se ha forzado la interrupción de una conexión existente por el host remoto. (os error 10054)
+19/07/2025 - 16:38:17 [INFO] Nodo vecino en la dirección 127.0.0.1:58393 se ha desconectado
+19/07/2025 - 16:39:13 [INFO] Server conectado. Esperando conexiones...
+19/07/2025 - 16:39:13 [INFO] Iniciando replicación con el master: 127.0.0.1:17379
+19/07/2025 - 16:39:13 [INFO] A punto de conectar al nodo maestro: 127.0.0.1:17379
+19/07/2025 - 16:39:13 [INFO] Master creado correctamente.
+19/07/2025 - 16:39:13 [INFO] Nodo creado con ID: 14d4a4fd-bef8-4f78-ab55-c1f125ce3720
+19/07/2025 - 16:39:13 [INFO] Escuchando comandos del master en el puerto de replicacion: 127.0.0.1:7378
+19/07/2025 - 16:39:13 [INFO] Vamos a conectar al nodo master: 127.0.0.1:17379
+19/07/2025 - 16:39:13 [INFO] Conectando al nodo maestro: 127.0.0.1
+19/07/2025 - 16:39:13 [INFO] Conectando al socket del master en 127.0.0.1:17379
+19/07/2025 - 16:39:13 [INFO] Mensaje MEET enviado al master en 127.0.0.1:17379
+19/07/2025 - 16:39:13 [DEBUG] Bytes leídos para el pong del master: 86
+19/07/2025 - 16:39:13 [INFO] PONG recibido del master
+19/07/2025 - 16:39:13 [INFO] Hilo de recepción de mensajes iniciado
+19/07/2025 - 16:39:23 [INFO] Conexion establecida con el nodo maestro: 127.0.0.1:17379
+19/07/2025 - 16:39:23 [INFO] A punto de lanzar el thread del cliente: 1752953963878351300
+19/07/2025 - 16:39:43 [INFO] PING enviado a 127.0.0.1:17379
+19/07/2025 - 16:39:43 [INFO] PONG recibido de nodo: e2911a37-f853-4b81-a584-8b14c3913091
+19/07/2025 - 16:39:47 [INFO] Conexion aceptada
+19/07/2025 - 16:39:47 [INFO] Nodo agregado: bceb25c2-4d10-4ee6-a5d9-a3d4c295d453
+19/07/2025 - 16:39:51 [INFO] Conexión establecida
+19/07/2025 - 16:39:51 [INFO] A punto de lanzar el thread del cliente: 1752953991645478000
+19/07/2025 - 16:39:56 [INFO] Comando de canal recibido: subscribe
+19/07/2025 - 16:40:09 [INFO] PING actualizado para nodo: e2911a37-f853-4b81-a584-8b14c3913091
+19/07/2025 - 16:40:11 [INFO] Comando de canal recibido: publish
+19/07/2025 - 16:40:13 [INFO] PING enviado a 127.0.0.1:17379
+19/07/2025 - 16:40:13 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:40:13 [INFO] PONG recibido de nodo: e2911a37-f853-4b81-a584-8b14c3913091
+19/07/2025 - 16:40:13 [INFO] PONG recibido de nodo: bceb25c2-4d10-4ee6-a5d9-a3d4c295d453
+19/07/2025 - 16:40:17 [INFO] PING actualizado para nodo: bceb25c2-4d10-4ee6-a5d9-a3d4c295d453
+19/07/2025 - 16:40:31 [INFO] Comando recibido: sadd
+19/07/2025 - 16:40:31 [INFO] Comando recibido: sadd
+19/07/2025 - 16:40:39 [INFO] PING actualizado para nodo: e2911a37-f853-4b81-a584-8b14c3913091
+19/07/2025 - 16:40:43 [INFO] Comando recibido: smembers
+19/07/2025 - 16:40:43 [INFO] Comando recibido: smembers
+19/07/2025 - 16:40:43 [INFO] PING enviado a 127.0.0.1:17379
+19/07/2025 - 16:40:43 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:40:43 [INFO] PONG recibido de nodo: e2911a37-f853-4b81-a584-8b14c3913091
+19/07/2025 - 16:40:43 [INFO] PONG recibido de nodo: bceb25c2-4d10-4ee6-a5d9-a3d4c295d453
+19/07/2025 - 16:40:47 [INFO] PING actualizado para nodo: bceb25c2-4d10-4ee6-a5d9-a3d4c295d453
+19/07/2025 - 16:41:09 [INFO] PING actualizado para nodo: e2911a37-f853-4b81-a584-8b14c3913091
+19/07/2025 - 16:41:13 [INFO] PING enviado a 127.0.0.1:17379
+19/07/2025 - 16:41:13 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:41:13 [INFO] PONG recibido de nodo: e2911a37-f853-4b81-a584-8b14c3913091
+19/07/2025 - 16:41:13 [INFO] PONG recibido de nodo: bceb25c2-4d10-4ee6-a5d9-a3d4c295d453
+19/07/2025 - 16:41:17 [INFO] PING actualizado para nodo: bceb25c2-4d10-4ee6-a5d9-a3d4c295d453
+19/07/2025 - 16:41:39 [INFO] PING actualizado para nodo: e2911a37-f853-4b81-a584-8b14c3913091
+19/07/2025 - 16:41:43 [INFO] PING enviado a 127.0.0.1:17379
+19/07/2025 - 16:41:43 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:41:43 [INFO] PONG recibido de nodo: e2911a37-f853-4b81-a584-8b14c3913091
+19/07/2025 - 16:41:43 [INFO] PONG recibido de nodo: bceb25c2-4d10-4ee6-a5d9-a3d4c295d453
+19/07/2025 - 16:41:47 [INFO] PING actualizado para nodo: bceb25c2-4d10-4ee6-a5d9-a3d4c295d453
+19/07/2025 - 16:42:09 [INFO] PING actualizado para nodo: e2911a37-f853-4b81-a584-8b14c3913091
+19/07/2025 - 16:42:13 [INFO] PING enviado a 127.0.0.1:17379
+19/07/2025 - 16:42:13 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:42:13 [INFO] PONG recibido de nodo: e2911a37-f853-4b81-a584-8b14c3913091
+19/07/2025 - 16:42:13 [INFO] PONG recibido de nodo: bceb25c2-4d10-4ee6-a5d9-a3d4c295d453
+19/07/2025 - 16:42:17 [INFO] PING actualizado para nodo: bceb25c2-4d10-4ee6-a5d9-a3d4c295d453
+19/07/2025 - 16:42:39 [INFO] PING actualizado para nodo: e2911a37-f853-4b81-a584-8b14c3913091
+19/07/2025 - 16:42:43 [INFO] PING enviado a 127.0.0.1:17379
+19/07/2025 - 16:42:43 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:42:43 [INFO] PONG recibido de nodo: e2911a37-f853-4b81-a584-8b14c3913091
+19/07/2025 - 16:42:43 [INFO] PONG recibido de nodo: bceb25c2-4d10-4ee6-a5d9-a3d4c295d453
+19/07/2025 - 16:42:47 [INFO] PING actualizado para nodo: bceb25c2-4d10-4ee6-a5d9-a3d4c295d453
+19/07/2025 - 16:43:09 [INFO] PING actualizado para nodo: e2911a37-f853-4b81-a584-8b14c3913091
+19/07/2025 - 16:43:13 [INFO] PING enviado a 127.0.0.1:17379
+19/07/2025 - 16:43:13 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:43:13 [INFO] PONG recibido de nodo: e2911a37-f853-4b81-a584-8b14c3913091
+19/07/2025 - 16:43:13 [INFO] PONG recibido de nodo: bceb25c2-4d10-4ee6-a5d9-a3d4c295d453
+19/07/2025 - 16:43:17 [INFO] PING actualizado para nodo: bceb25c2-4d10-4ee6-a5d9-a3d4c295d453
+19/07/2025 - 16:43:39 [INFO] PING actualizado para nodo: e2911a37-f853-4b81-a584-8b14c3913091
+19/07/2025 - 16:43:43 [INFO] PING enviado a 127.0.0.1:17379
+19/07/2025 - 16:43:43 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:43:43 [INFO] PONG recibido de nodo: e2911a37-f853-4b81-a584-8b14c3913091
+19/07/2025 - 16:43:43 [INFO] PONG recibido de nodo: bceb25c2-4d10-4ee6-a5d9-a3d4c295d453
+19/07/2025 - 16:43:47 [INFO] PING actualizado para nodo: bceb25c2-4d10-4ee6-a5d9-a3d4c295d453
+19/07/2025 - 16:44:09 [INFO] PING actualizado para nodo: e2911a37-f853-4b81-a584-8b14c3913091
+19/07/2025 - 16:44:13 [INFO] PING enviado a 127.0.0.1:17379
+19/07/2025 - 16:44:13 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:44:13 [INFO] PONG recibido de nodo: e2911a37-f853-4b81-a584-8b14c3913091
+19/07/2025 - 16:44:13 [INFO] PONG recibido de nodo: bceb25c2-4d10-4ee6-a5d9-a3d4c295d453
+19/07/2025 - 16:44:17 [INFO] PING actualizado para nodo: bceb25c2-4d10-4ee6-a5d9-a3d4c295d453
+19/07/2025 - 16:44:39 [INFO] PING actualizado para nodo: e2911a37-f853-4b81-a584-8b14c3913091
+19/07/2025 - 16:44:43 [INFO] PING enviado a 127.0.0.1:17379
+19/07/2025 - 16:44:43 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:44:43 [INFO] PONG recibido de nodo: e2911a37-f853-4b81-a584-8b14c3913091
+19/07/2025 - 16:44:43 [INFO] PONG recibido de nodo: bceb25c2-4d10-4ee6-a5d9-a3d4c295d453
+19/07/2025 - 16:44:47 [INFO] PING actualizado para nodo: bceb25c2-4d10-4ee6-a5d9-a3d4c295d453
+19/07/2025 - 16:45:09 [INFO] PING actualizado para nodo: e2911a37-f853-4b81-a584-8b14c3913091
+19/07/2025 - 16:45:13 [INFO] PING enviado a 127.0.0.1:17379
+19/07/2025 - 16:45:13 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:45:13 [INFO] PONG recibido de nodo: e2911a37-f853-4b81-a584-8b14c3913091
+19/07/2025 - 16:45:13 [INFO] PONG recibido de nodo: bceb25c2-4d10-4ee6-a5d9-a3d4c295d453
+19/07/2025 - 16:45:17 [INFO] PING actualizado para nodo: bceb25c2-4d10-4ee6-a5d9-a3d4c295d453
+19/07/2025 - 16:45:39 [INFO] PING actualizado para nodo: e2911a37-f853-4b81-a584-8b14c3913091
+19/07/2025 - 16:45:43 [INFO] PING enviado a 127.0.0.1:17379
+19/07/2025 - 16:45:43 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:45:43 [INFO] PONG recibido de nodo: e2911a37-f853-4b81-a584-8b14c3913091
+19/07/2025 - 16:45:43 [INFO] PONG recibido de nodo: bceb25c2-4d10-4ee6-a5d9-a3d4c295d453
+19/07/2025 - 16:45:44 [ERROR] Hubo un error al leer del socket.
+19/07/2025 - 16:45:44 [WARN] Se ha cerrado la conexion de canales con el cliente 1752953991645478000
+19/07/2025 - 16:45:47 [INFO] PING actualizado para nodo: bceb25c2-4d10-4ee6-a5d9-a3d4c295d453
+19/07/2025 - 16:46:06 [INFO] Server conectado. Esperando conexiones...
+19/07/2025 - 16:46:06 [INFO] Iniciando replicación con el master: 127.0.0.1:17379
+19/07/2025 - 16:46:06 [INFO] A punto de conectar al nodo maestro: 127.0.0.1:17379
+19/07/2025 - 16:46:06 [INFO] Master creado correctamente.
+19/07/2025 - 16:46:06 [INFO] Nodo creado con ID: 27c533d7-d54e-4831-96ed-bf7eb92f0110
+19/07/2025 - 16:46:06 [INFO] Escuchando comandos del master en el puerto de replicacion: 127.0.0.1:7378
+19/07/2025 - 16:46:06 [INFO] Vamos a conectar al nodo master: 127.0.0.1:17379
+19/07/2025 - 16:46:06 [INFO] Conectando al nodo maestro: 127.0.0.1
+19/07/2025 - 16:46:06 [INFO] Conectando al socket del master en 127.0.0.1:17379
+19/07/2025 - 16:46:06 [INFO] Mensaje MEET enviado al master en 127.0.0.1:17379
+19/07/2025 - 16:46:06 [DEBUG] Bytes leídos para el pong del master: 86
+19/07/2025 - 16:46:06 [INFO] PONG recibido del master
+19/07/2025 - 16:46:06 [INFO] Hilo de recepción de mensajes iniciado
+19/07/2025 - 16:46:16 [INFO] Conexion establecida con el nodo maestro: 127.0.0.1:17379
+19/07/2025 - 16:46:16 [INFO] A punto de lanzar el thread del cliente: 1752954376420871400
+19/07/2025 - 16:46:23 [INFO] Conexión establecida
+19/07/2025 - 16:46:23 [INFO] A punto de lanzar el thread del cliente: 1752954383924580400
+19/07/2025 - 16:46:30 [INFO] Comando de canal recibido: subscribe
+19/07/2025 - 16:46:36 [INFO] PING enviado a 127.0.0.1:17379
+19/07/2025 - 16:46:36 [INFO] PONG recibido de nodo: 0fbbadd9-c173-4f67-a06f-18f7c913b648
+19/07/2025 - 16:46:38 [INFO] Conexion aceptada
+19/07/2025 - 16:46:38 [INFO] Nodo agregado: e0a267b8-4637-4acb-ab89-631f09f31768
+19/07/2025 - 16:46:56 [INFO] Comando de canal recibido: publish
+19/07/2025 - 16:47:04 [INFO] PING actualizado para nodo: 0fbbadd9-c173-4f67-a06f-18f7c913b648
+19/07/2025 - 16:47:06 [INFO] PING enviado a 127.0.0.1:17379
+19/07/2025 - 16:47:06 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:47:06 [INFO] PONG recibido de nodo: 0fbbadd9-c173-4f67-a06f-18f7c913b648
+19/07/2025 - 16:47:06 [INFO] PONG recibido de nodo: e0a267b8-4637-4acb-ab89-631f09f31768
+19/07/2025 - 16:47:08 [INFO] PING actualizado para nodo: e0a267b8-4637-4acb-ab89-631f09f31768
+19/07/2025 - 16:47:09 [INFO] Comando recibido: sadd
+19/07/2025 - 16:47:09 [INFO] Comando recibido: sadd
+19/07/2025 - 16:47:09 [INFO] No se puede ejecutar el comando sadd en un nodo replica
+19/07/2025 - 16:47:34 [INFO] PING actualizado para nodo: 0fbbadd9-c173-4f67-a06f-18f7c913b648
+19/07/2025 - 16:47:35 [INFO] Comando recibido: sadd
+19/07/2025 - 16:47:35 [INFO] Comando recibido: sadd
+19/07/2025 - 16:47:35 [INFO] No se puede ejecutar el comando sadd en un nodo replica
+19/07/2025 - 16:47:36 [INFO] PING enviado a 127.0.0.1:17379
+19/07/2025 - 16:47:36 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:47:36 [INFO] PONG recibido de nodo: 0fbbadd9-c173-4f67-a06f-18f7c913b648
+19/07/2025 - 16:47:36 [INFO] PONG recibido de nodo: e0a267b8-4637-4acb-ab89-631f09f31768
+19/07/2025 - 16:47:38 [INFO] PING actualizado para nodo: e0a267b8-4637-4acb-ab89-631f09f31768
+19/07/2025 - 16:47:40 [INFO] Comando recibido: smembers
+19/07/2025 - 16:47:40 [INFO] Comando recibido: smembers
+19/07/2025 - 16:47:50 [INFO] Comando recibido: smembers
+19/07/2025 - 16:47:50 [INFO] Comando recibido: smembers
+19/07/2025 - 16:48:00 [INFO] Comando recibido: sadd
+19/07/2025 - 16:48:00 [INFO] Comando recibido: sadd
+19/07/2025 - 16:48:00 [INFO] No se puede ejecutar el comando sadd en un nodo replica
+19/07/2025 - 16:48:04 [INFO] PING actualizado para nodo: 0fbbadd9-c173-4f67-a06f-18f7c913b648
+19/07/2025 - 16:48:06 [INFO] PING enviado a 127.0.0.1:17379
+19/07/2025 - 16:48:06 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:48:06 [INFO] PONG recibido de nodo: 0fbbadd9-c173-4f67-a06f-18f7c913b648
+19/07/2025 - 16:48:06 [INFO] PONG recibido de nodo: e0a267b8-4637-4acb-ab89-631f09f31768
+19/07/2025 - 16:48:06 [INFO] Comando recibido: smembers
+19/07/2025 - 16:48:06 [INFO] Comando recibido: smembers
+19/07/2025 - 16:48:08 [INFO] PING actualizado para nodo: e0a267b8-4637-4acb-ab89-631f09f31768
+19/07/2025 - 16:48:17 [INFO] Comando recibido: smembers
+19/07/2025 - 16:48:17 [INFO] Comando recibido: smembers
+19/07/2025 - 16:48:34 [INFO] PING actualizado para nodo: 0fbbadd9-c173-4f67-a06f-18f7c913b648
+19/07/2025 - 16:48:36 [INFO] PING enviado a 127.0.0.1:17379
+19/07/2025 - 16:48:36 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:48:36 [INFO] PONG recibido de nodo: 0fbbadd9-c173-4f67-a06f-18f7c913b648
+19/07/2025 - 16:48:36 [INFO] PONG recibido de nodo: e0a267b8-4637-4acb-ab89-631f09f31768
+19/07/2025 - 16:48:38 [INFO] PING actualizado para nodo: e0a267b8-4637-4acb-ab89-631f09f31768
+19/07/2025 - 16:49:04 [INFO] PING actualizado para nodo: 0fbbadd9-c173-4f67-a06f-18f7c913b648
+19/07/2025 - 16:49:06 [INFO] PING enviado a 127.0.0.1:17379
+19/07/2025 - 16:49:06 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:49:06 [INFO] PONG recibido de nodo: 0fbbadd9-c173-4f67-a06f-18f7c913b648
+19/07/2025 - 16:49:06 [INFO] PONG recibido de nodo: e0a267b8-4637-4acb-ab89-631f09f31768
+19/07/2025 - 16:49:09 [INFO] PING actualizado para nodo: e0a267b8-4637-4acb-ab89-631f09f31768
+19/07/2025 - 16:49:34 [INFO] PING actualizado para nodo: 0fbbadd9-c173-4f67-a06f-18f7c913b648
+19/07/2025 - 16:49:36 [INFO] PING enviado a 127.0.0.1:17379
+19/07/2025 - 16:49:36 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:49:36 [INFO] PONG recibido de nodo: 0fbbadd9-c173-4f67-a06f-18f7c913b648
+19/07/2025 - 16:49:36 [INFO] PONG recibido de nodo: e0a267b8-4637-4acb-ab89-631f09f31768
+19/07/2025 - 16:49:39 [INFO] PING actualizado para nodo: e0a267b8-4637-4acb-ab89-631f09f31768
+19/07/2025 - 16:49:39 [ERROR] Hubo un error al leer del socket.
+19/07/2025 - 16:49:39 [WARN] Se ha cerrado la conexion de canales con el cliente 1752954383924580400
+19/07/2025 - 16:50:46 [INFO] Server conectado. Esperando conexiones...
+19/07/2025 - 16:50:46 [INFO] Iniciando replicación con el master: 127.0.0.1:17379
+19/07/2025 - 16:50:46 [INFO] A punto de conectar al nodo maestro: 127.0.0.1:17379
+19/07/2025 - 16:50:46 [INFO] Master creado correctamente.
+19/07/2025 - 16:50:46 [INFO] Nodo creado con ID: 65fe0f2a-a611-4a3e-a1aa-5588321dcfec
+19/07/2025 - 16:50:46 [INFO] Escuchando comandos del master en el puerto de replicacion: 127.0.0.1:7378
+19/07/2025 - 16:50:46 [INFO] Vamos a conectar al nodo master: 127.0.0.1:17379
+19/07/2025 - 16:50:46 [INFO] Conectando al nodo maestro: 127.0.0.1
+19/07/2025 - 16:50:46 [INFO] Conectando al socket del master en 127.0.0.1:17379
+19/07/2025 - 16:50:46 [INFO] Mensaje MEET enviado al master en 127.0.0.1:17379
+19/07/2025 - 16:50:46 [DEBUG] Bytes leídos para el pong del master: 86
+19/07/2025 - 16:50:46 [INFO] PONG recibido del master
+19/07/2025 - 16:50:46 [INFO] Hilo de recepción de mensajes iniciado
+19/07/2025 - 16:50:56 [INFO] Conexion establecida con el nodo maestro: 127.0.0.1:17379
+19/07/2025 - 16:50:56 [INFO] A punto de lanzar el thread del cliente: 1752954656154284900
+19/07/2025 - 16:50:56 [INFO] Conexión establecida
+19/07/2025 - 16:50:56 [INFO] A punto de lanzar el thread del cliente: 1752954656731879100
+19/07/2025 - 16:51:16 [INFO] PING enviado a 127.0.0.1:17379
+19/07/2025 - 16:51:16 [INFO] PONG recibido de nodo: 18a2c23c-53fa-4ef1-a0c2-ead51c8db20c
+19/07/2025 - 16:51:18 [INFO] Conexion aceptada
+19/07/2025 - 16:51:18 [INFO] Nodo agregado: af542fc2-871d-4f94-9146-23bc4fdefb77
+19/07/2025 - 16:51:44 [INFO] PING actualizado para nodo: 18a2c23c-53fa-4ef1-a0c2-ead51c8db20c
+19/07/2025 - 16:51:46 [INFO] PING enviado a 127.0.0.1:17379
+19/07/2025 - 16:51:46 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:51:46 [INFO] PONG recibido de nodo: 18a2c23c-53fa-4ef1-a0c2-ead51c8db20c
+19/07/2025 - 16:51:46 [INFO] PONG recibido de nodo: af542fc2-871d-4f94-9146-23bc4fdefb77
+19/07/2025 - 16:51:48 [INFO] PING actualizado para nodo: af542fc2-871d-4f94-9146-23bc4fdefb77
+19/07/2025 - 16:52:14 [INFO] PING actualizado para nodo: 18a2c23c-53fa-4ef1-a0c2-ead51c8db20c
+19/07/2025 - 16:52:16 [INFO] PING enviado a 127.0.0.1:17379
+19/07/2025 - 16:52:16 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:52:16 [INFO] PONG recibido de nodo: 18a2c23c-53fa-4ef1-a0c2-ead51c8db20c
+19/07/2025 - 16:52:16 [INFO] PONG recibido de nodo: af542fc2-871d-4f94-9146-23bc4fdefb77
+19/07/2025 - 16:52:18 [INFO] PING actualizado para nodo: af542fc2-871d-4f94-9146-23bc4fdefb77
+19/07/2025 - 16:52:44 [INFO] PING actualizado para nodo: 18a2c23c-53fa-4ef1-a0c2-ead51c8db20c
+19/07/2025 - 16:52:46 [INFO] PING enviado a 127.0.0.1:17379
+19/07/2025 - 16:52:46 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:52:46 [INFO] PONG recibido de nodo: 18a2c23c-53fa-4ef1-a0c2-ead51c8db20c
+19/07/2025 - 16:52:46 [INFO] PONG recibido de nodo: af542fc2-871d-4f94-9146-23bc4fdefb77
+19/07/2025 - 16:52:48 [INFO] PING actualizado para nodo: af542fc2-871d-4f94-9146-23bc4fdefb77
+19/07/2025 - 16:53:14 [INFO] PING actualizado para nodo: 18a2c23c-53fa-4ef1-a0c2-ead51c8db20c
+19/07/2025 - 16:53:16 [INFO] PING enviado a 127.0.0.1:17379
+19/07/2025 - 16:53:16 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:53:16 [INFO] PONG recibido de nodo: 18a2c23c-53fa-4ef1-a0c2-ead51c8db20c
+19/07/2025 - 16:53:16 [INFO] PONG recibido de nodo: af542fc2-871d-4f94-9146-23bc4fdefb77
+19/07/2025 - 16:53:18 [INFO] PING actualizado para nodo: af542fc2-871d-4f94-9146-23bc4fdefb77
+19/07/2025 - 16:53:44 [INFO] PING actualizado para nodo: 18a2c23c-53fa-4ef1-a0c2-ead51c8db20c
+19/07/2025 - 16:53:46 [INFO] PING enviado a 127.0.0.1:17379
+19/07/2025 - 16:53:46 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:53:46 [INFO] PONG recibido de nodo: 18a2c23c-53fa-4ef1-a0c2-ead51c8db20c
+19/07/2025 - 16:53:46 [INFO] PONG recibido de nodo: af542fc2-871d-4f94-9146-23bc4fdefb77
+19/07/2025 - 16:53:48 [INFO] PING actualizado para nodo: af542fc2-871d-4f94-9146-23bc4fdefb77
+19/07/2025 - 16:54:14 [INFO] PING actualizado para nodo: 18a2c23c-53fa-4ef1-a0c2-ead51c8db20c
+19/07/2025 - 16:54:16 [INFO] PING enviado a 127.0.0.1:17379
+19/07/2025 - 16:54:16 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:54:16 [INFO] PONG recibido de nodo: 18a2c23c-53fa-4ef1-a0c2-ead51c8db20c
+19/07/2025 - 16:54:16 [INFO] PONG recibido de nodo: af542fc2-871d-4f94-9146-23bc4fdefb77
+19/07/2025 - 16:54:18 [INFO] PING actualizado para nodo: af542fc2-871d-4f94-9146-23bc4fdefb77
+19/07/2025 - 16:54:44 [INFO] PING actualizado para nodo: 18a2c23c-53fa-4ef1-a0c2-ead51c8db20c
+19/07/2025 - 16:54:46 [INFO] PING enviado a 127.0.0.1:17379
+19/07/2025 - 16:54:46 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:54:46 [INFO] PONG recibido de nodo: 18a2c23c-53fa-4ef1-a0c2-ead51c8db20c
+19/07/2025 - 16:54:46 [INFO] PONG recibido de nodo: af542fc2-871d-4f94-9146-23bc4fdefb77
+19/07/2025 - 16:54:48 [INFO] PING actualizado para nodo: af542fc2-871d-4f94-9146-23bc4fdefb77
+19/07/2025 - 16:55:14 [INFO] PING actualizado para nodo: 18a2c23c-53fa-4ef1-a0c2-ead51c8db20c
+19/07/2025 - 16:55:16 [INFO] PING enviado a 127.0.0.1:17379
+19/07/2025 - 16:55:16 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:55:16 [INFO] PONG recibido de nodo: 18a2c23c-53fa-4ef1-a0c2-ead51c8db20c
+19/07/2025 - 16:55:16 [INFO] PONG recibido de nodo: af542fc2-871d-4f94-9146-23bc4fdefb77
+19/07/2025 - 16:55:18 [INFO] PING actualizado para nodo: af542fc2-871d-4f94-9146-23bc4fdefb77
+19/07/2025 - 16:55:44 [INFO] PING actualizado para nodo: 18a2c23c-53fa-4ef1-a0c2-ead51c8db20c
+19/07/2025 - 16:55:46 [INFO] PING enviado a 127.0.0.1:17379
+19/07/2025 - 16:55:46 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:55:46 [INFO] PONG recibido de nodo: 18a2c23c-53fa-4ef1-a0c2-ead51c8db20c
+19/07/2025 - 16:55:46 [INFO] PONG recibido de nodo: af542fc2-871d-4f94-9146-23bc4fdefb77
+19/07/2025 - 16:55:48 [INFO] PING actualizado para nodo: af542fc2-871d-4f94-9146-23bc4fdefb77
+19/07/2025 - 16:56:14 [INFO] PING actualizado para nodo: 18a2c23c-53fa-4ef1-a0c2-ead51c8db20c
+19/07/2025 - 16:56:16 [INFO] PING enviado a 127.0.0.1:17379
+19/07/2025 - 16:56:16 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:56:16 [INFO] PONG recibido de nodo: 18a2c23c-53fa-4ef1-a0c2-ead51c8db20c
+19/07/2025 - 16:56:16 [INFO] PONG recibido de nodo: af542fc2-871d-4f94-9146-23bc4fdefb77
+19/07/2025 - 16:56:18 [INFO] PING actualizado para nodo: af542fc2-871d-4f94-9146-23bc4fdefb77
+19/07/2025 - 16:56:44 [INFO] PING actualizado para nodo: 18a2c23c-53fa-4ef1-a0c2-ead51c8db20c
+19/07/2025 - 16:56:46 [INFO] PING enviado a 127.0.0.1:17379
+19/07/2025 - 16:56:46 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:56:46 [INFO] PONG recibido de nodo: 18a2c23c-53fa-4ef1-a0c2-ead51c8db20c
+19/07/2025 - 16:56:46 [INFO] PONG recibido de nodo: af542fc2-871d-4f94-9146-23bc4fdefb77
+19/07/2025 - 16:56:48 [INFO] PING actualizado para nodo: af542fc2-871d-4f94-9146-23bc4fdefb77
+19/07/2025 - 16:57:14 [INFO] PING actualizado para nodo: 18a2c23c-53fa-4ef1-a0c2-ead51c8db20c
+19/07/2025 - 16:57:16 [INFO] PING enviado a 127.0.0.1:17379
+19/07/2025 - 16:57:16 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:57:16 [INFO] PONG recibido de nodo: 18a2c23c-53fa-4ef1-a0c2-ead51c8db20c
+19/07/2025 - 16:57:16 [INFO] PONG recibido de nodo: af542fc2-871d-4f94-9146-23bc4fdefb77
+19/07/2025 - 16:57:18 [INFO] PING actualizado para nodo: af542fc2-871d-4f94-9146-23bc4fdefb77
+19/07/2025 - 16:58:02 [INFO] Server conectado. Esperando conexiones...
+19/07/2025 - 16:58:02 [INFO] Iniciando replicación con el master: 127.0.0.1:17379
+19/07/2025 - 16:58:02 [INFO] A punto de conectar al nodo maestro: 127.0.0.1:17379
+19/07/2025 - 16:58:02 [INFO] Master creado correctamente.
+19/07/2025 - 16:58:02 [INFO] Nodo creado con ID: b43113e2-5ca1-455c-a182-1521832191b1
+19/07/2025 - 16:58:02 [INFO] Escuchando comandos del master en el puerto de replicacion: 127.0.0.1:7378
+19/07/2025 - 16:58:02 [INFO] Vamos a conectar al nodo master: 127.0.0.1:17379
+19/07/2025 - 16:58:02 [INFO] Conectando al nodo maestro: 127.0.0.1
+19/07/2025 - 16:58:02 [INFO] Conectando al socket del master en 127.0.0.1:17379
+19/07/2025 - 16:58:02 [INFO] Mensaje MEET enviado al master en 127.0.0.1:17379
+19/07/2025 - 16:58:02 [DEBUG] Bytes leídos para el pong del master: 86
+19/07/2025 - 16:58:02 [INFO] PONG recibido del master
+19/07/2025 - 16:58:02 [INFO] Hilo de recepción de mensajes iniciado
+19/07/2025 - 16:58:12 [INFO] Conexion establecida con el nodo maestro: 127.0.0.1:17379
+19/07/2025 - 16:58:12 [INFO] A punto de lanzar el thread del cliente: 1752955092146669100
+19/07/2025 - 16:58:28 [INFO] Conexión establecida
+19/07/2025 - 16:58:28 [INFO] A punto de lanzar el thread del cliente: 1752955108947023200
+19/07/2025 - 16:58:32 [INFO] PING enviado a 127.0.0.1:17379
+19/07/2025 - 16:58:32 [INFO] PONG recibido de nodo: 46aa6d6b-6bdc-44f4-bed4-3ac16d5bf28a
+19/07/2025 - 16:58:35 [INFO] Comando recibido: sadd
+19/07/2025 - 16:58:35 [INFO] Comando recibido: sadd
+19/07/2025 - 16:58:35 [INFO] No se puede ejecutar el comando sadd en un nodo replica
+19/07/2025 - 16:58:40 [INFO] Conexion aceptada
+19/07/2025 - 16:58:40 [INFO] Nodo agregado: ad258e2b-060f-4958-99af-a1965f4912ea
+19/07/2025 - 16:58:49 [INFO] Comando recibido: sadd
+19/07/2025 - 16:58:49 [INFO] Comando recibido: sadd
+19/07/2025 - 16:58:55 [INFO] Comando recibido: smembers
+19/07/2025 - 16:58:55 [INFO] Comando recibido: smembers
+19/07/2025 - 16:58:57 [INFO] PING actualizado para nodo: 46aa6d6b-6bdc-44f4-bed4-3ac16d5bf28a
+19/07/2025 - 16:59:02 [INFO] PING enviado a 127.0.0.1:17379
+19/07/2025 - 16:59:02 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:59:02 [INFO] PONG recibido de nodo: 46aa6d6b-6bdc-44f4-bed4-3ac16d5bf28a
+19/07/2025 - 16:59:02 [INFO] PONG recibido de nodo: ad258e2b-060f-4958-99af-a1965f4912ea
+19/07/2025 - 16:59:10 [INFO] PING actualizado para nodo: ad258e2b-060f-4958-99af-a1965f4912ea
+19/07/2025 - 16:59:27 [INFO] PING actualizado para nodo: 46aa6d6b-6bdc-44f4-bed4-3ac16d5bf28a
+19/07/2025 - 16:59:32 [INFO] PING enviado a 127.0.0.1:17379
+19/07/2025 - 16:59:32 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:59:32 [INFO] PONG recibido de nodo: 46aa6d6b-6bdc-44f4-bed4-3ac16d5bf28a
+19/07/2025 - 16:59:32 [INFO] PONG recibido de nodo: ad258e2b-060f-4958-99af-a1965f4912ea
+19/07/2025 - 16:59:40 [INFO] PING actualizado para nodo: ad258e2b-060f-4958-99af-a1965f4912ea
+19/07/2025 - 16:59:40 [INFO] Comando recibido: meet
+19/07/2025 - 16:59:40 [INFO] Comando recibido: meet
+19/07/2025 - 16:59:40 [DEBUG] Vamos a entrar a star_conection con 127.0.0.1:16389
+19/07/2025 - 16:59:40 [INFO] Conectando al nodo 127.0.0.1:16389
+19/07/2025 - 16:59:40 [INFO] Conexión establecida con el nodo 127.0.0.1:16389
+19/07/2025 - 16:59:40 [DEBUG] Vamos a esperar un PONG del nodo 127.0.0.1:16389
+19/07/2025 - 16:59:40 [DEBUG] Bytes leídos para el pong del master: 164
+19/07/2025 - 16:59:40 [INFO] Mensaje PONG recibido correctamente
+19/07/2025 - 16:59:40 [DEBUG] Vamos a agregar el vecino
+19/07/2025 - 16:59:40 [INFO] Nodo vecino agregado: be90a682-e259-4b0f-8f30-f1691b7ade1a
+19/07/2025 - 16:59:40 [DEBUG] Vamos a lanzar el hilo de recepción de mensajes
+19/07/2025 - 16:59:40 [INFO] Hilo de recepción de mensajes iniciado
+19/07/2025 - 16:59:46 [INFO] Comando recibido: meet
+19/07/2025 - 16:59:46 [INFO] Comando recibido: meet
+19/07/2025 - 16:59:46 [DEBUG] Vamos a entrar a star_conection con 127.0.0.1:16399
+19/07/2025 - 16:59:46 [INFO] Conectando al nodo 127.0.0.1:16399
+19/07/2025 - 16:59:46 [INFO] Conexión establecida con el nodo 127.0.0.1:16399
+19/07/2025 - 16:59:46 [DEBUG] Vamos a esperar un PONG del nodo 127.0.0.1:16399
+19/07/2025 - 16:59:46 [INFO] Conexion aceptada
+19/07/2025 - 16:59:46 [DEBUG] Bytes leídos para el pong del master: 203
+19/07/2025 - 16:59:46 [INFO] Mensaje PONG recibido correctamente
+19/07/2025 - 16:59:46 [DEBUG] Vamos a agregar el vecino
+19/07/2025 - 16:59:46 [INFO] Nodo vecino agregado: 30cfbf55-508d-4439-af2e-ab358d495a33
+19/07/2025 - 16:59:46 [DEBUG] Vamos a lanzar el hilo de recepción de mensajes
+19/07/2025 - 16:59:46 [WARN] Llego un MEET de un nodo ya conocido: 30cfbf55-508d-4439-af2e-ab358d495a33
+19/07/2025 - 16:59:46 [INFO] Hilo de recepción de mensajes iniciado
+19/07/2025 - 16:59:49 [INFO] Comando recibido: neighbors
+19/07/2025 - 16:59:49 [INFO] Comando recibido: neighbors
+19/07/2025 - 16:59:49 [DEBUG] Obteniendo vecinos del nodo
+19/07/2025 - 16:59:49 [DEBUG] Vecinos obtenidos: ["REPLICA OF: 00000000-0000-0000-0000-000000000000 46aa6d6b-6bdc-44f4-bed4-3ac16d5bf28a 127.0.0.1:17379 0-5461 1752955172148 1752955172147 0", "REPLICA OF: 46aa6d6b-6bdc-44f4-bed4-3ac16d5bf28a ad258e2b-060f-4958-99af-a1965f4912ea 127.0.0.1:16377 0-5461 1752955180435 1752955172147 0", "REPLICA OF: 00000000-0000-0000-0000-000000000000 be90a682-e259-4b0f-8f30-f1691b7ade1a 127.0.0.1:16389 5462-10923 1752955180557 1752955180557 0", "REPLICA OF: 00000000-0000-0000-0000-000000000000 30cfbf55-508d-4439-af2e-ab358d495a33 127.0.0.1:16399 10924-16383 1752955186917 1752955186917 0"]
+19/07/2025 - 16:59:49 [INFO] PING actualizado para nodo: be90a682-e259-4b0f-8f30-f1691b7ade1a
+19/07/2025 - 16:59:53 [INFO] PING actualizado para nodo: 30cfbf55-508d-4439-af2e-ab358d495a33
+19/07/2025 - 16:59:57 [INFO] PING actualizado para nodo: 46aa6d6b-6bdc-44f4-bed4-3ac16d5bf28a
+19/07/2025 - 17:00:02 [INFO] PING enviado a 127.0.0.1:17379
+19/07/2025 - 17:00:02 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 17:00:02 [INFO] PING enviado a 127.0.0.1:16389
+19/07/2025 - 17:00:02 [INFO] PING enviado a 127.0.0.1:16399
+19/07/2025 - 17:00:02 [INFO] PONG recibido de nodo: 46aa6d6b-6bdc-44f4-bed4-3ac16d5bf28a
+19/07/2025 - 17:00:02 [INFO] PONG recibido de nodo: ad258e2b-060f-4958-99af-a1965f4912ea
+19/07/2025 - 17:00:02 [INFO] PONG recibido de nodo: be90a682-e259-4b0f-8f30-f1691b7ade1a
+19/07/2025 - 17:00:02 [INFO] PONG recibido de nodo: 30cfbf55-508d-4439-af2e-ab358d495a33
+19/07/2025 - 17:00:03 [ERROR] Hubo un error al leer del socket.
+19/07/2025 - 17:00:03 [WARN] Se ha cerrado la conexion de canales con el cliente 1752955092146669100
+19/07/2025 - 17:00:03 [ERROR] Error leyendo del stream: Se ha forzado la interrupción de una conexión existente por el host remoto. (os error 10054)
+19/07/2025 - 17:00:03 [INFO] El nodo master se ha desconectado, iniciando proceso de promoción
+19/07/2025 - 17:00:03 [INFO] Iniciando proceso de failover
+19/07/2025 - 17:00:03 [INFO] Aumentamos el config_epoch para iniciar la elección: 1
+19/07/2025 - 17:00:03 [INFO] Esperamos un tiempo prudente para que todos los nodos se enteren que el master está caído.
+19/07/2025 - 17:00:10 [INFO] PING actualizado para nodo: ad258e2b-060f-4958-99af-a1965f4912ea
+19/07/2025 - 17:00:19 [INFO] PING actualizado para nodo: be90a682-e259-4b0f-8f30-f1691b7ade1a
+19/07/2025 - 17:00:23 [INFO] PING actualizado para nodo: 30cfbf55-508d-4439-af2e-ab358d495a33
+19/07/2025 - 17:00:32 [WARN] Nodo 127.0.0.1:17379 está desconectado, no se enviará PING
+19/07/2025 - 17:00:32 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 17:00:32 [INFO] PING enviado a 127.0.0.1:16389
+19/07/2025 - 17:00:32 [INFO] PING enviado a 127.0.0.1:16399
+19/07/2025 - 17:00:32 [INFO] PONG recibido de nodo: ad258e2b-060f-4958-99af-a1965f4912ea
+19/07/2025 - 17:00:32 [INFO] PONG recibido de nodo: be90a682-e259-4b0f-8f30-f1691b7ade1a
+19/07/2025 - 17:00:32 [INFO] PONG recibido de nodo: 30cfbf55-508d-4439-af2e-ab358d495a33
+19/07/2025 - 17:00:33 [INFO] Nodo vecino ad258e2b-060f-4958-99af-a1965f4912ea tiene un config_epoch mayor, convirtiéndonos en replica
+19/07/2025 - 17:00:33 [INFO] Conectando al socket del master en 127.0.0.1:17377
+19/07/2025 - 17:00:33 [INFO] Mensaje MEET enviado al master en 127.0.0.1:17377
+19/07/2025 - 17:00:33 [DEBUG] Bytes leídos para el pong del master: 203
+19/07/2025 - 17:00:33 [INFO] PONG recibido del master
+19/07/2025 - 17:00:33 [INFO] PING actualizado para nodo: ad258e2b-060f-4958-99af-a1965f4912ea
+19/07/2025 - 17:00:33 [INFO] Hilo de recepción de mensajes iniciado
+19/07/2025 - 17:00:33 [INFO] Reemplazando master inactivo por uno activo para slots (0, 5461)
+19/07/2025 - 17:00:33 [INFO] Nodo master duplicado removido: 46aa6d6b-6bdc-44f4-bed4-3ac16d5bf28a para slots (0, 5461)
+19/07/2025 - 17:00:34 [INFO] Enviando FAILOVER_AUTH_REQUEST a todos los nodos maestros
+19/07/2025 - 17:00:34 [INFO] Enviado FAILOVER_AUTH_REQUEST a nodo vecino: 127.0.0.1:16377
+19/07/2025 - 17:00:34 [INFO] Enviado FAILOVER_AUTH_REQUEST a nodo vecino: 127.0.0.1:16389
+19/07/2025 - 17:00:34 [INFO] Enviado FAILOVER_AUTH_REQUEST a nodo vecino: 127.0.0.1:16399
+19/07/2025 - 17:00:34 [INFO] VOY A ESPERAR EL ACK o QUE PASE EL TIMEOUT
+19/07/2025 - 17:00:34 [INFO] El master ha cambiado, saliendo del bucle de espera
+19/07/2025 - 17:00:34 [INFO] No se logró promover el nodo a master, reiniciando failover_auth_count 
+19/07/2025 - 17:00:34 [INFO] No se logró promover el nodo a master, esperando NODE_TIME_OUT * 16 para reintentar
+19/07/2025 - 17:00:40 [INFO] PING actualizado para nodo: ad258e2b-060f-4958-99af-a1965f4912ea
+19/07/2025 - 17:00:43 [INFO] Conexion establecida con el nodo maestro: 127.0.0.1:17379
+19/07/2025 - 17:00:43 [INFO] A punto de lanzar el thread del cliente: 1752955243752604400
+19/07/2025 - 17:00:49 [INFO] PING actualizado para nodo: be90a682-e259-4b0f-8f30-f1691b7ade1a
+19/07/2025 - 17:00:53 [INFO] PING actualizado para nodo: 30cfbf55-508d-4439-af2e-ab358d495a33
+19/07/2025 - 17:01:02 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 17:01:02 [INFO] PING enviado a 127.0.0.1:16389
+19/07/2025 - 17:01:02 [INFO] PING enviado a 127.0.0.1:16399
+19/07/2025 - 17:01:02 [INFO] PONG recibido de nodo: ad258e2b-060f-4958-99af-a1965f4912ea
+19/07/2025 - 17:01:02 [INFO] PONG recibido de nodo: be90a682-e259-4b0f-8f30-f1691b7ade1a
+19/07/2025 - 17:01:02 [INFO] PONG recibido de nodo: 30cfbf55-508d-4439-af2e-ab358d495a33
+19/07/2025 - 17:01:06 [INFO] El master ha cambiado, terminado el proceso de failover
+19/07/2025 - 17:01:10 [INFO] PING actualizado para nodo: ad258e2b-060f-4958-99af-a1965f4912ea
+19/07/2025 - 17:01:19 [INFO] PING actualizado para nodo: be90a682-e259-4b0f-8f30-f1691b7ade1a
+19/07/2025 - 17:01:23 [INFO] PING actualizado para nodo: 30cfbf55-508d-4439-af2e-ab358d495a33
+19/07/2025 - 17:01:32 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 17:01:32 [INFO] PING enviado a 127.0.0.1:16389
+19/07/2025 - 17:01:32 [INFO] PING enviado a 127.0.0.1:16399
+19/07/2025 - 17:01:32 [INFO] PONG recibido de nodo: ad258e2b-060f-4958-99af-a1965f4912ea
+19/07/2025 - 17:01:32 [INFO] PONG recibido de nodo: be90a682-e259-4b0f-8f30-f1691b7ade1a
+19/07/2025 - 17:01:32 [INFO] PONG recibido de nodo: 30cfbf55-508d-4439-af2e-ab358d495a33
+19/07/2025 - 17:01:40 [INFO] PING actualizado para nodo: ad258e2b-060f-4958-99af-a1965f4912ea
+19/07/2025 - 17:01:49 [INFO] PING actualizado para nodo: be90a682-e259-4b0f-8f30-f1691b7ade1a
+19/07/2025 - 17:01:53 [INFO] PING actualizado para nodo: 30cfbf55-508d-4439-af2e-ab358d495a33
+19/07/2025 - 17:02:02 [INFO] Comando recibido: sadd
+19/07/2025 - 17:02:02 [INFO] Comando recibido: sadd
+19/07/2025 - 17:02:02 [INFO] No se puede ejecutar el comando sadd en un nodo replica
+19/07/2025 - 17:02:02 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 17:02:02 [INFO] PING enviado a 127.0.0.1:16389
+19/07/2025 - 17:02:02 [INFO] PING enviado a 127.0.0.1:16399
+19/07/2025 - 17:02:02 [INFO] PONG recibido de nodo: ad258e2b-060f-4958-99af-a1965f4912ea
+19/07/2025 - 17:02:02 [INFO] PONG recibido de nodo: be90a682-e259-4b0f-8f30-f1691b7ade1a
+19/07/2025 - 17:02:02 [INFO] PONG recibido de nodo: 30cfbf55-508d-4439-af2e-ab358d495a33
+19/07/2025 - 17:02:07 [ERROR] Hubo un error al leer del socket.
+19/07/2025 - 17:02:07 [WARN] Se ha cerrado la conexion de canales con el cliente 1752955108947023200
+19/07/2025 - 17:02:10 [INFO] PING actualizado para nodo: ad258e2b-060f-4958-99af-a1965f4912ea
+19/07/2025 - 17:02:19 [INFO] PING actualizado para nodo: be90a682-e259-4b0f-8f30-f1691b7ade1a
+19/07/2025 - 17:02:23 [INFO] PING actualizado para nodo: 30cfbf55-508d-4439-af2e-ab358d495a33
+19/07/2025 - 17:02:25 [INFO] Comando recibido: sadd
+19/07/2025 - 17:02:25 [INFO] Comando recibido: sadd
+19/07/2025 - 17:02:32 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 17:02:32 [INFO] PING enviado a 127.0.0.1:16389
+19/07/2025 - 17:02:32 [INFO] PING enviado a 127.0.0.1:16399
+19/07/2025 - 17:02:32 [INFO] PONG recibido de nodo: ad258e2b-060f-4958-99af-a1965f4912ea
+19/07/2025 - 17:02:32 [INFO] PONG recibido de nodo: be90a682-e259-4b0f-8f30-f1691b7ade1a
+19/07/2025 - 17:02:32 [INFO] PONG recibido de nodo: 30cfbf55-508d-4439-af2e-ab358d495a33
+19/07/2025 - 17:02:40 [INFO] PING actualizado para nodo: ad258e2b-060f-4958-99af-a1965f4912ea
+19/07/2025 - 17:02:41 [INFO] Conexión establecida
+19/07/2025 - 17:02:41 [INFO] A punto de lanzar el thread del cliente: 1752955361506421500
+19/07/2025 - 17:02:44 [INFO] Comando recibido: smembers
+19/07/2025 - 17:02:44 [INFO] Comando recibido: smembers
+19/07/2025 - 17:02:48 [INFO] Comando recibido: smembers
+19/07/2025 - 17:02:48 [INFO] Comando recibido: smembers
+19/07/2025 - 17:02:49 [INFO] PING actualizado para nodo: be90a682-e259-4b0f-8f30-f1691b7ade1a
+19/07/2025 - 17:02:53 [INFO] PING actualizado para nodo: 30cfbf55-508d-4439-af2e-ab358d495a33
+19/07/2025 - 17:03:00 [INFO] Comando recibido: sadd
+19/07/2025 - 17:03:00 [INFO] Comando recibido: sadd
+19/07/2025 - 17:03:00 [INFO] No se puede ejecutar el comando sadd en un nodo replica
+19/07/2025 - 17:03:02 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 17:03:02 [INFO] PING enviado a 127.0.0.1:16389
+19/07/2025 - 17:03:02 [INFO] PING enviado a 127.0.0.1:16399
+19/07/2025 - 17:03:02 [INFO] PONG recibido de nodo: ad258e2b-060f-4958-99af-a1965f4912ea
+19/07/2025 - 17:03:02 [INFO] PONG recibido de nodo: be90a682-e259-4b0f-8f30-f1691b7ade1a
+19/07/2025 - 17:03:02 [INFO] PONG recibido de nodo: 30cfbf55-508d-4439-af2e-ab358d495a33
+19/07/2025 - 17:03:09 [ERROR] Hubo un error al leer del socket.
+19/07/2025 - 17:03:09 [WARN] Se ha cerrado la conexion de canales con el cliente 1752955361506421500
+19/07/2025 - 17:03:10 [INFO] PING actualizado para nodo: ad258e2b-060f-4958-99af-a1965f4912ea
+19/07/2025 - 17:03:19 [INFO] PING actualizado para nodo: be90a682-e259-4b0f-8f30-f1691b7ade1a
+19/07/2025 - 17:03:23 [INFO] PING actualizado para nodo: 30cfbf55-508d-4439-af2e-ab358d495a33

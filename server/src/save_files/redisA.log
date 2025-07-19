@@ -1,0 +1,1157 @@
+19/07/2025 - 15:06:56 [INFO] Server conectado. Esperando conexiones...
+19/07/2025 - 15:06:56 [INFO] Abriendo un socket para replicas en 127.0.0.1:17379
+19/07/2025 - 15:06:56 [INFO] Nodo creado con ID: ee6255c8-150b-4e48-9d7d-c9dde8b42280
+19/07/2025 - 15:06:56 [INFO] El nodo es MASTER. Aceptando conexiones de clientes.
+19/07/2025 - 15:07:27 [INFO] Nueva conexión de replica recibida
+19/07/2025 - 15:07:27 [INFO] Termino el handle de la conexion a la replica: Thread { id: ThreadId(6), name: None, .. }
+19/07/2025 - 15:07:27 [INFO] Conexion aceptada para replica nueva
+19/07/2025 - 15:07:27 [INFO] Intentando conectarnos a la replica en 127.0.0.1:7378
+19/07/2025 - 15:07:27 [INFO] Nueva replica agregada: a9ea9bae-8758-4129-8a37-16b610fdf969
+19/07/2025 - 15:07:27 [INFO] PONG enviado a replica
+19/07/2025 - 15:07:35 [INFO] Nueva conexión de replica recibida
+19/07/2025 - 15:07:35 [INFO] Termino el handle de la conexion a la replica: Thread { id: ThreadId(8), name: None, .. }
+19/07/2025 - 15:07:35 [INFO] Conexion aceptada para replica nueva
+19/07/2025 - 15:07:35 [INFO] Intentando conectarnos a la replica en 127.0.0.1:7377
+19/07/2025 - 15:07:35 [INFO] Nueva replica agregada: 46a4ad75-4507-498b-8e23-c933fe7fb17a
+19/07/2025 - 15:07:35 [INFO] PONG enviado a replica
+19/07/2025 - 15:07:37 [INFO] Conectado a la replica en 127.0.0.1:7378
+19/07/2025 - 15:07:45 [INFO] Conectado a la replica en 127.0.0.1:7377
+19/07/2025 - 15:07:57 [INFO] Replica agregada a NeighborNode
+19/07/2025 - 15:07:57 [INFO] PONG enviado a replica
+19/07/2025 - 15:08:05 [INFO] Replica agregada a NeighborNode
+19/07/2025 - 15:08:05 [INFO] PONG enviado a replica
+19/07/2025 - 15:08:21 [INFO] Conexión establecida
+19/07/2025 - 15:08:21 [INFO] A punto de lanzar el thread del cliente: 1752948501050323200
+19/07/2025 - 15:08:26 [INFO] PING enviado a 127.0.0.1:16378
+19/07/2025 - 15:08:26 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 15:08:26 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 15:08:26 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 15:08:27 [INFO] PONG enviado a replica
+19/07/2025 - 15:08:28 [INFO] Comando recibido: neighbors
+19/07/2025 - 15:08:28 [INFO] Comando enviado a la replica
+19/07/2025 - 15:08:28 [INFO] Comando enviado a replica a9ea9bae-8758-4129-8a37-16b610fdf969
+19/07/2025 - 15:08:28 [INFO] Comando enviado a la replica
+19/07/2025 - 15:08:28 [INFO] Comando enviado a replica 46a4ad75-4507-498b-8e23-c933fe7fb17a
+19/07/2025 - 15:08:28 [INFO] Comando recibido: neighbors
+19/07/2025 - 15:08:28 [DEBUG] Obteniendo vecinos del nodo
+19/07/2025 - 15:08:28 [DEBUG] Vecinos obtenidos: ["REPLICA OF: ee6255c8-150b-4e48-9d7d-c9dde8b42280 a9ea9bae-8758-4129-8a37-16b610fdf969 127.0.0.1:16378 0-5461 1752948477049 1752948506300 0", "REPLICA OF: ee6255c8-150b-4e48-9d7d-c9dde8b42280 46a4ad75-4507-498b-8e23-c933fe7fb17a 127.0.0.1:16377 0-5461 1752948485799 1752948506301 0"]
+19/07/2025 - 15:08:28 [INFO] Comando enviado a la replica
+19/07/2025 - 15:08:28 [INFO] Comando enviado a la replica
+19/07/2025 - 15:08:35 [INFO] PONG enviado a replica
+19/07/2025 - 15:08:36 [INFO] Comando recibido: meet
+19/07/2025 - 15:08:36 [INFO] Comando enviado a la replica
+19/07/2025 - 15:08:36 [INFO] Comando enviado a replica a9ea9bae-8758-4129-8a37-16b610fdf969
+19/07/2025 - 15:08:36 [INFO] Comando enviado a la replica
+19/07/2025 - 15:08:36 [INFO] Comando enviado a replica 46a4ad75-4507-498b-8e23-c933fe7fb17a
+19/07/2025 - 15:08:36 [INFO] Comando recibido: meet
+19/07/2025 - 15:08:36 [DEBUG] Vamos a entrar a star_conection con 127.0.0.1:6389
+19/07/2025 - 15:08:36 [INFO] Comando enviado a la replica
+19/07/2025 - 15:08:36 [INFO] Comando enviado a la replica
+19/07/2025 - 15:08:36 [INFO] Conectando al nodo 127.0.0.1:6389
+19/07/2025 - 15:08:36 [INFO] Conexión establecida con el nodo 127.0.0.1:6389
+19/07/2025 - 15:08:36 [DEBUG] Vamos a esperar un PONG del nodo 127.0.0.1:6389
+19/07/2025 - 15:08:36 [DEBUG] Bytes leídos para el pong del master: 50
+19/07/2025 - 15:08:36 [ERROR] Error parseando PONG: Incomplete message - Contenido crudo: -ERR Invalid Command
+
+19/07/2025 - 15:08:45 [INFO] Comando recibido: meet
+19/07/2025 - 15:08:45 [INFO] Comando enviado a la replica
+19/07/2025 - 15:08:45 [INFO] Comando enviado a replica a9ea9bae-8758-4129-8a37-16b610fdf969
+19/07/2025 - 15:08:45 [INFO] Comando enviado a la replica
+19/07/2025 - 15:08:45 [INFO] Comando enviado a replica 46a4ad75-4507-498b-8e23-c933fe7fb17a
+19/07/2025 - 15:08:45 [INFO] Comando recibido: meet
+19/07/2025 - 15:08:45 [DEBUG] Vamos a entrar a star_conection con 127.0.0.1:16389
+19/07/2025 - 15:08:45 [INFO] Comando enviado a la replica
+19/07/2025 - 15:08:45 [INFO] Comando enviado a la replica
+19/07/2025 - 15:08:45 [INFO] Conectando al nodo 127.0.0.1:16389
+19/07/2025 - 15:08:45 [INFO] Conexión establecida con el nodo 127.0.0.1:16389
+19/07/2025 - 15:08:45 [DEBUG] Vamos a esperar un PONG del nodo 127.0.0.1:16389
+19/07/2025 - 15:08:45 [DEBUG] Bytes leídos para el pong del master: 125
+19/07/2025 - 15:08:45 [INFO] Mensaje PONG recibido correctamente
+19/07/2025 - 15:08:45 [DEBUG] Vamos a agregar el vecino
+19/07/2025 - 15:08:45 [INFO] Nodo vecino agregado: cd8db03f-645d-4034-a178-f56ee4ca5532
+19/07/2025 - 15:08:45 [DEBUG] Vamos a lanzar el hilo de recepción de mensajes
+19/07/2025 - 15:08:45 [INFO] Hilo de recepción de mensajes iniciado
+19/07/2025 - 15:08:48 [INFO] Comando recibido: neighbors
+19/07/2025 - 15:08:48 [INFO] Comando enviado a la replica
+19/07/2025 - 15:08:48 [INFO] Comando enviado a replica a9ea9bae-8758-4129-8a37-16b610fdf969
+19/07/2025 - 15:08:48 [INFO] Comando enviado a la replica
+19/07/2025 - 15:08:48 [INFO] Comando enviado a replica 46a4ad75-4507-498b-8e23-c933fe7fb17a
+19/07/2025 - 15:08:48 [INFO] Comando recibido: neighbors
+19/07/2025 - 15:08:48 [DEBUG] Obteniendo vecinos del nodo
+19/07/2025 - 15:08:48 [DEBUG] Vecinos obtenidos: ["REPLICA OF: ee6255c8-150b-4e48-9d7d-c9dde8b42280 a9ea9bae-8758-4129-8a37-16b610fdf969 127.0.0.1:16378 0-5461 1752948477049 1752948506300 0", "REPLICA OF: ee6255c8-150b-4e48-9d7d-c9dde8b42280 46a4ad75-4507-498b-8e23-c933fe7fb17a 127.0.0.1:16377 0-5461 1752948485799 1752948506301 0", "REPLICA OF: 00000000-0000-0000-0000-000000000000 cd8db03f-645d-4034-a178-f56ee4ca5532 127.0.0.1:16389 5462-10923 1752948525652 1752948525652 0"]
+19/07/2025 - 15:08:48 [INFO] Comando enviado a la replica
+19/07/2025 - 15:08:48 [INFO] Comando enviado a la replica
+19/07/2025 - 15:08:56 [INFO] Comando recibido: meet
+19/07/2025 - 15:08:56 [INFO] Comando enviado a la replica
+19/07/2025 - 15:08:56 [INFO] Comando enviado a replica a9ea9bae-8758-4129-8a37-16b610fdf969
+19/07/2025 - 15:08:56 [INFO] Comando enviado a la replica
+19/07/2025 - 15:08:56 [INFO] Comando enviado a replica 46a4ad75-4507-498b-8e23-c933fe7fb17a
+19/07/2025 - 15:08:56 [INFO] Comando recibido: meet
+19/07/2025 - 15:08:56 [DEBUG] Vamos a entrar a star_conection con 127.0.0.1:16399
+19/07/2025 - 15:08:56 [INFO] Comando enviado a la replica
+19/07/2025 - 15:08:56 [INFO] Comando enviado a la replica
+19/07/2025 - 15:08:56 [INFO] Conectando al nodo 127.0.0.1:16399
+19/07/2025 - 15:08:56 [INFO] Conexión establecida con el nodo 127.0.0.1:16399
+19/07/2025 - 15:08:56 [DEBUG] Vamos a esperar un PONG del nodo 127.0.0.1:16399
+19/07/2025 - 15:08:56 [DEBUG] Bytes leídos para el pong del master: 125
+19/07/2025 - 15:08:56 [INFO] Mensaje PONG recibido correctamente
+19/07/2025 - 15:08:56 [DEBUG] Vamos a agregar el vecino
+19/07/2025 - 15:08:56 [INFO] Nodo vecino agregado: b4218fa3-ae56-4151-a5ac-d48fd345e0b7
+19/07/2025 - 15:08:56 [DEBUG] Vamos a lanzar el hilo de recepción de mensajes
+19/07/2025 - 15:08:56 [INFO] Hilo de recepción de mensajes iniciado
+19/07/2025 - 15:08:56 [INFO] PING enviado a 127.0.0.1:16378
+19/07/2025 - 15:08:56 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 15:08:56 [INFO] PING enviado a 127.0.0.1:16389
+19/07/2025 - 15:08:56 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 15:08:56 [INFO] PING enviado a 127.0.0.1:16399
+19/07/2025 - 15:08:56 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 15:08:57 [INFO] PONG enviado a replica
+19/07/2025 - 15:09:00 [INFO] Comando recibido: neighbors
+19/07/2025 - 15:09:00 [INFO] Comando enviado a la replica
+19/07/2025 - 15:09:00 [INFO] Comando enviado a replica a9ea9bae-8758-4129-8a37-16b610fdf969
+19/07/2025 - 15:09:00 [INFO] Comando enviado a la replica
+19/07/2025 - 15:09:00 [INFO] Comando enviado a replica 46a4ad75-4507-498b-8e23-c933fe7fb17a
+19/07/2025 - 15:09:00 [INFO] Comando recibido: neighbors
+19/07/2025 - 15:09:00 [DEBUG] Obteniendo vecinos del nodo
+19/07/2025 - 15:09:00 [DEBUG] Vecinos obtenidos: ["REPLICA OF: ee6255c8-150b-4e48-9d7d-c9dde8b42280 a9ea9bae-8758-4129-8a37-16b610fdf969 127.0.0.1:16378 0-5461 1752948477049 1752948536302 0", "REPLICA OF: ee6255c8-150b-4e48-9d7d-c9dde8b42280 46a4ad75-4507-498b-8e23-c933fe7fb17a 127.0.0.1:16377 0-5461 1752948485799 1752948536302 0", "REPLICA OF: 00000000-0000-0000-0000-000000000000 cd8db03f-645d-4034-a178-f56ee4ca5532 127.0.0.1:16389 5462-10923 1752948525652 1752948536302 0", "REPLICA OF: 00000000-0000-0000-0000-000000000000 b4218fa3-ae56-4151-a5ac-d48fd345e0b7 127.0.0.1:16399 10924-16383 1752948536212 1752948536303 0"]
+19/07/2025 - 15:09:00 [INFO] Comando enviado a la replica
+19/07/2025 - 15:09:00 [INFO] Comando enviado a la replica
+19/07/2025 - 15:09:01 [INFO] PING actualizado para nodo: b4218fa3-ae56-4151-a5ac-d48fd345e0b7
+19/07/2025 - 15:09:05 [WARN] Se ha cerrado la conexion con el cliente.
+19/07/2025 - 15:09:05 [INFO] Cliente 1752948501050323200 desconectado. Direccion: 127.0.0.1:54561
+19/07/2025 - 15:09:05 [INFO] PONG enviado a replica
+19/07/2025 - 15:09:14 [INFO] PING actualizado para nodo: cd8db03f-645d-4034-a178-f56ee4ca5532
+19/07/2025 - 15:09:26 [INFO] PING enviado a 127.0.0.1:16378
+19/07/2025 - 15:09:26 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 15:09:26 [INFO] PING enviado a 127.0.0.1:16389
+19/07/2025 - 15:09:26 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 15:09:26 [INFO] PING enviado a 127.0.0.1:16399
+19/07/2025 - 15:09:26 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 15:09:27 [INFO] PONG enviado a replica
+19/07/2025 - 15:09:31 [INFO] PING actualizado para nodo: b4218fa3-ae56-4151-a5ac-d48fd345e0b7
+19/07/2025 - 15:09:35 [INFO] PONG enviado a replica
+19/07/2025 - 15:09:44 [INFO] PING actualizado para nodo: cd8db03f-645d-4034-a178-f56ee4ca5532
+19/07/2025 - 15:09:56 [INFO] PING enviado a 127.0.0.1:16378
+19/07/2025 - 15:09:56 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 15:09:56 [INFO] PING enviado a 127.0.0.1:16389
+19/07/2025 - 15:09:56 [INFO] PING enviado a 127.0.0.1:16399
+19/07/2025 - 15:09:56 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 15:09:56 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 15:09:57 [INFO] PONG enviado a replica
+19/07/2025 - 15:10:01 [INFO] PING actualizado para nodo: b4218fa3-ae56-4151-a5ac-d48fd345e0b7
+19/07/2025 - 15:10:05 [INFO] PONG enviado a replica
+19/07/2025 - 15:10:14 [INFO] PING actualizado para nodo: cd8db03f-645d-4034-a178-f56ee4ca5532
+19/07/2025 - 15:10:26 [INFO] PING enviado a 127.0.0.1:16378
+19/07/2025 - 15:10:26 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 15:10:26 [INFO] PING enviado a 127.0.0.1:16389
+19/07/2025 - 15:10:26 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 15:10:26 [INFO] PING enviado a 127.0.0.1:16399
+19/07/2025 - 15:10:26 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 15:10:27 [INFO] PONG enviado a replica
+19/07/2025 - 15:10:31 [INFO] PING actualizado para nodo: b4218fa3-ae56-4151-a5ac-d48fd345e0b7
+19/07/2025 - 15:10:35 [INFO] PONG enviado a replica
+19/07/2025 - 15:10:37 [ERROR] Error leyendo del stream: Se ha forzado la interrupción de una conexión existente por el host remoto. (os error 10054)
+19/07/2025 - 15:10:37 [INFO] Nodo vecino en la dirección 127.0.0.1:16399 se ha desconectado
+19/07/2025 - 15:10:38 [ERROR] Error leyendo del stream: Se ha forzado la interrupción de una conexión existente por el host remoto. (os error 10054)
+19/07/2025 - 15:10:38 [INFO] Nodo vecino en la dirección 127.0.0.1:16389 se ha desconectado
+19/07/2025 - 15:10:41 [ERROR] Error al leer del stream: Se ha forzado la interrupción de una conexión existente por el host remoto. (os error 10054)
+19/07/2025 - 15:10:51 [ERROR] Error al leer del stream: Se ha forzado la interrupción de una conexión existente por el host remoto. (os error 10054)
+19/07/2025 - 15:30:21 [INFO] Server conectado. Esperando conexiones...
+19/07/2025 - 15:30:21 [INFO] Abriendo un socket para replicas en 127.0.0.1:17379
+19/07/2025 - 15:30:21 [INFO] Nodo creado con ID: c68d8300-02bf-4abf-a76c-ab313eb0caf9
+19/07/2025 - 15:30:21 [INFO] El nodo es MASTER. Aceptando conexiones de clientes.
+19/07/2025 - 15:30:27 [INFO] Nueva conexión de replica recibida
+19/07/2025 - 15:30:27 [INFO] Termino el handle de la conexion a la replica: Thread { id: ThreadId(6), name: None, .. }
+19/07/2025 - 15:30:27 [INFO] Conexion aceptada para replica nueva
+19/07/2025 - 15:30:27 [INFO] Intentando conectarnos a la replica en 127.0.0.1:7378
+19/07/2025 - 15:30:27 [INFO] Nueva replica agregada: 69a17aeb-5b35-43ed-8854-99cf0d8ad95b
+19/07/2025 - 15:30:27 [INFO] PONG enviado a replica
+19/07/2025 - 15:30:30 [INFO] Nueva conexión de replica recibida
+19/07/2025 - 15:30:30 [INFO] Termino el handle de la conexion a la replica: Thread { id: ThreadId(8), name: None, .. }
+19/07/2025 - 15:30:30 [INFO] Conexion aceptada para replica nueva
+19/07/2025 - 15:30:30 [INFO] Intentando conectarnos a la replica en 127.0.0.1:7377
+19/07/2025 - 15:30:30 [INFO] Nueva replica agregada: ee2cde4f-00fe-4561-b0d5-9ba2cb6cb9f4
+19/07/2025 - 15:30:30 [INFO] PONG enviado a replica
+19/07/2025 - 15:30:37 [INFO] Conectado a la replica en 127.0.0.1:7378
+19/07/2025 - 15:30:40 [INFO] Conectado a la replica en 127.0.0.1:7377
+19/07/2025 - 15:30:49 [INFO] Conexión establecida
+19/07/2025 - 15:30:49 [INFO] A punto de lanzar el thread del cliente: 1752949849871227800
+19/07/2025 - 15:30:57 [INFO] Replica agregada a NeighborNode
+19/07/2025 - 15:30:57 [INFO] PONG enviado a replica
+19/07/2025 - 15:30:58 [INFO] Comando recibido: sadd
+19/07/2025 - 15:30:58 [INFO] Comando enviado a la replica
+19/07/2025 - 15:30:58 [INFO] Comando enviado a replica 69a17aeb-5b35-43ed-8854-99cf0d8ad95b
+19/07/2025 - 15:30:58 [INFO] Comando enviado a la replica
+19/07/2025 - 15:30:58 [INFO] Comando enviado a replica ee2cde4f-00fe-4561-b0d5-9ba2cb6cb9f4
+19/07/2025 - 15:30:58 [INFO] Comando recibido: sadd
+19/07/2025 - 15:30:58 [INFO] Comando enviado a la replica
+19/07/2025 - 15:30:58 [INFO] Comando enviado a la replica
+19/07/2025 - 15:31:00 [INFO] Replica agregada a NeighborNode
+19/07/2025 - 15:31:00 [INFO] PONG enviado a replica
+19/07/2025 - 15:31:21 [INFO] Comando de canal recibido: subscribe
+19/07/2025 - 15:31:21 [INFO] PING enviado a 127.0.0.1:16378
+19/07/2025 - 15:31:21 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 15:31:21 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 15:31:21 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 15:31:27 [INFO] PONG enviado a replica
+19/07/2025 - 15:31:30 [INFO] Comando recibido: sadd
+19/07/2025 - 15:31:30 [INFO] Comando enviado a la replica
+19/07/2025 - 15:31:30 [INFO] Comando enviado a replica 69a17aeb-5b35-43ed-8854-99cf0d8ad95b
+19/07/2025 - 15:31:30 [INFO] Comando enviado a la replica
+19/07/2025 - 15:31:30 [INFO] Comando enviado a replica ee2cde4f-00fe-4561-b0d5-9ba2cb6cb9f4
+19/07/2025 - 15:31:30 [INFO] Comando recibido: sadd
+19/07/2025 - 15:31:30 [INFO] Comando enviado a la replica
+19/07/2025 - 15:31:30 [INFO] Comando enviado a la replica
+19/07/2025 - 15:31:30 [INFO] PONG enviado a replica
+19/07/2025 - 15:31:41 [INFO] Comando recibido: smembers
+19/07/2025 - 15:31:41 [INFO] Comando enviado a la replica
+19/07/2025 - 15:31:41 [INFO] Comando enviado a replica 69a17aeb-5b35-43ed-8854-99cf0d8ad95b
+19/07/2025 - 15:31:41 [INFO] Comando enviado a la replica
+19/07/2025 - 15:31:41 [INFO] Comando enviado a replica ee2cde4f-00fe-4561-b0d5-9ba2cb6cb9f4
+19/07/2025 - 15:31:41 [INFO] Comando recibido: smembers
+19/07/2025 - 15:31:41 [INFO] Comando enviado a la replica
+19/07/2025 - 15:31:41 [INFO] Comando enviado a la replica
+19/07/2025 - 15:31:51 [INFO] PING enviado a 127.0.0.1:16378
+19/07/2025 - 15:31:51 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 15:31:51 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 15:31:51 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 15:31:57 [INFO] PONG enviado a replica
+19/07/2025 - 15:32:00 [INFO] PONG enviado a replica
+19/07/2025 - 15:32:21 [INFO] PING enviado a 127.0.0.1:16378
+19/07/2025 - 15:32:21 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 15:32:21 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 15:32:21 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 15:32:27 [INFO] PONG enviado a replica
+19/07/2025 - 15:32:30 [INFO] PONG enviado a replica
+19/07/2025 - 15:32:37 [INFO] Comando recibido: exiy
+19/07/2025 - 15:32:37 [INFO] Comando enviado a la replica
+19/07/2025 - 15:32:37 [INFO] Comando enviado a replica 69a17aeb-5b35-43ed-8854-99cf0d8ad95b
+19/07/2025 - 15:32:37 [INFO] Comando enviado a la replica
+19/07/2025 - 15:32:37 [INFO] Comando enviado a replica ee2cde4f-00fe-4561-b0d5-9ba2cb6cb9f4
+19/07/2025 - 15:32:37 [INFO] Comando recibido: exiy
+19/07/2025 - 15:32:37 [INFO] Comando enviado a la replica
+19/07/2025 - 15:32:37 [INFO] Comando enviado a la replica
+19/07/2025 - 15:32:41 [WARN] Se ha cerrado la conexion de canales con el cliente 1752949849871227800
+19/07/2025 - 15:32:51 [INFO] PING enviado a 127.0.0.1:16378
+19/07/2025 - 15:32:51 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 15:32:51 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 15:32:51 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 15:32:53 [ERROR] Error al leer del stream: Se ha forzado la interrupción de una conexión existente por el host remoto. (os error 10054)
+19/07/2025 - 15:32:55 [ERROR] Error al leer del stream: Se ha forzado la interrupción de una conexión existente por el host remoto. (os error 10054)
+19/07/2025 - 15:38:15 [INFO] Server conectado. Esperando conexiones...
+19/07/2025 - 15:38:15 [INFO] Abriendo un socket para replicas en 127.0.0.1:17379
+19/07/2025 - 15:38:15 [INFO] Nodo creado con ID: 1148abb2-2257-499c-a2b7-9bcd96efd478
+19/07/2025 - 15:38:15 [INFO] El nodo es MASTER. Aceptando conexiones de clientes.
+19/07/2025 - 15:38:30 [INFO] Conexión establecida
+19/07/2025 - 15:38:30 [INFO] A punto de lanzar el thread del cliente: 1752950310853591600
+19/07/2025 - 15:38:38 [INFO] Comando de canal recibido: subscribe
+19/07/2025 - 15:38:42 [INFO] Comando recibido: sadd
+19/07/2025 - 15:38:42 [INFO] Comando recibido: sadd
+19/07/2025 - 15:39:29 [ERROR] Hubo un error al leer del socket.
+19/07/2025 - 15:39:29 [WARN] Se ha cerrado la conexion de canales con el cliente 1752950310853591600
+19/07/2025 - 15:39:33 [INFO] Server conectado. Esperando conexiones...
+19/07/2025 - 15:39:33 [INFO] Abriendo un socket para replicas en 127.0.0.1:17379
+19/07/2025 - 15:39:33 [INFO] Nodo creado con ID: 5e6bb8a2-1074-4aa0-8cd1-aaddf2d69f41
+19/07/2025 - 15:39:33 [INFO] El nodo es MASTER. Aceptando conexiones de clientes.
+19/07/2025 - 15:39:44 [INFO] Conexión establecida
+19/07/2025 - 15:39:44 [INFO] A punto de lanzar el thread del cliente: 1752950384005816600
+19/07/2025 - 15:39:48 [INFO] Comando de canal recibido: subscribe
+19/07/2025 - 15:40:00 [INFO] Comando recibido: sadd
+19/07/2025 - 15:40:00 [INFO] Comando recibido: sadd
+19/07/2025 - 15:40:19 [INFO] Comando recibido: smembers
+19/07/2025 - 15:40:19 [INFO] Comando recibido: smembers
+19/07/2025 - 15:40:22 [WARN] Se ha cerrado la conexion de canales con el cliente 1752950384005816600
+19/07/2025 - 15:43:57 [INFO] Server conectado. Esperando conexiones...
+19/07/2025 - 15:43:57 [INFO] Abriendo un socket para replicas en 127.0.0.1:17379
+19/07/2025 - 15:43:57 [INFO] Nodo creado con ID: b004c856-b2be-40ff-a2a5-e043375454db
+19/07/2025 - 15:43:57 [INFO] El nodo es MASTER. Aceptando conexiones de clientes.
+19/07/2025 - 15:44:00 [INFO] Nueva conexión de replica recibida
+19/07/2025 - 15:44:00 [INFO] Termino el handle de la conexion a la replica: Thread { id: ThreadId(6), name: None, .. }
+19/07/2025 - 15:44:00 [INFO] Conexion aceptada para replica nueva
+19/07/2025 - 15:44:00 [INFO] Intentando conectarnos a la replica en 127.0.0.1:7378
+19/07/2025 - 15:44:00 [INFO] Nueva replica agregada: ee98192f-19cf-4dbb-bfbb-01604f22505d
+19/07/2025 - 15:44:00 [INFO] PONG enviado a replica
+19/07/2025 - 15:44:03 [INFO] Nueva conexión de replica recibida
+19/07/2025 - 15:44:03 [INFO] Termino el handle de la conexion a la replica: Thread { id: ThreadId(8), name: None, .. }
+19/07/2025 - 15:44:03 [INFO] Conexion aceptada para replica nueva
+19/07/2025 - 15:44:03 [INFO] Intentando conectarnos a la replica en 127.0.0.1:7377
+19/07/2025 - 15:44:03 [INFO] Nueva replica agregada: 7b2a8fa4-952e-4fc4-814f-3da6a6586c1e
+19/07/2025 - 15:44:03 [INFO] PONG enviado a replica
+19/07/2025 - 15:44:10 [INFO] Conectado a la replica en 127.0.0.1:7378
+19/07/2025 - 15:44:13 [INFO] Conectado a la replica en 127.0.0.1:7377
+19/07/2025 - 15:44:30 [INFO] Replica agregada a NeighborNode
+19/07/2025 - 15:44:30 [INFO] PONG enviado a replica
+19/07/2025 - 15:44:32 [INFO] Conexión establecida
+19/07/2025 - 15:44:32 [INFO] A punto de lanzar el thread del cliente: 1752950672973200200
+19/07/2025 - 15:44:33 [INFO] Replica agregada a NeighborNode
+19/07/2025 - 15:44:33 [INFO] PONG enviado a replica
+19/07/2025 - 15:44:40 [INFO] Comando recibido: neighbors
+19/07/2025 - 15:44:40 [INFO] Comando enviado a la replica
+19/07/2025 - 15:44:40 [INFO] Comando enviado a replica ee98192f-19cf-4dbb-bfbb-01604f22505d
+19/07/2025 - 15:44:40 [INFO] Comando enviado a la replica
+19/07/2025 - 15:44:40 [INFO] Comando enviado a replica 7b2a8fa4-952e-4fc4-814f-3da6a6586c1e
+19/07/2025 - 15:44:40 [INFO] Comando recibido: neighbors
+19/07/2025 - 15:44:40 [DEBUG] Obteniendo vecinos del nodo
+19/07/2025 - 15:44:40 [DEBUG] Vecinos obtenidos: ["REPLICA OF: b004c856-b2be-40ff-a2a5-e043375454db ee98192f-19cf-4dbb-bfbb-01604f22505d 127.0.0.1:16378 0-5461 1752950670566 1752950670566 0", "REPLICA OF: b004c856-b2be-40ff-a2a5-e043375454db 7b2a8fa4-952e-4fc4-814f-3da6a6586c1e 127.0.0.1:16377 0-5461 1752950673061 1752950673061 0"]
+19/07/2025 - 15:44:40 [INFO] Comando enviado a la replica
+19/07/2025 - 15:44:40 [INFO] Comando enviado a la replica
+19/07/2025 - 15:44:49 [INFO] Comando recibido: meet
+19/07/2025 - 15:44:49 [INFO] Comando enviado a la replica
+19/07/2025 - 15:44:49 [INFO] Comando enviado a replica ee98192f-19cf-4dbb-bfbb-01604f22505d
+19/07/2025 - 15:44:49 [INFO] Comando enviado a la replica
+19/07/2025 - 15:44:49 [INFO] Comando enviado a replica 7b2a8fa4-952e-4fc4-814f-3da6a6586c1e
+19/07/2025 - 15:44:49 [INFO] Comando recibido: meet
+19/07/2025 - 15:44:49 [DEBUG] Vamos a entrar a star_conection con 127.0.0.1:16389
+19/07/2025 - 15:44:49 [INFO] Comando enviado a la replica
+19/07/2025 - 15:44:49 [INFO] Comando enviado a la replica
+19/07/2025 - 15:44:49 [INFO] Conectando al nodo 127.0.0.1:16389
+19/07/2025 - 15:44:49 [INFO] Conexión establecida con el nodo 127.0.0.1:16389
+19/07/2025 - 15:44:49 [DEBUG] Vamos a esperar un PONG del nodo 127.0.0.1:16389
+19/07/2025 - 15:44:49 [DEBUG] Bytes leídos para el pong del master: 125
+19/07/2025 - 15:44:49 [INFO] Mensaje PONG recibido correctamente
+19/07/2025 - 15:44:49 [DEBUG] Vamos a agregar el vecino
+19/07/2025 - 15:44:49 [INFO] Nodo vecino agregado: 2933a19f-43c4-44ad-833a-c65276fabb58
+19/07/2025 - 15:44:49 [DEBUG] Vamos a lanzar el hilo de recepción de mensajes
+19/07/2025 - 15:44:49 [INFO] Hilo de recepción de mensajes iniciado
+19/07/2025 - 15:44:55 [INFO] Comando recibido: meet
+19/07/2025 - 15:44:55 [INFO] Comando enviado a la replica
+19/07/2025 - 15:44:55 [INFO] Comando enviado a replica ee98192f-19cf-4dbb-bfbb-01604f22505d
+19/07/2025 - 15:44:55 [INFO] Comando enviado a la replica
+19/07/2025 - 15:44:55 [INFO] Comando enviado a replica 7b2a8fa4-952e-4fc4-814f-3da6a6586c1e
+19/07/2025 - 15:44:55 [INFO] Comando recibido: meet
+19/07/2025 - 15:44:55 [DEBUG] Vamos a entrar a star_conection con 127.0.0.1:16399
+19/07/2025 - 15:44:55 [INFO] Comando enviado a la replica
+19/07/2025 - 15:44:55 [INFO] Comando enviado a la replica
+19/07/2025 - 15:44:55 [INFO] Conectando al nodo 127.0.0.1:16399
+19/07/2025 - 15:44:55 [INFO] Conexión establecida con el nodo 127.0.0.1:16399
+19/07/2025 - 15:44:55 [DEBUG] Vamos a esperar un PONG del nodo 127.0.0.1:16399
+19/07/2025 - 15:44:55 [DEBUG] Bytes leídos para el pong del master: 125
+19/07/2025 - 15:44:55 [INFO] Mensaje PONG recibido correctamente
+19/07/2025 - 15:44:55 [DEBUG] Vamos a agregar el vecino
+19/07/2025 - 15:44:55 [INFO] Nodo vecino agregado: 32c9cd82-f951-414e-b3e6-d5f46e7a0cc4
+19/07/2025 - 15:44:55 [DEBUG] Vamos a lanzar el hilo de recepción de mensajes
+19/07/2025 - 15:44:55 [INFO] Hilo de recepción de mensajes iniciado
+19/07/2025 - 15:44:57 [INFO] PING enviado a 127.0.0.1:16378
+19/07/2025 - 15:44:57 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 15:44:57 [INFO] PING enviado a 127.0.0.1:16389
+19/07/2025 - 15:44:57 [INFO] PING enviado a 127.0.0.1:16399
+19/07/2025 - 15:44:57 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 15:44:57 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 15:45:00 [INFO] Comando recibido: neighbors
+19/07/2025 - 15:45:00 [INFO] Comando enviado a la replica
+19/07/2025 - 15:45:00 [INFO] Comando enviado a replica ee98192f-19cf-4dbb-bfbb-01604f22505d
+19/07/2025 - 15:45:00 [INFO] Comando enviado a la replica
+19/07/2025 - 15:45:00 [INFO] Comando enviado a replica 7b2a8fa4-952e-4fc4-814f-3da6a6586c1e
+19/07/2025 - 15:45:00 [INFO] Comando recibido: neighbors
+19/07/2025 - 15:45:00 [DEBUG] Obteniendo vecinos del nodo
+19/07/2025 - 15:45:00 [DEBUG] Vecinos obtenidos: ["REPLICA OF: b004c856-b2be-40ff-a2a5-e043375454db ee98192f-19cf-4dbb-bfbb-01604f22505d 127.0.0.1:16378 0-5461 1752950670566 1752950697833 0", "REPLICA OF: b004c856-b2be-40ff-a2a5-e043375454db 7b2a8fa4-952e-4fc4-814f-3da6a6586c1e 127.0.0.1:16377 0-5461 1752950673061 1752950697834 0", "REPLICA OF: 00000000-0000-0000-0000-000000000000 2933a19f-43c4-44ad-833a-c65276fabb58 127.0.0.1:16389 5462-10923 1752950689247 1752950697834 0", "REPLICA OF: 00000000-0000-0000-0000-000000000000 32c9cd82-f951-414e-b3e6-d5f46e7a0cc4 127.0.0.1:16399 10924-16383 1752950695527 1752950697834 0"]
+19/07/2025 - 15:45:00 [INFO] Comando enviado a la replica
+19/07/2025 - 15:45:00 [INFO] Comando enviado a la replica
+19/07/2025 - 15:45:00 [INFO] PONG enviado a replica
+19/07/2025 - 15:45:03 [INFO] PONG enviado a replica
+19/07/2025 - 15:45:06 [INFO] PING actualizado para nodo: 2933a19f-43c4-44ad-833a-c65276fabb58
+19/07/2025 - 15:45:09 [INFO] Comando de canal recibido: subscribe
+19/07/2025 - 15:45:10 [INFO] PING actualizado para nodo: 32c9cd82-f951-414e-b3e6-d5f46e7a0cc4
+19/07/2025 - 15:45:26 [INFO] Conexión establecida
+19/07/2025 - 15:45:26 [INFO] A punto de lanzar el thread del cliente: 1752950726877279400
+19/07/2025 - 15:45:27 [INFO] PING enviado a 127.0.0.1:16378
+19/07/2025 - 15:45:27 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 15:45:27 [INFO] PING enviado a 127.0.0.1:16389
+19/07/2025 - 15:45:27 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 15:45:27 [INFO] PING enviado a 127.0.0.1:16399
+19/07/2025 - 15:45:27 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 15:45:30 [INFO] PONG enviado a replica
+19/07/2025 - 15:45:32 [INFO] Comando de canal recibido: publish
+19/07/2025 - 15:45:33 [INFO] PONG enviado a replica
+19/07/2025 - 15:45:36 [INFO] PING actualizado para nodo: 2933a19f-43c4-44ad-833a-c65276fabb58
+19/07/2025 - 15:45:40 [INFO] PING actualizado para nodo: 32c9cd82-f951-414e-b3e6-d5f46e7a0cc4
+19/07/2025 - 15:45:57 [INFO] PING enviado a 127.0.0.1:16378
+19/07/2025 - 15:45:57 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 15:45:57 [INFO] PING enviado a 127.0.0.1:16389
+19/07/2025 - 15:45:57 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 15:45:57 [INFO] PING enviado a 127.0.0.1:16399
+19/07/2025 - 15:45:57 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 15:46:00 [INFO] PONG enviado a replica
+19/07/2025 - 15:46:03 [INFO] PONG enviado a replica
+19/07/2025 - 15:46:06 [INFO] PING actualizado para nodo: 2933a19f-43c4-44ad-833a-c65276fabb58
+19/07/2025 - 15:46:10 [INFO] PING actualizado para nodo: 32c9cd82-f951-414e-b3e6-d5f46e7a0cc4
+19/07/2025 - 15:46:27 [INFO] PING enviado a 127.0.0.1:16378
+19/07/2025 - 15:46:27 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 15:46:27 [INFO] PING enviado a 127.0.0.1:16389
+19/07/2025 - 15:46:27 [INFO] PING enviado a 127.0.0.1:16399
+19/07/2025 - 15:46:27 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 15:46:27 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 15:46:30 [INFO] PONG enviado a replica
+19/07/2025 - 15:46:33 [INFO] PONG enviado a replica
+19/07/2025 - 15:46:36 [INFO] PING actualizado para nodo: 2933a19f-43c4-44ad-833a-c65276fabb58
+19/07/2025 - 15:46:40 [INFO] PING actualizado para nodo: 32c9cd82-f951-414e-b3e6-d5f46e7a0cc4
+19/07/2025 - 15:46:45 [WARN] Se ha cerrado la conexion de canales con el cliente 1752950672973200200
+19/07/2025 - 15:46:57 [INFO] PING enviado a 127.0.0.1:16378
+19/07/2025 - 15:46:57 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 15:46:57 [INFO] PING enviado a 127.0.0.1:16389
+19/07/2025 - 15:46:57 [INFO] PING enviado a 127.0.0.1:16399
+19/07/2025 - 15:46:57 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 15:46:57 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 15:47:00 [INFO] PONG enviado a replica
+19/07/2025 - 15:47:03 [INFO] PONG enviado a replica
+19/07/2025 - 15:47:06 [INFO] PING actualizado para nodo: 2933a19f-43c4-44ad-833a-c65276fabb58
+19/07/2025 - 15:47:10 [INFO] PING actualizado para nodo: 32c9cd82-f951-414e-b3e6-d5f46e7a0cc4
+19/07/2025 - 15:47:22 [INFO] Comando de canal recibido: subscribe
+19/07/2025 - 15:47:27 [INFO] PING enviado a 127.0.0.1:16378
+19/07/2025 - 15:47:27 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 15:47:27 [INFO] PING enviado a 127.0.0.1:16389
+19/07/2025 - 15:47:27 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 15:47:27 [INFO] PING enviado a 127.0.0.1:16399
+19/07/2025 - 15:47:27 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 15:47:30 [INFO] PONG enviado a replica
+19/07/2025 - 15:47:33 [INFO] PONG enviado a replica
+19/07/2025 - 15:47:36 [INFO] PING actualizado para nodo: 2933a19f-43c4-44ad-833a-c65276fabb58
+19/07/2025 - 15:47:40 [INFO] PING actualizado para nodo: 32c9cd82-f951-414e-b3e6-d5f46e7a0cc4
+19/07/2025 - 15:47:57 [INFO] PING enviado a 127.0.0.1:16378
+19/07/2025 - 15:47:57 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 15:47:57 [INFO] PING enviado a 127.0.0.1:16389
+19/07/2025 - 15:47:57 [INFO] PING enviado a 127.0.0.1:16399
+19/07/2025 - 15:47:57 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 15:47:57 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 15:48:00 [INFO] PONG enviado a replica
+19/07/2025 - 15:48:03 [INFO] PONG enviado a replica
+19/07/2025 - 15:48:06 [INFO] PING actualizado para nodo: 2933a19f-43c4-44ad-833a-c65276fabb58
+19/07/2025 - 15:48:10 [INFO] PING actualizado para nodo: 32c9cd82-f951-414e-b3e6-d5f46e7a0cc4
+19/07/2025 - 15:48:27 [INFO] PING enviado a 127.0.0.1:16378
+19/07/2025 - 15:48:27 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 15:48:27 [INFO] PING enviado a 127.0.0.1:16389
+19/07/2025 - 15:48:27 [INFO] PING enviado a 127.0.0.1:16399
+19/07/2025 - 15:48:27 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 15:48:27 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 15:48:30 [INFO] PONG enviado a replica
+19/07/2025 - 15:48:33 [INFO] PONG enviado a replica
+19/07/2025 - 15:48:36 [INFO] PING actualizado para nodo: 2933a19f-43c4-44ad-833a-c65276fabb58
+19/07/2025 - 15:48:40 [INFO] PING actualizado para nodo: 32c9cd82-f951-414e-b3e6-d5f46e7a0cc4
+19/07/2025 - 15:48:57 [INFO] PING enviado a 127.0.0.1:16378
+19/07/2025 - 15:48:57 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 15:48:57 [INFO] PING enviado a 127.0.0.1:16389
+19/07/2025 - 15:48:57 [INFO] PING enviado a 127.0.0.1:16399
+19/07/2025 - 15:48:57 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 15:48:57 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 15:49:00 [INFO] PONG enviado a replica
+19/07/2025 - 15:49:03 [INFO] PONG enviado a replica
+19/07/2025 - 15:49:05 [INFO] Comando de canal recibido: publish
+19/07/2025 - 15:49:06 [INFO] PING actualizado para nodo: 2933a19f-43c4-44ad-833a-c65276fabb58
+19/07/2025 - 15:49:10 [INFO] PING actualizado para nodo: 32c9cd82-f951-414e-b3e6-d5f46e7a0cc4
+19/07/2025 - 15:49:25 [ERROR] Hubo un error al leer del socket.
+19/07/2025 - 15:49:25 [WARN] Se ha cerrado la conexion de canales con el cliente 1752950726877279400
+19/07/2025 - 15:49:27 [INFO] PING enviado a 127.0.0.1:16378
+19/07/2025 - 15:49:27 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 15:49:27 [INFO] PING enviado a 127.0.0.1:16389
+19/07/2025 - 15:49:27 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 15:49:27 [INFO] PING enviado a 127.0.0.1:16399
+19/07/2025 - 15:49:27 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 15:49:30 [INFO] PONG enviado a replica
+19/07/2025 - 15:49:33 [INFO] PONG enviado a replica
+19/07/2025 - 15:49:36 [INFO] PING actualizado para nodo: 2933a19f-43c4-44ad-833a-c65276fabb58
+19/07/2025 - 15:49:40 [INFO] PING actualizado para nodo: 32c9cd82-f951-414e-b3e6-d5f46e7a0cc4
+19/07/2025 - 15:49:50 [ERROR] Error leyendo del stream: Se ha forzado la interrupción de una conexión existente por el host remoto. (os error 10054)
+19/07/2025 - 15:49:50 [INFO] Nodo vecino en la dirección 127.0.0.1:16399 se ha desconectado
+19/07/2025 - 15:49:54 [ERROR] Error leyendo del stream: Se ha forzado la interrupción de una conexión existente por el host remoto. (os error 10054)
+19/07/2025 - 15:49:54 [INFO] Nodo vecino en la dirección 127.0.0.1:16389 se ha desconectado
+19/07/2025 - 15:49:57 [INFO] PING enviado a 127.0.0.1:16378
+19/07/2025 - 15:49:57 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 15:49:57 [WARN] Nodo 127.0.0.1:16389 está desconectado, no se enviará PING
+19/07/2025 - 15:49:57 [WARN] Nodo 127.0.0.1:16399 está desconectado, no se enviará PING
+19/07/2025 - 15:49:57 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 15:49:57 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 15:49:58 [ERROR] Error al leer del stream: Se ha forzado la interrupción de una conexión existente por el host remoto. (os error 10054)
+19/07/2025 - 15:50:00 [ERROR] Error al leer del stream: Se ha forzado la interrupción de una conexión existente por el host remoto. (os error 10054)
+19/07/2025 - 16:05:16 [INFO] Server conectado. Esperando conexiones...
+19/07/2025 - 16:05:16 [INFO] Abriendo un socket para replicas en 127.0.0.1:17379
+19/07/2025 - 16:05:16 [INFO] Nodo creado con ID: f9042a59-15e6-43c5-a344-a7c5e3e03490
+19/07/2025 - 16:05:16 [INFO] El nodo es MASTER. Aceptando conexiones de clientes.
+19/07/2025 - 16:05:17 [INFO] Nueva conexión de replica recibida
+19/07/2025 - 16:05:17 [INFO] Termino el handle de la conexion a la replica: Thread { id: ThreadId(6), name: None, .. }
+19/07/2025 - 16:05:17 [INFO] Conexion aceptada para replica nueva
+19/07/2025 - 16:05:17 [INFO] Intentando conectarnos a la replica en 127.0.0.1:7378
+19/07/2025 - 16:05:17 [INFO] Nueva replica agregada: e55559fc-0d57-4ce1-b897-909a3ea68bc9
+19/07/2025 - 16:05:17 [INFO] PONG enviado a replica
+19/07/2025 - 16:05:22 [INFO] Nueva conexión de replica recibida
+19/07/2025 - 16:05:22 [INFO] Termino el handle de la conexion a la replica: Thread { id: ThreadId(8), name: None, .. }
+19/07/2025 - 16:05:22 [INFO] Conexion aceptada para replica nueva
+19/07/2025 - 16:05:22 [INFO] Intentando conectarnos a la replica en 127.0.0.1:7377
+19/07/2025 - 16:05:22 [INFO] Nueva replica agregada: 4014a33f-c982-4fee-ae89-0d02b45bf9db
+19/07/2025 - 16:05:22 [INFO] PONG enviado a replica
+19/07/2025 - 16:05:27 [INFO] Conectado a la replica en 127.0.0.1:7378
+19/07/2025 - 16:05:32 [INFO] Conectado a la replica en 127.0.0.1:7377
+19/07/2025 - 16:05:44 [INFO] Conexión establecida
+19/07/2025 - 16:05:44 [INFO] A punto de lanzar el thread del cliente: 1752951944489886200
+19/07/2025 - 16:05:47 [INFO] Replica agregada a NeighborNode
+19/07/2025 - 16:05:47 [INFO] PONG enviado a replica
+19/07/2025 - 16:05:52 [INFO] Replica agregada a NeighborNode
+19/07/2025 - 16:05:52 [INFO] PONG enviado a replica
+19/07/2025 - 16:05:58 [INFO] Comando de canal recibido: subscribe
+19/07/2025 - 16:06:16 [INFO] PING enviado a 127.0.0.1:16378
+19/07/2025 - 16:06:16 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:06:16 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:06:16 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:06:17 [INFO] PONG enviado a replica
+19/07/2025 - 16:06:22 [INFO] PONG enviado a replica
+19/07/2025 - 16:06:46 [INFO] PING enviado a 127.0.0.1:16378
+19/07/2025 - 16:06:46 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:06:46 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:06:46 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:06:47 [INFO] PONG enviado a replica
+19/07/2025 - 16:06:52 [INFO] PONG enviado a replica
+19/07/2025 - 16:07:10 [INFO] Conexión establecida
+19/07/2025 - 16:07:10 [INFO] A punto de lanzar el thread del cliente: 1752952030609916000
+19/07/2025 - 16:07:16 [INFO] PING enviado a 127.0.0.1:16378
+19/07/2025 - 16:07:16 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:07:16 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:07:16 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:07:17 [INFO] PONG enviado a replica
+19/07/2025 - 16:07:19 [INFO] Comando enviado a la replica
+19/07/2025 - 16:07:19 [INFO] Comando enviado a replica e55559fc-0d57-4ce1-b897-909a3ea68bc9
+19/07/2025 - 16:07:19 [INFO] Comando enviado a la replica
+19/07/2025 - 16:07:19 [INFO] Comando enviado a replica 4014a33f-c982-4fee-ae89-0d02b45bf9db
+19/07/2025 - 16:07:19 [INFO] Comando de canal recibido: publish
+19/07/2025 - 16:07:19 [INFO] Comando enviado a la replica
+19/07/2025 - 16:07:19 [INFO] Comando enviado a la replica
+19/07/2025 - 16:07:22 [INFO] PONG enviado a replica
+19/07/2025 - 16:07:46 [INFO] PING enviado a 127.0.0.1:16378
+19/07/2025 - 16:07:46 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:07:46 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:07:46 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:07:47 [INFO] PONG enviado a replica
+19/07/2025 - 16:07:52 [INFO] PONG enviado a replica
+19/07/2025 - 16:08:16 [INFO] PING enviado a 127.0.0.1:16378
+19/07/2025 - 16:08:16 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:08:16 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:08:16 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:08:17 [INFO] PONG enviado a replica
+19/07/2025 - 16:08:22 [INFO] PONG enviado a replica
+19/07/2025 - 16:08:46 [INFO] PING enviado a 127.0.0.1:16378
+19/07/2025 - 16:08:46 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:08:46 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:08:46 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:08:47 [INFO] PONG enviado a replica
+19/07/2025 - 16:08:52 [INFO] PONG enviado a replica
+19/07/2025 - 16:09:16 [INFO] PING enviado a 127.0.0.1:16378
+19/07/2025 - 16:09:16 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:09:16 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:09:16 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:09:17 [INFO] PONG enviado a replica
+19/07/2025 - 16:09:22 [INFO] PONG enviado a replica
+19/07/2025 - 16:09:46 [INFO] PING enviado a 127.0.0.1:16378
+19/07/2025 - 16:09:46 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:09:46 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:09:46 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:09:47 [INFO] PONG enviado a replica
+19/07/2025 - 16:09:52 [INFO] PONG enviado a replica
+19/07/2025 - 16:10:16 [INFO] PING enviado a 127.0.0.1:16378
+19/07/2025 - 16:10:16 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:10:16 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:10:16 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:10:17 [INFO] PONG enviado a replica
+19/07/2025 - 16:10:22 [INFO] PONG enviado a replica
+19/07/2025 - 16:10:46 [INFO] PING enviado a 127.0.0.1:16378
+19/07/2025 - 16:10:46 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:10:46 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:10:46 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:10:47 [INFO] PONG enviado a replica
+19/07/2025 - 16:10:52 [INFO] PONG enviado a replica
+19/07/2025 - 16:11:16 [INFO] PING enviado a 127.0.0.1:16378
+19/07/2025 - 16:11:16 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:11:16 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:11:16 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:11:17 [INFO] PONG enviado a replica
+19/07/2025 - 16:11:22 [INFO] PONG enviado a replica
+19/07/2025 - 16:11:46 [INFO] PING enviado a 127.0.0.1:16378
+19/07/2025 - 16:11:46 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:11:46 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:11:46 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:11:47 [INFO] PONG enviado a replica
+19/07/2025 - 16:11:52 [INFO] PONG enviado a replica
+19/07/2025 - 16:12:16 [INFO] PING enviado a 127.0.0.1:16378
+19/07/2025 - 16:12:16 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:12:16 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:12:16 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:12:17 [INFO] PONG enviado a replica
+19/07/2025 - 16:12:22 [INFO] PONG enviado a replica
+19/07/2025 - 16:12:46 [INFO] PING enviado a 127.0.0.1:16378
+19/07/2025 - 16:12:46 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:12:46 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:12:46 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:12:47 [INFO] PONG enviado a replica
+19/07/2025 - 16:12:52 [INFO] PONG enviado a replica
+19/07/2025 - 16:13:12 [ERROR] Hubo un error al leer del socket.
+19/07/2025 - 16:13:12 [WARN] Se ha cerrado la conexion de canales con el cliente 1752952030609916000
+19/07/2025 - 16:13:14 [ERROR] Hubo un error al leer del socket.
+19/07/2025 - 16:13:14 [WARN] Se ha cerrado la conexion de canales con el cliente 1752951944489886200
+19/07/2025 - 16:13:16 [INFO] PING enviado a 127.0.0.1:16378
+19/07/2025 - 16:13:16 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:13:16 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:13:16 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:13:17 [INFO] PONG enviado a replica
+19/07/2025 - 16:13:21 [ERROR] Error al leer del stream: Se ha forzado la interrupción de una conexión existente por el host remoto. (os error 10054)
+19/07/2025 - 16:13:23 [ERROR] Error al leer del stream: Se ha forzado la interrupción de una conexión existente por el host remoto. (os error 10054)
+19/07/2025 - 16:29:32 [INFO] Server conectado. Esperando conexiones...
+19/07/2025 - 16:29:32 [INFO] Abriendo un socket para replicas en 127.0.0.1:17379
+19/07/2025 - 16:29:32 [INFO] Nodo creado con ID: 426f9923-df1b-49d4-9173-ce005101e152
+19/07/2025 - 16:29:32 [INFO] El nodo es MASTER. Aceptando conexiones de clientes.
+19/07/2025 - 16:29:39 [INFO] Nueva conexión de replica recibida
+19/07/2025 - 16:29:39 [INFO] Termino el handle de la conexion a la replica: Thread { id: ThreadId(6), name: None, .. }
+19/07/2025 - 16:29:39 [INFO] Conexion aceptada para replica nueva
+19/07/2025 - 16:29:39 [INFO] Intentando conectarnos a la replica en 127.0.0.1:7378
+19/07/2025 - 16:29:39 [INFO] Nueva replica agregada: 1616a913-3844-46ed-8b75-cc5a47f90838
+19/07/2025 - 16:29:39 [INFO] PONG enviado a replica
+19/07/2025 - 16:29:47 [INFO] Nueva conexión de replica recibida
+19/07/2025 - 16:29:47 [INFO] Termino el handle de la conexion a la replica: Thread { id: ThreadId(8), name: None, .. }
+19/07/2025 - 16:29:47 [INFO] Conexion aceptada para replica nueva
+19/07/2025 - 16:29:47 [INFO] Intentando conectarnos a la replica en 127.0.0.1:7377
+19/07/2025 - 16:29:47 [INFO] Nueva replica agregada: 7f0b32af-28f1-45ee-8b9a-f24264ec669c
+19/07/2025 - 16:29:47 [INFO] PONG enviado a replica
+19/07/2025 - 16:29:49 [INFO] Conectado a la replica en 127.0.0.1:7378
+19/07/2025 - 16:29:55 [INFO] Conexión establecida
+19/07/2025 - 16:29:55 [INFO] A punto de lanzar el thread del cliente: 1752953395335405800
+19/07/2025 - 16:29:57 [INFO] Conectado a la replica en 127.0.0.1:7377
+19/07/2025 - 16:30:00 [INFO] Comando de canal recibido: subscribe
+19/07/2025 - 16:30:09 [INFO] Replica agregada a NeighborNode
+19/07/2025 - 16:30:09 [INFO] PONG enviado a replica
+19/07/2025 - 16:30:17 [INFO] Replica agregada a NeighborNode
+19/07/2025 - 16:30:17 [INFO] PONG enviado a replica
+19/07/2025 - 16:30:29 [INFO] Conexión establecida
+19/07/2025 - 16:30:29 [INFO] A punto de lanzar el thread del cliente: 1752953429918824700
+19/07/2025 - 16:30:32 [INFO] PING enviado a 127.0.0.1:16378
+19/07/2025 - 16:30:32 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:30:32 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:30:32 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:30:35 [INFO] Comando enviado a la replica
+19/07/2025 - 16:30:35 [INFO] Comando enviado a replica 1616a913-3844-46ed-8b75-cc5a47f90838
+19/07/2025 - 16:30:35 [INFO] Comando enviado a la replica
+19/07/2025 - 16:30:35 [INFO] Comando enviado a replica 7f0b32af-28f1-45ee-8b9a-f24264ec669c
+19/07/2025 - 16:30:35 [INFO] Comando de canal recibido: publish
+19/07/2025 - 16:30:35 [INFO] Comando enviado a la replica
+19/07/2025 - 16:30:35 [INFO] Comando enviado a la replica
+19/07/2025 - 16:30:39 [INFO] PONG enviado a replica
+19/07/2025 - 16:30:47 [INFO] PONG enviado a replica
+19/07/2025 - 16:31:02 [INFO] PING enviado a 127.0.0.1:16378
+19/07/2025 - 16:31:02 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:31:02 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:31:02 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:31:09 [INFO] PONG enviado a replica
+19/07/2025 - 16:31:17 [INFO] PONG enviado a replica
+19/07/2025 - 16:31:25 [INFO] Comando recibido: sadd
+19/07/2025 - 16:31:25 [INFO] Comando recibido: sadd
+19/07/2025 - 16:31:32 [INFO] PING enviado a 127.0.0.1:16378
+19/07/2025 - 16:31:32 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:31:32 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:31:32 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:31:39 [INFO] PONG enviado a replica
+19/07/2025 - 16:31:47 [INFO] PONG enviado a replica
+19/07/2025 - 16:32:02 [INFO] PING enviado a 127.0.0.1:16378
+19/07/2025 - 16:32:02 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:32:02 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:32:02 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:32:07 [INFO] Comando recibido: smembers
+19/07/2025 - 16:32:07 [INFO] Comando recibido: smembers
+19/07/2025 - 16:32:09 [INFO] PONG enviado a replica
+19/07/2025 - 16:32:17 [INFO] PONG enviado a replica
+19/07/2025 - 16:32:32 [INFO] PING enviado a 127.0.0.1:16378
+19/07/2025 - 16:32:32 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:32:32 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:32:32 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:32:39 [INFO] Comando recibido: smembers
+19/07/2025 - 16:32:39 [INFO] Comando recibido: smembers
+19/07/2025 - 16:32:39 [INFO] PONG enviado a replica
+19/07/2025 - 16:32:47 [INFO] PONG enviado a replica
+19/07/2025 - 16:32:58 [INFO] Comando recibido: sadd
+19/07/2025 - 16:32:58 [INFO] Comando recibido: sadd
+19/07/2025 - 16:33:02 [INFO] PING enviado a 127.0.0.1:16378
+19/07/2025 - 16:33:02 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:33:02 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:33:02 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:33:09 [INFO] PONG enviado a replica
+19/07/2025 - 16:33:17 [INFO] PONG enviado a replica
+19/07/2025 - 16:33:32 [INFO] PING enviado a 127.0.0.1:16378
+19/07/2025 - 16:33:32 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:33:32 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:33:32 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:33:39 [INFO] PONG enviado a replica
+19/07/2025 - 16:33:47 [INFO] PONG enviado a replica
+19/07/2025 - 16:34:02 [INFO] PING enviado a 127.0.0.1:16378
+19/07/2025 - 16:34:02 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:34:02 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:34:02 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:34:09 [INFO] PONG enviado a replica
+19/07/2025 - 16:34:17 [INFO] PONG enviado a replica
+19/07/2025 - 16:34:32 [INFO] PING enviado a 127.0.0.1:16378
+19/07/2025 - 16:34:32 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:34:32 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:34:32 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:34:39 [INFO] PONG enviado a replica
+19/07/2025 - 16:34:47 [INFO] PONG enviado a replica
+19/07/2025 - 16:35:02 [INFO] PING enviado a 127.0.0.1:16378
+19/07/2025 - 16:35:02 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:35:02 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:35:02 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:35:09 [INFO] PONG enviado a replica
+19/07/2025 - 16:35:17 [INFO] PONG enviado a replica
+19/07/2025 - 16:35:32 [INFO] PING enviado a 127.0.0.1:16378
+19/07/2025 - 16:35:32 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:35:32 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:35:32 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:35:39 [INFO] PONG enviado a replica
+19/07/2025 - 16:35:47 [INFO] PONG enviado a replica
+19/07/2025 - 16:36:02 [INFO] PING enviado a 127.0.0.1:16378
+19/07/2025 - 16:36:02 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:36:02 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:36:02 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:36:09 [INFO] PONG enviado a replica
+19/07/2025 - 16:36:17 [INFO] PONG enviado a replica
+19/07/2025 - 16:36:32 [INFO] PING enviado a 127.0.0.1:16378
+19/07/2025 - 16:36:32 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:36:32 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:36:32 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:36:39 [INFO] PONG enviado a replica
+19/07/2025 - 16:36:47 [INFO] PONG enviado a replica
+19/07/2025 - 16:37:02 [INFO] PING enviado a 127.0.0.1:16378
+19/07/2025 - 16:37:02 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:37:02 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:37:02 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:37:09 [INFO] PONG enviado a replica
+19/07/2025 - 16:37:17 [INFO] PONG enviado a replica
+19/07/2025 - 16:37:32 [INFO] PING enviado a 127.0.0.1:16378
+19/07/2025 - 16:37:32 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:37:32 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:37:32 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:37:39 [INFO] PONG enviado a replica
+19/07/2025 - 16:37:47 [INFO] PONG enviado a replica
+19/07/2025 - 16:38:02 [INFO] PING enviado a 127.0.0.1:16378
+19/07/2025 - 16:38:02 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:38:02 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:38:02 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:38:06 [ERROR] Hubo un error al leer del socket.
+19/07/2025 - 16:38:06 [WARN] Se ha cerrado la conexion de canales con el cliente 1752953429918824700
+19/07/2025 - 16:38:08 [ERROR] Hubo un error al leer del socket.
+19/07/2025 - 16:38:08 [WARN] Se ha cerrado la conexion de canales con el cliente 1752953395335405800
+19/07/2025 - 16:38:09 [INFO] PONG enviado a replica
+19/07/2025 - 16:38:17 [ERROR] Error al leer del stream: Se ha forzado la interrupción de una conexión existente por el host remoto. (os error 10054)
+19/07/2025 - 16:38:19 [ERROR] Error al leer del stream: Se ha forzado la interrupción de una conexión existente por el host remoto. (os error 10054)
+19/07/2025 - 16:39:09 [INFO] Server conectado. Esperando conexiones...
+19/07/2025 - 16:39:09 [INFO] Abriendo un socket para replicas en 127.0.0.1:17379
+19/07/2025 - 16:39:09 [INFO] Nodo creado con ID: e2911a37-f853-4b81-a584-8b14c3913091
+19/07/2025 - 16:39:13 [INFO] Nueva conexión de replica recibida
+19/07/2025 - 16:39:13 [INFO] Termino el handle de la conexion a la replica: Thread { id: ThreadId(6), name: None, .. }
+19/07/2025 - 16:39:13 [INFO] Conexion aceptada para replica nueva
+19/07/2025 - 16:39:13 [INFO] Intentando conectarnos a la replica en 127.0.0.1:7378
+19/07/2025 - 16:39:13 [INFO] Nueva replica agregada: 14d4a4fd-bef8-4f78-ab55-c1f125ce3720
+19/07/2025 - 16:39:13 [INFO] PONG enviado a replica
+19/07/2025 - 16:39:17 [INFO] Nueva conexión de replica recibida
+19/07/2025 - 16:39:17 [INFO] Termino el handle de la conexion a la replica: Thread { id: ThreadId(8), name: None, .. }
+19/07/2025 - 16:39:17 [INFO] Conexion aceptada para replica nueva
+19/07/2025 - 16:39:17 [INFO] Intentando conectarnos a la replica en 127.0.0.1:7377
+19/07/2025 - 16:39:17 [INFO] Nueva replica agregada: bceb25c2-4d10-4ee6-a5d9-a3d4c295d453
+19/07/2025 - 16:39:17 [INFO] PONG enviado a replica
+19/07/2025 - 16:39:23 [INFO] Conectado a la replica en 127.0.0.1:7378
+19/07/2025 - 16:39:27 [INFO] Conectado a la replica en 127.0.0.1:7377
+19/07/2025 - 16:39:37 [INFO] Conexión establecida
+19/07/2025 - 16:39:37 [INFO] A punto de lanzar el thread del cliente: 1752953977957653500
+19/07/2025 - 16:39:43 [INFO] Comando de canal recibido: subscribe
+19/07/2025 - 16:39:43 [INFO] Replica agregada a NeighborNode
+19/07/2025 - 16:39:43 [INFO] PONG enviado a replica
+19/07/2025 - 16:39:47 [INFO] Replica agregada a NeighborNode
+19/07/2025 - 16:39:47 [INFO] PONG enviado a replica
+19/07/2025 - 16:40:06 [INFO] Conexión establecida
+19/07/2025 - 16:40:06 [INFO] A punto de lanzar el thread del cliente: 1752954006261374300
+19/07/2025 - 16:40:09 [INFO] PING enviado a 127.0.0.1:16378
+19/07/2025 - 16:40:09 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:40:09 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:40:09 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:40:11 [INFO] Comando enviado a la replica
+19/07/2025 - 16:40:11 [INFO] Comando enviado a replica 14d4a4fd-bef8-4f78-ab55-c1f125ce3720
+19/07/2025 - 16:40:11 [INFO] Comando enviado a la replica
+19/07/2025 - 16:40:11 [INFO] Comando enviado a replica bceb25c2-4d10-4ee6-a5d9-a3d4c295d453
+19/07/2025 - 16:40:11 [INFO] Comando de canal recibido: publish
+19/07/2025 - 16:40:11 [INFO] Comando enviado a la replica
+19/07/2025 - 16:40:11 [INFO] Comando enviado a la replica
+19/07/2025 - 16:40:13 [INFO] PONG enviado a replica
+19/07/2025 - 16:40:17 [INFO] PONG enviado a replica
+19/07/2025 - 16:40:19 [INFO] Comando recibido: sadd
+19/07/2025 - 16:40:19 [INFO] Comando recibido: sadd
+19/07/2025 - 16:40:23 [INFO] Comando recibido: smembers
+19/07/2025 - 16:40:23 [INFO] Comando recibido: smembers
+19/07/2025 - 16:40:39 [INFO] PING enviado a 127.0.0.1:16378
+19/07/2025 - 16:40:39 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:40:39 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:40:39 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:40:43 [INFO] PONG enviado a replica
+19/07/2025 - 16:40:47 [INFO] PONG enviado a replica
+19/07/2025 - 16:40:59 [INFO] Comando recibido: smembers
+19/07/2025 - 16:40:59 [INFO] Comando recibido: smembers
+19/07/2025 - 16:41:09 [INFO] PING enviado a 127.0.0.1:16378
+19/07/2025 - 16:41:09 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:41:09 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:41:09 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:41:13 [INFO] PONG enviado a replica
+19/07/2025 - 16:41:17 [INFO] PONG enviado a replica
+19/07/2025 - 16:41:39 [INFO] PING enviado a 127.0.0.1:16378
+19/07/2025 - 16:41:39 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:41:39 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:41:39 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:41:43 [INFO] PONG enviado a replica
+19/07/2025 - 16:41:47 [INFO] PONG enviado a replica
+19/07/2025 - 16:42:09 [INFO] PING enviado a 127.0.0.1:16378
+19/07/2025 - 16:42:09 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:42:09 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:42:09 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:42:13 [INFO] PONG enviado a replica
+19/07/2025 - 16:42:17 [INFO] PONG enviado a replica
+19/07/2025 - 16:42:39 [INFO] PING enviado a 127.0.0.1:16378
+19/07/2025 - 16:42:39 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:42:39 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:42:39 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:42:43 [INFO] PONG enviado a replica
+19/07/2025 - 16:42:47 [INFO] PONG enviado a replica
+19/07/2025 - 16:43:09 [INFO] PING enviado a 127.0.0.1:16378
+19/07/2025 - 16:43:09 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:43:09 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:43:09 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:43:13 [INFO] PONG enviado a replica
+19/07/2025 - 16:43:17 [INFO] PONG enviado a replica
+19/07/2025 - 16:43:39 [INFO] PING enviado a 127.0.0.1:16378
+19/07/2025 - 16:43:39 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:43:39 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:43:39 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:43:43 [INFO] PONG enviado a replica
+19/07/2025 - 16:43:47 [INFO] PONG enviado a replica
+19/07/2025 - 16:44:09 [INFO] PING enviado a 127.0.0.1:16378
+19/07/2025 - 16:44:09 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:44:09 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:44:09 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:44:13 [INFO] PONG enviado a replica
+19/07/2025 - 16:44:17 [INFO] PONG enviado a replica
+19/07/2025 - 16:44:39 [INFO] PING enviado a 127.0.0.1:16378
+19/07/2025 - 16:44:39 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:44:39 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:44:39 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:44:43 [INFO] PONG enviado a replica
+19/07/2025 - 16:44:47 [INFO] PONG enviado a replica
+19/07/2025 - 16:45:09 [INFO] PING enviado a 127.0.0.1:16378
+19/07/2025 - 16:45:09 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:45:09 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:45:09 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:45:13 [INFO] PONG enviado a replica
+19/07/2025 - 16:45:17 [INFO] PONG enviado a replica
+19/07/2025 - 16:45:39 [INFO] PING enviado a 127.0.0.1:16378
+19/07/2025 - 16:45:39 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:45:39 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:45:39 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:45:43 [INFO] PONG enviado a replica
+19/07/2025 - 16:45:47 [ERROR] Hubo un error al leer del socket.
+19/07/2025 - 16:45:47 [WARN] Se ha cerrado la conexion de canales con el cliente 1752954006261374300
+19/07/2025 - 16:45:47 [INFO] PONG enviado a replica
+19/07/2025 - 16:45:48 [ERROR] Hubo un error al leer del socket.
+19/07/2025 - 16:45:48 [WARN] Se ha cerrado la conexion de canales con el cliente 1752953977957653500
+19/07/2025 - 16:45:53 [ERROR] Error al leer del stream: Se ha forzado la interrupción de una conexión existente por el host remoto. (os error 10054)
+19/07/2025 - 16:45:55 [ERROR] Error al leer del stream: Se ha forzado la interrupción de una conexión existente por el host remoto. (os error 10054)
+19/07/2025 - 16:46:04 [INFO] Server conectado. Esperando conexiones...
+19/07/2025 - 16:46:04 [INFO] Abriendo un socket para replicas en 127.0.0.1:17379
+19/07/2025 - 16:46:04 [INFO] Nodo creado con ID: 0fbbadd9-c173-4f67-a06f-18f7c913b648
+19/07/2025 - 16:46:06 [INFO] Nueva conexión de replica recibida
+19/07/2025 - 16:46:06 [INFO] Termino el handle de la conexion a la replica: Thread { id: ThreadId(6), name: None, .. }
+19/07/2025 - 16:46:06 [INFO] Conexion aceptada para replica nueva
+19/07/2025 - 16:46:06 [INFO] Intentando conectarnos a la replica en 127.0.0.1:7378
+19/07/2025 - 16:46:06 [INFO] Nueva replica agregada: 27c533d7-d54e-4831-96ed-bf7eb92f0110
+19/07/2025 - 16:46:06 [INFO] PONG enviado a replica
+19/07/2025 - 16:46:08 [INFO] Nueva conexión de replica recibida
+19/07/2025 - 16:46:08 [INFO] Termino el handle de la conexion a la replica: Thread { id: ThreadId(8), name: None, .. }
+19/07/2025 - 16:46:08 [INFO] Conexion aceptada para replica nueva
+19/07/2025 - 16:46:08 [INFO] Intentando conectarnos a la replica en 127.0.0.1:7377
+19/07/2025 - 16:46:08 [INFO] Nueva replica agregada: e0a267b8-4637-4acb-ab89-631f09f31768
+19/07/2025 - 16:46:08 [INFO] PONG enviado a replica
+19/07/2025 - 16:46:16 [INFO] Conectado a la replica en 127.0.0.1:7378
+19/07/2025 - 16:46:18 [INFO] Conectado a la replica en 127.0.0.1:7377
+19/07/2025 - 16:46:36 [INFO] Replica agregada a NeighborNode
+19/07/2025 - 16:46:36 [INFO] PONG enviado a replica
+19/07/2025 - 16:46:38 [INFO] Conexión establecida
+19/07/2025 - 16:46:38 [INFO] A punto de lanzar el thread del cliente: 1752954398580357800
+19/07/2025 - 16:46:38 [INFO] Replica agregada a NeighborNode
+19/07/2025 - 16:46:38 [INFO] PONG enviado a replica
+19/07/2025 - 16:46:52 [INFO] Conexión establecida
+19/07/2025 - 16:46:52 [INFO] A punto de lanzar el thread del cliente: 1752954412636817500
+19/07/2025 - 16:46:56 [INFO] Comando enviado a la replica
+19/07/2025 - 16:46:56 [INFO] Comando enviado a replica 27c533d7-d54e-4831-96ed-bf7eb92f0110
+19/07/2025 - 16:46:56 [INFO] Comando enviado a la replica
+19/07/2025 - 16:46:56 [INFO] Comando enviado a replica e0a267b8-4637-4acb-ab89-631f09f31768
+19/07/2025 - 16:46:56 [INFO] Comando de canal recibido: publish
+19/07/2025 - 16:46:56 [INFO] Comando enviado a la replica
+19/07/2025 - 16:46:56 [INFO] Comando enviado a la replica
+19/07/2025 - 16:47:04 [INFO] PING enviado a 127.0.0.1:16378
+19/07/2025 - 16:47:04 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:47:04 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:47:04 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:47:06 [INFO] PONG enviado a replica
+19/07/2025 - 16:47:08 [INFO] PONG enviado a replica
+19/07/2025 - 16:47:09 [INFO] Comando recibido: sadd
+19/07/2025 - 16:47:09 [INFO] Comando enviado a la replica
+19/07/2025 - 16:47:09 [INFO] Comando enviado a replica 27c533d7-d54e-4831-96ed-bf7eb92f0110
+19/07/2025 - 16:47:09 [INFO] Comando enviado a la replica
+19/07/2025 - 16:47:09 [INFO] Comando enviado a replica e0a267b8-4637-4acb-ab89-631f09f31768
+19/07/2025 - 16:47:09 [INFO] Comando recibido: sadd
+19/07/2025 - 16:47:09 [INFO] Comando enviado a la replica
+19/07/2025 - 16:47:09 [INFO] Comando enviado a la replica
+19/07/2025 - 16:47:34 [INFO] PING enviado a 127.0.0.1:16378
+19/07/2025 - 16:47:34 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:47:34 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:47:34 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:47:35 [INFO] Comando recibido: sadd
+19/07/2025 - 16:47:35 [INFO] Comando enviado a la replica
+19/07/2025 - 16:47:35 [INFO] Comando enviado a replica 27c533d7-d54e-4831-96ed-bf7eb92f0110
+19/07/2025 - 16:47:35 [INFO] Comando enviado a la replica
+19/07/2025 - 16:47:35 [INFO] Comando enviado a replica e0a267b8-4637-4acb-ab89-631f09f31768
+19/07/2025 - 16:47:35 [INFO] Comando recibido: sadd
+19/07/2025 - 16:47:35 [INFO] Comando enviado a la replica
+19/07/2025 - 16:47:35 [INFO] Comando enviado a la replica
+19/07/2025 - 16:47:36 [INFO] PONG enviado a replica
+19/07/2025 - 16:47:38 [INFO] PONG enviado a replica
+19/07/2025 - 16:47:40 [INFO] Comando recibido: smembers
+19/07/2025 - 16:47:40 [INFO] Comando enviado a la replica
+19/07/2025 - 16:47:40 [INFO] Comando enviado a replica 27c533d7-d54e-4831-96ed-bf7eb92f0110
+19/07/2025 - 16:47:40 [INFO] Comando enviado a la replica
+19/07/2025 - 16:47:40 [INFO] Comando enviado a replica e0a267b8-4637-4acb-ab89-631f09f31768
+19/07/2025 - 16:47:40 [INFO] Comando recibido: smembers
+19/07/2025 - 16:47:40 [INFO] Comando enviado a la replica
+19/07/2025 - 16:47:40 [INFO] Comando enviado a la replica
+19/07/2025 - 16:47:50 [INFO] Comando recibido: smembers
+19/07/2025 - 16:47:50 [INFO] Comando enviado a la replica
+19/07/2025 - 16:47:50 [INFO] Comando enviado a replica 27c533d7-d54e-4831-96ed-bf7eb92f0110
+19/07/2025 - 16:47:50 [INFO] Comando enviado a la replica
+19/07/2025 - 16:47:50 [INFO] Comando enviado a replica e0a267b8-4637-4acb-ab89-631f09f31768
+19/07/2025 - 16:47:50 [INFO] Comando recibido: smembers
+19/07/2025 - 16:47:50 [INFO] Comando enviado a la replica
+19/07/2025 - 16:47:50 [INFO] Comando enviado a la replica
+19/07/2025 - 16:48:04 [INFO] PING enviado a 127.0.0.1:16378
+19/07/2025 - 16:48:04 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:48:04 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:48:04 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:48:06 [INFO] PONG enviado a replica
+19/07/2025 - 16:48:08 [INFO] PONG enviado a replica
+19/07/2025 - 16:48:34 [INFO] PING enviado a 127.0.0.1:16378
+19/07/2025 - 16:48:34 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:48:34 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:48:34 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:48:36 [INFO] PONG enviado a replica
+19/07/2025 - 16:48:38 [INFO] PONG enviado a replica
+19/07/2025 - 16:49:04 [INFO] PING enviado a 127.0.0.1:16378
+19/07/2025 - 16:49:04 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:49:04 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:49:04 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:49:06 [INFO] PONG enviado a replica
+19/07/2025 - 16:49:09 [INFO] PONG enviado a replica
+19/07/2025 - 16:49:34 [INFO] PING enviado a 127.0.0.1:16378
+19/07/2025 - 16:49:34 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:49:34 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:49:34 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:49:36 [INFO] PONG enviado a replica
+19/07/2025 - 16:49:37 [ERROR] Hubo un error al leer del socket.
+19/07/2025 - 16:49:37 [WARN] Se ha cerrado la conexion de canales con el cliente 1752954398580357800
+19/07/2025 - 16:49:39 [INFO] PONG enviado a replica
+19/07/2025 - 16:49:43 [ERROR] Hubo un error al leer del socket.
+19/07/2025 - 16:49:43 [WARN] Se ha cerrado la conexion de canales con el cliente 1752954412636817500
+19/07/2025 - 16:49:46 [ERROR] Error al leer del stream: Se ha forzado la interrupción de una conexión existente por el host remoto. (os error 10054)
+19/07/2025 - 16:49:47 [ERROR] Error al leer del stream: Se ha forzado la interrupción de una conexión existente por el host remoto. (os error 10054)
+19/07/2025 - 16:50:44 [INFO] Server conectado. Esperando conexiones...
+19/07/2025 - 16:50:44 [INFO] Abriendo un socket para replicas en 127.0.0.1:17379
+19/07/2025 - 16:50:44 [INFO] Nodo creado con ID: 18a2c23c-53fa-4ef1-a0c2-ead51c8db20c
+19/07/2025 - 16:50:46 [INFO] Nueva conexión de replica recibida
+19/07/2025 - 16:50:46 [INFO] Termino el handle de la conexion a la replica: Thread { id: ThreadId(6), name: None, .. }
+19/07/2025 - 16:50:46 [INFO] Conexion aceptada para replica nueva
+19/07/2025 - 16:50:46 [INFO] Intentando conectarnos a la replica en 127.0.0.1:7378
+19/07/2025 - 16:50:46 [INFO] Nueva replica agregada: 65fe0f2a-a611-4a3e-a1aa-5588321dcfec
+19/07/2025 - 16:50:46 [INFO] PONG enviado a replica
+19/07/2025 - 16:50:48 [INFO] Nueva conexión de replica recibida
+19/07/2025 - 16:50:48 [INFO] Termino el handle de la conexion a la replica: Thread { id: ThreadId(8), name: None, .. }
+19/07/2025 - 16:50:48 [INFO] Conexion aceptada para replica nueva
+19/07/2025 - 16:50:48 [INFO] Intentando conectarnos a la replica en 127.0.0.1:7377
+19/07/2025 - 16:50:48 [INFO] Nueva replica agregada: af542fc2-871d-4f94-9146-23bc4fdefb77
+19/07/2025 - 16:50:48 [INFO] PONG enviado a replica
+19/07/2025 - 16:50:56 [INFO] Conectado a la replica en 127.0.0.1:7378
+19/07/2025 - 16:50:58 [INFO] Conectado a la replica en 127.0.0.1:7377
+19/07/2025 - 16:51:16 [INFO] Replica agregada a NeighborNode
+19/07/2025 - 16:51:16 [INFO] PONG enviado a replica
+19/07/2025 - 16:51:18 [INFO] Replica agregada a NeighborNode
+19/07/2025 - 16:51:18 [INFO] PONG enviado a replica
+19/07/2025 - 16:51:44 [INFO] PING enviado a 127.0.0.1:16378
+19/07/2025 - 16:51:44 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:51:44 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:51:44 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:51:46 [INFO] PONG enviado a replica
+19/07/2025 - 16:51:48 [INFO] PONG enviado a replica
+19/07/2025 - 16:52:14 [INFO] PING enviado a 127.0.0.1:16378
+19/07/2025 - 16:52:14 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:52:14 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:52:14 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:52:16 [INFO] PONG enviado a replica
+19/07/2025 - 16:52:18 [INFO] PONG enviado a replica
+19/07/2025 - 16:52:44 [INFO] PING enviado a 127.0.0.1:16378
+19/07/2025 - 16:52:44 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:52:44 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:52:44 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:52:46 [INFO] PONG enviado a replica
+19/07/2025 - 16:52:48 [INFO] PONG enviado a replica
+19/07/2025 - 16:53:14 [INFO] PING enviado a 127.0.0.1:16378
+19/07/2025 - 16:53:14 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:53:14 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:53:14 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:53:16 [INFO] PONG enviado a replica
+19/07/2025 - 16:53:18 [INFO] PONG enviado a replica
+19/07/2025 - 16:53:44 [INFO] PING enviado a 127.0.0.1:16378
+19/07/2025 - 16:53:44 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:53:44 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:53:44 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:53:46 [INFO] PONG enviado a replica
+19/07/2025 - 16:53:48 [INFO] PONG enviado a replica
+19/07/2025 - 16:54:14 [INFO] PING enviado a 127.0.0.1:16378
+19/07/2025 - 16:54:14 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:54:14 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:54:14 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:54:16 [INFO] PONG enviado a replica
+19/07/2025 - 16:54:18 [INFO] PONG enviado a replica
+19/07/2025 - 16:54:44 [INFO] PING enviado a 127.0.0.1:16378
+19/07/2025 - 16:54:44 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:54:44 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:54:44 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:54:46 [INFO] PONG enviado a replica
+19/07/2025 - 16:54:48 [INFO] PONG enviado a replica
+19/07/2025 - 16:55:14 [INFO] PING enviado a 127.0.0.1:16378
+19/07/2025 - 16:55:14 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:55:14 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:55:14 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:55:16 [INFO] PONG enviado a replica
+19/07/2025 - 16:55:18 [INFO] PONG enviado a replica
+19/07/2025 - 16:55:44 [INFO] PING enviado a 127.0.0.1:16378
+19/07/2025 - 16:55:44 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:55:44 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:55:44 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:55:46 [INFO] PONG enviado a replica
+19/07/2025 - 16:55:48 [INFO] PONG enviado a replica
+19/07/2025 - 16:56:14 [INFO] PING enviado a 127.0.0.1:16378
+19/07/2025 - 16:56:14 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:56:14 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:56:14 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:56:16 [INFO] PONG enviado a replica
+19/07/2025 - 16:56:18 [INFO] PONG enviado a replica
+19/07/2025 - 16:56:44 [INFO] PING enviado a 127.0.0.1:16378
+19/07/2025 - 16:56:44 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:56:44 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:56:44 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:56:46 [INFO] PONG enviado a replica
+19/07/2025 - 16:56:48 [INFO] PONG enviado a replica
+19/07/2025 - 16:57:14 [INFO] PING enviado a 127.0.0.1:16378
+19/07/2025 - 16:57:14 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:57:14 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:57:14 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:57:16 [INFO] PONG enviado a replica
+19/07/2025 - 16:57:18 [INFO] PONG enviado a replica
+19/07/2025 - 16:57:43 [ERROR] Error al leer del stream: Se ha forzado la interrupción de una conexión existente por el host remoto. (os error 10054)
+19/07/2025 - 16:57:44 [ERROR] Error enviando PING a 127.0.0.1:16378: Se ha forzado la interrupción de una conexión existente por el host remoto. (os error 10054)
+19/07/2025 - 16:57:44 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:57:44 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:57:47 [ERROR] Error al leer del stream: Se ha forzado la interrupción de una conexión existente por el host remoto. (os error 10054)
+19/07/2025 - 16:57:57 [INFO] Server conectado. Esperando conexiones...
+19/07/2025 - 16:57:57 [INFO] Abriendo un socket para replicas en 127.0.0.1:17379
+19/07/2025 - 16:57:57 [INFO] Nodo creado con ID: 46aa6d6b-6bdc-44f4-bed4-3ac16d5bf28a
+19/07/2025 - 16:58:02 [INFO] Nueva conexión de replica recibida
+19/07/2025 - 16:58:02 [INFO] Termino el handle de la conexion a la replica: Thread { id: ThreadId(6), name: None, .. }
+19/07/2025 - 16:58:02 [INFO] Conexion aceptada para replica nueva
+19/07/2025 - 16:58:02 [INFO] Intentando conectarnos a la replica en 127.0.0.1:7378
+19/07/2025 - 16:58:02 [INFO] Nueva replica agregada: b43113e2-5ca1-455c-a182-1521832191b1
+19/07/2025 - 16:58:02 [INFO] PONG enviado a replica
+19/07/2025 - 16:58:10 [INFO] Nueva conexión de replica recibida
+19/07/2025 - 16:58:10 [INFO] Termino el handle de la conexion a la replica: Thread { id: ThreadId(8), name: None, .. }
+19/07/2025 - 16:58:10 [INFO] Conexion aceptada para replica nueva
+19/07/2025 - 16:58:10 [INFO] Intentando conectarnos a la replica en 127.0.0.1:7377
+19/07/2025 - 16:58:10 [INFO] Nueva replica agregada: ad258e2b-060f-4958-99af-a1965f4912ea
+19/07/2025 - 16:58:10 [INFO] PONG enviado a replica
+19/07/2025 - 16:58:12 [INFO] Conectado a la replica en 127.0.0.1:7378
+19/07/2025 - 16:58:20 [INFO] Conectado a la replica en 127.0.0.1:7377
+19/07/2025 - 16:58:32 [INFO] Replica agregada a NeighborNode
+19/07/2025 - 16:58:32 [INFO] PONG enviado a replica
+19/07/2025 - 16:58:40 [INFO] Replica agregada a NeighborNode
+19/07/2025 - 16:58:40 [INFO] PONG enviado a replica
+19/07/2025 - 16:58:45 [INFO] Conexión establecida
+19/07/2025 - 16:58:45 [INFO] A punto de lanzar el thread del cliente: 1752955125443336100
+19/07/2025 - 16:58:49 [INFO] Comando recibido: sadd
+19/07/2025 - 16:58:49 [INFO] Comando enviado a la replica
+19/07/2025 - 16:58:49 [INFO] Comando enviado a replica b43113e2-5ca1-455c-a182-1521832191b1
+19/07/2025 - 16:58:49 [INFO] Comando enviado a la replica
+19/07/2025 - 16:58:49 [INFO] Comando enviado a replica ad258e2b-060f-4958-99af-a1965f4912ea
+19/07/2025 - 16:58:49 [INFO] Comando recibido: sadd
+19/07/2025 - 16:58:49 [INFO] Comando enviado a la replica
+19/07/2025 - 16:58:49 [INFO] Comando enviado a la replica
+19/07/2025 - 16:58:57 [INFO] PING enviado a 127.0.0.1:16378
+19/07/2025 - 16:58:57 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:58:57 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:58:57 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:59:02 [INFO] PONG enviado a replica
+19/07/2025 - 16:59:10 [INFO] PONG enviado a replica
+19/07/2025 - 16:59:27 [INFO] PING enviado a 127.0.0.1:16378
+19/07/2025 - 16:59:27 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:59:27 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:59:27 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:59:32 [INFO] PONG enviado a replica
+19/07/2025 - 16:59:40 [INFO] PONG enviado a replica
+19/07/2025 - 16:59:40 [INFO] Comando recibido: meet
+19/07/2025 - 16:59:40 [INFO] Comando enviado a la replica
+19/07/2025 - 16:59:40 [INFO] Comando enviado a replica b43113e2-5ca1-455c-a182-1521832191b1
+19/07/2025 - 16:59:40 [INFO] Comando enviado a la replica
+19/07/2025 - 16:59:40 [INFO] Comando enviado a replica ad258e2b-060f-4958-99af-a1965f4912ea
+19/07/2025 - 16:59:40 [INFO] Comando recibido: meet
+19/07/2025 - 16:59:40 [DEBUG] Vamos a entrar a star_conection con 127.0.0.1:16389
+19/07/2025 - 16:59:40 [INFO] Comando enviado a la replica
+19/07/2025 - 16:59:40 [INFO] Comando enviado a la replica
+19/07/2025 - 16:59:40 [INFO] Conectando al nodo 127.0.0.1:16389
+19/07/2025 - 16:59:40 [INFO] Conexión establecida con el nodo 127.0.0.1:16389
+19/07/2025 - 16:59:40 [DEBUG] Vamos a esperar un PONG del nodo 127.0.0.1:16389
+19/07/2025 - 16:59:40 [DEBUG] Bytes leídos para el pong del master: 125
+19/07/2025 - 16:59:40 [INFO] Mensaje PONG recibido correctamente
+19/07/2025 - 16:59:40 [DEBUG] Vamos a agregar el vecino
+19/07/2025 - 16:59:40 [INFO] Nodo vecino agregado: be90a682-e259-4b0f-8f30-f1691b7ade1a
+19/07/2025 - 16:59:40 [DEBUG] Vamos a lanzar el hilo de recepción de mensajes
+19/07/2025 - 16:59:40 [INFO] Hilo de recepción de mensajes iniciado
+19/07/2025 - 16:59:46 [INFO] Comando recibido: meet
+19/07/2025 - 16:59:46 [INFO] Comando enviado a la replica
+19/07/2025 - 16:59:46 [INFO] Comando enviado a replica b43113e2-5ca1-455c-a182-1521832191b1
+19/07/2025 - 16:59:46 [INFO] Comando enviado a la replica
+19/07/2025 - 16:59:46 [INFO] Comando enviado a replica ad258e2b-060f-4958-99af-a1965f4912ea
+19/07/2025 - 16:59:46 [INFO] Comando recibido: meet
+19/07/2025 - 16:59:46 [DEBUG] Vamos a entrar a star_conection con 127.0.0.1:16399
+19/07/2025 - 16:59:46 [INFO] Comando enviado a la replica
+19/07/2025 - 16:59:46 [INFO] Comando enviado a la replica
+19/07/2025 - 16:59:46 [INFO] Conectando al nodo 127.0.0.1:16399
+19/07/2025 - 16:59:46 [INFO] Conexión establecida con el nodo 127.0.0.1:16399
+19/07/2025 - 16:59:46 [DEBUG] Vamos a esperar un PONG del nodo 127.0.0.1:16399
+19/07/2025 - 16:59:46 [DEBUG] Bytes leídos para el pong del master: 125
+19/07/2025 - 16:59:46 [INFO] Mensaje PONG recibido correctamente
+19/07/2025 - 16:59:46 [DEBUG] Vamos a agregar el vecino
+19/07/2025 - 16:59:46 [INFO] Nodo vecino agregado: 30cfbf55-508d-4439-af2e-ab358d495a33
+19/07/2025 - 16:59:46 [DEBUG] Vamos a lanzar el hilo de recepción de mensajes
+19/07/2025 - 16:59:46 [INFO] Hilo de recepción de mensajes iniciado
+19/07/2025 - 16:59:49 [INFO] Comando recibido: neighbors
+19/07/2025 - 16:59:49 [INFO] Comando enviado a la replica
+19/07/2025 - 16:59:49 [INFO] Comando enviado a replica b43113e2-5ca1-455c-a182-1521832191b1
+19/07/2025 - 16:59:49 [INFO] Comando enviado a la replica
+19/07/2025 - 16:59:49 [INFO] Comando enviado a replica ad258e2b-060f-4958-99af-a1965f4912ea
+19/07/2025 - 16:59:49 [INFO] Comando recibido: neighbors
+19/07/2025 - 16:59:49 [DEBUG] Obteniendo vecinos del nodo
+19/07/2025 - 16:59:49 [INFO] Comando enviado a la replica
+19/07/2025 - 16:59:49 [DEBUG] Vecinos obtenidos: ["REPLICA OF: 46aa6d6b-6bdc-44f4-bed4-3ac16d5bf28a b43113e2-5ca1-455c-a182-1521832191b1 127.0.0.1:16378 0-5461 1752955112146 1752955167386 0", "REPLICA OF: 46aa6d6b-6bdc-44f4-bed4-3ac16d5bf28a ad258e2b-060f-4958-99af-a1965f4912ea 127.0.0.1:16377 0-5461 1752955120432 1752955167386 0", "REPLICA OF: 00000000-0000-0000-0000-000000000000 be90a682-e259-4b0f-8f30-f1691b7ade1a 127.0.0.1:16389 5462-10923 1752955180557 1752955180557 0", "REPLICA OF: 00000000-0000-0000-0000-000000000000 30cfbf55-508d-4439-af2e-ab358d495a33 127.0.0.1:16399 10924-16383 1752955186917 1752955186917 0"]
+19/07/2025 - 16:59:49 [INFO] Comando enviado a la replica
+19/07/2025 - 16:59:49 [INFO] PING actualizado para nodo: be90a682-e259-4b0f-8f30-f1691b7ade1a
+19/07/2025 - 16:59:53 [INFO] PING actualizado para nodo: 30cfbf55-508d-4439-af2e-ab358d495a33
+19/07/2025 - 16:59:57 [INFO] PING enviado a 127.0.0.1:16378
+19/07/2025 - 16:59:57 [INFO] PING enviado a 127.0.0.1:16377
+19/07/2025 - 16:59:57 [INFO] PING enviado a 127.0.0.1:16389
+19/07/2025 - 16:59:57 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:59:57 [INFO] PING enviado a 127.0.0.1:16399
+19/07/2025 - 16:59:57 [ERROR] Mensaje recibido no es un MEET
+19/07/2025 - 16:59:59 [ERROR] Hubo un error al leer del socket.
+19/07/2025 - 16:59:59 [WARN] Se ha cerrado la conexion de canales con el cliente 1752955125443336100
+19/07/2025 - 17:00:02 [INFO] PONG enviado a replica
