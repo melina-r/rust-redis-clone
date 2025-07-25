@@ -3,7 +3,7 @@ use crate::commands::channels::channel::{
 };
 use crate::commands::cluster_commands::cluster::*;
 use crate::commands::errors::CommandError;
-use crate::logs::{log_error, log_info, log_warning};
+use crate::logs::{log_debug, log_error, log_info, log_warning};
 use crate::node::redis_node::Node;
 use crate::node::{self};
 use channels::channel_controller::ChannelController;
@@ -115,7 +115,14 @@ impl Server {
             let node_repl = Arc::clone(&node);
 
             if let Some(master) = master {
-                Server::start_replication(ip, port, node_repl.clone(), channel_controller.clone(), &master, &log_channel);
+                Server::start_replication(
+                    ip,
+                    port,
+                    node_repl.clone(),
+                    channel_controller.clone(),
+                    &master,
+                    &log_channel,
+                );
             } else {
                 log_error!(&log_channel, "No se encontró el nodo master.");
                 return None;
@@ -235,7 +242,13 @@ impl Server {
                             master_addr
                         );
 
-                        Server::handle_connection(node.clone(), controller.clone(), master_stream, log.clone(), true);
+                        Server::handle_connection(
+                            node.clone(),
+                            controller.clone(),
+                            master_stream,
+                            log.clone(),
+                            true,
+                        );
                     }
                     Err(e) => {
                         log_error!(
@@ -356,7 +369,13 @@ impl Server {
         }
     }
 
-    fn handle_connection(node: Arc<Mutex<Node>>, controller: Arc<Mutex<ChannelController>>, mut stream: TcpStream, logger: Sender<Vec<u8>>, allow_write: bool) {
+    fn handle_connection(
+        node: Arc<Mutex<Node>>,
+        controller: Arc<Mutex<ChannelController>>,
+        mut stream: TcpStream,
+        logger: Sender<Vec<u8>>,
+        allow_write: bool,
+    ) {
         let id = Server::generate_id();
 
         log_info!(&logger, "A punto de lanzar el thread del cliente: {}", id);
@@ -368,7 +387,7 @@ impl Server {
             let mut bytes_read = read_from_stream(&stream, &mut buffer, &logger);
 
             while bytes_read != 0 {
-                let data = match Server::handle_parser(&buffer, &mut stream, &logger) {
+                let mut data = match Server::handle_parser(&buffer, &mut stream, &logger) {
                     Some(value) => value,
                     None => return,
                 };
@@ -380,17 +399,44 @@ impl Server {
                     match command.as_str() {
                         "subscribe" | "unsubscribe" | "publish" => {
                             if command == "publish" {
+                                log_debug!(
+                                    logger,
+                                    "Comando de canal recibido: {}",
+                                    String::from_utf8_lossy(&buffer[..bytes_read])
+                                );
                                 if let Ok(mut node) = node.lock() {
-                                    node.broadcast_command(buffer.as_ref());
+                                    // node.broadcast_command(buffer.as_ref());
+                                    println!(
+                                        "BROADCAST? {}",
+                                        data.iter().map(|s| s.as_str()).collect::<Vec<&str>>().join(" ")
+                                    );
+                                    if data.last().map(|s| s.as_str()) != Some("NO_BROADCAST") {
+                                        println!("Broadcasting publish command");
+                                        // [publish channel_name message 1] si viene broadcasteado
+                                        node.broadcast_publish(&data, &logger);
+                                    } else {
+                                        data.pop(); // Quitamos el NO_BROADCAST
+                                    }
                                 }
                             }
-                            response = Server::match_channel_command(data, ctrl, &mut stream, &logger, &id);
+                            response = Server::match_channel_command(
+                                data,
+                                ctrl,
+                                &mut stream,
+                                &logger,
+                                &id,
+                            );
                         }
                         _ => {
                             log_info!(logger, "Comando recibido: {}", data[0]);
                             if let Ok(mut node) = node.lock() {
                                 node.broadcast_command(buffer.as_ref());
-                                response = Some(Server::match_command(&mut node, data, &logger, allow_write));
+                                response = Some(Server::match_command(
+                                    &mut node,
+                                    data,
+                                    &logger,
+                                    allow_write,
+                                ));
                                 node.save_to_file();
                             }
                         }
@@ -412,7 +458,6 @@ impl Server {
                 "Se ha cerrado la conexion de canales con el cliente {}",
                 id
             );
-
         });
     }
 

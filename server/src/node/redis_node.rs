@@ -2,6 +2,7 @@ use crate::commands::cluster_commands::cluster::{launch_receive_thread, recv_pon
 use crate::commands::{
     errors::CommandError, list_commands::list::*, set_commands::set::*, string_commands::string::*,
 };
+use crate::logs::log_debug;
 use crate::{
     logs::{log_error, log_info},
     node::{
@@ -13,6 +14,8 @@ use crate::{
 };
 use crc16::{State, XMODEM};
 use encrypted_connection::encryption::encrypt_message;
+use protocol::parser::Parser;
+use protocol::serializer::{self, Serializer};
 
 use super::hash_encoding::redis_hash_encoding;
 use hashdata::HashData;
@@ -195,6 +198,91 @@ impl Node {
     /// Retorna una referencia al logger del nodo. Para usarlo se debe hacer un clone.
     pub fn get_logger(&mut self) -> &Sender<Vec<u8>> {
         &self.logger
+    }
+
+    fn split_buffer(buffer: &str) -> Vec<String> {
+        let args = String::from(buffer);
+        let mut vec_args: Vec<String> = Vec::new();
+        let args_as_chars: Vec<char> = args.chars().collect();
+        let mut reading_quoted_value = false;
+        let mut reading_arg = false;
+        let mut iter = 0;
+        for char in args_as_chars {
+            match !char.is_whitespace() || reading_quoted_value {
+                true => {
+                    if !reading_arg {
+                        reading_arg = true;
+                        let new_word = String::new();
+                        vec_args.push(new_word);
+                        iter += 1;
+                    }
+                    if char == '"' {
+                        reading_quoted_value = !reading_quoted_value;
+                    } else {
+                        vec_args[iter - 1].push(char);
+                    }
+                }
+                false => {
+                    reading_arg = false;
+                }
+            }
+        }
+        vec_args
+    }
+
+    pub fn connect_and_send_publish(
+        neighbor: &NeighborNode,
+        data: &[String],
+        logger: &Sender<Vec<u8>>,
+        is_master: bool,
+    ) {
+        let ip = neighbor.get_ip();
+        let mut port = neighbor.get_port() - 10000;
+        if is_master {
+            port -= 1000; // Ajustamos el puerto si es un master porque la replica tiene la ip 173X9 del master
+        }
+
+        // la dirección del cluster es 163X9 para masters y 163X8 - 163X7 para réplicas
+        // la dirección de los clientes es 63X9 para masters y 63X8 - 63X7 para réplicas
+        let addr = format!("{}:{}", ip, port);
+        log_debug!(logger, "Conectando al nodo vecino {}", &addr);
+
+        let mut command = data.join(" ");
+        command.push_str(" NO_BROADCAST"); // Agregamos un parametro extra por poner algo que lo diferencie del comando original
+        let serializer = Serializer::new();
+        let command_bytes = serializer.serialize_bulk_strings_array(&Node::split_buffer(&command));
+        match TcpStream::connect(&addr) {
+            Ok(mut stream) => {
+                if let Err(e) = stream.write_all(&command_bytes) {
+                    log_error!(logger, "Error al enviar publish a {}: {}", &addr, e);
+                } else {
+                    log_info!(logger, "Publish enviado a {} - COMANDO: {}", &addr, String::from_utf8_lossy(&command_bytes));
+                }
+            }
+            Err(e) => {
+                log_error!(logger, "Error al conectar con {}: {}", &addr, e);
+            }
+        }
+    }
+
+    pub fn broadcast_publish(
+        &mut self,
+        data: &[String],
+        logger: &Sender<Vec<u8>>,
+    ) {
+        // Nos vamos a conectar a todos los nodos vecinos como clientes y enviar el publish
+
+        if let Ok(cluster) = self.cluster_info.lock() {
+            for neighbor in cluster.get_known_nodes().iter() {
+                let mut is_master = false;
+                if cluster.get_master_port() == Some(neighbor.get_port()) {
+                    is_master = true;
+                }
+                Node::connect_and_send_publish(neighbor, data, logger, is_master);
+            }
+        } else {
+            log_error!(logger, "Error al obtener los nodos conocidos para broadcast");
+        }
     }
 
     /// Envía un comando a todos los channels de las réplicas si el nodo es master.
