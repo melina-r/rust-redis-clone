@@ -397,27 +397,22 @@ impl Server {
                     let mut response: Option<Vec<u8>> = None;
 
                     match command.as_str() {
-                        "subscribe" | "unsubscribe" | "publish" => {
+                        "subscribe" | "unsubscribe" | "publish" | "publish_nb" => {
+                            log_debug!(
+                                logger,
+                                "Comando de canal recibido: {}",
+                                data.iter().map(|s| s.as_str()).collect::<Vec<&str>>().join(" ")
+                            );
+                            println!(
+                                "BROADCAST? {}",
+                                data.iter().map(|s| s.as_str()).collect::<Vec<&str>>().join(" ")
+                            );
                             if command == "publish" {
-                                log_debug!(
-                                    logger,
-                                    "Comando de canal recibido: {}",
-                                    String::from_utf8_lossy(&buffer[..bytes_read])
-                                );
                                 if let Ok(mut node) = node.lock() {
-                                    // node.broadcast_command(buffer.as_ref());
-                                    println!(
-                                        "BROADCAST? {}",
-                                        data.iter().map(|s| s.as_str()).collect::<Vec<&str>>().join(" ")
-                                    );
-                                    if data.last().map(|s| s.as_str()) != Some("NO_BROADCAST") {
-                                        println!("Broadcasting publish command");
-                                        // [publish channel_name message 1] si viene broadcasteado
-                                        node.broadcast_publish(&data, &logger);
-                                    } else {
-                                        data.pop(); // Quitamos el NO_BROADCAST
-                                    }
+                                    node.broadcast_publish(&data, &logger);
                                 }
+                            } else if command == "publish_nb" {
+                                data[0] = "publish".to_string(); // Cambiamos el comando a publish para que lo ejecute normalmente
                             }
                             response = Server::match_channel_command(
                                 data,

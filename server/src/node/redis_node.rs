@@ -247,8 +247,9 @@ impl Node {
         let addr = format!("{}:{}", ip, port);
         log_debug!(logger, "Conectando al nodo vecino {}", &addr);
 
-        let mut command = data.join(" ");
-        command.push_str(" NO_BROADCAST"); // Agregamos un parametro extra por poner algo que lo diferencie del comando original
+        let mut new_data = data.to_vec();
+        new_data[0] = "publish_nb".to_string(); // Cambiamos el comando a publish_nb para que no se cree un loop infinito
+        let command = new_data.join(" ");
         let serializer = Serializer::new();
         let command_bytes = serializer.serialize_bulk_strings_array(&Node::split_buffer(&command));
         match TcpStream::connect(&addr) {
