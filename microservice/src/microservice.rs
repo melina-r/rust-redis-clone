@@ -1,7 +1,7 @@
 use std::{
     collections::HashMap,
     io::Read,
-    sync::{Arc, Mutex, mpsc::Sender},
+    sync::{Arc, Mutex, mpsc::{Sender, Receiver}},
     thread,
 };
 
@@ -23,14 +23,16 @@ type ArcMutexRedisRouter = Arc<Mutex<RedisRouter>>;
 pub struct Microservice {
     router: ArcMutexRedisRouter,
     files: ArcMutexFilesHashmap,
+    channels_receiver: Arc<Mutex<Receiver<Vec<u8>>>>,
 }
 
 impl Microservice {
     pub fn new() -> Result<Microservice, String> {
         println!("Iniciando microservicio...");
-        let mut router = RedisRouter::new()?; // devuelve None si falla
+        let (mut router, channels_receiver) = RedisRouter::new()?; // devuelve None si falla
 
         let files = Arc::new(Mutex::new(HashMap::new()));
+        let channels_receiver = Arc::new(Mutex::new(channels_receiver));
 
         {
             let mut files_locked = files.lock().unwrap();
@@ -63,6 +65,7 @@ impl Microservice {
         let ms = Microservice {
             router: Arc::new(Mutex::new(router)),
             files,
+            channels_receiver
         };
 
         ms.start_pubsub_thread(pubsub_logger_channel);
@@ -74,31 +77,24 @@ impl Microservice {
     pub fn start_pubsub_thread(&self, logger: Sender<Vec<u8>>) {
         let files = self.files.clone();
         let router = self.router.clone();
-        let mut stream_clone = {
-            let mut router_guard = router.lock().unwrap();
-            /* log_info!(logger, "Suscribiendo a canal de control");
-            router_guard.subscribe_to_channel(CONTROL_CHANNEL_NAME)
-                .expect("Error al suscribirse al canal de control"); */
-            router_guard.get_channels_stream()
-            /* .try_clone()
-            .expect("falló el try_clone del TcpStream") */
-        };
+        let channels_receiver = self.channels_receiver.clone();
 
         thread::spawn(move || {
             let mut parser = Parser::new();
             log_info!(logger, "Iniciando thread de PUB/SUB");
             loop {
                 log_info!(logger, "Esperando mensajes en el canal de control...");
-                let mut data = [0; 2048];
-                match stream_clone.read(&mut data) {
-                    Ok(0) => {
-                        log_info!(logger, "Conexión cerrada por el servidor.");
-                        break;
-                    }
-                    Ok(value) => {
-                        log_info!(logger, "Recibidos {} bytes: ", value);
-                        let msg = decrypt_message(&data[..value])
-                            .unwrap_or_else(|_| data[..value].to_vec());
+
+                let message_result = {
+                    let receiver_guard = channels_receiver.lock().unwrap();
+                    receiver_guard.recv()
+                };
+
+                match message_result {
+                    Ok(data) => {
+                        log_info!(logger, "Recibidos {} bytes: ", data.len());
+                        let msg = decrypt_message(&data)
+                                                    .unwrap_or_else(|_| data.to_vec());
                         let parsed_response = parser.parse(&msg);
                         match parsed_response {
                             Ok((resp_val, _)) => {
@@ -145,8 +141,8 @@ impl Microservice {
                             Err(e) => log_error!(logger, "Error al parsear la respuesta: {:?}", e),
                         }
                     }
-                    Err(e) => {
-                        log_error!(logger, "Error al leer del socket: {:?} (details: {})", e, e);
+                    Err(_) => {
+                        log_error!(logger, "Error al recibir mensaje del canal");
                         break;
                     }
                 }

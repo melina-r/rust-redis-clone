@@ -1,0 +1,343 @@
+25/07/2025 - 22:59:56 [INFO] Server conectado. Esperando conexiones...
+25/07/2025 - 22:59:56 [INFO] Abriendo un socket para replicas en 127.0.0.1:17379
+25/07/2025 - 22:59:56 [INFO] Nodo creado con ID: 969bcac9-2070-4568-b1c1-af571c6d8d38
+25/07/2025 - 22:59:56 [INFO] El nodo es MASTER. Aceptando conexiones de clientes.
+25/07/2025 - 23:03:08 [INFO] Conexión establecida
+25/07/2025 - 23:03:08 [INFO] A punto de lanzar el thread del cliente: 1753495388164474600
+25/07/2025 - 23:03:21 [INFO] Cliente 1753495388164474600 desconectado. Direccion: 127.0.0.1:60514
+25/07/2025 - 23:03:30 [INFO] Conexión establecida
+25/07/2025 - 23:03:30 [INFO] A punto de lanzar el thread del cliente: 1753495410633939300
+25/07/2025 - 23:03:36 [INFO] Comando recibido: asd
+25/07/2025 - 23:03:36 [INFO] Comando recibido: asd
+25/07/2025 - 23:03:37 [INFO] Comando recibido: asd
+25/07/2025 - 23:03:37 [INFO] Comando recibido: asd
+25/07/2025 - 23:03:38 [INFO] Comando recibido: as
+25/07/2025 - 23:03:38 [INFO] Comando recibido: as
+25/07/2025 - 23:03:38 [ERROR] Hubo un error al leer del socket.
+25/07/2025 - 23:03:38 [WARN] Se ha cerrado la conexion con el cliente.
+25/07/2025 - 23:03:38 [INFO] Cliente 1753495410633939300 desconectado. Direccion: 127.0.0.1:60777
+27/07/2025 - 17:37:23 [INFO] Server conectado. Esperando conexiones...
+27/07/2025 - 17:37:23 [INFO] Abriendo un socket para replicas en 127.0.0.1:17379
+27/07/2025 - 17:37:23 [INFO] Nodo creado con ID: 4eedb942-ad43-439c-bc8b-7bbcc21edcdc
+27/07/2025 - 17:37:23 [INFO] El nodo es MASTER. Aceptando conexiones de clientes.
+27/07/2025 - 17:38:02 [INFO] Conexión establecida
+27/07/2025 - 17:38:02 [INFO] A punto de lanzar el thread del cliente: 1753648682012059500
+27/07/2025 - 17:38:02 [INFO] Conexión establecida
+27/07/2025 - 17:38:02 [INFO] A punto de lanzar el thread del cliente: 1753648682016023600
+27/07/2025 - 17:38:02 [INFO] Comando recibido: LRANGE
+27/07/2025 - 17:38:02 [INFO] Comando recibido: lrange
+27/07/2025 - 17:38:02 [INFO] Comando recibido: LRANGE
+27/07/2025 - 17:38:02 [INFO] Comando recibido: lrange
+27/07/2025 - 17:38:02 [INFO] Comando de canal recibido: subscribe
+27/07/2025 - 17:38:30 [INFO] Conexión establecida
+27/07/2025 - 17:38:30 [INFO] A punto de lanzar el thread del cliente: 1753648710573541000
+27/07/2025 - 17:39:32 [INFO] Comando de canal recibido: publish
+27/07/2025 - 17:40:06 [INFO] Comando de canal recibido: publish
+27/07/2025 - 17:43:25 [ERROR] Hubo un error al leer del socket.
+27/07/2025 - 17:43:25 [ERROR] Hubo un error al leer del socket.
+27/07/2025 - 17:43:25 [WARN] Se ha cerrado la conexion con el cliente.
+27/07/2025 - 17:43:25 [INFO] Cliente 1753648682012059500 desconectado. Direccion: 127.0.0.1:55030
+27/07/2025 - 17:43:25 [WARN] Se ha cerrado la conexion de canales con el cliente 1753648682016023600
+27/07/2025 - 17:43:25 [INFO] Cliente 1753648682016023600 desconectado. Direccion: 127.0.0.1:55031
+27/07/2025 - 17:43:57 [INFO] Conexión establecida
+27/07/2025 - 17:43:57 [INFO] A punto de lanzar el thread del cliente: 1753649037786416100
+27/07/2025 - 17:43:57 [INFO] Conexión establecida
+27/07/2025 - 17:43:57 [INFO] A punto de lanzar el thread del cliente: 1753649037790521500
+27/07/2025 - 17:43:57 [INFO] Comando recibido: LRANGE
+27/07/2025 - 17:43:57 [INFO] Comando recibido: lrange
+27/07/2025 - 17:43:57 [INFO] Comando recibido: LRANGE
+27/07/2025 - 17:43:57 [INFO] Comando recibido: lrange
+27/07/2025 - 17:43:57 [INFO] Comando de canal recibido: subscribe
+27/07/2025 - 17:45:21 [ERROR] Hubo un error al leer del socket.
+27/07/2025 - 17:45:21 [ERROR] Hubo un error al leer del socket.
+27/07/2025 - 17:45:21 [WARN] Se ha cerrado la conexion con el cliente.
+27/07/2025 - 17:45:21 [INFO] Cliente 1753649037786416100 desconectado. Direccion: 127.0.0.1:53059
+27/07/2025 - 17:45:21 [WARN] Se ha cerrado la conexion de canales con el cliente 1753649037790521500
+27/07/2025 - 17:45:21 [INFO] Cliente 1753649037790521500 desconectado. Direccion: 127.0.0.1:53060
+27/07/2025 - 17:45:24 [INFO] Conexión establecida
+27/07/2025 - 17:45:24 [INFO] A punto de lanzar el thread del cliente: 1753649124853810500
+27/07/2025 - 17:45:24 [INFO] Conexión establecida
+27/07/2025 - 17:45:24 [INFO] A punto de lanzar el thread del cliente: 1753649124859347500
+27/07/2025 - 17:45:24 [INFO] Comando recibido: LRANGE
+27/07/2025 - 17:45:24 [INFO] Comando recibido: lrange
+27/07/2025 - 17:45:24 [INFO] Comando recibido: LRANGE
+27/07/2025 - 17:45:24 [INFO] Comando recibido: lrange
+27/07/2025 - 17:45:24 [INFO] Comando de canal recibido: subscribe
+27/07/2025 - 17:45:45 [ERROR] Hubo un error al leer del socket.
+27/07/2025 - 17:45:45 [WARN] Se ha cerrado la conexion con el cliente.
+27/07/2025 - 17:45:45 [INFO] Cliente 1753649124853810500 desconectado. Direccion: 127.0.0.1:54087
+27/07/2025 - 17:45:45 [ERROR] Hubo un error al leer del socket.
+27/07/2025 - 17:45:45 [WARN] Se ha cerrado la conexion de canales con el cliente 1753649124859347500
+27/07/2025 - 17:45:45 [INFO] Cliente 1753649124859347500 desconectado. Direccion: 127.0.0.1:54088
+27/07/2025 - 17:45:48 [INFO] Conexión establecida
+27/07/2025 - 17:45:48 [INFO] A punto de lanzar el thread del cliente: 1753649148703671500
+27/07/2025 - 17:45:48 [INFO] Conexión establecida
+27/07/2025 - 17:45:48 [INFO] A punto de lanzar el thread del cliente: 1753649148707429900
+27/07/2025 - 17:45:48 [INFO] Comando recibido: LRANGE
+27/07/2025 - 17:45:48 [INFO] Comando recibido: lrange
+27/07/2025 - 17:45:48 [INFO] Comando recibido: LRANGE
+27/07/2025 - 17:45:48 [INFO] Comando recibido: lrange
+27/07/2025 - 17:45:48 [INFO] Comando de canal recibido: subscribe
+27/07/2025 - 17:56:54 [ERROR] Hubo un error al leer del socket.
+27/07/2025 - 17:56:54 [ERROR] Hubo un error al leer del socket.
+27/07/2025 - 17:56:54 [WARN] Se ha cerrado la conexion con el cliente.
+27/07/2025 - 17:56:54 [INFO] Cliente 1753649148703671500 desconectado. Direccion: 127.0.0.1:54381
+27/07/2025 - 17:56:54 [WARN] Se ha cerrado la conexion de canales con el cliente 1753649148707429900
+27/07/2025 - 17:56:54 [INFO] Cliente 1753649148707429900 desconectado. Direccion: 127.0.0.1:54382
+27/07/2025 - 17:58:28 [INFO] Conexión establecida
+27/07/2025 - 17:58:28 [INFO] A punto de lanzar el thread del cliente: 1753649908907041700
+27/07/2025 - 17:58:28 [INFO] Conexión establecida
+27/07/2025 - 17:58:28 [INFO] A punto de lanzar el thread del cliente: 1753649908912530800
+27/07/2025 - 17:58:28 [INFO] Comando recibido: LRANGE
+27/07/2025 - 17:58:28 [INFO] Comando recibido: lrange
+27/07/2025 - 17:58:28 [INFO] Comando recibido: LRANGE
+27/07/2025 - 17:58:28 [INFO] Comando recibido: lrange
+27/07/2025 - 17:58:28 [INFO] Comando de canal recibido: subscribe
+27/07/2025 - 17:58:37 [ERROR] Hubo un error al leer del socket.
+27/07/2025 - 17:58:37 [WARN] Se ha cerrado la conexion de canales con el cliente 1753648710573541000
+27/07/2025 - 17:58:37 [INFO] Cliente 1753648710573541000 desconectado. Direccion: 127.0.0.1:55365
+27/07/2025 - 17:58:44 [INFO] Conexión establecida
+27/07/2025 - 17:58:44 [INFO] A punto de lanzar el thread del cliente: 1753649924078811000
+27/07/2025 - 17:58:48 [INFO] Comando de canal recibido: publish
+27/07/2025 - 17:59:43 [INFO] Conexión establecida
+27/07/2025 - 17:59:43 [INFO] A punto de lanzar el thread del cliente: 1753649983021989300
+27/07/2025 - 17:59:50 [INFO] Comando recibido: get
+27/07/2025 - 17:59:50 [INFO] Comando recibido: get
+27/07/2025 - 17:59:52 [INFO] Comando recibido: sget
+27/07/2025 - 17:59:52 [INFO] Comando recibido: sget
+27/07/2025 - 18:04:15 [INFO] Server conectado. Esperando conexiones...
+27/07/2025 - 18:04:15 [INFO] Abriendo un socket para replicas en 127.0.0.1:17379
+27/07/2025 - 18:04:15 [INFO] Nodo creado con ID: fa65ad79-5e14-4fa9-9c41-a07c1989c60e
+27/07/2025 - 18:04:15 [INFO] El nodo es MASTER. Aceptando conexiones de clientes.
+27/07/2025 - 18:04:35 [INFO] Conexión establecida
+27/07/2025 - 18:04:35 [INFO] A punto de lanzar el thread del cliente: 1753650275391336000
+27/07/2025 - 18:04:35 [INFO] Conexión establecida
+27/07/2025 - 18:04:35 [INFO] A punto de lanzar el thread del cliente: 1753650275397086500
+27/07/2025 - 18:04:35 [INFO] Comando recibido: LRANGE
+27/07/2025 - 18:04:35 [INFO] Comando recibido: lrange
+27/07/2025 - 18:04:35 [INFO] Comando recibido: LRANGE
+27/07/2025 - 18:04:35 [INFO] Comando recibido: lrange
+27/07/2025 - 18:04:35 [INFO] Comando de canal recibido: subscribe
+27/07/2025 - 18:05:10 [INFO] Conexión establecida
+27/07/2025 - 18:05:10 [INFO] A punto de lanzar el thread del cliente: 1753650310546855300
+27/07/2025 - 18:05:46 [INFO] Comando de canal recibido: publish
+27/07/2025 - 18:06:08 [INFO] Conexión establecida
+27/07/2025 - 18:06:08 [INFO] A punto de lanzar el thread del cliente: 1753650368750473100
+27/07/2025 - 18:06:12 [INFO] Comando recibido: get
+27/07/2025 - 18:06:12 [INFO] Comando recibido: get
+27/07/2025 - 18:06:57 [INFO] Comando recibido: get
+27/07/2025 - 18:06:57 [INFO] Comando recibido: get
+27/07/2025 - 18:06:58 [INFO] Comando recibido: get
+27/07/2025 - 18:06:58 [INFO] Comando recibido: get
+27/07/2025 - 18:06:59 [INFO] Comando recibido: get
+27/07/2025 - 18:06:59 [INFO] Comando recibido: get
+27/07/2025 - 18:07:00 [INFO] Comando recibido: get
+27/07/2025 - 18:07:00 [INFO] Comando recibido: get
+27/07/2025 - 18:07:10 [INFO] Comando de canal recibido: publish
+27/07/2025 - 18:07:10 [INFO] Comando de canal recibido: subscribe
+27/07/2025 - 18:07:14 [INFO] Comando recibido: get
+27/07/2025 - 18:07:14 [INFO] Comando recibido: get
+27/07/2025 - 18:07:15 [INFO] Comando recibido: get
+27/07/2025 - 18:07:15 [INFO] Comando recibido: get
+27/07/2025 - 18:07:15 [INFO] Comando recibido: get
+27/07/2025 - 18:07:15 [INFO] Comando recibido: get
+27/07/2025 - 18:07:16 [INFO] Comando recibido: get
+27/07/2025 - 18:07:16 [INFO] Comando recibido: get
+27/07/2025 - 18:07:18 [INFO] Comando recibido: get
+27/07/2025 - 18:07:18 [INFO] Comando recibido: get
+27/07/2025 - 18:07:51 [INFO] Server conectado. Esperando conexiones...
+27/07/2025 - 18:07:51 [INFO] Abriendo un socket para replicas en 127.0.0.1:17379
+27/07/2025 - 18:07:51 [INFO] Nodo creado con ID: 1f851927-e779-41ee-b9ae-17c536565ea3
+27/07/2025 - 18:07:51 [INFO] El nodo es MASTER. Aceptando conexiones de clientes.
+27/07/2025 - 18:08:02 [INFO] Conexión establecida
+27/07/2025 - 18:08:02 [INFO] A punto de lanzar el thread del cliente: 1753650482803652600
+27/07/2025 - 18:08:02 [INFO] Conexión establecida
+27/07/2025 - 18:08:02 [INFO] A punto de lanzar el thread del cliente: 1753650482807126400
+27/07/2025 - 18:08:02 [INFO] Comando recibido: LRANGE
+27/07/2025 - 18:08:02 [INFO] Comando recibido: lrange
+27/07/2025 - 18:08:02 [INFO] Comando recibido: LRANGE
+27/07/2025 - 18:08:02 [INFO] Comando recibido: lrange
+27/07/2025 - 18:08:02 [INFO] Comando de canal recibido: subscribe
+27/07/2025 - 18:08:21 [INFO] Conexión establecida
+27/07/2025 - 18:08:21 [INFO] A punto de lanzar el thread del cliente: 1753650501798838300
+27/07/2025 - 18:08:27 [INFO] Comando de canal recibido: publish
+27/07/2025 - 18:08:42 [INFO] Conexión establecida
+27/07/2025 - 18:08:42 [INFO] A punto de lanzar el thread del cliente: 1753650522755502000
+27/07/2025 - 18:09:07 [INFO] Comando recibido: get
+27/07/2025 - 18:09:07 [INFO] Comando recibido: get
+27/07/2025 - 18:12:06 [INFO] Comando de canal recibido: publish
+27/07/2025 - 18:12:06 [INFO] Comando de canal recibido: subscribe
+27/07/2025 - 18:12:54 [INFO] Comando de canal recibido: publish
+27/07/2025 - 18:13:42 [INFO] Comando de canal recibido: publish
+27/07/2025 - 18:14:38 [INFO] Comando de canal recibido: publish
+27/07/2025 - 18:14:38 [INFO] Comando de canal recibido: subscribe
+27/07/2025 - 18:14:57 [INFO] Comando de canal recibido: publish
+27/07/2025 - 18:14:57 [INFO] Comando recibido: LPUSH
+27/07/2025 - 18:14:57 [INFO] Comando recibido: lpush
+27/07/2025 - 18:14:57 [INFO] Comando recibido: SET
+27/07/2025 - 18:14:57 [INFO] Comando recibido: set
+27/07/2025 - 18:14:57 [INFO] Comando recibido: SADD
+27/07/2025 - 18:14:57 [INFO] Comando recibido: sadd
+27/07/2025 - 18:14:57 [INFO] Comando de canal recibido: publish
+27/07/2025 - 18:14:58 [INFO] Comando recibido: SET
+27/07/2025 - 18:14:58 [INFO] Comando recibido: set
+27/07/2025 - 18:14:58 [INFO] Comando recibido: SADD
+27/07/2025 - 18:14:58 [INFO] Comando recibido: sadd
+27/07/2025 - 18:15:08 [INFO] Comando recibido: SET
+27/07/2025 - 18:15:08 [INFO] Comando recibido: set
+27/07/2025 - 18:15:08 [INFO] Comando recibido: SADD
+27/07/2025 - 18:15:08 [INFO] Comando recibido: sadd
+27/07/2025 - 18:15:18 [INFO] Comando recibido: SET
+27/07/2025 - 18:15:18 [INFO] Comando recibido: set
+27/07/2025 - 18:15:18 [INFO] Comando recibido: SADD
+27/07/2025 - 18:15:18 [INFO] Comando recibido: sadd
+27/07/2025 - 18:15:28 [INFO] Comando recibido: SET
+27/07/2025 - 18:15:28 [INFO] Comando recibido: set
+27/07/2025 - 18:15:28 [INFO] Comando recibido: SADD
+27/07/2025 - 18:15:28 [INFO] Comando recibido: sadd
+27/07/2025 - 18:15:38 [INFO] Comando recibido: SET
+27/07/2025 - 18:15:38 [INFO] Comando recibido: set
+27/07/2025 - 18:15:38 [INFO] Comando recibido: SADD
+27/07/2025 - 18:15:38 [INFO] Comando recibido: sadd
+27/07/2025 - 18:15:48 [INFO] Comando recibido: SET
+27/07/2025 - 18:15:48 [INFO] Comando recibido: set
+27/07/2025 - 18:15:48 [INFO] Comando recibido: SADD
+27/07/2025 - 18:15:48 [INFO] Comando recibido: sadd
+27/07/2025 - 18:15:58 [INFO] Comando recibido: SET
+27/07/2025 - 18:15:58 [INFO] Comando recibido: set
+27/07/2025 - 18:15:58 [INFO] Comando recibido: SADD
+27/07/2025 - 18:15:58 [INFO] Comando recibido: sadd
+27/07/2025 - 18:16:08 [INFO] Comando recibido: SET
+27/07/2025 - 18:16:08 [INFO] Comando recibido: set
+27/07/2025 - 18:16:08 [INFO] Comando recibido: SADD
+27/07/2025 - 18:16:08 [INFO] Comando recibido: sadd
+27/07/2025 - 18:16:18 [INFO] Comando recibido: SET
+27/07/2025 - 18:16:18 [INFO] Comando recibido: set
+27/07/2025 - 18:16:18 [INFO] Comando recibido: SADD
+27/07/2025 - 18:16:18 [INFO] Comando recibido: sadd
+27/07/2025 - 18:16:28 [INFO] Comando recibido: SET
+27/07/2025 - 18:16:28 [INFO] Comando recibido: set
+27/07/2025 - 18:16:28 [INFO] Comando recibido: SADD
+27/07/2025 - 18:16:28 [INFO] Comando recibido: sadd
+27/07/2025 - 18:16:30 [INFO] Comando recibido: get
+27/07/2025 - 18:16:30 [INFO] Comando recibido: get
+27/07/2025 - 18:16:38 [INFO] Comando recibido: SET
+27/07/2025 - 18:16:38 [INFO] Comando recibido: set
+27/07/2025 - 18:16:38 [INFO] Comando recibido: SADD
+27/07/2025 - 18:16:38 [INFO] Comando recibido: sadd
+27/07/2025 - 18:16:48 [INFO] Comando recibido: SET
+27/07/2025 - 18:16:48 [INFO] Comando recibido: set
+27/07/2025 - 18:16:48 [INFO] Comando recibido: SADD
+27/07/2025 - 18:16:48 [INFO] Comando recibido: sadd
+27/07/2025 - 18:16:58 [INFO] Comando recibido: SET
+27/07/2025 - 18:16:58 [INFO] Comando recibido: set
+27/07/2025 - 18:16:58 [INFO] Comando recibido: SADD
+27/07/2025 - 18:16:58 [INFO] Comando recibido: sadd
+27/07/2025 - 18:17:08 [INFO] Comando recibido: SET
+27/07/2025 - 18:17:08 [INFO] Comando recibido: set
+27/07/2025 - 18:17:08 [INFO] Comando recibido: SADD
+27/07/2025 - 18:17:08 [INFO] Comando recibido: sadd
+27/07/2025 - 18:17:09 [INFO] Comando recibido: {sasha.csv}content
+27/07/2025 - 18:17:09 [INFO] Comando recibido: {sasha.csv}content
+27/07/2025 - 18:17:13 [INFO] Comando recibido: get
+27/07/2025 - 18:17:13 [INFO] Comando recibido: get
+27/07/2025 - 18:17:15 [INFO] Comando recibido: get
+27/07/2025 - 18:17:15 [INFO] Comando recibido: get
+27/07/2025 - 18:17:16 [INFO] Comando recibido: get
+27/07/2025 - 18:17:16 [INFO] Comando recibido: get
+27/07/2025 - 18:17:18 [INFO] Comando recibido: SET
+27/07/2025 - 18:17:18 [INFO] Comando recibido: set
+27/07/2025 - 18:17:18 [INFO] Comando recibido: SADD
+27/07/2025 - 18:17:18 [INFO] Comando recibido: sadd
+27/07/2025 - 18:17:28 [INFO] Comando recibido: SET
+27/07/2025 - 18:17:28 [INFO] Comando recibido: set
+27/07/2025 - 18:17:28 [INFO] Comando recibido: SADD
+27/07/2025 - 18:17:28 [INFO] Comando recibido: sadd
+27/07/2025 - 18:17:35 [INFO] Comando recibido: get
+27/07/2025 - 18:17:35 [INFO] Comando recibido: get
+27/07/2025 - 18:17:38 [INFO] Comando recibido: SET
+27/07/2025 - 18:17:38 [INFO] Comando recibido: set
+27/07/2025 - 18:17:38 [INFO] Comando recibido: SADD
+27/07/2025 - 18:17:38 [INFO] Comando recibido: sadd
+27/07/2025 - 18:17:48 [INFO] Comando recibido: SET
+27/07/2025 - 18:17:48 [INFO] Comando recibido: set
+27/07/2025 - 18:17:48 [INFO] Comando recibido: SADD
+27/07/2025 - 18:17:48 [INFO] Comando recibido: sadd
+27/07/2025 - 18:17:48 [INFO] Comando de canal recibido: publish
+27/07/2025 - 18:17:56 [INFO] Comando recibido: get
+27/07/2025 - 18:17:56 [INFO] Comando recibido: get
+27/07/2025 - 18:17:58 [INFO] Comando recibido: SET
+27/07/2025 - 18:17:58 [INFO] Comando recibido: set
+27/07/2025 - 18:17:58 [INFO] Comando recibido: SADD
+27/07/2025 - 18:17:58 [INFO] Comando recibido: sadd
+27/07/2025 - 18:17:58 [INFO] Comando recibido: get
+27/07/2025 - 18:17:58 [INFO] Comando recibido: get
+27/07/2025 - 18:18:08 [INFO] Comando recibido: SET
+27/07/2025 - 18:18:08 [INFO] Comando recibido: set
+27/07/2025 - 18:18:08 [INFO] Comando recibido: SADD
+27/07/2025 - 18:18:08 [INFO] Comando recibido: sadd
+27/07/2025 - 18:18:18 [INFO] Comando recibido: SET
+27/07/2025 - 18:18:18 [INFO] Comando recibido: set
+27/07/2025 - 18:18:18 [INFO] Comando recibido: SADD
+27/07/2025 - 18:18:18 [INFO] Comando recibido: sadd
+27/07/2025 - 18:18:28 [INFO] Comando recibido: SET
+27/07/2025 - 18:18:28 [INFO] Comando recibido: set
+27/07/2025 - 18:18:28 [INFO] Comando recibido: SADD
+27/07/2025 - 18:18:28 [INFO] Comando recibido: sadd
+27/07/2025 - 18:18:38 [INFO] Comando recibido: SET
+27/07/2025 - 18:18:38 [INFO] Comando recibido: set
+27/07/2025 - 18:18:38 [INFO] Comando recibido: SADD
+27/07/2025 - 18:18:38 [INFO] Comando recibido: sadd
+27/07/2025 - 18:18:40 [INFO] Comando recibido: SMEMBERS
+27/07/2025 - 18:18:40 [INFO] Comando recibido: smembers
+27/07/2025 - 18:18:40 [WARN] Se ha cerrado la conexion con el cliente.
+27/07/2025 - 18:18:40 [INFO] Cliente 1753650522755502000 desconectado. Direccion: 127.0.0.1:54562
+27/07/2025 - 18:18:48 [INFO] Comando recibido: SET
+27/07/2025 - 18:18:48 [INFO] Comando recibido: set
+27/07/2025 - 18:18:48 [INFO] Comando recibido: SADD
+27/07/2025 - 18:18:48 [INFO] Comando recibido: sadd
+27/07/2025 - 18:18:58 [INFO] Comando recibido: SET
+27/07/2025 - 18:18:58 [INFO] Comando recibido: set
+27/07/2025 - 18:18:58 [INFO] Comando recibido: SADD
+27/07/2025 - 18:18:58 [INFO] Comando recibido: sadd
+27/07/2025 - 18:19:08 [INFO] Comando recibido: SET
+27/07/2025 - 18:19:08 [INFO] Comando recibido: set
+27/07/2025 - 18:19:08 [INFO] Comando recibido: SADD
+27/07/2025 - 18:19:08 [INFO] Comando recibido: sadd
+27/07/2025 - 18:19:18 [INFO] Comando recibido: SET
+27/07/2025 - 18:19:18 [INFO] Comando recibido: set
+27/07/2025 - 18:19:18 [INFO] Comando recibido: SADD
+27/07/2025 - 18:19:18 [INFO] Comando recibido: sadd
+27/07/2025 - 18:19:28 [INFO] Comando recibido: SET
+27/07/2025 - 18:19:28 [INFO] Comando recibido: set
+27/07/2025 - 18:19:28 [INFO] Comando recibido: SADD
+27/07/2025 - 18:19:28 [INFO] Comando recibido: sadd
+27/07/2025 - 18:19:38 [INFO] Comando recibido: SET
+27/07/2025 - 18:19:38 [INFO] Comando recibido: set
+27/07/2025 - 18:19:38 [INFO] Comando recibido: SADD
+27/07/2025 - 18:19:38 [INFO] Comando recibido: sadd
+27/07/2025 - 18:19:43 [INFO] Comando de canal recibido: publish
+27/07/2025 - 18:19:43 [INFO] Comando recibido: SADD
+27/07/2025 - 18:19:43 [INFO] Comando recibido: sadd
+27/07/2025 - 18:19:43 [INFO] Comando de canal recibido: publish
+27/07/2025 - 18:20:07 [INFO] Comando de canal recibido: publish
+27/07/2025 - 18:20:07 [INFO] Comando recibido: SET
+27/07/2025 - 18:20:07 [INFO] Comando recibido: set
+27/07/2025 - 18:20:07 [INFO] Comando recibido: SADD
+27/07/2025 - 18:20:07 [INFO] Comando recibido: sadd
+27/07/2025 - 18:20:17 [INFO] Comando recibido: SET
+27/07/2025 - 18:20:17 [INFO] Comando recibido: set
+27/07/2025 - 18:20:17 [INFO] Comando recibido: SADD
+27/07/2025 - 18:20:17 [INFO] Comando recibido: sadd
+27/07/2025 - 18:20:18 [INFO] Conexión establecida
+27/07/2025 - 18:20:18 [INFO] A punto de lanzar el thread del cliente: 1753651218702689500
+27/07/2025 - 18:20:27 [INFO] Comando recibido: SET
+27/07/2025 - 18:20:27 [INFO] Comando recibido: set
+27/07/2025 - 18:20:27 [INFO] Comando recibido: SADD
+27/07/2025 - 18:20:27 [INFO] Comando recibido: sadd
+27/07/2025 - 18:20:30 [INFO] Comando recibido: SMEMBERS
+27/07/2025 - 18:20:30 [INFO] Comando recibido: smembers
+27/07/2025 - 18:20:37 [INFO] Comando recibido: SET
+27/07/2025 - 18:20:37 [INFO] Comando recibido: set
+27/07/2025 - 18:20:37 [INFO] Comando recibido: SADD
+27/07/2025 - 18:20:37 [INFO] Comando recibido: sadd

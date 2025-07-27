@@ -1,4 +1,5 @@
-use std::{collections::HashMap, sync::mpsc::Receiver};
+use std::{collections::HashMap, io::Read, sync::mpsc::{Receiver, Sender}};
+use std::thread;
 
 use client::client::Client;
 
@@ -11,13 +12,15 @@ pub struct RedisRouter {
     pub cluster_nodes: HashMap<String, ClusterNode>,
     pub ip_current_node: String,
     cluster_ips: Vec<String>,
+    subscribed_channels: Vec<String>,
+    agent_sender: Sender<Vec<u8>>,
 }
 
 const ADDR_NODE_1: &str = "127.0.0.1:6379";
 const ADDR_NODE_2: &str = "127.0.0.1:6389";
 
 impl RedisRouter {
-    pub fn new() -> Result<RedisRouter, String> {
+    pub fn new() -> Result<(RedisRouter, Receiver<Vec<u8>>), String> {
         let main_node = ClusterNode::new(ADDR_NODE_1)
             .map_err(|e| format!("Error al conectar con cluster: {}", e))?;
         let ip_current_node = main_node.get_addr();
@@ -25,15 +28,22 @@ impl RedisRouter {
         let mut cluster_nodes = HashMap::new();
         cluster_nodes.insert(main_node.get_addr(), main_node);
 
+        let (agent_sender, agent_receiver) = std::sync::mpsc::channel();
+        let cluster_ips = vec![ADDR_NODE_1.to_string(), ADDR_NODE_2.to_string()];
+
+
         let mut router = RedisRouter {
             channels_client: Client::new(ADDR_NODE_1).ok_or("Fallo conexion a canales")?,
             cluster_nodes,
             ip_current_node: ip_current_node.clone(),
             cluster_ips: vec![ADDR_NODE_1.to_string(), ADDR_NODE_2.to_string()],
+            subscribed_channels: Vec::new(),
+            agent_sender,
         };
 
         router.start_channels_connection()?;
-        Ok(router)
+        router.start_listening_to_channels()?;
+        Ok((router, agent_receiver))
     }
 
     pub fn get_current_node(&mut self) -> Result<&mut ClusterNode, String> {
@@ -49,6 +59,37 @@ impl RedisRouter {
             Err(_) => Err("No se pudo establecer la conexión de channels".to_string()),
         }
     }
+
+    fn start_listening_to_channels(&mut self) -> Result<(), String> {
+        //esta es la funcion propia de RedisRouter que se encarga de escuchar los canales
+        let sender = self.agent_sender.clone();
+        let mut stream = self.get_channels_stream(); // Obtenés el stream del Client
+
+        thread::spawn(move || {
+            loop {
+                let mut data = [0; 2048];
+                // Leés del stream (usá tu método real de lectura, esto es solo ejemplo)
+                match stream.read(&mut data) {
+                    Ok(0) => {
+                        //TODO: reconnect
+                    }
+                    Ok(value) => {
+                        // Mandás solo los bytes válidos
+                        let _ = sender.send(data[..value].to_vec());
+                    }
+                    Err(e) => {
+                        eprintln!("Error al leer del stream: {}", e);
+                        break;
+                        //TODO: reconnect
+                    }
+                }
+            }
+        });
+
+        Ok(())
+    }
+
+    
 
     pub fn send_command_message(&mut self, message: &str) -> Result<RespValue, RedisRouterError> {
         println!("Enviando comando: {}", message);
@@ -85,12 +126,14 @@ impl RedisRouter {
     pub fn subscribe_to_channel(&mut self, channel: &str) -> Result<RespValue, String> {
         let subscribe = format!("subscribe {}", channel);
         println!("{}", subscribe);
+        self.subscribed_channels.push(channel.to_string());
         send_message(&mut self.channels_client, &format!("subscribe {}", channel))
     }
 
     pub fn subscribe_to_channel_without_response(&mut self, channel: &str) -> Result<(), String> {
         let subscribe = format!("subscribe {}", channel);
         println!("{}", subscribe);
+        self.subscribed_channels.push(channel.to_string());
         send_message_without_response(&mut self.channels_client, &format!("subscribe {}", channel))
     }
 

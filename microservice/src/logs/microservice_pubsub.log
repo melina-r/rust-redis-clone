@@ -558,3 +558,61 @@
 30/06/2025 - 19:47:42 [INFO] Usuario 'felipe' quiere unirse al documento 'pruba.docx'
 30/06/2025 - 19:47:42 [INFO] Usuario 'felipe' agregado al documento 'pruba.docx'
 30/06/2025 - 19:47:42 [INFO] Esperando mensajes en el canal de control...
+27/07/2025 - 17:38:02 [INFO] Iniciando thread de PUB/SUB
+27/07/2025 - 17:38:02 [INFO] Esperando mensajes en el canal de control...
+27/07/2025 - 17:58:48 [INFO] Iniciando thread de PUB/SUB
+27/07/2025 - 17:58:48 [INFO] Esperando mensajes en el canal de control...
+27/07/2025 - 17:58:48 [INFO] Recibidos 76 bytes: 
+27/07/2025 - 17:58:48 [INFO] Respuesta recibida: Array(Some([BulkString(Some("subscribe")), BulkString(Some("control_channel")), BulkString(Some("1"))]))
+27/07/2025 - 17:58:48 [INFO] Esperando mensajes en el canal de control...
+27/07/2025 - 18:05:46 [INFO] Iniciando thread de PUB/SUB
+27/07/2025 - 18:05:46 [INFO] Esperando mensajes en el canal de control...
+27/07/2025 - 18:05:46 [INFO] Recibidos 76 bytes: 
+27/07/2025 - 18:05:46 [INFO] Respuesta recibida: Array(Some([BulkString(Some("subscribe")), BulkString(Some("control_channel")), BulkString(Some("1"))]))
+27/07/2025 - 18:05:46 [INFO] Esperando mensajes en el canal de control...
+27/07/2025 - 18:07:10 [INFO] Recibidos 87 bytes: 
+27/07/2025 - 18:07:10 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("create|diwi|3"))]))
+27/07/2025 - 18:07:10 [INFO] [MENSAJE DE CANAL DE CONTROL] create|diwi|3
+27/07/2025 - 18:07:10 [INFO] Suscribiendo al canal del documento: 3
+27/07/2025 - 18:07:23 [ERROR] Extensión de documento no soportada: 3
+27/07/2025 - 18:07:23 [INFO] Esperando mensajes en el canal de control...
+27/07/2025 - 18:07:23 [INFO] Recibidos 61 bytes: 
+27/07/2025 - 18:07:23 [INFO] Respuesta recibida: Array(Some([BulkString(Some("subscribe")), BulkString(Some("3")), BulkString(Some("2"))]))
+27/07/2025 - 18:07:23 [INFO] Esperando mensajes en el canal de control...
+27/07/2025 - 18:08:27 [INFO] Iniciando thread de PUB/SUB
+27/07/2025 - 18:08:27 [INFO] Esperando mensajes en el canal de control...
+27/07/2025 - 18:08:27 [INFO] Recibidos 76 bytes: 
+27/07/2025 - 18:08:27 [INFO] Respuesta recibida: Array(Some([BulkString(Some("subscribe")), BulkString(Some("control_channel")), BulkString(Some("1"))]))
+27/07/2025 - 18:08:27 [INFO] Esperando mensajes en el canal de control...
+27/07/2025 - 18:12:06 [INFO] Recibidos 87 bytes: 
+27/07/2025 - 18:12:06 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("create|diwi|3"))]))
+27/07/2025 - 18:12:06 [INFO] [MENSAJE DE CANAL DE CONTROL] create|diwi|3
+27/07/2025 - 18:12:06 [INFO] Suscribiendo al canal del documento: 3
+27/07/2025 - 18:13:42 [ERROR] Extensión de documento no soportada: 3
+27/07/2025 - 18:13:42 [INFO] Esperando mensajes en el canal de control...
+27/07/2025 - 18:13:42 [INFO] Recibidos 61 bytes: 
+27/07/2025 - 18:13:42 [INFO] Respuesta recibida: Array(Some([BulkString(Some("subscribe")), BulkString(Some("3")), BulkString(Some("2"))]))
+27/07/2025 - 18:13:42 [INFO] Esperando mensajes en el canal de control...
+27/07/2025 - 18:14:38 [INFO] Recibidos 96 bytes: 
+27/07/2025 - 18:14:38 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("create|diwi|sasha.docx"))]))
+27/07/2025 - 18:14:38 [INFO] [MENSAJE DE CANAL DE CONTROL] create|diwi|sasha.docx
+27/07/2025 - 18:14:38 [INFO] Suscribiendo al canal del documento: sasha.docx
+27/07/2025 - 18:14:57 [INFO] Esperando mensajes en el canal de control...
+27/07/2025 - 18:14:57 [INFO] Recibidos 71 bytes: 
+27/07/2025 - 18:14:57 [INFO] Respuesta recibida: Array(Some([BulkString(Some("subscribe")), BulkString(Some("sasha.docx")), BulkString(Some("3"))]))
+27/07/2025 - 18:14:57 [INFO] Esperando mensajes en el canal de control...
+27/07/2025 - 18:14:57 [INFO] Recibidos 104 bytes: 
+27/07/2025 - 18:14:57 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("available_documents|sasha.docx"))]))
+27/07/2025 - 18:14:57 [INFO] [MENSAJE DE CANAL DE CONTROL] available_documents|sasha.docx
+27/07/2025 - 18:14:57 [INFO] Esperando mensajes en el canal de control...
+27/07/2025 - 18:17:48 [INFO] Recibidos 87 bytes: 
+27/07/2025 - 18:17:48 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("sasha.docx")), BulkString(Some("update|diwi|holaaa"))]))
+27/07/2025 - 18:17:48 [INFO] [MENSAJE DE DOCUMENTO] Canal: sasha.docx, Contenido: update|diwi|holaaa
+27/07/2025 - 18:17:48 [INFO] Mensaje de documento recibido en canal "sasha.docx": update|diwi|holaaa
+27/07/2025 - 18:17:48 [WARN] El usuario 'diwi' no se encuentra entre los usuarios del documento 'sasha.docx'
+27/07/2025 - 18:17:48 [INFO] Esperando mensajes en el canal de control...
+27/07/2025 - 18:19:43 [INFO] Recibidos 77 bytes: 
+27/07/2025 - 18:19:43 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("sasha.docx")), BulkString(Some("join|diwi"))]))
+27/07/2025 - 18:19:43 [INFO] [MENSAJE DE DOCUMENTO] Canal: sasha.docx, Contenido: join|diwi
+27/07/2025 - 18:19:43 [INFO] Mensaje de documento recibido en canal "sasha.docx": join|diwi
+27/07/2025 - 18:19:43 [INFO] Usuario 'diwi' quiere unirse al documento 'sasha.docx'
