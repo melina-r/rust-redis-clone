@@ -1,5 +1,3 @@
 {
-  "documents": {"type": "List", "value": ["sasha.docx"]},
-  "{sasha.docx}content": {"type": "Text", "value": ""},
-  "{sasha.docx}users": {"type": "Set", "value": ["diwi"]}
+  
 }

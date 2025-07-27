@@ -17,9 +17,6 @@ fn main() {
     };
 
     let mut input = String::new();
-    println!(
-        "Ingrese 'comandos' para utilizar la línea de comandos o 'channels' para gestionar canales."
-    );
 
     client.read_responses();
 
