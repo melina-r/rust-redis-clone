@@ -616,3 +616,11 @@
 27/07/2025 - 18:19:43 [INFO] [MENSAJE DE DOCUMENTO] Canal: sasha.docx, Contenido: join|diwi
 27/07/2025 - 18:19:43 [INFO] Mensaje de documento recibido en canal "sasha.docx": join|diwi
 27/07/2025 - 18:19:43 [INFO] Usuario 'diwi' quiere unirse al documento 'sasha.docx'
+27/07/2025 - 18:20:07 [INFO] Usuario 'diwi' agregado al documento 'sasha.docx'
+27/07/2025 - 18:20:07 [INFO] Esperando mensajes en el canal de control...
+27/07/2025 - 18:20:07 [INFO] Recibidos 86 bytes: 
+27/07/2025 - 18:20:07 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("sasha.docx")), BulkString(Some("accept_join|diwi|"))]))
+27/07/2025 - 18:20:07 [INFO] [MENSAJE DE DOCUMENTO] Canal: sasha.docx, Contenido: accept_join|diwi|
+27/07/2025 - 18:20:07 [INFO] Mensaje de documento recibido en canal "sasha.docx": accept_join|diwi|
+27/07/2025 - 18:20:07 [WARN] Tipo de mensaje no reconocido: accept_join|diwi|
+27/07/2025 - 18:20:07 [INFO] Esperando mensajes en el canal de control...

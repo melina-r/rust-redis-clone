@@ -10,3 +10,4 @@ pub mod redis_router_error;
 pub mod spreadsheet;
 pub mod user_manager;
 pub mod utils;
+pub mod channels_manager;

@@ -1,5 +1,6 @@
 use std::{collections::HashMap, io::Read, sync::mpsc::{Receiver, Sender}};
 use std::thread;
+use std::sync::{Arc, Mutex};
 
 use client::client::Client;
 
@@ -68,19 +69,17 @@ impl RedisRouter {
         thread::spawn(move || {
             loop {
                 let mut data = [0; 2048];
-                // Leés del stream (usá tu método real de lectura, esto es solo ejemplo)
                 match stream.read(&mut data) {
                     Ok(0) => {
-                        //TODO: reconnect
+                        self.reconnect_channels();
                     }
                     Ok(value) => {
-                        // Mandás solo los bytes válidos
                         let _ = sender.send(data[..value].to_vec());
                     }
                     Err(e) => {
                         eprintln!("Error al leer del stream: {}", e);
+                        self.reconnect_channels();
                         break;
-                        //TODO: reconnect
                     }
                 }
             }
@@ -89,7 +88,52 @@ impl RedisRouter {
         Ok(())
     }
 
-    
+    fn reconnect_channels(&mut self) -> Result<(), String> {
+        // Reconectar al canal de channels
+        let cluster_ips = self.cluster_ips.clone();
+        println!("Reconectando a canales con IPs: {:?}", cluster_ips);
+
+        for ip in cluster_ips {
+            match Client::new(&ip) {
+                Some(client) => {
+                    self.channels_client = client;
+                    match self.start_channels_connection() {
+                        Ok(_) => {
+                            self.subscribe_to_saved_channels()?;
+                            match self.start_listening_to_channels() {
+                                Ok(_) => println!("Reconectado a canales en {}", ip),
+                                Err(e) => {
+                                    println!("Error al iniciar escucha de canales en {}: {}", ip, e);
+                                    continue; // Intentar con el siguiente IP
+                                }
+                            }
+                        },
+                        Err(e) => {
+                            println!("Error al reconectar a {}: {}", ip, e);
+                            continue; // Intentar con el siguiente IP
+                        }
+                    }
+                    println!("Reconectado a canales en {}", ip);
+                    return Ok(());
+                }
+                None => {
+                    println!("Error al reconectar a {}: No se pudo crear el cliente", ip);
+                }
+            }
+        }
+        Err("No se pudo reconectar a ningún canal".to_string())
+    }
+
+    fn subscribe_to_saved_channels(&mut self) -> Result<(), String> {
+        let subscribed_channels = self.subscribed_channels.clone();
+        for channel in subscribed_channels {
+            match self.subscribe_to_channel_without_response(&channel) {
+                Ok(_) => println!("Suscrito al canal: {}", channel),
+                Err(e) => println!("Error al suscribirse al canal {}: {}", channel, e),
+            }
+        }
+        Ok(())
+    }
 
     pub fn send_command_message(&mut self, message: &str) -> Result<RespValue, RedisRouterError> {
         println!("Enviando comando: {}", message);
@@ -172,6 +216,8 @@ impl RedisRouter {
             .stream
             .try_clone()
             .expect("Error al clonar el stream de canales")
+
+        //TODO: sacar ese expect
     }
 
     pub fn redirect(&mut self, new_address: &str) -> Result<(), RedisRouterError> {
