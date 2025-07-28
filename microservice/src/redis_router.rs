@@ -6,19 +6,20 @@ use client::client::Client;
 
 use protocol::resp_value::RespValue;
 
-use crate::{cluster_node::ClusterNode, redis_router_error::RedisRouterError};
+use crate::{cluster_node::ClusterNode, redis_router_error::RedisRouterError, channels_manager::ChannelsManager};
 
 pub struct RedisRouter {
-    pub channels_client: Client,
+    pub channels_manager: Arc<Mutex<ChannelsManager>>,
     pub cluster_nodes: HashMap<String, ClusterNode>,
     pub ip_current_node: String,
     cluster_ips: Vec<String>,
-    subscribed_channels: Vec<String>,
     agent_sender: Sender<Vec<u8>>,
+    channels_manager_receiver: Arc<Mutex<Receiver<Vec<u8>>>>,
 }
 
 const ADDR_NODE_1: &str = "127.0.0.1:6379";
 const ADDR_NODE_2: &str = "127.0.0.1:6389";
+
 
 
 impl RedisRouter {
@@ -31,19 +32,21 @@ impl RedisRouter {
         cluster_nodes.insert(main_node.get_addr(), main_node);
 
         let (agent_sender, agent_receiver) = std::sync::mpsc::channel();
+        
         let cluster_ips = vec![ADDR_NODE_1.to_string(), ADDR_NODE_2.to_string()];
-
+        let (channels_manager, channels_manager_receiver) = ChannelsManager::new(cluster_ips).map_err(|e| format!("Fallo conexion a canales: {}", e))?;
+        let channels_manager = Arc::new(Mutex::new(channels_manager));
+        let channels_manager_receiver = Arc::new(Mutex::new(channels_manager_receiver));
 
         let mut router = RedisRouter {
-            channels_client: Client::new(ADDR_NODE_1).ok_or("Fallo conexion a canales")?,
+            channels_manager: channels_manager,
             cluster_nodes,
             ip_current_node: ip_current_node.clone(),
             cluster_ips: vec![ADDR_NODE_1.to_string(), ADDR_NODE_2.to_string()],
-            subscribed_channels: Vec::new(),
             agent_sender,
+            channels_manager_receiver,
         };
 
-        router.start_channels_connection()?;
         router.start_listening_to_channels()?;
         Ok((router, agent_receiver))
     }
@@ -55,86 +58,48 @@ impl RedisRouter {
             .ok_or("Nodo actual no encontrado".to_string())
     }
 
-    pub fn start_channels_connection(&mut self) -> Result<(), String> {
+    /* pub fn start_channels_connection(&mut self) -> Result<(), String> {
         match send_message(&mut self.channels_client, "channels") {
             Ok(_) => Ok(()),
             Err(_) => Err("No se pudo establecer la conexión de channels".to_string()),
         }
-    }
+    } */
 
     fn start_listening_to_channels(&mut self) -> Result<(), String> {
         //esta es la funcion propia de RedisRouter que se encarga de escuchar los canales
         let sender = self.agent_sender.clone();
-        let mut stream = self.get_channels_stream(); // Obtenés el stream del Client
+        let channels_manager_mutex = self.channels_manager.clone();
+        let channels_manager_receiver = self.channels_manager_receiver.clone();
 
         thread::spawn(move || {
+
             loop {
-                let mut data = [0; 2048];
-                match stream.read(&mut data) {
-                    Ok(0) => {
-                        self.reconnect_channels();
+                let message_result = {
+                    let receiver_guard = channels_manager_receiver.lock().unwrap();
+                    receiver_guard.recv()
+                };
+
+                match message_result {
+
+                    Ok(data) => {
+                        if data.len() == 0 {
+                            channels_manager_mutex.lock().unwrap().reconnect_channels();
+                        } else {
+                            let _ = sender.send(data);
+                        }
                     }
-                    Ok(value) => {
-                        let _ = sender.send(data[..value].to_vec());
+                    Err(_) => {
+                        channels_manager_mutex.lock().unwrap().reconnect_channels();
                     }
-                    Err(e) => {
-                        eprintln!("Error al leer del stream: {}", e);
-                        self.reconnect_channels();
-                        break;
-                    }
+
                 }
+
             }
         });
 
         Ok(())
     }
 
-    fn reconnect_channels(&mut self) -> Result<(), String> {
-        // Reconectar al canal de channels
-        let cluster_ips = self.cluster_ips.clone();
-        println!("Reconectando a canales con IPs: {:?}", cluster_ips);
-
-        for ip in cluster_ips {
-            match Client::new(&ip) {
-                Some(client) => {
-                    self.channels_client = client;
-                    match self.start_channels_connection() {
-                        Ok(_) => {
-                            self.subscribe_to_saved_channels()?;
-                            match self.start_listening_to_channels() {
-                                Ok(_) => println!("Reconectado a canales en {}", ip),
-                                Err(e) => {
-                                    println!("Error al iniciar escucha de canales en {}: {}", ip, e);
-                                    continue; // Intentar con el siguiente IP
-                                }
-                            }
-                        },
-                        Err(e) => {
-                            println!("Error al reconectar a {}: {}", ip, e);
-                            continue; // Intentar con el siguiente IP
-                        }
-                    }
-                    println!("Reconectado a canales en {}", ip);
-                    return Ok(());
-                }
-                None => {
-                    println!("Error al reconectar a {}: No se pudo crear el cliente", ip);
-                }
-            }
-        }
-        Err("No se pudo reconectar a ningún canal".to_string())
-    }
-
-    fn subscribe_to_saved_channels(&mut self) -> Result<(), String> {
-        let subscribed_channels = self.subscribed_channels.clone();
-        for channel in subscribed_channels {
-            match self.subscribe_to_channel_without_response(&channel) {
-                Ok(_) => println!("Suscrito al canal: {}", channel),
-                Err(e) => println!("Error al suscribirse al canal {}: {}", channel, e),
-            }
-        }
-        Ok(())
-    }
 
     pub fn send_command_message(&mut self, message: &str) -> Result<RespValue, RedisRouterError> {
         println!("Enviando comando: {}", message);
@@ -169,21 +134,19 @@ impl RedisRouter {
     }
 
     pub fn subscribe_to_channel(&mut self, channel: &str) -> Result<RespValue, String> {
-        let subscribe = format!("subscribe {}", channel);
-        println!("{}", subscribe);
-        self.subscribed_channels.push(channel.to_string());
-        send_message(&mut self.channels_client, &format!("subscribe {}", channel))
+        self.channels_manager
+            .lock()
+            .unwrap()
+            .subscribe_to_channel(channel)
+            .map_err(|e| format!("Error al suscribirse al canal {}: {}", channel, e))
     }
 
     pub fn subscribe_to_channel_without_response(&mut self, channel: &str) -> Result<(), String> {
-        let subscribe = format!("subscribe {}", channel);
-        println!("{}", subscribe);
-        self.subscribed_channels.push(channel.to_string());
-        send_message_without_response(&mut self.channels_client, &format!("subscribe {}", channel))
-    }
-
-    pub fn start_reading_responses(&self) -> Receiver<String> {
-        self.channels_client.read_responses_with_receiver()
+        self.channels_manager
+            .lock()
+            .unwrap()
+            .subscribe_to_channel_without_response(channel)
+            .map_err(|e| format!("Error al suscribirse al canal {}: {}", channel, e))
     }
 
     pub fn publish_to_channel(
@@ -191,12 +154,11 @@ impl RedisRouter {
         channel: &str,
         message: &str,
     ) -> Result<RespValue, String> {
-        let to_print = format!("publish {} {}", channel, message);
-        println!("{}", to_print);
-        send_message(
-            &mut self.channels_client,
-            &format!("publish {} {}", channel, message),
-        )
+        self.channels_manager
+            .lock()
+            .unwrap()
+            .publish_to_channel(channel, message)
+            .map_err(|e| format!("Error al publicar en el canal {}: {}", channel, e))
     }
 
     pub fn publish_to_channel_without_response(
@@ -204,22 +166,21 @@ impl RedisRouter {
         channel: &str,
         message: &str,
     ) -> Result<(), String> {
-        let to_print = format!("publish {} {}", channel, message);
-        println!("{}", to_print);
-        send_message_without_response(
-            &mut self.channels_client,
-            &format!("publish {} {}", channel, message),
-        )
+        self.channels_manager
+            .lock()
+            .unwrap()
+            .publish_to_channel_without_response(channel, message)
+            .map_err(|e| format!("Error al publicar en el canal {}: {}", channel, e))
     }
 
-    pub fn get_channels_stream(&mut self) -> std::net::TcpStream {
+    /* pub fn get_channels_stream(&mut self) -> std::net::TcpStream {
         self.channels_client
             .stream
             .try_clone()
             .expect("Error al clonar el stream de canales")
 
         //TODO: sacar ese expect
-    }
+    } */
 
     pub fn redirect(&mut self, new_address: &str) -> Result<(), RedisRouterError> {
         // Redirigir a un nuevo nodo
@@ -303,6 +264,7 @@ impl RedisRouter {
                     self.cluster_ips.push(ip);
                 }
             }
+            self.channels_manager.lock().unwrap().set_cluster_ips(self.cluster_ips.clone());
             println!("Nuevo nodo principal encontrado: {}", self.ip_current_node);
             println!("IPs del cluster actualizadas: {:?}", self.cluster_ips);
             Ok(())
@@ -358,7 +320,7 @@ fn get_cluster_ips(node: &mut ClusterNode) -> Result<Vec<String>, RedisRouterErr
                         RespValue::BulkString(Some(s)) => {
                             println!("Procesando item");
                             let parts: Vec<&str> = s.split_whitespace().collect();
-                            if Some(&"00000000-0000-0000-0000-000000000000") == parts.get(2) {
+                            if Some(&"00000000-0000-0000-0000-000000000000") == parts.get(2) { //TODO: refactorizar tema de 0
                                 if let Some(addr_str) = parts.get(4) {
                                     let addr_parts: Vec<&str> = addr_str.split(':').collect();
                                     if addr_parts.len() == 2 {
