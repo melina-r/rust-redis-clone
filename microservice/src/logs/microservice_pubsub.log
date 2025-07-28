@@ -1,20 +1,62 @@
-27/07/2025 - 21:17:04 [INFO] Iniciando thread de PUB/SUB
-27/07/2025 - 21:17:04 [INFO] Esperando mensajes en el canal de control...
-27/07/2025 - 21:17:04 [INFO] Recibidos 76 bytes: 
-27/07/2025 - 21:17:04 [INFO] Respuesta recibida: Array(Some([BulkString(Some("subscribe")), BulkString(Some("control_channel")), BulkString(Some("1"))]))
-27/07/2025 - 21:17:04 [INFO] Esperando mensajes en el canal de control...
-27/07/2025 - 21:21:22 [INFO] Recibidos 93 bytes: 
-27/07/2025 - 21:21:22 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("create|alan|3.docxx"))]))
-27/07/2025 - 21:21:22 [INFO] [MENSAJE DE CANAL DE CONTROL] create|alan|3.docxx
-27/07/2025 - 21:21:22 [INFO] Suscribiendo al canal del documento: 3.docxx
-27/07/2025 - 21:21:46 [ERROR] Extensión de documento no soportada: docxx
-27/07/2025 - 21:21:46 [INFO] Esperando mensajes en el canal de control...
-27/07/2025 - 21:21:46 [INFO] Recibidos 67 bytes: 
-27/07/2025 - 21:21:46 [INFO] Respuesta recibida: Array(Some([BulkString(Some("subscribe")), BulkString(Some("3.docxx")), BulkString(Some("2"))]))
-27/07/2025 - 21:21:46 [INFO] Esperando mensajes en el canal de control...
-27/07/2025 - 21:23:21 [INFO] Recibidos 73 bytes: 
-27/07/2025 - 21:23:21 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("3.docxx")), BulkString(Some("join|alan"))]))
-27/07/2025 - 21:23:21 [INFO] [MENSAJE DE DOCUMENTO] Canal: 3.docxx, Contenido: join|alan
-27/07/2025 - 21:23:21 [INFO] Mensaje de documento recibido en canal "3.docxx": join|alan
-27/07/2025 - 21:23:21 [INFO] Usuario 'alan' quiere unirse al documento '3.docxx'
-27/07/2025 - 21:23:21 [INFO] Esperando mensajes en el canal de control...
+27/07/2025 - 23:28:59 [INFO] Iniciando thread de PUB/SUB
+27/07/2025 - 23:28:59 [INFO] Esperando mensajes en el canal de control...
+27/07/2025 - 23:28:59 [INFO] Recibidos 73 bytes: 
+27/07/2025 - 23:28:59 [INFO] Respuesta recibida: Array(Some([BulkString(Some("subscribe")), BulkString(Some("digweed.docx")), BulkString(Some("1"))]))
+27/07/2025 - 23:28:59 [INFO] Esperando mensajes en el canal de control...
+27/07/2025 - 23:28:59 [INFO] Recibidos 76 bytes: 
+27/07/2025 - 23:28:59 [INFO] Respuesta recibida: Array(Some([BulkString(Some("subscribe")), BulkString(Some("control_channel")), BulkString(Some("2"))]))
+27/07/2025 - 23:28:59 [INFO] Esperando mensajes en el canal de control...
+27/07/2025 - 23:40:49 [INFO] Iniciando thread de PUB/SUB
+27/07/2025 - 23:40:49 [INFO] Esperando mensajes en el canal de control...
+27/07/2025 - 23:40:49 [INFO] Recibidos 73 bytes: 
+27/07/2025 - 23:40:49 [INFO] Respuesta recibida: Array(Some([BulkString(Some("subscribe")), BulkString(Some("digweed.docx")), BulkString(Some("1"))]))
+27/07/2025 - 23:40:49 [INFO] Esperando mensajes en el canal de control...
+27/07/2025 - 23:40:49 [INFO] Recibidos 76 bytes: 
+27/07/2025 - 23:40:49 [INFO] Respuesta recibida: Array(Some([BulkString(Some("subscribe")), BulkString(Some("control_channel")), BulkString(Some("2"))]))
+27/07/2025 - 23:40:49 [INFO] Esperando mensajes en el canal de control...
+27/07/2025 - 23:41:42 [INFO] Recibidos 82 bytes: 
+27/07/2025 - 23:41:42 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("digweed.docx")), BulkString(Some("join|carlos"))]))
+27/07/2025 - 23:41:42 [INFO] [MENSAJE DE DOCUMENTO] Canal: digweed.docx, Contenido: join|carlos
+27/07/2025 - 23:41:42 [INFO] Mensaje de documento recibido en canal "digweed.docx": join|carlos
+27/07/2025 - 23:41:42 [INFO] Usuario 'carlos' quiere unirse al documento 'digweed.docx'
+27/07/2025 - 23:44:08 [ERROR] Error al agregar usuario al documento 'digweed.docx': Error al publicar en el canal digweed.docx: Error al obtener respuesta: SocketReadError
+27/07/2025 - 23:44:08 [INFO] Esperando mensajes en el canal de control...
+27/07/2025 - 23:44:08 [INFO] Recibidos 90 bytes: 
+27/07/2025 - 23:44:08 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("digweed.docx")), BulkString(Some("accept_join|carlos|"))]))
+27/07/2025 - 23:44:08 [INFO] [MENSAJE DE DOCUMENTO] Canal: digweed.docx, Contenido: accept_join|carlos|
+27/07/2025 - 23:44:08 [INFO] Mensaje de documento recibido en canal "digweed.docx": accept_join|carlos|
+27/07/2025 - 23:44:08 [WARN] Tipo de mensaje no reconocido: accept_join|carlos|
+27/07/2025 - 23:44:08 [INFO] Esperando mensajes en el canal de control...
+27/07/2025 - 23:44:10 [INFO] Recibidos 73 bytes: 
+27/07/2025 - 23:44:10 [INFO] Respuesta recibida: Array(Some([BulkString(Some("subscribe")), BulkString(Some("digweed.docx")), BulkString(Some("1"))]))
+27/07/2025 - 23:44:10 [INFO] Esperando mensajes en el canal de control...
+27/07/2025 - 23:44:10 [INFO] Recibidos 76 bytes: 
+27/07/2025 - 23:44:10 [INFO] Respuesta recibida: Array(Some([BulkString(Some("subscribe")), BulkString(Some("control_channel")), BulkString(Some("2"))]))
+27/07/2025 - 23:44:10 [INFO] Esperando mensajes en el canal de control...
+27/07/2025 - 23:45:17 [INFO] Recibidos 82 bytes: 
+27/07/2025 - 23:45:17 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("digweed.docx")), BulkString(Some("join|asdasd"))]))
+27/07/2025 - 23:45:17 [INFO] [MENSAJE DE DOCUMENTO] Canal: digweed.docx, Contenido: join|asdasd
+27/07/2025 - 23:45:17 [INFO] Mensaje de documento recibido en canal "digweed.docx": join|asdasd
+27/07/2025 - 23:45:17 [INFO] Usuario 'asdasd' quiere unirse al documento 'digweed.docx'
+27/07/2025 - 23:45:38 [ERROR] Error al agregar usuario al documento 'digweed.docx': Error al publicar en el canal digweed.docx: Error al obtener respuesta: SocketReadError
+27/07/2025 - 23:45:38 [INFO] Esperando mensajes en el canal de control...
+27/07/2025 - 23:45:38 [INFO] Recibidos 97 bytes: 
+27/07/2025 - 23:45:38 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("digweed.docx")), BulkString(Some("accept_join|carlos,asdasd|"))]))
+27/07/2025 - 23:45:38 [INFO] [MENSAJE DE DOCUMENTO] Canal: digweed.docx, Contenido: accept_join|carlos,asdasd|
+27/07/2025 - 23:45:38 [INFO] Mensaje de documento recibido en canal "digweed.docx": accept_join|carlos,asdasd|
+27/07/2025 - 23:45:38 [WARN] Tipo de mensaje no reconocido: accept_join|carlos,asdasd|
+27/07/2025 - 23:45:38 [INFO] Esperando mensajes en el canal de control...
+27/07/2025 - 23:59:52 [INFO] Iniciando thread de PUB/SUB
+27/07/2025 - 23:59:52 [INFO] Esperando mensajes en el canal de control...
+27/07/2025 - 23:59:52 [INFO] Recibidos 73 bytes: 
+27/07/2025 - 23:59:52 [INFO] Respuesta recibida: Array(Some([BulkString(Some("subscribe")), BulkString(Some("digweed.docx")), BulkString(Some("1"))]))
+27/07/2025 - 23:59:52 [INFO] Esperando mensajes en el canal de control...
+27/07/2025 - 23:59:52 [INFO] Recibidos 76 bytes: 
+27/07/2025 - 23:59:52 [INFO] Respuesta recibida: Array(Some([BulkString(Some("subscribe")), BulkString(Some("control_channel")), BulkString(Some("2"))]))
+27/07/2025 - 23:59:52 [INFO] Esperando mensajes en el canal de control...
+28/07/2025 - 00:00:34 [INFO] Recibidos 73 bytes: 
+28/07/2025 - 00:00:34 [INFO] Respuesta recibida: Array(Some([BulkString(Some("subscribe")), BulkString(Some("digweed.docx")), BulkString(Some("1"))]))
+28/07/2025 - 00:00:34 [INFO] Esperando mensajes en el canal de control...
+28/07/2025 - 00:00:34 [INFO] Recibidos 76 bytes: 
+28/07/2025 - 00:00:34 [INFO] Respuesta recibida: Array(Some([BulkString(Some("subscribe")), BulkString(Some("control_channel")), BulkString(Some("2"))]))
+28/07/2025 - 00:00:34 [INFO] Esperando mensajes en el canal de control...

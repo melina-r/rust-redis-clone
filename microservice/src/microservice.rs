@@ -33,7 +33,6 @@ impl Microservice {
 
         let files = Arc::new(Mutex::new(HashMap::new()));
         let channels_receiver = Arc::new(Mutex::new(channels_receiver));
-
         {
             let mut files_locked = files.lock().unwrap();
 
@@ -44,14 +43,14 @@ impl Microservice {
                 .map_err(|e| format!("Error al obtener hojas de cálculo existentes: {}", e))?;
 
             for file_name in files_locked.keys() {
-                if let Err(e) = router.subscribe_to_channel(file_name) {
+                if let Err(e) = router.subscribe_to_channel_without_response(file_name) {
                     return Err(format!("Error al suscribirse al canal de control: {}", e));
                 }
             }
         }
 
         router
-            .subscribe_to_channel(CONTROL_CHANNEL_NAME)
+            .subscribe_to_channel_without_response(CONTROL_CHANNEL_NAME)
             .map_err(|e| format!("Error al suscribirse al canal de control: {}", e))?;
 
         let pubsub_logger = Logger::new(LOG_PUBSUB_FILE)

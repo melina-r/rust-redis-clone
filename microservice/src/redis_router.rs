@@ -24,6 +24,7 @@ const ADDR_NODE_2: &str = "127.0.0.1:6389";
 
 impl RedisRouter {
     pub fn new() -> Result<(RedisRouter, Receiver<Vec<u8>>), String> {
+        //TODO: que itere sobre tres nodos y se conecte al que este disponible
         let main_node = ClusterNode::new(ADDR_NODE_1)
             .map_err(|e| format!("Error al conectar con cluster: {}", e))?;
         let ip_current_node = main_node.get_addr();
@@ -33,19 +34,25 @@ impl RedisRouter {
 
         let (agent_sender, agent_receiver) = std::sync::mpsc::channel();
         
-        let cluster_ips = vec![ADDR_NODE_1.to_string(), ADDR_NODE_2.to_string()];
-        let (channels_manager, channels_manager_receiver) = ChannelsManager::new(cluster_ips).map_err(|e| format!("Fallo conexion a canales: {}", e))?;
+        let cluster_ips = get_cluster_ips(&mut cluster_nodes.get_mut(&ip_current_node).unwrap())
+        .map_err(|e| format!("Error al obtener IPs del cluster: {}", e))?;
+        
+
+        let (channels_manager, channels_manager_receiver) = ChannelsManager::new(cluster_ips.clone()).map_err(|e| format!("Fallo conexion a canales: {}", e))?;
         let channels_manager = Arc::new(Mutex::new(channels_manager));
         let channels_manager_receiver = Arc::new(Mutex::new(channels_manager_receiver));
+
 
         let mut router = RedisRouter {
             channels_manager: channels_manager,
             cluster_nodes,
             ip_current_node: ip_current_node.clone(),
-            cluster_ips: vec![ADDR_NODE_1.to_string(), ADDR_NODE_2.to_string()],
+            cluster_ips,
             agent_sender,
             channels_manager_receiver,
         };
+
+
 
         router.start_listening_to_channels()?;
         Ok((router, agent_receiver))
