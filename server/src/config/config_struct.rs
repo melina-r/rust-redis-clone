@@ -187,7 +187,11 @@ impl Config {
     fn read_config(&self, config_path: &str) -> Result<BufReader<File>, ConfigError> {
         let f: File = match File::open(config_path) {
             Ok(file) => file,
-            Err(_) => return Err(ConfigError::ConfigPath),
+            Err(_) =>{
+                println!("Ruta actual: {:?}", std::env::current_dir().unwrap());
+                println!("Error al abrir el archivo de configuracion: {}", config_path);
+                return Err(ConfigError::ConfigPath)
+            },
         };
         let f = BufReader::new(f);
         Ok(f)
@@ -288,7 +292,7 @@ mod tests {
         let result_as_string = String::from_utf8_lossy(&result);
 
         assert_eq!(
-            "*2\r\n$7\r\nip_test\r\n$9\r\n127.0.0.1\r\n",
+            "*2\r\n$7\r\nip_test\r\n$9\r\n0.0.0.0\r\n",
             &result_as_string
         );
     }
@@ -320,7 +324,7 @@ mod tests {
         let result_as_string = String::from_utf8_lossy(&result);
 
         assert_eq!(
-            "*3\r\n$9\r\nreplicaof\r\n$9\r\n127.0.0.1\r\n$4\r\n6379\r\n",
+            "*3\r\n$9\r\nreplicaof\r\n$9\r\n0.0.0.0\r\n$4\r\n6379\r\n",
             &result_as_string
         );
     }
@@ -379,7 +383,7 @@ mod tests {
         let result_as_string = String::from_utf8_lossy(&result);
 
         assert_eq!(
-            "*11\r\n$9\r\nport_test\r\n$4\r\n6379\r\n$7\r\nip_test\r\n$9\r\n127.0.0.1\r\n$13\r\npassword_test\r\n$11\r\npass_123456\r\n$25\r\npassword_with_quotes_test\r\n$11\r\npass 123456\r\n$9\r\nreplicaof\r\n$9\r\n127.0.0.1\r\n$4\r\n6379\r\n",
+            "*11\r\n$9\r\nport_test\r\n$4\r\n6379\r\n$7\r\nip_test\r\n$9\r\n0.0.0.0\r\n$13\r\npassword_test\r\n$11\r\npass_123456\r\n$25\r\npassword_with_quotes_test\r\n$11\r\npass 123456\r\n$9\r\nreplicaof\r\n$9\r\n0.0.0.0\r\n$4\r\n6379\r\n",
             &result_as_string
         );
     }

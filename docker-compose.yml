@@ -3,7 +3,7 @@ services:
     build:
       dockerfile: server/Dockerfile
       context: .
-    command: ["src/save_files/redis-a.config"]
+    command: ["server/src/save_files/redisA.config"]
     ports: ["6379:6379", "16379:16379", "17379:17379"]
     networks: [red]
 
@@ -32,7 +32,7 @@ services:
     build:
       dockerfile: server/Dockerfile
       context: .
-    command: ["server/src/save_files/redis-b.config"]
+    command: ["server/src/save_files/redisB.config"]
     ports: ["6389:6389", "16389:16389", "17389:17389"]
     networks: [red]
 
@@ -60,7 +60,7 @@ services:
     build:
       dockerfile: server/Dockerfile
       context: .
-    command: ["server/src/save_files/redis-c.config"]
+    command: ["server/src/save_files/redisC.config"]
     ports: ["6399:6399", "16399:16399", "17399:17399"]
     networks: [red]
 
