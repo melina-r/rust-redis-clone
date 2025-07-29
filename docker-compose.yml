@@ -7,10 +7,13 @@ services:
     ports: ["6379:6379", "16379:16379", "17379:17379"]
     networks: [red]
 
+
   repl-a1:
     build:
       dockerfile: server/Dockerfile
       context: .
+    depends_on:
+      - redis-a
     command: ["server/src/save_files/replA1.config", "replicaof=redis-a:17379"]
     ports: ["6378:6378", "16378:16389", "7378:7378"]
     networks: [red]
@@ -19,6 +22,8 @@ services:
     build:
       dockerfile: server/Dockerfile
       context: .
+    depends_on:
+      - redis-a
     command: ["server/src/save_files/replA2.config", "replicaof=redis-a:17379"]
     ports: ["6377:6377", "16377:16377", "7377:7377"]
     networks: [red]
@@ -35,6 +40,8 @@ services:
     build:
       dockerfile: server/Dockerfile
       context: .
+    depends_on:
+      - redis-b
     command: ["server/src/save_files/replB1.config", "replicaof=redis-b:17389"]
     ports: ["6388:6388", "16378:16388", "7388:7388"]
     networks: [red]
@@ -43,6 +50,8 @@ services:
     build:
       dockerfile: server/Dockerfile
       context: .
+    depends_on:
+      - redis-b
     command: ["server/src/save_files/replB2.config", "replicaof=redis-b:17389"]
     ports: ["6387:6387", "16387:16387", "7387:7387"]
     networks: [red]
@@ -59,6 +68,8 @@ services:
     build:
       dockerfile: server/Dockerfile
       context: .
+    depends_on:
+      - redis-c
     command: ["server/src/save_files/replC1.config", "replicaof=redis-c:17399"]
     ports: ["6397:6397", "16397:16397", "7397:7397"]
     networks: [red]
@@ -67,6 +78,8 @@ services:
     build:
       dockerfile: server/Dockerfile
       context: .
+    depends_on:
+      - redis-c
     command: ["server/src/save_files/replC2.config", "replicaof=redis-c:17399"]
     ports: ["6398:6398", "16398:16398", "7398:7398"]
     networks: [red]
