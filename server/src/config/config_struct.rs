@@ -24,6 +24,7 @@ impl Config {
         let mut config = Config {
             configuraciones: Vec::new(),
         };
+        println!("Instanciando Config con el path: {}", config_path);
         config.cargar_configuracion(config_path)?;
         Ok(config)
     }
@@ -171,6 +172,7 @@ impl Config {
     }
 
     fn cargar_configuracion(&mut self, config_path: &str) -> Result<(), ConfigError> {
+        println!("Leyendo el archivo de configuracion: {}", config_path);
         let read_result = self.read_config(config_path);
         let buffer = read_result?;
         for line in buffer.lines().map_while(Result::ok) {

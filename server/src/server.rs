@@ -41,6 +41,7 @@ pub struct Server {
 
 impl Server {
     pub fn new(conf_path: &str, replication: Option<&str>) -> Option<Server> {
+        println!("Iniciando el servidor con el archivo de configuración: {}", conf_path);
         let config = match Config::build_config(conf_path) {
             Ok(config) => config,
             Err(_) => {
@@ -51,7 +52,7 @@ impl Server {
         let ip = Server::read_ip_value(config.get_for_server("ip".to_string()))?;
         let port = Server::read_usize_value(config.get_for_server("port".to_string()))?;
         let log_file = Server::read_string_value(config.get_for_server("log_file".to_string()))?;
-
+        println!("Log file: {}", log_file);
         let logger = Logger::new(&log_file)?;
         let log_channel = logger.get_log_channel();
         let log_node = log_channel.clone();

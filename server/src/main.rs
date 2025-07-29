@@ -12,6 +12,7 @@ fn main() {
     // cargo run <config_file> replicaof=NO_ONE
     // cargo run <config_file> replicaof=127.0.0.1:8080
     let args: Vec<String> = args().collect();
+    println!("Args: {:?}", args);
     let mut replication: Option<&str> = None;
     if args.len() > 2 {
         replication = args[2].split("=").last();
