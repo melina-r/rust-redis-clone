@@ -1,0 +1,5 @@
+/target
+.git
+*.pdf
+temp.rs
+.vscode

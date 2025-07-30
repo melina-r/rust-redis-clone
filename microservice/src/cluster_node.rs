@@ -4,7 +4,7 @@ use protocol::resp_value::RespValue;
 use crate::redis_router_error::RedisRouterError;
 
 pub struct ClusterNode {
-    ip: std::net::Ipv4Addr,
+    ip: String,
     port: u16,
     client: Client,
 }
@@ -15,7 +15,7 @@ impl ClusterNode {
         if parts.len() != 2 {
             return Err("Dirección inválida, debe ser 'ip:port'".to_string());
         }
-        let ip = parts[0].parse().map_err(|_| "IP inválida".to_string())?;
+        //let ip = parts[0].parse().map_err(|_| "IP inválida".to_string())?;
         let port = parts[1]
             .parse()
             .map_err(|_| "Puerto inválido".to_string())?;
@@ -23,7 +23,7 @@ impl ClusterNode {
         let mut client = Client::new(address).ok_or("Fallo al crear el cliente".to_string())?;
         start_commands_connection(&mut client)?;
 
-        Ok(ClusterNode { ip, port, client })
+        Ok(ClusterNode { ip: parts[0].to_owned(), port, client })
     }
 
     pub fn get_addr(&self) -> String {

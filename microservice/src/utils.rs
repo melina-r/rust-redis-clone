@@ -18,9 +18,9 @@ pub const TYPE_CREATE: &str = "create";
 pub const TYPE_DELETE: &str = "delete";
 pub const TYPE_USER_REGISTER: &str = "register";
 pub const TYPE_USER_LOGIN: &str = "login";
-pub const LOG_PUBSUB_FILE: &str = "src/logs/microservice_pubsub.log";
+pub const LOG_PUBSUB_FILE: &str = "microservice/src/logs/microservice_pubsub.log";
 pub const TYPE_LIST_DOCUMENTS: &str = "list_documents";
-pub const LOG_PERSISTENCE_FILE: &str = "src/logs/microservice_persistence.log";
+pub const LOG_PERSISTENCE_FILE: &str = "microservice/src/logs/microservice_persistence.log";
 pub const CSV_EXTENSION: &str = "csv";
 pub const DOC_EXTENSION: &str = "docx";
 

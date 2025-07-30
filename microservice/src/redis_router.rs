@@ -13,8 +13,8 @@ pub struct RedisRouter {
     cluster_ips: Vec<String>,
 }
 
-const ADDR_NODE_1: &str = "127.0.0.1:6379";
-const ADDR_NODE_2: &str = "127.0.0.1:6389";
+const ADDR_NODE_1: &str = "redis-a:6379";
+const ADDR_NODE_2: &str = "redis-b:6389";
 
 
 impl RedisRouter {

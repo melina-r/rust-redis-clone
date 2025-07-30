@@ -1,8 +1,6 @@
-FROM rustlang/rust:nightly
-
+FROM rustlang/rust:nightly AS builder
 WORKDIR /app
 COPY . .
-
 RUN cargo build --release --bin client
 
 COPY scripts/client_commands.txt /app/client_commands.txt

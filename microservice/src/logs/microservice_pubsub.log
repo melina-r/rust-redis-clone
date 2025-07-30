@@ -558,3 +558,22 @@
 30/06/2025 - 19:47:42 [INFO] Usuario 'felipe' quiere unirse al documento 'pruba.docx'
 30/06/2025 - 19:47:42 [INFO] Usuario 'felipe' agregado al documento 'pruba.docx'
 30/06/2025 - 19:47:42 [INFO] Esperando mensajes en el canal de control...
+30/07/2025 - 12:29:05 [INFO] Iniciando thread de PUB/SUB
+30/07/2025 - 12:29:05 [INFO] Esperando mensajes en el canal de control...
+30/07/2025 - 12:30:06 [INFO] Recibidos 108 bytes: 
+30/07/2025 - 12:30:06 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("register|melin|1234|melina|m@g.com"))]))
+30/07/2025 - 12:30:06 [INFO] [MENSAJE DE CANAL DE CONTROL] register|melin|1234|melina|m@g.com
+30/07/2025 - 12:30:06 [WARN] Usuario melin ya existe!
+30/07/2025 - 12:30:06 [INFO] Esperando mensajes en el canal de control...
+30/07/2025 - 12:30:21 [INFO] Recibidos 90 bytes: 
+30/07/2025 - 12:30:21 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("login|melin|1234"))]))
+30/07/2025 - 12:30:21 [INFO] [MENSAJE DE CANAL DE CONTROL] login|melin|1234
+30/07/2025 - 12:30:21 [INFO] Esperando mensajes en el canal de control...
+30/07/2025 - 12:30:25 [INFO] Recibidos 90 bytes: 
+30/07/2025 - 12:30:25 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("login|melin|1234"))]))
+30/07/2025 - 12:30:25 [INFO] [MENSAJE DE CANAL DE CONTROL] login|melin|1234
+30/07/2025 - 12:30:25 [INFO] Esperando mensajes en el canal de control...
+30/07/2025 - 12:30:31 [INFO] Recibidos 90 bytes: 
+30/07/2025 - 12:30:31 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("login|melin|1234"))]))
+30/07/2025 - 12:30:31 [INFO] [MENSAJE DE CANAL DE CONTROL] login|melin|1234
+30/07/2025 - 12:30:31 [INFO] Esperando mensajes en el canal de control...

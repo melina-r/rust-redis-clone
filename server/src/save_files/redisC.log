@@ -607,3 +607,123 @@ escribiendo
 25/07/2025 - 20:13:59 [INFO] PONG enviado a replica
 25/07/2025 - 20:14:00 [ERROR] Error al leer del stream: Se ha forzado la interrupción de una conexión existente por el host remoto. (os error 10054)
 25/07/2025 - 20:14:00 [INFO] PING actualizado para nodo: ad707227-0907-48fc-a48f-bf743780a19c
+30/07/2025 - 12:28:23 [INFO] Server conectado. Esperando conexiones...
+30/07/2025 - 12:28:23 [INFO] Abriendo un socket para replicas en 0.0.0.0:17399
+30/07/2025 - 12:28:23 [INFO] Nodo creado con ID: 69efd122-0b89-4577-a5c6-950aaa3736f6
+30/07/2025 - 13:07:40 [INFO] Conexión establecida
+30/07/2025 - 13:07:40 [INFO] A punto de lanzar el thread del cliente: 1753891660211514700
+30/07/2025 - 13:07:40 [WARN] Se ha cerrado la conexion de canales con el cliente 1753891660211514700
+30/07/2025 - 13:07:40 [INFO] Conexion aceptada
+30/07/2025 - 13:07:40 [WARN] Leimos 0 bytes vamos a cerrar la conexión con 127.0.0.1:61225
+30/07/2025 - 13:07:40 [INFO] Nueva conexión de replica recibida
+30/07/2025 - 13:07:40 [INFO] Termino el handle de la conexion a la replica: Thread { id: ThreadId(8), name: None, .. }
+30/07/2025 - 13:07:40 [INFO] Conexion aceptada para replica nueva
+30/07/2025 - 13:07:40 [WARN] Empty connection
+30/07/2025 - 13:07:44 [INFO] Conexión establecida
+30/07/2025 - 13:07:44 [INFO] A punto de lanzar el thread del cliente: 1753891664199936600
+30/07/2025 - 13:07:44 [WARN] Se ha cerrado la conexion de canales con el cliente 1753891664199936600
+30/07/2025 - 13:07:44 [INFO] Conexion aceptada
+30/07/2025 - 13:07:44 [WARN] Leimos 0 bytes vamos a cerrar la conexión con 127.0.0.1:61265
+30/07/2025 - 13:07:44 [INFO] Nueva conexión de replica recibida
+30/07/2025 - 13:07:44 [INFO] Termino el handle de la conexion a la replica: Thread { id: ThreadId(11), name: None, .. }
+30/07/2025 - 13:07:44 [INFO] Conexion aceptada para replica nueva
+30/07/2025 - 13:07:44 [WARN] Empty connection
+30/07/2025 - 13:49:54 [INFO] Conexión establecida
+30/07/2025 - 13:49:54 [INFO] A punto de lanzar el thread del cliente: 1753894194398321900
+30/07/2025 - 13:49:54 [WARN] Se ha cerrado la conexion de canales con el cliente 1753894194398321900
+30/07/2025 - 13:49:54 [INFO] Conexion aceptada
+30/07/2025 - 13:49:54 [WARN] Leimos 0 bytes vamos a cerrar la conexión con 127.0.0.1:61801
+30/07/2025 - 13:49:54 [INFO] Nueva conexión de replica recibida
+30/07/2025 - 13:49:54 [INFO] Termino el handle de la conexion a la replica: Thread { id: ThreadId(14), name: None, .. }
+30/07/2025 - 13:49:54 [INFO] Conexion aceptada para replica nueva
+30/07/2025 - 13:49:54 [WARN] Empty connection
+30/07/2025 - 14:36:53 [INFO] Nueva conexión de replica recibida
+30/07/2025 - 14:36:53 [INFO] Termino el handle de la conexion a la replica: Thread { id: ThreadId(15), name: None, .. }
+30/07/2025 - 14:36:53 [INFO] Conexion aceptada para replica nueva
+30/07/2025 - 14:36:53 [WARN] Empty connection
+30/07/2025 - 14:36:53 [INFO] Conexión establecida
+30/07/2025 - 14:36:53 [INFO] A punto de lanzar el thread del cliente: 1753897013769798800
+30/07/2025 - 14:36:53 [WARN] Se ha cerrado la conexion de canales con el cliente 1753897013769798800
+30/07/2025 - 14:36:53 [INFO] Conexion aceptada
+30/07/2025 - 14:36:53 [WARN] Leimos 0 bytes vamos a cerrar la conexión con 127.0.0.1:62947
+30/07/2025 - 14:37:19 [INFO] Conexion aceptada
+30/07/2025 - 14:37:19 [WARN] Leimos 0 bytes vamos a cerrar la conexión con 127.0.0.1:62959
+30/07/2025 - 14:37:19 [INFO] Nueva conexión de replica recibida
+30/07/2025 - 14:37:19 [INFO] Termino el handle de la conexion a la replica: Thread { id: ThreadId(19), name: None, .. }
+30/07/2025 - 14:37:19 [INFO] Conexion aceptada para replica nueva
+30/07/2025 - 14:37:19 [WARN] Empty connection
+30/07/2025 - 14:37:19 [INFO] Conexión establecida
+30/07/2025 - 14:37:19 [INFO] A punto de lanzar el thread del cliente: 1753897039902058000
+30/07/2025 - 14:37:19 [WARN] Se ha cerrado la conexion de canales con el cliente 1753897039902058000
+30/07/2025 - 15:21:35 [INFO] Conexión establecida
+30/07/2025 - 15:21:35 [INFO] A punto de lanzar el thread del cliente: 1753899695808799400
+30/07/2025 - 15:21:35 [WARN] Se ha cerrado la conexion de canales con el cliente 1753899695808799400
+30/07/2025 - 15:21:35 [INFO] Nueva conexión de replica recibida
+30/07/2025 - 15:21:35 [INFO] Termino el handle de la conexion a la replica: Thread { id: ThreadId(22), name: None, .. }
+30/07/2025 - 15:21:35 [INFO] Conexion aceptada para replica nueva
+30/07/2025 - 15:21:35 [WARN] Empty connection
+30/07/2025 - 15:21:35 [INFO] Conexion aceptada
+30/07/2025 - 15:21:35 [WARN] Leimos 0 bytes vamos a cerrar la conexión con 127.0.0.1:64496
+30/07/2025 - 15:21:57 [INFO] Conexion aceptada
+30/07/2025 - 15:21:57 [WARN] Leimos 0 bytes vamos a cerrar la conexión con 127.0.0.1:64522
+30/07/2025 - 15:21:57 [INFO] Conexión establecida
+30/07/2025 - 15:21:57 [INFO] A punto de lanzar el thread del cliente: 1753899717861693100
+30/07/2025 - 15:21:57 [WARN] Se ha cerrado la conexion de canales con el cliente 1753899717861693100
+30/07/2025 - 15:21:57 [INFO] Nueva conexión de replica recibida
+30/07/2025 - 15:21:57 [INFO] Termino el handle de la conexion a la replica: Thread { id: ThreadId(26), name: None, .. }
+30/07/2025 - 15:21:57 [INFO] Conexion aceptada para replica nueva
+30/07/2025 - 15:21:57 [WARN] Empty connection
+30/07/2025 - 15:52:55 [INFO] Conexion aceptada
+30/07/2025 - 15:52:55 [WARN] Leimos 0 bytes vamos a cerrar la conexión con 127.0.0.1:50158
+30/07/2025 - 15:52:55 [INFO] Nueva conexión de replica recibida
+30/07/2025 - 15:52:55 [INFO] Termino el handle de la conexion a la replica: Thread { id: ThreadId(28), name: None, .. }
+30/07/2025 - 15:52:55 [INFO] Conexion aceptada para replica nueva
+30/07/2025 - 15:52:55 [WARN] Empty connection
+30/07/2025 - 15:52:55 [INFO] Conexión establecida
+30/07/2025 - 15:52:55 [INFO] A punto de lanzar el thread del cliente: 1753901575783604100
+30/07/2025 - 15:52:55 [WARN] Se ha cerrado la conexion de canales con el cliente 1753901575783604100
+30/07/2025 - 15:53:23 [INFO] Conexión establecida
+30/07/2025 - 15:53:23 [INFO] A punto de lanzar el thread del cliente: 1753901603468137200
+30/07/2025 - 15:53:23 [WARN] Se ha cerrado la conexion de canales con el cliente 1753901603468137200
+30/07/2025 - 15:53:23 [INFO] Conexion aceptada
+30/07/2025 - 15:53:23 [WARN] Leimos 0 bytes vamos a cerrar la conexión con 127.0.0.1:50184
+30/07/2025 - 15:53:23 [INFO] Nueva conexión de replica recibida
+30/07/2025 - 15:53:23 [INFO] Termino el handle de la conexion a la replica: Thread { id: ThreadId(32), name: None, .. }
+30/07/2025 - 15:53:23 [INFO] Conexion aceptada para replica nueva
+30/07/2025 - 15:53:23 [WARN] Empty connection
+30/07/2025 - 15:55:40 [INFO] Nueva conexión de replica recibida
+30/07/2025 - 15:55:40 [INFO] Termino el handle de la conexion a la replica: Thread { id: ThreadId(33), name: None, .. }
+30/07/2025 - 15:55:40 [INFO] Conexion aceptada para replica nueva
+30/07/2025 - 15:55:40 [WARN] Empty connection
+30/07/2025 - 15:55:40 [INFO] Conexion aceptada
+30/07/2025 - 15:55:40 [WARN] Leimos 0 bytes vamos a cerrar la conexión con 127.0.0.1:50340
+30/07/2025 - 15:55:40 [INFO] Conexión establecida
+30/07/2025 - 15:55:40 [INFO] A punto de lanzar el thread del cliente: 1753901740370580800
+30/07/2025 - 15:55:40 [WARN] Se ha cerrado la conexion de canales con el cliente 1753901740370580800
+30/07/2025 - 16:01:46 [INFO] Nueva conexión de replica recibida
+30/07/2025 - 16:01:46 [INFO] Termino el handle de la conexion a la replica: Thread { id: ThreadId(36), name: None, .. }
+30/07/2025 - 16:01:46 [INFO] Conexion aceptada para replica nueva
+30/07/2025 - 16:01:46 [WARN] Empty connection
+30/07/2025 - 16:01:46 [INFO] Conexión establecida
+30/07/2025 - 16:01:46 [INFO] A punto de lanzar el thread del cliente: 1753902106726188600
+30/07/2025 - 16:01:46 [WARN] Se ha cerrado la conexion de canales con el cliente 1753902106726188600
+30/07/2025 - 16:01:46 [INFO] Conexion aceptada
+30/07/2025 - 16:01:46 [WARN] Leimos 0 bytes vamos a cerrar la conexión con 127.0.0.1:50702
+30/07/2025 - 16:12:13 [INFO] Nueva conexión de replica recibida
+30/07/2025 - 16:12:13 [INFO] Termino el handle de la conexion a la replica: Thread { id: ThreadId(39), name: None, .. }
+30/07/2025 - 16:12:13 [INFO] Conexion aceptada para replica nueva
+30/07/2025 - 16:12:13 [WARN] Empty connection
+30/07/2025 - 16:12:13 [INFO] Conexión establecida
+30/07/2025 - 16:12:13 [INFO] A punto de lanzar el thread del cliente: 1753902733119062300
+30/07/2025 - 16:12:13 [WARN] Se ha cerrado la conexion de canales con el cliente 1753902733119062300
+30/07/2025 - 16:12:13 [INFO] Conexion aceptada
+30/07/2025 - 16:12:13 [WARN] Leimos 0 bytes vamos a cerrar la conexión con 127.0.0.1:51273
+30/07/2025 - 16:20:37 [INFO] Nueva conexión de replica recibida
+30/07/2025 - 16:20:37 [INFO] Termino el handle de la conexion a la replica: Thread { id: ThreadId(42), name: None, .. }
+30/07/2025 - 16:20:37 [INFO] Conexion aceptada para replica nueva
+30/07/2025 - 16:20:37 [WARN] Empty connection
+30/07/2025 - 16:20:37 [INFO] Conexion aceptada
+30/07/2025 - 16:20:37 [WARN] Leimos 0 bytes vamos a cerrar la conexión con 127.0.0.1:51776
+30/07/2025 - 16:20:37 [INFO] Conexión establecida
+30/07/2025 - 16:20:37 [INFO] A punto de lanzar el thread del cliente: 1753903237497834600
+30/07/2025 - 16:20:37 [WARN] Se ha cerrado la conexion de canales con el cliente 1753903237497834600
