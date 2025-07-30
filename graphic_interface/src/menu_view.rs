@@ -7,6 +7,8 @@ use eframe::{
 use microservice::{redis_router::RedisRouter};
 
 use crate::{document_view::DocumentEditor, errors::GraphicInterfaceError, spreadsheet_view::SpreadsheetApp, utils};
+use encrypted_connection::encryption::decrypt_message;
+
 
 enum AppState {
     Menu,
@@ -20,7 +22,7 @@ pub struct MainApp {
     documents: Vec<String>,
     spreadsheets: Vec<String>,
     user: String,
-    receiver: Receiver<String>,
+    receiver: Receiver<Vec<u8>>,
     new_document_name: String,
     show_warning: bool,
     warning_message: String,
@@ -29,12 +31,11 @@ pub struct MainApp {
 
 impl MainApp {
     pub fn new(user: String) -> Result<Self, GraphicInterfaceError> {
-        let mut router = match RedisRouter::new(){
+        let (mut router, receiver) = match RedisRouter::new(){
             Ok(redis_router) => redis_router,
             Err(_) => return Err(GraphicInterfaceError::CantOpenRedisRouter),
         };
-        let _ = router.subscribe_to_channel("control_channel");
-        let receiver = router.start_reading_responses();
+        let _ = router.subscribe_to_channel_without_response("control_channel");
         if router
             .publish_to_channel_without_response("control_channel", "list_documents")
             .is_err(){
@@ -98,9 +99,10 @@ impl App for MainApp {
         // Temporal para el próximo estado
         let mut next_state = None;
 
-        while let Ok(msg) = self.receiver.try_recv() {
-            println!("{msg}");
-            if let Some(value) = utils::parse_messsage(msg.clone()) {
+        while let Ok(data) = self.receiver.try_recv() {
+            let msg_u8 = decrypt_message(&data).unwrap_or_else(|_| data.to_vec());
+            let msg = String::from_utf8_lossy(&msg_u8).to_string();
+            if let Some(value) = utils::parse_messsage(msg){
                 if let Some(val) = value.get(2) {
                     if val.contains("available_documents") {
                         self.actualizar_documentos(value)

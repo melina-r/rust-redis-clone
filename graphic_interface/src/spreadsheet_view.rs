@@ -3,6 +3,8 @@ use diff::diff::*;
 use eframe::egui;
 use microservice::redis_router::RedisRouter;
 use std::{collections::HashMap, sync::mpsc::Receiver};
+use encrypted_connection::encryption::decrypt_message;
+
 
 type CellKey = (usize, usize);
 
@@ -60,7 +62,7 @@ struct Spreadsheet {
     cols: usize,
 }
 pub struct SpreadsheetApp {
-    response_receiver: Receiver<String>,
+    response_receiver: Receiver<Vec<u8>>,
     last_response: String,
     sheet: Spreadsheet,
     diff_text: String,
@@ -72,7 +74,7 @@ pub struct SpreadsheetApp {
 
 impl SpreadsheetApp {
     pub fn new(user: String, name: String) -> Result<Self, GraphicInterfaceError> {
-        let mut router = match RedisRouter::new(){
+        let (mut router, receiver) = match RedisRouter::new(){
             Ok(redis_router) => redis_router,
             Err(_) => return Err(GraphicInterfaceError::CantOpenRedisRouter),
         };
@@ -82,7 +84,6 @@ impl SpreadsheetApp {
             Ok(_) => (),
             Err(e) => println!("{}",e),
         }
-        let receiver = router.start_reading_responses();
         let sheet = Spreadsheet {
             rows: 20,
             cols: 10,
@@ -186,8 +187,10 @@ impl SpreadsheetApp {
 
 impl eframe::App for SpreadsheetApp {
     fn update(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
-        while let Ok(msg) = self.response_receiver.try_recv() {
-            if let Some(value) = utils::parse_messsage(msg.clone()) {
+        while let Ok(data) = self.response_receiver.try_recv() {
+            let msg_u8 = decrypt_message(&data).unwrap_or_else(|_| data.to_vec());
+            let msg = String::from_utf8_lossy(&msg_u8).to_string();
+            if let Some(value) = utils::parse_messsage(msg.clone()){
                 self.apply_diff(value);
             }
             self.last_response = msg;

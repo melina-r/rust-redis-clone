@@ -3,9 +3,11 @@ use diff::diff::*;
 use eframe::{App, Frame, egui};
 use microservice::redis_router::RedisRouter;
 use std::sync::mpsc::Receiver;
+use encrypted_connection::encryption::decrypt_message;
+
 
 pub struct DocumentEditor {
-    response_receiver: Receiver<String>,
+    response_receiver: Receiver<Vec<u8>>,
     last_response: String,
     content: String,
     diff_text: String,
@@ -17,16 +19,16 @@ pub struct DocumentEditor {
 
 impl DocumentEditor {
     pub fn new(user: String, name: String) -> Result<Self, GraphicInterfaceError> {
-        let mut router = match RedisRouter::new(){
+        let (mut router, receiver) = match RedisRouter::new(){
             Ok(redis_router) => redis_router,
             Err(_) => return Err(GraphicInterfaceError::CantOpenRedisRouter),
-        };        let _ = router.subscribe_to_channel(&name);
+        };        
+        let _ = router.subscribe_to_channel_without_response(&name);
         let message = format!("join|{}", user);
         match router.publish_to_channel_without_response(&name, &message){
             Ok(_) => (),
             Err(e) => println!("{}",e),
         }
-        let receiver = router.start_reading_responses();
         Ok(Self {
             response_receiver: receiver,
             last_response: String::new(),
@@ -64,8 +66,10 @@ impl DocumentEditor {
 
 impl App for DocumentEditor {
     fn update(&mut self, ctx: &egui::Context, _frame: &mut Frame) {
-        while let Ok(msg) = self.response_receiver.try_recv() {
-            if let Some(value) = utils::parse_messsage(msg.clone()) {
+        while let Ok(data) = self.response_receiver.try_recv() {
+            let msg_u8 = decrypt_message(&data).unwrap_or_else(|_| data.to_vec());
+            let msg = String::from_utf8_lossy(&msg_u8).to_string();
+            if let Some(value) = utils::parse_messsage(msg.clone()){
                 self.apply_diff(value);
             }
             self.last_response = msg;

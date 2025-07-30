@@ -1,3 +1,4 @@
 {
-
+  "{digweed.docx}content": {"type": "Text", "value": ""},
+  "{digweed.docx}users": {"type": "Set", "value": ["asdasd", "carlos"]}
 }
