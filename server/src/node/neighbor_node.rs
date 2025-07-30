@@ -10,7 +10,7 @@ use uuid::Uuid;
 
 pub struct NeighborNode {
     id: Uuid,
-    ip: Ipv4Addr,
+    ip: String,
     port: u16,
     socket: Option<TcpStream>,
     assigned_hashslots: (u16, u16),
@@ -19,7 +19,7 @@ pub struct NeighborNode {
     config_epoch: u64,
     link_state: bool,
     pub master_id: Option<Uuid>,
-    pub master_ip: Option<Ipv4Addr>,
+    pub master_ip: Option<String>,
     pub master_port: Option<u16>,
 }
 
@@ -27,7 +27,7 @@ impl NeighborNode {
     #![allow(clippy::too_many_arguments)]
     pub fn new(
         id: Uuid,
-        ip: Ipv4Addr,
+        ip: String,
         port: u16,
         socket: Option<TcpStream>,
         assigned_hashslots: (u16, u16),
@@ -36,7 +36,7 @@ impl NeighborNode {
         config_epoch: u64,
         link_state: bool,
         master_id: Option<Uuid>,
-        master_ip: Option<Ipv4Addr>,
+        master_ip: Option<String>,
         master_port: Option<u16>,
     ) -> NeighborNode {
         NeighborNode {
@@ -63,10 +63,13 @@ impl NeighborNode {
         if let Some(socket) = &self.socket {
             match socket.peer_addr() {
                 Ok(addr) => addr,
-                Err(_) => SocketAddr::new(std::net::IpAddr::V4(self.ip), self.port),
+                Err(_) => SocketAddr::new(
+                    std::net::IpAddr::V4(Ipv4Addr::new(0, 0, 0, 0)),
+                    self.port,
+                ),
             }
         } else {
-            SocketAddr::new(std::net::IpAddr::V4(self.ip), self.port)
+            SocketAddr::new(std::net::IpAddr::V4(Ipv4Addr::new(0, 0, 0, 0)), self.port)
         }
     }
 
@@ -78,8 +81,8 @@ impl NeighborNode {
         self.id
     }
 
-    pub fn get_ip(&self) -> Ipv4Addr {
-        self.ip
+    pub fn get_ip(&self) -> String {
+        self.ip.clone()
     }
 
     pub fn get_port(&self) -> u16 {
@@ -156,12 +159,12 @@ impl NeighborNode {
         self.master_id
     }
 
-    pub fn get_master_ip(&self) -> Option<Ipv4Addr> {
-        self.master_id.map(|_| self.ip)
+    pub fn get_master_ip(&self) -> Option<String> {
+        self.master_id.map(|_| self.ip.clone())
     }
 
     pub fn get_master_addr(&self) -> String {
-        match self.master_ip {
+        match &self.master_ip {
             Some(ip) => match self.master_port {
                 Some(port) => format!("{}:{}", ip, port),
                 None => ip.to_string(),
@@ -176,13 +179,10 @@ impl NeighborNode {
         port: u16,
         stream: &TcpStream,
     ) -> Result<NeighborNode, std::io::Error> {
-        let ipv4_addr: Ipv4Addr = ip
-            .parse()
-            .map_err(|e| std::io::Error::new(std::io::ErrorKind::InvalidInput, e))?;
         let stream_node = stream.try_clone()?;
         let neighbor = NeighborNode::new(
             header.node_id,
-            ipv4_addr,
+            ip.to_string(),
             port,
             Some(stream_node),
             header.assigned_hashslots,
@@ -191,7 +191,7 @@ impl NeighborNode {
             header.config_epoch,
             header.state == 1,
             header.master_id,
-            header.master_ip,
+            header.master_ip.clone(),
             header.master_port,
         );
 
@@ -206,7 +206,7 @@ impl NeighborNode {
         }
         self.link_state = header.state == 1;
         self.master_id = header.master_id;
-        self.master_ip = header.master_ip;
+        self.master_ip = header.master_ip.clone();
         self.master_port = header.master_port;
         self.last_msg_received = Utc::now().timestamp_millis() as u64;
     }

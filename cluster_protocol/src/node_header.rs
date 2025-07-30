@@ -5,13 +5,13 @@ use uuid::Uuid;
 #[derive(Debug, Clone, PartialEq)]
 pub struct NodeHeader {
     pub node_id: Uuid,
-    pub ip: Ipv4Addr,
+    pub ip: String,
     pub port: u16,
     pub config_epoch: u64,
     pub assigned_hashslots: (u16, u16),
     pub state: u8,
     pub master_id: Option<Uuid>,
-    pub master_ip: Option<Ipv4Addr>,
+    pub master_ip: Option<String>,
     pub master_port: Option<u16>,
 }
 
@@ -19,13 +19,13 @@ impl NodeHeader {
     #![allow(clippy::too_many_arguments)]
     pub fn new(
         node_id: Uuid,
-        ip: Ipv4Addr,
+        ip: String,
         port: u16,
         config_epoch: u64,
         assigned_hashslots: (u16, u16),
         state: u8,
         master_id: Option<Uuid>,
-        master_ip: Option<Ipv4Addr>,
+        master_ip: Option<String>,
         master_port: Option<u16>,
     ) -> NodeHeader {
         NodeHeader {
@@ -47,8 +47,8 @@ impl NodeHeader {
         // UUID (16 bytes)
         buf.extend_from_slice(self.node_id.as_bytes());
 
-        // IP (4 bytes)
-        buf.extend_from_slice(&self.ip.octets());
+        // IP (4 bytes) ??????
+        buf.extend_from_slice(self.ip.as_bytes());
 
         // Puerto (2 bytes)
         buf.extend(&self.port.to_be_bytes());
@@ -69,8 +69,8 @@ impl NodeHeader {
             None => buf.extend_from_slice(&[0u8; 16]),
         }
 
-        match self.master_ip {
-            Some(master) => buf.extend(&master.octets()),
+        match &self.master_ip {
+            Some(master) => buf.extend(master.as_bytes()),
             None => buf.extend(&[0u8; 4]),
         }
 
@@ -143,12 +143,7 @@ impl NodeHeader {
             .map_err(|e| io::Error::new(io::ErrorKind::InvalidData, e))?;
 
         // Master IP - a chequear si es asi
-        let master_ip = Ipv4Addr::new(
-            buf[cursor],
-            buf[cursor + 1],
-            buf[cursor + 2],
-            buf[cursor + 3],
-        );
+        let master_ip = "0.0.0.0".to_string();
         cursor += 4;
 
         // Master port
@@ -161,7 +156,7 @@ impl NodeHeader {
 
         Ok(NodeHeader {
             node_id,
-            ip,
+            ip: ip.to_string(),
             port,
             config_epoch,
             assigned_hashslots: (start, end),

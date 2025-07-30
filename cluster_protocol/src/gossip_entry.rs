@@ -8,7 +8,7 @@ use uuid::Uuid;
 #[derive(Debug, Clone, PartialEq)]
 pub struct GossipEntry {
     pub node_id: Uuid,
-    pub ip: Ipv4Addr,
+    pub ip: String,
     pub port: u16,
     pub last_ping_sent: u64,
     pub last_ping_received: u64,
@@ -18,7 +18,7 @@ pub struct GossipEntry {
 impl GossipEntry {
     pub fn new(
         node_id: Uuid,
-        ip: Ipv4Addr,
+        ip: String,
         port: u16,
         last_ping_sent: u64,
         last_ping_received: u64,
@@ -38,7 +38,7 @@ impl GossipEntry {
         let mut buf = Vec::with_capacity(Self::get_serialized_size());
 
         buf.extend_from_slice(self.node_id.as_bytes());
-        buf.extend_from_slice(&self.ip.octets());
+        buf.extend_from_slice(&self.ip.as_bytes());
         buf.extend_from_slice(&self.port.to_be_bytes());
         buf.extend_from_slice(&self.last_ping_sent.to_be_bytes());
         buf.extend_from_slice(&self.last_ping_received.to_be_bytes());
@@ -72,12 +72,7 @@ impl GossipEntry {
         cursor += 16;
 
         //ip
-        let ip = Ipv4Addr::new(
-            buf[cursor],
-            buf[cursor + 1],
-            buf[cursor + 2],
-            buf[cursor + 3],
-        );
+        let ip = Ipv4Addr::new(buf[cursor], buf[cursor + 1], buf[cursor + 2], buf[cursor + 3]).to_string();
         cursor += 4;
 
         let port = u16::from_be_bytes([buf[cursor], buf[cursor + 1]]);

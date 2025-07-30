@@ -158,12 +158,17 @@ pub mod cluster {
                 })?;
 
             log_debug!(logger, "Vamos a agregar el vecino");
+            let addr = neighbor.get_addr();
             node.add_neighbor(neighbor);
             log_info!(logger, "Nodo vecino agregado: {}", pong_msg.header.node_id);
 
             log_debug!(logger, "Vamos a lanzar el hilo de recepción de mensajes");
             // Crear hilo para recibir mensajes
             launch_receive_thread(node.get_cluster_info(), node.get_logger(), stream);
+            println!(
+                "Nodo {} agregado correctamente a travez de meet",
+                addr
+            );
 
             // Retornar OK
             let serializer = Serializer::new();
@@ -188,6 +193,7 @@ pub mod cluster {
                     .map(|neighbor| neighbor.string())
                     .collect();
                 log_debug!(node.get_logger(), "Vecinos obtenidos: {:?}", ids);
+                println!("Vecinos obtenidos: {:?}", ids);
                 let serializer = Serializer::new();
                 Ok(serializer.serialize_bulk_strings_array(&ids))
             }

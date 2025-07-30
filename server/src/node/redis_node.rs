@@ -107,7 +107,7 @@ impl Node {
         cluster_info.set_master_id(master_id);
     }
 
-    pub fn set_master_ip(&mut self, master_ip: Ipv4Addr) {
+    pub fn set_master_ip(&mut self, master_ip: String) {
         let mut cluster_info = match self.cluster_info.lock() {
             Ok(info) => info,
             Err(_) => {
@@ -172,7 +172,7 @@ impl Node {
     }
 
     /// Si es un nodo replica retorna el ip del master como un Ipv4Addr. Solo el ip.
-    pub fn get_master_ipv4(&self) -> Option<Ipv4Addr> {
+    pub fn get_master_ipv4(&self) -> Option<String> {
         let cluster_info = match self.cluster_info.lock() {
             Ok(info) => info,
             Err(_) => {
@@ -320,13 +320,13 @@ impl Node {
     pub fn connect_to_master(
         cluster_info: ClusterInfoReference,
         logger: Sender<Vec<u8>>,
-        ip: Ipv4Addr,
+        ip: String,
         port: u16,
     ) -> Option<TcpStream> {
         let addr = format!("{}:{}", ip, port);
         log_info!(&logger, "Conectando al socket del master en {}", addr);
 
-        let mut stream = match TcpStream::connect((ip, port)) {
+        let mut stream = match TcpStream::connect((ip.clone(), port)) {
             Ok(value) => value,
             Err(err) => {
                 log_error!(&logger, "Error al conectar al master: {}", err);
@@ -364,7 +364,7 @@ impl Node {
         log_info!(&logger, "PONG recibido del master");
 
         let master_neighbor =
-            match NeighborNode::from_header(&pong_message.header, &ip.to_string(), port, &stream) {
+            match NeighborNode::from_header(&pong_message.header, &ip, port, &stream) {
                 Ok(neighbor) => neighbor,
                 Err(err) => {
                     log_error!(

@@ -10,7 +10,7 @@ use channels::channel_controller::ChannelController;
 use core::str;
 use encrypted_connection::encryption::{decrypt_message, encrypt_message};
 use node::master::Master;
-use protocol::parser::Parser;
+use protocol::parser::{self, Parser};
 use protocol::resp_value::RespValue;
 use protocol::serializer::Serializer;
 use server::config::config_struct::{Config, ConfigParameter};
@@ -141,7 +141,7 @@ impl Server {
     fn create_master(master_addr: &str, log_channel: &Sender<Vec<u8>>) -> Option<Master> {
         let mut parts = master_addr.split(':');
         let master_ip = match parts.next() {
-            Some(ip) => Ipv4Addr::from_str(ip).ok()?,
+            Some(ip) => ip.to_string(),
             None => {
                 log_error!(
                     log_channel,
@@ -396,7 +396,7 @@ impl Server {
                 if let Ok(ctrl) = controller.lock() {
                     let command = &data[0];
                     let mut response: Option<Vec<u8>> = None;
-
+                    println!("Comando recibido: {}", command);
                     match command.as_str() {
                         "subscribe" | "unsubscribe" | "publish" | "publish_nb" => {
                             log_debug!(
@@ -439,6 +439,9 @@ impl Server {
                     }
 
                     if let Some(msg) = response {
+                        let mut parser = Parser::new();
+                        let parsed_response = parser.parse(&msg);
+                        println!("Respuesta parseada: {:?}", parsed_response);
                         send_response(&mut stream, msg, &logger);
                     }
                 }

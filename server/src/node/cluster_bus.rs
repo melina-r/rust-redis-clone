@@ -206,7 +206,7 @@ pub fn meet(
 fn build_header(clusterinfo: &MutexGuard<ClusterInfo>) -> NodeHeader {
     NodeHeader::new(
         clusterinfo.get_node_id(),
-        clusterinfo.get_ip(),
+        clusterinfo.get_ip().to_string(),
         clusterinfo.get_port(),
         clusterinfo.get_config_epoch(),
         clusterinfo.get_assigned_hashslots(),
@@ -423,10 +423,10 @@ fn update_master_from_header(
             header.node_id
         );
         cluster.set_master_id(header.node_id);
-        cluster.set_master_ip(header.ip);
+        cluster.set_master_ip(header.ip.clone());
         cluster.set_master_port(header.port);
 
-        let mut master = Master::new(header.ip, header.port);
+        let mut master = Master::new(header.ip.clone(), header.port);
         master.set_id(header.node_id);
         return Some(master);
     }
@@ -489,7 +489,7 @@ fn handle_ping(
 
 /// Busca en la lista de nodos conocidos el nodo que envió el MEET mediante
 /// su ID. Actualiza su último PING recibido y su config_epoch. Al finalizar
-/// envía un PONG.  
+/// envía un PONG.
 fn handle_ping_message(
     header: &NodeHeader,
     gossip: &Vec<GossipEntry>,

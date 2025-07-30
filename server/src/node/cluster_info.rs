@@ -130,7 +130,7 @@ impl ClusterInfo {
         self.master.as_ref().map(|master| master.get_id())
     }
 
-    pub fn get_master_ip(&self) -> Option<Ipv4Addr> {
+    pub fn get_master_ip(&self) -> Option<String> {
         self.master.as_ref().map(|master| master.get_ip())
     }
 
@@ -192,13 +192,13 @@ impl ClusterInfo {
         if let Some(master) = &mut self.master {
             master.set_id(master_id);
         } else {
-            let mut new_master = Master::new(Ipv4Addr::UNSPECIFIED, 0);
+            let mut new_master = Master::new("0.0.0.0".to_string(), 0);
             new_master.set_id(master_id);
             self.master = Some(new_master);
         }
     }
 
-    pub fn set_master_ip(&mut self, master_ip: Ipv4Addr) {
+    pub fn set_master_ip(&mut self, master_ip: String) {
         if let Some(master) = &mut self.master {
             master.set_ip(master_ip);
         } else {
@@ -210,7 +210,7 @@ impl ClusterInfo {
         if let Some(master) = &mut self.master {
             master.set_port(master_port);
         } else {
-            self.master = Some(Master::new(Ipv4Addr::UNSPECIFIED, master_port));
+            self.master = Some(Master::new("0.0.0.0".to_string(), master_port));
         }
     }
 

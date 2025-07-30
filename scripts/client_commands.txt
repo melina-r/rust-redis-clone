@@ -1,5 +1,5 @@
 redis-a:6379
-meet redis-b 17389
-meet redis-c 17399
+meet redis-b 16389
+meet redis-c 16399
 neighbors
 exit

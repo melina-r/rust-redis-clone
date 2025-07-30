@@ -9,13 +9,13 @@ use crate::{
 
 #[derive(Clone)]
 pub struct Master {
-    ip: Ipv4Addr,
+    ip: String,
     port: u16,
     id: Uuid,
 }
 
 impl Master {
-    pub fn new(ip: Ipv4Addr, port: u16) -> Self {
+    pub fn new(ip: String, port: u16) -> Self {
         Master {
             ip,
             port,
@@ -23,8 +23,8 @@ impl Master {
         }
     }
 
-    pub fn get_ip(&self) -> Ipv4Addr {
-        self.ip
+    pub fn get_ip(&self) -> String {
+        self.ip.clone()
     }
 
     pub fn get_port(&self) -> u16 {
@@ -39,7 +39,7 @@ impl Master {
         format!("{}:{}", self.ip, self.port)
     }
 
-    pub fn set_ip(&mut self, ip: Ipv4Addr) {
+    pub fn set_ip(&mut self, ip: String) {
         self.ip = ip;
     }
 
@@ -58,6 +58,6 @@ impl Master {
     ) {
         log_info!(log_channel, "Conectando al nodo maestro: {}", self.ip);
 
-        let _ = Node::connect_to_master(cluster_info, log_channel.clone(), self.ip, self.port);
+        let _ = Node::connect_to_master(cluster_info, log_channel.clone(), self.ip.clone(), self.port);
     }
 }
