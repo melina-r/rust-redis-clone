@@ -59,7 +59,7 @@ fn handle_create_message(
 
         let mut router_locked = router.lock().unwrap();
         log_info!(logger, "Suscribiendo al canal del documento: {}", doc_name);
-        let _ = router_locked.subscribe_to_channel(doc_name); //TODO: aca habria que handlear el error de la suscripcion
+        let _ = router_locked.subscribe_to_channel_without_response(doc_name); //TODO: aca habria que handlear el error de la suscripcion
 
         let mut files_locked = files.lock().unwrap();
         match doc_extension {
