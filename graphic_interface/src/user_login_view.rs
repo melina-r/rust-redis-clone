@@ -3,6 +3,8 @@ use crate::utils;
 use eframe::egui::{self, Align, FontId, RichText, Ui};
 use microservice::redis_router::RedisRouter;
 use std::sync::mpsc::{Receiver, Sender};
+use encrypted_connection::encryption::decrypt_message;
+
 
 pub struct UsernameApp {
     username_input: String,
@@ -10,7 +12,7 @@ pub struct UsernameApp {
     show_password: bool,
     redis_router: RedisRouter,
     mensaje: Option<String>,
-    receiver: Receiver<String>,
+    receiver: Receiver<Vec<u8>>,
     sender_user_info: Sender<String>,
     state: AppState,
 }
@@ -22,12 +24,11 @@ enum AppState {
 
 impl UsernameApp {
     pub fn new(sender_user_info: Sender<String>) -> Result<Self, GraphicInterfaceError> {
-        let mut router = match RedisRouter::new(){
+        let (mut router,receiver) = match RedisRouter::new(){
             Ok(redis_router) => redis_router,
             Err(_) => return Err(GraphicInterfaceError::CantOpenRedisRouter),
         };        
-        let _ = router.subscribe_to_channel("control_channel");
-        let receiver = router.start_reading_responses();
+        let _ = router.subscribe_to_channel_without_response("control_channel");
         Ok(Self {
             username_input: String::new(),
             password_input: String::new(),
@@ -73,8 +74,10 @@ impl eframe::App for UsernameApp {
     fn update(&mut self, ctx: &egui::Context, frame: &mut eframe::Frame) {
         let mut next_state = None;
 
-        while let Ok(msg) = self.receiver.try_recv() {
-            if let Some(value) = utils::parse_messsage(msg.clone()) {
+        while let Ok(data) = self.receiver.try_recv() {
+            let msg_u8 = decrypt_message(&data).unwrap_or_else(|_| data.to_vec());
+            let msg = String::from_utf8_lossy(&msg_u8).to_string();
+            if let Some(value) = utils::parse_messsage(msg){
                 if value[2].contains(&self.username_input)
                     && !self.username_input.is_empty()
                     && self.validate_login(value[2].clone())

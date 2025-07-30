@@ -10,5 +10,6 @@ client = { path = "../client" }
 protocol = { path = "../protocol" }
 diff = { path = "../diff" }
 microservice = { path = "../microservice" }
+encrypted_connection = { path = "../encrypted_connection" }
 
 
