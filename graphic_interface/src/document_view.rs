@@ -17,6 +17,7 @@ pub struct DocumentEditor {
     active_users: String,
     ai_input: String,
     ai_checkbox_enabled: bool,
+    cursor_index: usize,
 }
 
 impl DocumentEditor {
@@ -42,6 +43,7 @@ impl DocumentEditor {
             active_users: String::new(),
             ai_input: String::new(),
             ai_checkbox_enabled: false,
+            cursor_index: 0,
         })
     }
 
@@ -94,16 +96,23 @@ impl App for DocumentEditor {
             });
             ui.add_space(8.0);
 
-            let response = ui.add(
-                egui::TextEdit::multiline(&mut self.content)
-                    .font(egui::TextStyle::Monospace)
-                    .desired_rows(25)
-                    .desired_width(f32::INFINITY),
-            );
-            if response.changed() {
+            let output = egui::TextEdit::multiline(&mut self.content)
+                .font(egui::TextStyle::Monospace)
+                .desired_rows(25)
+                .desired_width(f32::INFINITY)
+                .show(ui); // <--- usa `.show(ui)` en vez de `ui.add(...)`
+
+            if let Some(cursor_range) = output.cursor_range {
+                self.cursor_index = cursor_range.primary.ccursor.index;
+            }
+
+            if output.response.changed() {
                 let vec_diff = lcs_diff(&old_content, self.content.as_str());
                 self.diff_text = parse_vec_diff_ops_to_string(&vec_diff);
-                if self.router.publish_to_channel_without_response(&self.document_name,&format!("update|{}|{}", self.user, self.diff_text),).is_err(){
+                if self.router.publish_to_channel_without_response(
+                    &self.document_name,
+                    &format!("update|{}|{}", self.user, self.diff_text),
+                ).is_err() {
                     println!("Error al enviar actualización de contenido");
                 }
             }
@@ -122,7 +131,7 @@ impl App for DocumentEditor {
                     let _ = match self.ai_checkbox_enabled{
                         true => {let message = format!("ai_document|{}|{}|{}", self.user, self.document_name, self.ai_input);
                             self.router.publish_to_channel_without_response("ai_channel", &message)},
-                        false => {let message = format!("ai_prompt|{}|{}|{}", self.user, self.document_name, self.ai_input);
+                        false => {let message = format!("ai_prompt|{}|{}|{}|{}", self.user, self.document_name, self.cursor_index, self.ai_input);
                             self.router.publish_to_channel_without_response("ai_channel", &message)},
                     };
                 }

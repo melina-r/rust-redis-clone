@@ -38,10 +38,11 @@ fn handle_prompt_message(
     parts: Vec<&str>,
 ){
     // formato ai_prompt|user|documento|prompt
-    if parts.len() == 4 {
-        let username = parts[1];
+    if parts.len() == 5 {
+        let _username = parts[1];
         let documento = parts[2];
-        let prompt = parts[3];
+        let position = parts[3];
+        let prompt = parts[4];
 
         let mut router_locked = router.lock().unwrap();
         let prompt_with_size = prompt.to_owned() + " (Con maximo de 1024 caracteres) ";
@@ -50,7 +51,7 @@ fn handle_prompt_message(
             Err(e) => {log_error!(logger, "Error en la conexión con Gemini AI");
                                     return},
         };
-        let message= format!("ai_response|{}|{}", username, ai_result);
+        let message= format!("update|{}|INSERT:{}:{}", "ai_microservice", position, ai_result);
 
         let _ = router_locked.publish_to_channel_without_response(documento, &message);
     }
@@ -72,7 +73,7 @@ fn handle_ai_document_message(
         let message = format!("GET {{{}}}content", documento);
         let resp = router_locked.send_command_message(&message).unwrap();
         let content_with_prompt = match resp{
-            RespValue::BulkString(Some(string)) => string + "\nPrompt a usar" + prompt + "(Responder unicamente modificando el texto) (No usar comillas dobles)",
+            RespValue::BulkString(Some(string)) => string + "Prompt a usar:" + prompt + "(Responder unicamente modificando el texto) (No usar comillas dobles)",
             _ => return,
         };
         let ai_result = match gemini_api::request_gemini(&content_with_prompt){
