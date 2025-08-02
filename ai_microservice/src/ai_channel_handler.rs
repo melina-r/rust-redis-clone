@@ -63,7 +63,7 @@ fn handle_ai_document_message(
 ){
     // formato ai_document|user|documento|prompt
     if parts.len() == 4 {
-        let username = parts[1];
+        let _username = parts[1];
         let documento = parts[2];
         let prompt = parts[3];
 
@@ -72,7 +72,7 @@ fn handle_ai_document_message(
         let message = format!("GET {{{}}}content", documento);
         let resp = router_locked.send_command_message(&message).unwrap();
         let content_with_prompt = match resp{
-            RespValue::BulkString(Some(string)) => string + prompt + "(Responder unicamente modificando el texto) (No usar comillas dobles)",
+            RespValue::BulkString(Some(string)) => string + "\nPrompt a usar" + prompt + "(Responder unicamente modificando el texto) (No usar comillas dobles)",
             _ => return,
         };
         let ai_result = match gemini_api::request_gemini(&content_with_prompt){
@@ -80,10 +80,9 @@ fn handle_ai_document_message(
             Err(e) => {log_error!(logger, "Error en la conexión con Gemini AI");
                                     return},
         };
-        let message = format!("SET {{{}}}content  \"{}\"", documento, ai_result);
+        let message = format!("replace_content|{}", ai_result);
 
-        let _resp = router_locked.send_command_message(&message).unwrap();
+        let _ = router_locked.publish_to_channel_without_response(documento, &message);
 
-        //TODO ¿Avisar al usuario (o microservicio) del cambio en el contenido del documento?
     }
 }

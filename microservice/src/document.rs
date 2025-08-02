@@ -23,6 +23,7 @@ impl Document {
             users,
         }
     }
+    
 }
 
 impl File for Document {
@@ -68,6 +69,10 @@ impl File for Document {
 
     fn get_serialized_content(&self) -> String {
         self.content.clone()
+    }
+
+    fn replace_content(&mut self, new_content: &str){
+        self.content = new_content.to_string();
     }
 }
 

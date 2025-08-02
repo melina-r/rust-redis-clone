@@ -15,6 +15,8 @@ pub struct DocumentEditor {
     document_name: String,
     user: String,
     active_users: String,
+    ai_input: String,
+    ai_checkbox_enabled: bool,
 }
 
 impl DocumentEditor {
@@ -38,6 +40,8 @@ impl DocumentEditor {
             document_name: name.clone(),
             router,
             active_users: String::new(),
+            ai_input: String::new(),
+            ai_checkbox_enabled: false,
         })
     }
 
@@ -55,6 +59,9 @@ impl DocumentEditor {
             "accept_join" => {
                 self.content = instruction_vec[2].to_string();
                 self.active_users = instruction_vec[1].to_string()
+            }
+            "replace_content" => {
+                self.content = instruction_vec[1].to_string();
             }
             "active_document_users" => self.active_users = instruction_vec[1].to_string(),
             &_ => return None,
@@ -100,6 +107,26 @@ impl App for DocumentEditor {
                     println!("Error al enviar actualización de contenido");
                 }
             }
+
+            ui.separator();
+            ui.add_space(10.0);
+            ui.heading("Asistente de IA");
+
+            ui.label("Ingrese su prompt:");
+            ui.text_edit_singleline(&mut self.ai_input);
+
+            ui.horizontal(|ui| {
+                ui.checkbox(&mut self.ai_checkbox_enabled, "Modificar todo el documento");
+                
+                if ui.button("Enviar a IA").clicked() {
+                    let _ = match self.ai_checkbox_enabled{
+                        true => {let message = format!("ai_document|{}|{}|{}", self.user, self.document_name, self.ai_input);
+                            self.router.publish_to_channel_without_response("ai_channel", &message)},
+                        false => {let message = format!("ai_prompt|{}|{}|{}", self.user, self.document_name, self.ai_input);
+                            self.router.publish_to_channel_without_response("ai_channel", &message)},
+                    };
+                }
+            });
         });
     }
 }
