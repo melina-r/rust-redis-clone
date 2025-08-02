@@ -4,6 +4,7 @@ use std::{
 };
 
 use protocol::{parser::Parser, resp_value::RespValue};
+use threadpool::ThreadPool;
 
 //use crate::pubsub_handlers::control_channel_handler;
 //use crate::pubsub_handlers::documents_channel_handler;
@@ -46,6 +47,7 @@ impl AIMicroservice {
     pub fn start_pubsub_thread(&self, logger: Sender<Vec<u8>>) {
         let router = self.router.clone();
         let channels_receiver = self.channels_receiver.clone();
+        let pool = ThreadPool::new(4);
 
         thread::spawn(move || {
             let mut parser = Parser::new();
@@ -53,8 +55,16 @@ impl AIMicroservice {
             loop {
                 log_info!(logger, "Esperando mensajes en el canal de control de IA...");
 
+                let receiver_guard = match channels_receiver.lock(){
+                    Ok(guard) => guard,
+                    Err(e) => {
+                        log_error!(logger, "Error al bloquear el receptor de canales: {}", e);
+                        continue;
+                    }
+                };
+
                 let message_result = {
-                    let receiver_guard = channels_receiver.lock().unwrap();
+                    let receiver_guard = receiver_guard;
                     receiver_guard.recv()
                 };
 
@@ -84,11 +94,16 @@ impl AIMicroservice {
                                                     msg
                                                 );
                                                 // Si es un mensaje de control, se maneja de forma especial
-                                                ai_channel_handler::handle_ia_message(
-                                                    logger.clone(),
-                                                    router.clone(),
-                                                    msg,
-                                                );
+                                                let router_clone = router.clone();
+                                                let logger_clone = logger.clone();
+                                                let msg_clone = msg.clone();
+                                                pool.execute(move || {
+                                                    ai_channel_handler::handle_ia_message(
+                                                        logger_clone,
+                                                        router_clone,
+                                                        &msg_clone,
+                                                    );
+                                                });
                                             }
                                         }
                                     }

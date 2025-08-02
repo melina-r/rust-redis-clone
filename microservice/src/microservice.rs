@@ -33,7 +33,12 @@ impl Microservice {
         let files = Arc::new(Mutex::new(HashMap::new()));
         let channels_receiver = Arc::new(Mutex::new(channels_receiver));
         {
-            let mut files_locked = files.lock().unwrap();
+            let mut files_locked = match files.lock() {
+                Ok(guard) => guard,
+                Err(e) => {
+                    return Err("Error al bloquear el hashmap de archivos".to_string());
+                }
+            };
 
             document::get_existing_files(&mut router, &mut files_locked)
                 .map_err(|e| format!("Error al obtener archivos existentes: {}", e))?;
@@ -84,7 +89,13 @@ impl Microservice {
                 log_info!(logger, "Esperando mensajes en el canal de control...");
 
                 let message_result = {
-                    let receiver_guard = channels_receiver.lock().unwrap();
+                    let receiver_guard = match channels_receiver.lock() {
+                        Ok(guard) => guard,
+                        Err(e) => {
+                            log_error!(logger, "Error al bloquear el receptor de canales: {}", e);
+                            continue;
+                        }
+                    };
                     receiver_guard.recv()
                 };
 
@@ -154,12 +165,32 @@ impl Microservice {
         log_info!(logger, "Iniciando hilo de persistencia de documentos...");
         thread::spawn(move || {
             loop {
-                thread::sleep(std::time::Duration::from_secs(10));
+                thread::sleep(std::time::Duration::from_secs(5));
                 log_info!(logger, "Persistiendo documentos en Redis...");
-                let files_locked = files.lock().unwrap();
+
+                let files_locked = match files.lock() {
+                    Ok(guard) => guard,
+                    Err(e) => {
+                        log_error!(logger, "Error al bloquear el hashmap de archivos: {}", e);
+                        continue;
+                    }
+                };
+
                 for file_name in files_locked.keys() {
-                    let file = files_locked.get(file_name).unwrap();
-                    let mut router_locked = router.lock().unwrap();
+                    let file = match files_locked.get(file_name) {
+                        Some(file) => file,
+                        None => {
+                            log_error!(logger, "Archivo no encontrado: {}", file_name);
+                            continue;
+                        }
+                    };
+                    let mut router_locked = match router.lock() {
+                        Ok(guard) => guard,
+                        Err(e) => {
+                            log_error!(logger, "Error al bloquear el router: {}", e);
+                            continue;
+                        }
+                    };
                     if let Err(e) = file.save_state(&mut router_locked) {
                         println!("Error al actualizar el archivo {}: {}", file_name, e);
                     } else {

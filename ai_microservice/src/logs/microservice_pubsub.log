@@ -77,3 +77,183 @@
 02/08/2025 - 01:07:13 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("ai_channel")), BulkString(Some("ai_document|agus|hola.docx|Cambiar el texto a ingles"))]))
 02/08/2025 - 01:07:13 [INFO] [MENSAJE DE CANAL DE CONTROL] ai_document|agus|hola.docx|Cambiar el texto a ingles
 02/08/2025 - 01:07:16 [INFO] Esperando mensajes en el canal de control de IA...
+02/08/2025 - 15:54:26 [INFO] Iniciando thread de PUB/SUB
+02/08/2025 - 15:54:26 [INFO] Esperando mensajes en el canal de control de IA...
+02/08/2025 - 15:54:26 [INFO] Recibidos 71 bytes: 
+02/08/2025 - 15:54:26 [INFO] Respuesta recibida: Array(Some([BulkString(Some("subscribe")), BulkString(Some("ai_channel")), BulkString(Some("1"))]))
+02/08/2025 - 15:54:26 [INFO] Esperando mensajes en el canal de control de IA...
+02/08/2025 - 15:56:35 [INFO] Recibidos 71 bytes: 
+02/08/2025 - 15:56:35 [INFO] Respuesta recibida: Array(Some([BulkString(Some("subscribe")), BulkString(Some("ai_channel")), BulkString(Some("1"))]))
+02/08/2025 - 15:56:35 [INFO] Esperando mensajes en el canal de control de IA...
+02/08/2025 - 15:59:59 [INFO] Iniciando thread de PUB/SUB
+02/08/2025 - 15:59:59 [INFO] Esperando mensajes en el canal de control de IA...
+02/08/2025 - 15:59:59 [INFO] Recibidos 71 bytes: 
+02/08/2025 - 15:59:59 [INFO] Respuesta recibida: Array(Some([BulkString(Some("subscribe")), BulkString(Some("ai_channel")), BulkString(Some("1"))]))
+02/08/2025 - 15:59:59 [INFO] Esperando mensajes en el canal de control de IA...
+02/08/2025 - 16:00:21 [INFO] Recibidos 104 bytes: 
+02/08/2025 - 16:00:21 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("ai_channel")), BulkString(Some("ai_prompt|alan|alan.docx|6|como va?"))]))
+02/08/2025 - 16:00:21 [INFO] [MENSAJE DE CANAL DE CONTROL] ai_prompt|alan|alan.docx|6|como va?
+02/08/2025 - 16:00:24 [INFO] Esperando mensajes en el canal de control de IA...
+02/08/2025 - 16:21:33 [INFO] Iniciando thread de PUB/SUB
+02/08/2025 - 16:21:33 [INFO] Esperando mensajes en el canal de control de IA...
+02/08/2025 - 16:21:33 [INFO] Recibidos 71 bytes: 
+02/08/2025 - 16:21:33 [INFO] Respuesta recibida: Array(Some([BulkString(Some("subscribe")), BulkString(Some("ai_channel")), BulkString(Some("1"))]))
+02/08/2025 - 16:21:33 [INFO] Esperando mensajes en el canal de control de IA...
+02/08/2025 - 16:22:06 [INFO] Recibidos 102 bytes: 
+02/08/2025 - 16:22:06 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("ai_channel")), BulkString(Some("ai_prompt|agus|alan.docx|6|holaaa"))]))
+02/08/2025 - 16:22:06 [INFO] [MENSAJE DE CANAL DE CONTROL] ai_prompt|agus|alan.docx|6|holaaa
+02/08/2025 - 16:22:06 [INFO] Esperando mensajes en el canal de control de IA...
+02/08/2025 - 16:22:42 [INFO] Recibidos 121 bytes: 
+02/08/2025 - 16:22:42 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("ai_channel")), BulkString(Some("ai_prompt|agus|alan.docx|0|pasame 100 bandas de rock"))]))
+02/08/2025 - 16:22:42 [INFO] [MENSAJE DE CANAL DE CONTROL] ai_prompt|agus|alan.docx|0|pasame 100 bandas de rock
+02/08/2025 - 16:22:42 [INFO] Esperando mensajes en el canal de control de IA...
+02/08/2025 - 16:22:43 [INFO] Recibidos 100 bytes: 
+02/08/2025 - 16:22:43 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("ai_channel")), BulkString(Some("ai_prompt|alan|agus.docx|0|hola"))]))
+02/08/2025 - 16:22:43 [INFO] [MENSAJE DE CANAL DE CONTROL] ai_prompt|alan|agus.docx|0|hola
+02/08/2025 - 16:22:43 [INFO] Esperando mensajes en el canal de control de IA...
+02/08/2025 - 16:24:14 [INFO] Recibidos 100 bytes: 
+02/08/2025 - 16:24:14 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("ai_channel")), BulkString(Some("ai_prompt|alan|agus.docx|0|hola"))]))
+02/08/2025 - 16:24:14 [INFO] [MENSAJE DE CANAL DE CONTROL] ai_prompt|alan|agus.docx|0|hola
+02/08/2025 - 16:24:14 [INFO] Esperando mensajes en el canal de control de IA...
+02/08/2025 - 16:29:48 [INFO] Recibidos 121 bytes: 
+02/08/2025 - 16:29:48 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("ai_channel")), BulkString(Some("ai_prompt|agus|alan.docx|0|pasame 100 bandas de rock"))]))
+02/08/2025 - 16:29:48 [INFO] [MENSAJE DE CANAL DE CONTROL] ai_prompt|agus|alan.docx|0|pasame 100 bandas de rock
+02/08/2025 - 16:29:48 [INFO] Esperando mensajes en el canal de control de IA...
+02/08/2025 - 16:30:02 [INFO] Recibidos 50 bytes: 
+02/08/2025 - 16:30:02 [INFO] Respuesta recibida: Error("Invalid Command")
+02/08/2025 - 16:30:02 [ERROR] Respuesta inesperada: Error("Invalid Command")
+02/08/2025 - 16:30:02 [INFO] Esperando mensajes en el canal de control de IA...
+02/08/2025 - 16:30:25 [INFO] Recibidos 103 bytes: 
+02/08/2025 - 16:30:25 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("ai_channel")), BulkString(Some("ai_prompt|alan|alan.docx|0|holaaaa"))]))
+02/08/2025 - 16:30:25 [INFO] [MENSAJE DE CANAL DE CONTROL] ai_prompt|alan|alan.docx|0|holaaaa
+02/08/2025 - 16:30:25 [INFO] Esperando mensajes en el canal de control de IA...
+02/08/2025 - 16:30:32 [INFO] Recibidos 103 bytes: 
+02/08/2025 - 16:30:32 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("ai_channel")), BulkString(Some("ai_prompt|alan|alan.docx|0|holaaaa"))]))
+02/08/2025 - 16:30:32 [INFO] [MENSAJE DE CANAL DE CONTROL] ai_prompt|alan|alan.docx|0|holaaaa
+02/08/2025 - 16:30:32 [INFO] Esperando mensajes en el canal de control de IA...
+02/08/2025 - 16:30:40 [INFO] Recibidos 121 bytes: 
+02/08/2025 - 16:30:40 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("ai_channel")), BulkString(Some("ai_prompt|agus|alan.docx|0|pasame 100 bandas de rock"))]))
+02/08/2025 - 16:30:40 [INFO] [MENSAJE DE CANAL DE CONTROL] ai_prompt|agus|alan.docx|0|pasame 100 bandas de rock
+02/08/2025 - 16:30:40 [INFO] Esperando mensajes en el canal de control de IA...
+02/08/2025 - 16:30:41 [INFO] Recibidos 103 bytes: 
+02/08/2025 - 16:30:41 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("ai_channel")), BulkString(Some("ai_prompt|alan|alan.docx|0|holaaaa"))]))
+02/08/2025 - 16:30:41 [INFO] [MENSAJE DE CANAL DE CONTROL] ai_prompt|alan|alan.docx|0|holaaaa
+02/08/2025 - 16:30:41 [INFO] Esperando mensajes en el canal de control de IA...
+02/08/2025 - 16:31:51 [INFO] Recibidos 103 bytes: 
+02/08/2025 - 16:31:51 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("ai_channel")), BulkString(Some("ai_prompt|alan|alan.docx|0|holaaaa"))]))
+02/08/2025 - 16:31:51 [INFO] [MENSAJE DE CANAL DE CONTROL] ai_prompt|alan|alan.docx|0|holaaaa
+02/08/2025 - 16:31:51 [INFO] Esperando mensajes en el canal de control de IA...
+02/08/2025 - 16:32:38 [INFO] Recibidos 103 bytes: 
+02/08/2025 - 16:32:38 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("ai_channel")), BulkString(Some("ai_prompt|alan|alan.docx|0|holaaaa"))]))
+02/08/2025 - 16:32:38 [INFO] [MENSAJE DE CANAL DE CONTROL] ai_prompt|alan|alan.docx|0|holaaaa
+02/08/2025 - 16:32:38 [INFO] Esperando mensajes en el canal de control de IA...
+02/08/2025 - 16:40:15 [INFO] Recibidos 101 bytes: 
+02/08/2025 - 16:40:15 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("ai_channel")), BulkString(Some("ai_prompt|agus|agus.docx|6|chayu"))]))
+02/08/2025 - 16:40:15 [INFO] [MENSAJE DE CANAL DE CONTROL] ai_prompt|agus|agus.docx|6|chayu
+02/08/2025 - 16:40:15 [INFO] Esperando mensajes en el canal de control de IA...
+02/08/2025 - 16:40:16 [INFO] Recibidos 101 bytes: 
+02/08/2025 - 16:40:16 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("ai_channel")), BulkString(Some("ai_prompt|alan|agus.docx|12|hola"))]))
+02/08/2025 - 16:40:16 [INFO] [MENSAJE DE CANAL DE CONTROL] ai_prompt|alan|agus.docx|12|hola
+02/08/2025 - 16:40:16 [INFO] Esperando mensajes en el canal de control de IA...
+02/08/2025 - 16:40:35 [INFO] Recibidos 102 bytes: 
+02/08/2025 - 16:40:35 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("ai_channel")), BulkString(Some("ai_prompt|agus|agus.docx|12|chayu"))]))
+02/08/2025 - 16:40:35 [INFO] [MENSAJE DE CANAL DE CONTROL] ai_prompt|agus|agus.docx|12|chayu
+02/08/2025 - 16:40:35 [INFO] Esperando mensajes en el canal de control de IA...
+02/08/2025 - 16:41:52 [INFO] Recibidos 101 bytes: 
+02/08/2025 - 16:41:52 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("ai_channel")), BulkString(Some("ai_prompt|alan|agus.docx|12|hola"))]))
+02/08/2025 - 16:41:52 [INFO] [MENSAJE DE CANAL DE CONTROL] ai_prompt|alan|agus.docx|12|hola
+02/08/2025 - 16:41:52 [INFO] Esperando mensajes en el canal de control de IA...
+02/08/2025 - 16:42:19 [INFO] Recibidos 102 bytes: 
+02/08/2025 - 16:42:19 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("ai_channel")), BulkString(Some("ai_prompt|alan|agus.docx|19|holaa"))]))
+02/08/2025 - 16:42:19 [INFO] [MENSAJE DE CANAL DE CONTROL] ai_prompt|alan|agus.docx|19|holaa
+02/08/2025 - 16:42:19 [INFO] Esperando mensajes en el canal de control de IA...
+02/08/2025 - 16:42:40 [INFO] Recibidos 101 bytes: 
+02/08/2025 - 16:42:40 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("ai_channel")), BulkString(Some("ai_prompt|alan|agus.docx|7|holaa"))]))
+02/08/2025 - 16:42:40 [INFO] [MENSAJE DE CANAL DE CONTROL] ai_prompt|alan|agus.docx|7|holaa
+02/08/2025 - 16:42:40 [INFO] Esperando mensajes en el canal de control de IA...
+02/08/2025 - 16:42:47 [INFO] Recibidos 101 bytes: 
+02/08/2025 - 16:42:47 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("ai_channel")), BulkString(Some("ai_document|alan|agus.docx|holaa"))]))
+02/08/2025 - 16:42:47 [INFO] [MENSAJE DE CANAL DE CONTROL] ai_document|alan|agus.docx|holaa
+02/08/2025 - 16:42:47 [INFO] Esperando mensajes en el canal de control de IA...
+02/08/2025 - 16:44:26 [INFO] Recibidos 101 bytes: 
+02/08/2025 - 16:44:26 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("ai_channel")), BulkString(Some("ai_prompt|alan|agus.docx|9|holaa"))]))
+02/08/2025 - 16:44:26 [INFO] [MENSAJE DE CANAL DE CONTROL] ai_prompt|alan|agus.docx|9|holaa
+02/08/2025 - 16:44:26 [INFO] Esperando mensajes en el canal de control de IA...
+02/08/2025 - 16:44:37 [INFO] Recibidos 102 bytes: 
+02/08/2025 - 16:44:37 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("ai_channel")), BulkString(Some("ai_prompt|alan|agus.docx|11|holaa"))]))
+02/08/2025 - 16:44:37 [INFO] [MENSAJE DE CANAL DE CONTROL] ai_prompt|alan|agus.docx|11|holaa
+02/08/2025 - 16:44:37 [INFO] Esperando mensajes en el canal de control de IA...
+02/08/2025 - 16:45:49 [INFO] Recibidos 123 bytes: 
+02/08/2025 - 16:45:49 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("ai_channel")), BulkString(Some("ai_prompt|alan|agus.docx|23|modifica todo el doc porfa"))]))
+02/08/2025 - 16:45:49 [INFO] [MENSAJE DE CANAL DE CONTROL] ai_prompt|alan|agus.docx|23|modifica todo el doc porfa
+02/08/2025 - 16:45:49 [INFO] Esperando mensajes en el canal de control de IA...
+02/08/2025 - 16:46:20 [INFO] Recibidos 118 bytes: 
+02/08/2025 - 16:46:20 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("ai_channel")), BulkString(Some("ai_prompt|alan|agus.docx|16|traduci esto a ingles"))]))
+02/08/2025 - 16:46:20 [INFO] [MENSAJE DE CANAL DE CONTROL] ai_prompt|alan|agus.docx|16|traduci esto a ingles
+02/08/2025 - 16:46:20 [INFO] Esperando mensajes en el canal de control de IA...
+02/08/2025 - 16:46:30 [INFO] Recibidos 117 bytes: 
+02/08/2025 - 16:46:30 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("ai_channel")), BulkString(Some("ai_document|alan|agus.docx|traduci esto a ingles"))]))
+02/08/2025 - 16:46:30 [INFO] [MENSAJE DE CANAL DE CONTROL] ai_document|alan|agus.docx|traduci esto a ingles
+02/08/2025 - 16:46:30 [INFO] Esperando mensajes en el canal de control de IA...
+02/08/2025 - 16:48:54 [INFO] Iniciando thread de PUB/SUB
+02/08/2025 - 16:48:54 [INFO] Esperando mensajes en el canal de control de IA...
+02/08/2025 - 16:48:54 [INFO] Recibidos 71 bytes: 
+02/08/2025 - 16:48:54 [INFO] Respuesta recibida: Array(Some([BulkString(Some("subscribe")), BulkString(Some("ai_channel")), BulkString(Some("1"))]))
+02/08/2025 - 16:48:54 [INFO] Esperando mensajes en el canal de control de IA...
+02/08/2025 - 16:50:10 [INFO] Recibidos 142 bytes: 
+02/08/2025 - 16:50:10 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("ai_channel")), BulkString(Some("ai_document|agus|agus.docx|traduce todo el documento por favor, al aleman"))]))
+02/08/2025 - 16:50:10 [INFO] [MENSAJE DE CANAL DE CONTROL] ai_document|agus|agus.docx|traduce todo el documento por favor, al aleman
+02/08/2025 - 16:50:10 [INFO] Esperando mensajes en el canal de control de IA...
+02/08/2025 - 16:50:40 [INFO] Recibidos 127 bytes: 
+02/08/2025 - 16:50:40 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("ai_channel")), BulkString(Some("ai_prompt|alan|agus.docx|26|traduceme todo esto, al ingles"))]))
+02/08/2025 - 16:50:40 [INFO] [MENSAJE DE CANAL DE CONTROL] ai_prompt|alan|agus.docx|26|traduceme todo esto, al ingles
+02/08/2025 - 16:50:40 [INFO] Esperando mensajes en el canal de control de IA...
+02/08/2025 - 16:50:41 [INFO] Recibidos 142 bytes: 
+02/08/2025 - 16:50:41 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("ai_channel")), BulkString(Some("ai_document|agus|agus.docx|traduce todo el documento por favor, al aleman"))]))
+02/08/2025 - 16:50:41 [INFO] [MENSAJE DE CANAL DE CONTROL] ai_document|agus|agus.docx|traduce todo el documento por favor, al aleman
+02/08/2025 - 16:50:41 [INFO] Esperando mensajes en el canal de control de IA...
+02/08/2025 - 16:52:11 [INFO] Recibidos 146 bytes: 
+02/08/2025 - 16:52:11 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("ai_channel")), BulkString(Some("ai_document|alan|agus.docx|traducime todo esto al idioma mas difiicl de todos"))]))
+02/08/2025 - 16:52:11 [INFO] [MENSAJE DE CANAL DE CONTROL] ai_document|alan|agus.docx|traducime todo esto al idioma mas difiicl de todos
+02/08/2025 - 16:52:11 [INFO] Esperando mensajes en el canal de control de IA...
+02/08/2025 - 16:52:11 [INFO] Recibidos 109 bytes: 
+02/08/2025 - 16:52:11 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("ai_channel")), BulkString(Some("ai_prompt|agus|agus.docx|3|hola como va?"))]))
+02/08/2025 - 16:52:11 [INFO] [MENSAJE DE CANAL DE CONTROL] ai_prompt|agus|agus.docx|3|hola como va?
+02/08/2025 - 16:52:11 [INFO] Esperando mensajes en el canal de control de IA...
+02/08/2025 - 16:56:56 [INFO] Recibidos 109 bytes: 
+02/08/2025 - 16:56:56 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("ai_channel")), BulkString(Some("ai_document|agus|agus.docx|hola como va?"))]))
+02/08/2025 - 16:56:56 [INFO] [MENSAJE DE CANAL DE CONTROL] ai_document|agus|agus.docx|hola como va?
+02/08/2025 - 16:56:56 [INFO] Esperando mensajes en el canal de control de IA...
+02/08/2025 - 16:57:42 [INFO] Recibidos 109 bytes: 
+02/08/2025 - 16:57:42 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("ai_channel")), BulkString(Some("ai_document|agus|agus.docx|hola como va?"))]))
+02/08/2025 - 16:57:42 [INFO] [MENSAJE DE CANAL DE CONTROL] ai_document|agus|agus.docx|hola como va?
+02/08/2025 - 16:57:42 [INFO] Esperando mensajes en el canal de control de IA...
+02/08/2025 - 16:58:39 [INFO] Recibidos 128 bytes: 
+02/08/2025 - 16:58:39 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("ai_channel")), BulkString(Some("ai_document|agus|agus.docx|escribir con lenguaje mas formal"))]))
+02/08/2025 - 16:58:39 [INFO] [MENSAJE DE CANAL DE CONTROL] ai_document|agus|agus.docx|escribir con lenguaje mas formal
+02/08/2025 - 16:58:39 [INFO] Esperando mensajes en el canal de control de IA...
+02/08/2025 - 17:02:39 [INFO] Iniciando thread de PUB/SUB
+02/08/2025 - 17:02:39 [INFO] Esperando mensajes en el canal de control de IA...
+02/08/2025 - 17:02:39 [INFO] Recibidos 71 bytes: 
+02/08/2025 - 17:02:39 [INFO] Respuesta recibida: Array(Some([BulkString(Some("subscribe")), BulkString(Some("ai_channel")), BulkString(Some("1"))]))
+02/08/2025 - 17:02:39 [INFO] Esperando mensajes en el canal de control de IA...
+02/08/2025 - 17:02:43 [INFO] Recibidos 128 bytes: 
+02/08/2025 - 17:02:43 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("ai_channel")), BulkString(Some("ai_document|agus|agus.docx|escribir con lenguaje mas formal"))]))
+02/08/2025 - 17:02:43 [INFO] [MENSAJE DE CANAL DE CONTROL] ai_document|agus|agus.docx|escribir con lenguaje mas formal
+02/08/2025 - 17:02:43 [INFO] Esperando mensajes en el canal de control de IA...
+02/08/2025 - 17:03:09 [INFO] Recibidos 128 bytes: 
+02/08/2025 - 17:03:09 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("ai_channel")), BulkString(Some("ai_document|agus|agus.docx|escribir con lenguaje mas formal"))]))
+02/08/2025 - 17:03:09 [INFO] [MENSAJE DE CANAL DE CONTROL] ai_document|agus|agus.docx|escribir con lenguaje mas formal
+02/08/2025 - 17:03:09 [INFO] Esperando mensajes en el canal de control de IA...
+02/08/2025 - 17:03:40 [INFO] Recibidos 126 bytes: 
+02/08/2025 - 17:03:40 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("ai_channel")), BulkString(Some("ai_document|agus|agus.docx|escribir con lenguaje agresivo"))]))
+02/08/2025 - 17:03:40 [INFO] [MENSAJE DE CANAL DE CONTROL] ai_document|agus|agus.docx|escribir con lenguaje agresivo
+02/08/2025 - 17:03:40 [INFO] Esperando mensajes en el canal de control de IA...
+02/08/2025 - 17:05:14 [INFO] Recibidos 146 bytes: 
+02/08/2025 - 17:05:14 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("ai_channel")), BulkString(Some("ai_document|alan|agus.docx|traducime todo esto al idioma mas difiicl de todos"))]))
+02/08/2025 - 17:05:14 [INFO] [MENSAJE DE CANAL DE CONTROL] ai_document|alan|agus.docx|traducime todo esto al idioma mas difiicl de todos
+02/08/2025 - 17:05:14 [INFO] Esperando mensajes en el canal de control de IA...
+02/08/2025 - 17:05:14 [INFO] Recibidos 126 bytes: 
+02/08/2025 - 17:05:14 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("ai_channel")), BulkString(Some("ai_document|agus|agus.docx|escribir con lenguaje agresivo"))]))
+02/08/2025 - 17:05:14 [INFO] [MENSAJE DE CANAL DE CONTROL] ai_document|agus|agus.docx|escribir con lenguaje agresivo
+02/08/2025 - 17:05:14 [INFO] Esperando mensajes en el canal de control de IA...

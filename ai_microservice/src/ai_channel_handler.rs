@@ -43,8 +43,14 @@ fn handle_prompt_message(
         let documento = parts[2];
         let position = parts[3];
         let prompt = parts[4];
-
-        let mut router_locked = router.lock().unwrap();
+        
+        let mut router_locked = match router.lock() {
+            Ok(guard) => guard,
+            Err(e) => {
+                log_error!(logger, "Error al bloquear el router: {}", e);
+                return;
+            }
+        };
         let prompt_with_size = prompt.to_owned() + " (Con maximo de 1024 caracteres) ";
         let ai_result = match gemini_api::request_gemini(&prompt_with_size){
             Ok(result) => result,
@@ -68,12 +74,24 @@ fn handle_ai_document_message(
         let documento = parts[2];
         let prompt = parts[3];
 
-        let mut router_locked = router.lock().unwrap();
+        let mut router_locked = match router.lock() {
+            Ok(guard) => guard,
+            Err(e) => {
+                log_error!(logger, "Error al bloquear el router: {}", e);
+                return;
+            }
+        };
 
         let message = format!("GET {{{}}}content", documento);
-        let resp = router_locked.send_command_message(&message).unwrap();
+        let resp = match router_locked.send_command_message(&message) {
+            Ok(resp) => resp,
+            Err(e) => {
+                log_error!(logger, "Error al enviar comando: {}", e);
+                return;
+            }
+        };
         let content_with_prompt = match resp{
-            RespValue::BulkString(Some(string)) => string + "Prompt a usar:" + prompt + "(Responder unicamente modificando el texto) (No usar comillas dobles)",
+            RespValue::BulkString(Some(string)) => "Texto: ".to_string() + &string + "\nPrompt a usar:" + prompt + "(Responder unicamente modificando el texto) (No usar comillas dobles)",
             _ => return,
         };
         let ai_result = match gemini_api::request_gemini(&content_with_prompt){
