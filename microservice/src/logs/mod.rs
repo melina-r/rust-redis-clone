@@ -14,7 +14,7 @@ El log debug lo pueden usar mientras crean nuevas features para después poder e
 más fácil buscando el 'log_debug!' en el código.
 
 */
-
+#[macro_export]
 macro_rules! log_info {
     ($logger:expr, $fmt:expr $(, $arg:expr)* $(,)?) => {{
         let msg = format!("[INFO] {}", format!($fmt $(, $arg)*));
@@ -25,6 +25,7 @@ macro_rules! log_info {
 }
 pub(crate) use log_info;
 
+#[macro_export]
 macro_rules! log_error {
     ($logger:expr, $fmt:expr $(, $arg:expr)* $(,)?) => {{
         let msg = format!("[ERROR] {}", format!($fmt $(, $arg)*));
@@ -35,6 +36,7 @@ macro_rules! log_error {
 }
 pub(crate) use log_error;
 
+#[macro_export]
 macro_rules! log_warning {
     ($logger:expr, $fmt:expr $(, $arg:expr)* $(,)?) => {{
         let msg = format!("[WARN] {}", format!($fmt $(, $arg)*));
