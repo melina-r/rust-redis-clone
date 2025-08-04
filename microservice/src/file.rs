@@ -23,4 +23,6 @@ pub trait File: Send + Sync {
     fn save_state(&self, router: &mut RedisRouter) -> Result<(), String>;
 
     fn get_serialized_content(&self) -> String;
+
+    fn replace_content(&mut self, new_content: &str);
 }

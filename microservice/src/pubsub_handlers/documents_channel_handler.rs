@@ -3,7 +3,7 @@ use crate::{
     logs::{log_error, log_info, log_warning},
     utils::{
         ArcMutexFilesHashmap, ArcMutexRedisRouter, TYPE_ACCEPT_JOIN, TYPE_EXIT, TYPE_JOIN,
-        TYPE_UPDATE,
+        TYPE_UPDATE, TYPE_REPLACE_CONTENT
     },
 };
 use std::sync::mpsc::Sender;
@@ -41,6 +41,14 @@ pub fn handle_documents_message(
                 handle_exit_message(logger, files, router, channel, user);
             } else {
                 log_warning!(logger, "Mensaje de exit mal formado: {}", message);
+            }
+        }
+        Some(&TYPE_REPLACE_CONTENT) =>{
+            if parts.len() == 2{
+                let content = parts[1];
+                handle_replace_content_message(logger, files, channel, content);
+            }else{
+                log_warning!(logger, "Mensaje de replace_content mal formado: {}", message);
             }
         }
         _ => {
@@ -93,6 +101,31 @@ fn handle_update_message(
             document_name
         );
     }
+}
+
+fn handle_replace_content_message(
+    logger: Sender<Vec<u8>>,
+    files: ArcMutexFilesHashmap,
+    document_name: &str,
+    content: &str,
+){
+
+    if let Some(file) = files.lock().unwrap().get_mut(document_name) {
+        file.replace_content(&content);
+        log_info!(
+            logger,
+            "Contenido del documento '{}' reemplazado: {}",
+            document_name,
+            content
+        );
+    } else {
+        log_error!(
+            logger,
+            "No se encontró el documento '{}' para actualizar su contenido.",
+            document_name
+        );
+    }
+
 }
 
 fn handle_join_message(
