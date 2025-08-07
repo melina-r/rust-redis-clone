@@ -252,9 +252,13 @@ impl Node {
         let command = new_data.join(" ");
         let serializer = Serializer::new();
         let command_bytes = serializer.serialize_bulk_strings_array(&Node::split_buffer(&command));
+        let msg = encrypt_message(&command_bytes).unwrap_or_else(|_| {
+            println!("Error al encriptar el mensaje");
+            command_bytes.clone()
+        });
         match TcpStream::connect(&addr) {
             Ok(mut stream) => {
-                if let Err(e) = stream.write_all(&command_bytes) {
+                if let Err(e) = stream.write_all(&msg) {
                     log_error!(logger, "Error al enviar publish a {}: {}", &addr, e);
                 } else {
                     log_info!(logger, "Publish enviado a {} - COMANDO: {}", &addr, String::from_utf8_lossy(&command_bytes));

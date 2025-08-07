@@ -318,7 +318,11 @@ impl Server {
                 _ => {
                     let e = serializer
                         .serialize_error("El Redis Server debe recibir un array de bulk strings");
-                    let _ = stream.write_all(&e);
+                    let crypted_msg = encrypt_message(&e).unwrap_or_else(|_| {
+                        println!("Error al cifrar el mensaje.");
+                        e
+                    });
+                    let _ = stream.write_all(&crypted_msg);
                     return None;
                 }
             }
@@ -346,7 +350,11 @@ impl Server {
                         let e = serializer.serialize_error(
                             "El Redis Server debe recibir un array de bulk strings",
                         );
-                        let _ = stream.write_all(&e);
+                        let crypted_msg = encrypt_message(&e).unwrap_or_else(|_| {
+                            println!("Error al cifrar el mensaje.");
+                            e
+                        });
+                        let _ = stream.write_all(&crypted_msg);
                         return None;
                     }
                 }

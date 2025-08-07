@@ -1260,7 +1260,7 @@ pub fn handle_replicas(
                     return;
                 }
                 let msg = decrypt_message(&buf[..bytes_read]).unwrap_or_else(|_| {
-                    println!("Error al encriptar el mensaje");
+                    println!("Error al desencriptar el mensaje");
                     buf.to_vec()
                 });
 
