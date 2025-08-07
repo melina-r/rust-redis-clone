@@ -192,7 +192,7 @@ impl ClusterInfo {
         if let Some(master) = &mut self.master {
             master.set_id(master_id);
         } else {
-            let mut new_master = Master::new("0.0.0.0".to_string(), 0);
+            let mut new_master = Master::new("127.0.0.1".to_string(), 0);
             new_master.set_id(master_id);
             self.master = Some(new_master);
         }
@@ -210,7 +210,7 @@ impl ClusterInfo {
         if let Some(master) = &mut self.master {
             master.set_port(master_port);
         } else {
-            self.master = Some(Master::new("0.0.0.0".to_string(), master_port));
+            self.master = Some(Master::new("127.0.0.1".to_string(), master_port));
         }
     }
 
