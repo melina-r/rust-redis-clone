@@ -125,7 +125,7 @@ impl NodeHeader {
         cursor += 2;
 
         // Config epoch
-        let config_epoch = u64::from_be_bytes(buf[cursor..cursor + 8].try_into().unwrap());
+        let config_epoch = u64::from_be_bytes(buf[cursor..cursor + 8].try_into().unwrap_or([0u8;8]));
         cursor += 8;
 
         // Hashslots

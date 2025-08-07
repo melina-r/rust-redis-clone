@@ -83,10 +83,10 @@ impl GossipEntry {
         let port = u16::from_be_bytes([buf[cursor], buf[cursor + 1]]);
         cursor += 2;
 
-        let last_ping_sent = u64::from_be_bytes(buf[cursor..cursor + 8].try_into().unwrap());
+        let last_ping_sent = u64::from_be_bytes(buf[cursor..cursor + 8].try_into().unwrap_or([0u8;8]));
         cursor += 8;
 
-        let last_ping_received = u64::from_be_bytes(buf[cursor..cursor + 8].try_into().unwrap());
+        let last_ping_received = u64::from_be_bytes(buf[cursor..cursor + 8].try_into().unwrap_or([0u8;8]));
         cursor += 8;
 
         let link_state = buf[cursor];
