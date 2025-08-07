@@ -76,25 +76,26 @@ fn handle_update_message(
     let user = parts[1];
     let content = parts[2..].join("|");
 
-    if let Some(file) = files.lock().unwrap().get_mut(document_name) {
-        if !file.is_user_joined(user) {
-            log_warning!(
-                logger,
-                "El usuario '{}' no se encuentra entre los usuarios del documento '{}'",
-                user,
-                document_name
-            );
-            return;
-        }
+    if let Ok(mut result_file_lock) = files.lock() {
+        if let Some(file) = result_file_lock.get_mut(document_name){
+            if !file.is_user_joined(user) {
+                log_warning!(
+                    logger,
+                    "El usuario '{}' no se encuentra entre los usuarios del documento '{}'",
+                    user,
+                    document_name
+                );
+                return;
+            }
 
-        file.update_content(&content);
-        log_info!(
-            logger,
-            "Contenido del documento '{}' actualizado: {}",
-            document_name,
-            content
-        );
-    } else {
+            file.update_content(&content);
+            log_info!(
+                logger,
+                "Contenido del documento '{}' actualizado: {}",
+                document_name,
+                content
+            );
+    }} else {
         log_error!(
             logger,
             "No se encontró el documento '{}' para actualizar su contenido.",
@@ -110,7 +111,8 @@ fn handle_replace_content_message(
     content: &str,
 ){
 
-    if let Some(file) = files.lock().unwrap().get_mut(document_name) {
+    if let Ok(mut result_file_lock) = files.lock() {
+        if let Some(file) = result_file_lock.get_mut(document_name){
         file.replace_content(&content);
         log_info!(
             logger,
@@ -118,7 +120,7 @@ fn handle_replace_content_message(
             document_name,
             content
         );
-    } else {
+    }} else {
         log_error!(
             logger,
             "No se encontró el documento '{}' para actualizar su contenido.",
@@ -143,29 +145,35 @@ fn handle_join_message(
         channel
     );
 
-    let mut router_locked = router.lock().unwrap();
+    let mut router_locked = match router.lock(){
+        Ok(router_locked) => router_locked,
+        Err(_) => return,
+    };
+
     let message = format!("SADD {{{}}}users {}", channel, user);
     let _ = router_locked.send_command_message(&message);
 
-    if let Some(file) = files.lock().unwrap().get_mut(channel) {
-        file.add_user(user);
-        let accept_join_message = build_accept_join_message(file.as_ref());
-        match router_locked.publish_to_channel(channel, &accept_join_message) {
-            Ok(_) => {
-                log_info!(
-                    logger,
-                    "Usuario '{}' agregado al documento '{}'",
-                    user,
-                    channel
-                );
-            }
-            Err(e) => {
-                log_error!(
-                    logger,
-                    "Error al agregar usuario al documento '{}': {}",
-                    channel,
-                    e
-                );
+    if let Ok(mut result_file_lock) = files.lock() {
+        if let Some(file) = result_file_lock.get_mut(channel) {
+            file.add_user(user);
+            let accept_join_message = build_accept_join_message(file.as_ref());
+            match router_locked.publish_to_channel(channel, &accept_join_message) {
+                Ok(_) => {
+                    log_info!(
+                        logger,
+                        "Usuario '{}' agregado al documento '{}'",
+                        user,
+                        channel
+                    );
+                }
+                Err(e) => {
+                    log_error!(
+                        logger,
+                        "Error al agregar usuario al documento '{}': {}",
+                        channel,
+                        e
+                    );
+                }
             }
         }
     }
@@ -179,10 +187,13 @@ fn handle_exit_message(
     user: &str,
 ) {
     //  format exit|<user>
-    let mut router_locked = router.lock().unwrap();
-    let message = format!("SREM {{{}}}users {}", channel, user);
+    let mut router_locked = match router.lock(){
+        Ok(router_locked) => router_locked,
+        Err(_) => return,
+    };    let message = format!("SREM {{{}}}users {}", channel, user);
     let _ = router_locked.send_command_message(&message);
-    let message = if let Some(file) = files.lock().unwrap().get_mut(channel) {
+    let message = if let Ok(mut result_file_lock) = files.lock() {
+        if let Some(file) = result_file_lock.get_mut(channel) {
         file.remove_user(user);
         let users = file.get_users_joined();
         log_info!(
@@ -192,6 +203,9 @@ fn handle_exit_message(
             channel
         );
         format!("active_document_users|{}", users)
+        }else{
+            "".to_string()
+        }
     } else {
         "".to_string()
     };

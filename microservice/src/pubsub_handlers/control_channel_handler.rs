@@ -57,11 +57,17 @@ fn handle_create_message(
         let doc_name = parts[2];
         let doc_extension = doc_name.split('.').next_back().unwrap_or("");
 
-        let mut router_locked = router.lock().unwrap();
+        let mut router_locked = match router.lock(){
+            Ok(router_locked) => router_locked,
+            Err(_) => return,
+        };
         log_info!(logger, "Suscribiendo al canal del documento: {}", doc_name);
         let _ = router_locked.subscribe_to_channel_without_response(doc_name); //TODO: aca habria que handlear el error de la suscripcion
 
-        let mut files_locked = files.lock().unwrap();
+        let mut files_locked = match files.lock(){
+            Ok(files_locked) => files_locked,
+            Err(_) => return,
+        };
         match doc_extension {
             DOC_EXTENSION => {
                 document::save_new_document(&mut router_locked, &mut files_locked, doc_name, user)
@@ -116,9 +122,12 @@ fn handle_register_user_message(
         let nombre = parts[3];
         let mail = parts[4];
 
-        let mut router_locked = router.lock().unwrap();
+        let mut router_locked = match router.lock(){
+            Ok(router_locked) => router_locked,
+            Err(_) => return,
+        };
         let message = format!("SISMEMBER {{usernames}} {}", username);
-        let resp = router_locked.send_command_message(&message).unwrap();
+        let resp = router_locked.send_command_message(&message).unwrap_or(RespValue::Error("Error al enviar el comando".to_string()));
         match resp {
             RespValue::Integer(0) => {
                 let mut message_add_user_data = String::from("MSET ");
@@ -154,14 +163,17 @@ fn handle_login_user_message(
         let username = parts[1];
         let password = parts[2];
 
-        let mut router_locked = router.lock().unwrap();
+        let mut router_locked = match router.lock(){
+            Ok(router_locked) => router_locked,
+            Err(_) => return,
+        };
         let message = format!("SISMEMBER {{usernames}} {}", username);
-        let resp = router_locked.send_command_message(&message).unwrap();
+        let resp = router_locked.send_command_message(&message).unwrap_or(RespValue::Error("Error al enviar el comando".to_string()));
         let message = match resp {
             RespValue::Integer(0) => format!("non_existent_user|{}", username),
             RespValue::Integer(1) => {
                 let message = format!("GET {{{}}}password", username);
-                let resp = router_locked.send_command_message(&message).unwrap();
+                let resp = router_locked.send_command_message(&message).unwrap_or(RespValue::Error("Error al enviar el comando".to_string()));
                 match resp {
                     RespValue::BulkString(Some(val)) => {
                         if val == password {
@@ -186,12 +198,18 @@ fn handle_list_message(
     files: ArcMutexFilesHashmap,
     router: ArcMutexRedisRouter,
 ) {
-    let files_locked = files.lock().unwrap();
+    let files_locked = match files.lock(){
+            Ok(files_locked) => files_locked,
+            Err(_) => return,
+        };
     let docs_name = files_locked.keys().cloned().collect::<Vec<_>>().join("|");
 
     log_info!(logger, "Documentos presentes: {}", docs_name);
 
-    let mut router_locked = router.lock().unwrap();
+    let mut router_locked = match router.lock(){
+            Ok(router_locked) => router_locked,
+            Err(_) => return,
+        };
     log_info!(logger, "Enviando los documentos activos.");
 
     let message = format!("available_documents|{}", docs_name);
