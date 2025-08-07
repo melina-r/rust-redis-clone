@@ -92,8 +92,8 @@ impl Server {
         let channel_controller = Arc::new(Mutex::new(ChannelController::new()));
 
         let node = match Node::new(
-            Server::read_usize_value(config.get_for_server("node_port".to_string())).unwrap(),
-            Server::read_ip_value(config.get_for_server("node_ip".to_string())).unwrap(),
+            Server::read_usize_value(config.get_for_server("node_port".to_string()))?,
+            Server::read_ip_value(config.get_for_server("node_ip".to_string()))?,
             Server::read_usize_value(config.get_for_server("node_starting_hashlot".to_string()))?,
             Server::read_usize_value(config.get_for_server("node_finishing_hashlot".to_string()))?,
             log_channel.clone(),

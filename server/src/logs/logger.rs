@@ -59,7 +59,7 @@ impl Logger {
 
     fn format_log(msg: &mut Vec<u8>) -> Option<Vec<u8>> {
         let mut log: Vec<u8> = Vec::new();
-        let timezone = FixedOffset::west_opt(3 * 3600).unwrap();
+        let timezone = FixedOffset::west_opt(3 * 3600)?;
         let time = Utc::now()
             .with_timezone(&timezone)
             .format("%d/%m/%Y - %H:%M:%S");
