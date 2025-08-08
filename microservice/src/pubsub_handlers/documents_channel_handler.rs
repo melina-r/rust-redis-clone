@@ -113,7 +113,7 @@ fn handle_replace_content_message(
 
     if let Ok(mut result_file_lock) = files.lock() {
         if let Some(file) = result_file_lock.get_mut(document_name){
-        file.replace_content(&content);
+        file.replace_content(content);
         log_info!(
             logger,
             "Contenido del documento '{}' reemplazado: {}",

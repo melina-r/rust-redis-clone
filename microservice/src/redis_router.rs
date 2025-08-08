@@ -41,7 +41,7 @@ impl RedisRouter {
 
 
         let mut router = RedisRouter {
-            channels_manager: channels_manager,
+            channels_manager,
             cluster_nodes,
             ip_current_node: ip_current_node.clone(),
             cluster_ips,
@@ -86,7 +86,7 @@ impl RedisRouter {
                 match message_result {
 
                     Ok(data) => {
-                        if data.len() == 0 {
+                        if data.is_empty() {
                             let _ = match channels_manager_mutex.lock(){
                                 Ok(mut channels_manager) => channels_manager.reconnect_channels(),
                                 Err(_) => return Err("Error al lockear channels manager".to_string()),

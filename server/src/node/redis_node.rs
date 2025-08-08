@@ -14,8 +14,7 @@ use crate::{
 };
 use crc16::{State, XMODEM};
 use encrypted_connection::encryption::encrypt_message;
-use protocol::parser::Parser;
-use protocol::serializer::{self, Serializer};
+use protocol::serializer::Serializer;
 
 use super::hash_encoding::redis_hash_encoding;
 use hashdata::HashData;

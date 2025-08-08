@@ -54,7 +54,7 @@ fn handle_prompt_message(
         let prompt_with_size = prompt.to_owned() + " (Con maximo de 1024 caracteres) ";
         let ai_result = match gemini_api::request_gemini(&prompt_with_size){
             Ok(result) => result,
-            Err(e) => {log_error!(logger, "Error en la conexión con Gemini AI");
+            Err(_) => {log_error!(logger, "Error en la conexión con Gemini AI");
                                     return},
         };
         let message= format!("update|{}|INSERT:{}:{}", "ai_microservice", position, ai_result);
@@ -96,7 +96,7 @@ fn handle_ai_document_message(
         };
         let ai_result = match gemini_api::request_gemini(&content_with_prompt){
             Ok(result) => result,
-            Err(e) => {log_error!(logger, "Error en la conexión con Gemini AI");
+            Err(_) => {log_error!(logger, "Error en la conexión con Gemini AI");
                                     return},
         };
         let message = format!("replace_content|{}", ai_result);
