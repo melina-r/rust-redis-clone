@@ -137,7 +137,7 @@ pub fn get_existing_files(
     files: &mut FilesHashmap,
 ) -> Result<(), MicroserviceError> {
     let message = format!("LRANGE {} 0 -1", DOCUMENTS_REDIS_KEY);
-    let resp = router.send_command_message(&message).unwrap();
+    let resp = router.send_command_message(&message).unwrap_or(RespValue::Error("Error enviando comando.".to_string()));
 
     match resp {
         RespValue::Array(Some(items)) => {
@@ -174,7 +174,7 @@ pub fn get_document_content(
 ) -> Result<String, MicroserviceError> {
     let key = get_key_for_document(document_name, PROP_CONTENT_NAME);
     let message = format!("GET {}", key);
-    let resp = router.send_command_message(&message).unwrap();
+    let resp = router.send_command_message(&message).unwrap_or(RespValue::Error("Error enviando comando.".to_string()));
 
     match resp {
         RespValue::BulkString(Some(content)) => Ok(content),
@@ -189,7 +189,7 @@ pub fn get_document_users(
 ) -> Result<Vec<String>, MicroserviceError> {
     let key = get_key_for_document(document_name, PROP_USERS_NAME);
     let message = format!("SMEMBERS {}", key);
-    let resp = router.send_command_message(&message).unwrap();
+    let resp = router.send_command_message(&message).unwrap_or(RespValue::Error("Error enviando comando.".to_string()));
 
     match resp {
         RespValue::Array(Some(items)) => {

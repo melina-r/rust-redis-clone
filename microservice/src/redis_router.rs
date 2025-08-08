@@ -1,8 +1,6 @@
-use std::{collections::HashMap, io::Read, sync::mpsc::{Receiver, Sender}};
+use std::{collections::HashMap, sync::mpsc::{Receiver, Sender}};
 use std::thread;
 use std::sync::{Arc, Mutex};
-
-use client::client::Client;
 
 use protocol::resp_value::RespValue;
 
@@ -18,25 +16,24 @@ pub struct RedisRouter {
 }
 
 const ADDR_NODE_1: &str = "127.0.0.1:6379";
-const ADDR_NODE_2: &str = "127.0.0.1:6389";
+const _ADDR_NODE_2: &str = "127.0.0.1:6389";
 
 
 
 impl RedisRouter {
     pub fn new() -> Result<(RedisRouter, Receiver<Vec<u8>>), String> {
         //TODO: que itere sobre tres nodos y se conecte al que este disponible
-        let main_node = ClusterNode::new(ADDR_NODE_1)
+        let mut main_node = ClusterNode::new(ADDR_NODE_1)
             .map_err(|e| format!("Error al conectar con cluster: {}", e))?;
         let ip_current_node = main_node.get_addr();
 
         let mut cluster_nodes = HashMap::new();
-        cluster_nodes.insert(main_node.get_addr(), main_node);
-
         let (agent_sender, agent_receiver) = std::sync::mpsc::channel();
+
         
-        let cluster_ips = get_cluster_ips(&mut cluster_nodes.get_mut(&ip_current_node).unwrap())
+        let cluster_ips = get_cluster_ips(&mut main_node)
         .map_err(|e| format!("Error al obtener IPs del cluster: {}", e))?;
-        
+        cluster_nodes.insert(main_node.get_addr(), main_node);
 
         let (channels_manager, channels_manager_receiver) = ChannelsManager::new(cluster_ips.clone()).map_err(|e| format!("Fallo conexion a canales: {}", e))?;
         let channels_manager = Arc::new(Mutex::new(channels_manager));
@@ -72,7 +69,7 @@ impl RedisRouter {
         }
     } */
 
-    fn start_listening_to_channels(&mut self) -> Result<(), String> {
+    fn start_listening_to_channels(&mut self) -> Result<(), String > {
         //esta es la funcion propia de RedisRouter que se encarga de escuchar los canales
         let sender = self.agent_sender.clone();
         let channels_manager_mutex = self.channels_manager.clone();
@@ -81,22 +78,28 @@ impl RedisRouter {
         thread::spawn(move || {
 
             loop {
-                let message_result = {
-                    let receiver_guard = channels_manager_receiver.lock().unwrap();
-                    receiver_guard.recv()
+                let message_result = match channels_manager_receiver.lock(){
+                        Ok(receiver_guard) => receiver_guard.recv(),
+                        Err(_) => return Err::<(),String>("Error al lockear receiver de channels manager".to_string()),
                 };
 
                 match message_result {
 
                     Ok(data) => {
                         if data.len() == 0 {
-                            channels_manager_mutex.lock().unwrap().reconnect_channels();
+                            let _ = match channels_manager_mutex.lock(){
+                                Ok(mut channels_manager) => channels_manager.reconnect_channels(),
+                                Err(_) => return Err("Error al lockear channels manager".to_string()),
+                            };
                         } else {
                             let _ = sender.send(data);
                         }
                     }
                     Err(_) => {
-                        channels_manager_mutex.lock().unwrap().reconnect_channels();
+                        let _ = match channels_manager_mutex.lock(){
+                            Ok(mut channels_manager) => channels_manager.reconnect_channels(),
+                            Err(_) => return Err("Error al lockear channels manager".to_string()),
+                        };
                     }
 
                 }
@@ -141,19 +144,19 @@ impl RedisRouter {
     }
 
     pub fn subscribe_to_channel(&mut self, channel: &str) -> Result<RespValue, String> {
-        self.channels_manager
-            .lock()
-            .unwrap()
-            .subscribe_to_channel(channel)
-            .map_err(|e| format!("Error al suscribirse al canal {}: {}", channel, e))
+        match self.channels_manager.lock(){
+            Ok(mut channels_manager_locked) => channels_manager_locked.subscribe_to_channel(channel)
+            .map_err(|e| format!("Error al suscribirse al canal {}: {}", channel, e)),
+            Err(_) => Err("Error al lockear channels_manager".to_string()),
+        }
     }
 
     pub fn subscribe_to_channel_without_response(&mut self, channel: &str) -> Result<(), String> {
-        self.channels_manager
-            .lock()
-            .unwrap()
-            .subscribe_to_channel_without_response(channel)
-            .map_err(|e| format!("Error al suscribirse al canal {}: {}", channel, e))
+        match self.channels_manager.lock(){
+            Ok(mut channels_manager_locked) => channels_manager_locked.subscribe_to_channel_without_response(channel)
+            .map_err(|e| format!("Error al suscribirse al canal {}: {}", channel, e)),
+            Err(_) => Err("Error al lockear channels_manager".to_string()),
+        }
     }
 
     pub fn publish_to_channel(
@@ -161,11 +164,11 @@ impl RedisRouter {
         channel: &str,
         message: &str,
     ) -> Result<RespValue, String> {
-        self.channels_manager
-            .lock()
-            .unwrap()
-            .publish_to_channel(channel, message)
-            .map_err(|e| format!("Error al publicar en el canal {}: {}", channel, e))
+        match self.channels_manager.lock(){
+            Ok(mut channels_manager_locked) => channels_manager_locked.publish_to_channel(channel, message)
+            .map_err(|e| format!("Error al suscribirse al canal {}: {}", channel, e)),
+            Err(_) => Err("Error al lockear channels_manager".to_string()),
+        }
     }
 
     pub fn publish_to_channel_without_response(
@@ -173,11 +176,11 @@ impl RedisRouter {
         channel: &str,
         message: &str,
     ) -> Result<(), String> {
-        self.channels_manager
-            .lock()
-            .unwrap()
-            .publish_to_channel_without_response(channel, message)
-            .map_err(|e| format!("Error al publicar en el canal {}: {}", channel, e))
+        match self.channels_manager.lock(){
+            Ok(mut channels_manager_locked) => channels_manager_locked.publish_to_channel_without_response(channel, message)
+            .map_err(|e| format!("Error al suscribirse al canal {}: {}", channel, e)),
+            Err(_) => Err("Error al lockear channels_manager".to_string()),
+        }
     }
 
     /* pub fn get_channels_stream(&mut self) -> std::net::TcpStream {
@@ -271,7 +274,10 @@ impl RedisRouter {
                     self.cluster_ips.push(ip);
                 }
             }
-            self.channels_manager.lock().unwrap().set_cluster_ips(self.cluster_ips.clone());
+            match self.channels_manager.lock(){
+                Ok(mut channels_manager_locked) => channels_manager_locked.set_cluster_ips(self.cluster_ips.clone()),
+                Err(_) => return Err(RedisRouterError::CannotFindNewNode),
+            }
             println!("Nuevo nodo principal encontrado: {}", self.ip_current_node);
             println!("IPs del cluster actualizadas: {:?}", self.cluster_ips);
             Ok(())
@@ -292,7 +298,7 @@ impl RedisRouter {
         Ok(())
     }
 }
-
+/*
 fn send_message(client: &mut Client, message: &str) -> Result<RespValue, String> {
     // Enviar el mensaje
     println!("Enviando mensaje con repuesta: {}", message);
@@ -316,7 +322,7 @@ fn send_message_without_response(client: &mut Client, message: &str) -> Result<(
         .map_err(|e| format!("Error al enviar mensaje: {}", e))?;
     Ok(())
 }
-
+*/
 fn get_cluster_ips(node: &mut ClusterNode) -> Result<Vec<String>, RedisRouterError> {
     match node.send_command("neighbors") {
         Ok(RespValue::Array(Some(items))) => {

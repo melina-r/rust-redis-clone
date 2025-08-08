@@ -35,9 +35,8 @@ impl Microservice {
         {
             let mut files_locked = match files.lock() {
                 Ok(guard) => guard,
-                Err(e) => {
-                    return Err("Error al bloquear el hashmap de archivos".to_string());
-                }
+                Err(_) => return Err("Error al bloquear el hashmap de archivos".to_string()),
+                
             };
 
             document::get_existing_files(&mut router, &mut files_locked)

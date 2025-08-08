@@ -74,7 +74,7 @@ impl ChannelsManager {
                 let mut data = [0; 2048];
                 match stream.read(&mut data) {
                     Ok(0) => {
-                        sender.send(vec![]).unwrap(); // Enviar un mensaje vacío para indicar cierre
+                        let _ = sender.send(vec![]); // Enviar un mensaje vacío para indicar cierre
                         break;
                     }
                     Ok(value) => {
@@ -82,7 +82,7 @@ impl ChannelsManager {
                     }
                     Err(e) => {
                         eprintln!("Error al leer del stream: {}", e);
-                        sender.send(vec![]).unwrap(); // Enviar un mensaje vacío para indicar error
+                        let _ = sender.send(vec![]); // Enviar un mensaje vacío para indicar error
                         break;
                     }
                 }
