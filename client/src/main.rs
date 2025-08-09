@@ -33,7 +33,7 @@ fn main() {
             println!("Saliendo...");
             break;
         }
-
+        println!("Enviando mensaje: {}", trimmed);
         if client.send_message(trimmed).is_err() {
             println!("Error al enviar mensaje.");
             break;

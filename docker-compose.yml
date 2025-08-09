@@ -1,13 +1,8 @@
-version: '3.9'
-
+version: "3.8"
 services:
   redis-cluster:
-    build:
-      context: .
-      dockerfile: Dockerfile
-    command: [ "cluster_init" ]
-    networks:
-      - red
+    build: .
+    container_name: redis-cluster
     ports:
       - "6379:6379"
       - "6389:6389"
@@ -45,8 +40,3 @@ services:
       - "7387:7387"
       - "7398:7398"
       - "7397:7397"
-    stdin_open: true
-    tty: true
-
-networks:
-  red:

@@ -202,7 +202,6 @@ impl Client {
             }
             let _ = stream.shutdown(Shutdown::Both);
         });
-        println!("Thread de lectura de respuestas cerrado.");
     }
 
     pub fn read_responses_with_receiver(&self) -> Receiver<String> {

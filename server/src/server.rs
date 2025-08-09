@@ -469,6 +469,7 @@ impl Server {
         let serializer = Serializer::new();
         let command = msg.remove(0).to_ascii_lowercase();
         log_info!(logger, "Comando recibido: {}", command);
+        println!("SERVER RECIBIÓ EL COMANDO: {}", command);
         match command.as_str() {
             "ping" => serializer.serialize_simple_string("Pong!"),
             "meet" => match meet(node, msg) {
