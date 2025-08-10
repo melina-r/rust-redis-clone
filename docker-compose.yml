@@ -1,0 +1,203 @@
+services:
+  redis-a:
+    build: .
+    volumes:
+      - ./:/app
+    command: cargo run --bin server ./server/src/save_files/redisA.config
+    healthcheck:
+      test: ["CMD", "nc", "-z", "172.28.0.10", "6379"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+    networks:
+      my-network:
+        ipv4_address: 172.28.0.10
+    ports:
+      - "10000:6379"
+      - "10001:16379"
+      - "10002:17379"
+      - "10003:7379"
+    profiles:
+      - initial-nodes
+    container_name: redis-a
+
+  redis-a1:
+    build: .
+    volumes:
+      - ./:/app
+    command: cargo run --bin server ./server/src/save_files/replA1.config --replicaof=172.28.0.10:17379
+    depends_on:
+      - redis-a
+    networks:
+      my-network:
+        ipv4_address: 172.28.0.11
+    ports:
+      - "10004:6378"
+      - "10005:16378"
+      - "10006:17378"
+      - "10007:7378"
+    profiles:
+      - initial-nodes
+    container_name: redis-a1
+
+  redis-a2:
+    build: .
+    volumes:
+      - ./:/app
+    command: cargo run --bin server ./server/src/save_files/replA2.config --replicaof=172.28.0.10:17379
+    depends_on:
+      - redis-a
+    networks:
+      my-network:
+        ipv4_address: 172.28.0.12
+    ports:
+      - "10008:6377"
+      - "10009:16377"
+      - "10010:17377"
+      - "10011:7377"
+    profiles:
+      - initial-nodes
+    container_name: redis-a2
+
+  redis-b:
+    build: .
+    volumes:
+      - ./:/app
+    command: cargo run --bin server ./server/src/save_files/redisB.config
+    healthcheck:
+      test: ["CMD", "nc", "-z", "172.28.0.13", "6389"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+    networks:
+      my-network:
+        ipv4_address: 172.28.0.13
+    ports:
+      - "10012:6389"
+      - "10013:16389"
+      - "10014:17389"
+      - "10015:7389"
+    profiles:
+      - initial-nodes
+    container_name: redis-b
+
+  redis-b1:
+    build: .
+    volumes:
+      - ./:/app
+    command: cargo run --bin server ./server/src/save_files/replB1.config --replicaof=172.28.0.13:17389
+    depends_on:
+      - redis-b
+    networks:
+      my-network:
+        ipv4_address: 172.28.0.14
+    ports:
+      - "10016:6388"
+      - "10017:16388"
+      - "10018:17388"
+      - "10019:7388"
+    profiles:
+      - initial-nodes
+    container_name: redis-b1
+
+  redis-b2:
+    build: .
+    volumes:
+      - ./:/app
+    command: cargo run --bin server ./server/src/save_files/replB2.config --replicaof=172.28.0.13:17389
+    depends_on:
+      - redis-b
+    networks:
+      my-network:
+        ipv4_address: 172.28.0.15
+    ports:
+      - "10020:6387"
+      - "10021:16387"
+      - "10022:17387"
+      - "10023:7387"
+    profiles:
+      - initial-nodes
+    container_name: redis-b2
+
+  redis-c:
+    build: .
+    volumes:
+      - ./:/app
+    command: cargo run --bin server ./server/src/save_files/redisC.config
+    healthcheck:
+      test: ["CMD", "nc", "-z", "172.28.0.16", "6399"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+    networks:
+      my-network:
+        ipv4_address: 172.28.0.16
+    ports:
+      - "10024:6399"
+      - "10025:16399"
+      - "10026:17399"
+      - "10027:7399"
+    profiles:
+      - initial-nodes
+    container_name: redis-c
+
+  redis-c1:
+    build: .
+    volumes:
+      - ./:/app
+    command: cargo run --bin server ./server/src/save_files/replC1.config --replicaof=172.28.0.16:17399
+    depends_on:
+      - redis-c
+    networks:
+      my-network:
+        ipv4_address: 172.28.0.17
+    ports:
+      - "10028:6398"
+      - "10029:16398"
+      - "10030:17398"
+      - "10031:7398"
+    profiles:
+      - initial-nodes
+    container_name: redis-c1
+
+  redis-c2:
+    build: .
+    volumes:
+      - ./:/app
+    command: cargo run --bin server ./server/src/save_files/replC2.config --replicaof=172.28.0.16:17399
+    depends_on:
+      - redis-c
+    networks:
+      my-network:
+        ipv4_address: 172.28.0.18
+    ports:
+      - "10032:6397"
+      - "10033:16397"
+      - "10034:17397"
+      - "10035:7397"
+    profiles:
+      - initial-nodes
+    container_name: redis-c2
+
+  cluster_meets:
+    build: .
+    volumes:
+      - ./:/app
+    command: cargo run --bin cliente < meet_commands.txt
+    depends_on:
+      redis-a:
+        condition: service_healthy
+      redis-b:
+        condition: service_healthy
+      redis-c:
+        condition: service_healthy
+    profiles:
+      - initial-nodes
+    container_name: cluster_meets
+
+networks:
+  my-network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.28.0.0/24

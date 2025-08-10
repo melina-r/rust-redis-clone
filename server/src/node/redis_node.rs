@@ -14,8 +14,7 @@ use crate::{
 };
 use crc16::{State, XMODEM};
 use encrypted_connection::encryption::encrypt_message;
-use protocol::parser::Parser;
-use protocol::serializer::{self, Serializer};
+use protocol::serializer::Serializer;
 
 use super::hash_encoding::redis_hash_encoding;
 use hashdata::HashData;
@@ -326,14 +325,22 @@ impl Node {
         let addr = format!("{}:{}", ip, port);
         log_info!(&logger, "Conectando al socket del master en {}", addr);
 
-        let mut stream = match TcpStream::connect((ip, port)) {
-            Ok(value) => value,
-            Err(err) => {
-                log_error!(&logger, "Error al conectar al master: {}", err);
-                return None;
+        let mut connected = false;
+        let mut stream: Option<TcpStream> = None;
+        while !connected {
+            match TcpStream::connect((ip, port)) {
+                Ok(value) => {
+                    connected = true;
+                    stream = Some(value);
+                },
+                Err(err) => {
+                    log_error!(&logger, "Error al conectar al master: {}", err);
+                    continue;
+                }
             }
-        };
+        }
 
+        let mut stream = stream.unwrap(); // TODO: sacar unwrap() y manejar el error adecuadamente
         let bytes: Vec<u8>;
 
         if let Ok(cluster) = cluster_info.lock() {
