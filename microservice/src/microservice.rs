@@ -35,7 +35,7 @@ impl Microservice {
         {
             let mut files_locked = match files.lock() {
                 Ok(guard) => guard,
-                Err(e) => {
+                Err(_e) => {
                     return Err("Error al bloquear el hashmap de archivos".to_string());
                 }
             };

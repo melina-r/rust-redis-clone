@@ -1,8 +1,6 @@
-use std::{collections::HashMap, io::Read, sync::mpsc::{Receiver, Sender}};
+use std::{collections::HashMap, sync::mpsc::{Receiver, Sender}};
 use std::thread;
 use std::sync::{Arc, Mutex};
-
-use client::client::Client;
 
 use protocol::resp_value::RespValue;
 
@@ -17,10 +15,7 @@ pub struct RedisRouter {
     channels_manager_receiver: Arc<Mutex<Receiver<Vec<u8>>>>,
 }
 
-const ADDR_NODE_1: &str = "127.0.0.1:6379";
-const ADDR_NODE_2: &str = "127.0.0.1:6389";
-
-
+const ADDR_NODE_1: &str = "172.28.0.10:6379";
 
 impl RedisRouter {
     pub fn new() -> Result<(RedisRouter, Receiver<Vec<u8>>), String> {
@@ -33,18 +28,18 @@ impl RedisRouter {
         cluster_nodes.insert(main_node.get_addr(), main_node);
 
         let (agent_sender, agent_receiver) = std::sync::mpsc::channel();
-        
-        let cluster_ips = get_cluster_ips(&mut cluster_nodes.get_mut(&ip_current_node).unwrap())
-        .map_err(|e| format!("Error al obtener IPs del cluster: {}", e))?;
-        
 
-        let (channels_manager, channels_manager_receiver) = ChannelsManager::new(cluster_ips.clone()).map_err(|e| format!("Fallo conexion a canales: {}", e))?;
+        let cluster_ips = get_cluster_ips(cluster_nodes.get_mut(&ip_current_node).unwrap())
+        .map_err(|e| format!("Error al obtener IPs del cluster: {}", e))?;
+
+        let (channels_manager, channels_manager_receiver) = ChannelsManager::new(cluster_ips.clone())
+            .map_err(|e| format!("Fallo conexion a canales: {}", e))?;
         let channels_manager = Arc::new(Mutex::new(channels_manager));
         let channels_manager_receiver = Arc::new(Mutex::new(channels_manager_receiver));
 
 
         let mut router = RedisRouter {
-            channels_manager: channels_manager,
+            channels_manager,
             cluster_nodes,
             ip_current_node: ip_current_node.clone(),
             cluster_ips,
@@ -89,14 +84,14 @@ impl RedisRouter {
                 match message_result {
 
                     Ok(data) => {
-                        if data.len() == 0 {
-                            channels_manager_mutex.lock().unwrap().reconnect_channels();
+                        if data.is_empty() {
+                            let _ = channels_manager_mutex.lock().unwrap().reconnect_channels();
                         } else {
                             let _ = sender.send(data);
                         }
                     }
                     Err(_) => {
-                        channels_manager_mutex.lock().unwrap().reconnect_channels();
+                        let _ = channels_manager_mutex.lock().unwrap().reconnect_channels();
                     }
 
                 }
@@ -291,30 +286,6 @@ impl RedisRouter {
         self.cluster_nodes.insert(addr.to_string(), new_node);
         Ok(())
     }
-}
-
-fn send_message(client: &mut Client, message: &str) -> Result<RespValue, String> {
-    // Enviar el mensaje
-    println!("Enviando mensaje con repuesta: {}", message);
-    client
-        .send_message(message)
-        .map_err(|e| format!("Error al enviar mensaje: {}", e))?;
-
-    // Leer la respuesta
-    match Client::get_response_resp_value(&mut client.stream) {
-        Ok(Some(resp)) => Ok(resp),
-        Ok(None) => Err("Conexión cerrada".to_string()),
-        Err(e) => Err(format!("Error al obtener respuesta: {:?}", e)),
-    }
-}
-
-fn send_message_without_response(client: &mut Client, message: &str) -> Result<(), String> {
-    // Enviar el mensaje
-    println!("Enviando mensaje: {}", message);
-    client
-        .send_message(message)
-        .map_err(|e| format!("Error al enviar mensaje: {}", e))?;
-    Ok(())
 }
 
 fn get_cluster_ips(node: &mut ClusterNode) -> Result<Vec<String>, RedisRouterError> {

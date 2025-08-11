@@ -325,22 +325,16 @@ impl Node {
         let addr = format!("{}:{}", ip, port);
         log_info!(&logger, "Conectando al socket del master en {}", addr);
 
-        let mut connected = false;
-        let mut stream: Option<TcpStream> = None;
-        while !connected {
-            match TcpStream::connect((ip, port)) {
-                Ok(value) => {
-                    connected = true;
-                    stream = Some(value);
-                },
-                Err(err) => {
-                    log_error!(&logger, "Error al conectar al master: {}", err);
-                    continue;
-                }
+        let mut stream = match TcpStream::connect((ip, port)) {
+            Ok(value) => {
+                value
+            },
+            Err(err) => {
+                log_error!(&logger, "Error al conectar al master: {}", err);
+                return None;
             }
-        }
+        };
 
-        let mut stream = stream.unwrap(); // TODO: sacar unwrap() y manejar el error adecuadamente
         let bytes: Vec<u8>;
 
         if let Ok(cluster) = cluster_info.lock() {

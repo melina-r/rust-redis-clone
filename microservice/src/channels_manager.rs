@@ -18,11 +18,11 @@ pub struct ChannelsManager {
 impl ChannelsManager {
 
     pub fn new(cluster_ips: Vec<String>) -> Result<(ChannelsManager, Receiver<Vec<u8>>), String> {
-        let address = cluster_ips.get(0)
+        let address = cluster_ips.first()
             .ok_or("No se proporcionaron IPs de nodos del cluster")?
             .to_string(); //TODO: obtener aleatoriamente
         let client = Client::new(&address).ok_or("Fallo conexion a canales")?; //TODO: cambiar
-        
+
         let (agent_sender, agent_receiver) = std::sync::mpsc::channel();
 
         let mut channels_manager = ChannelsManager {

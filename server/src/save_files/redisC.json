@@ -1,4 +1,4 @@
 {
-  "{digweed.docx}content": {"type": "Text", "value": ""},
-  "{digweed.docx}users": {"type": "Set", "value": ["asdasd", "carlos"]}
+  "{digweed.docx}users": {"type": "Set", "value": ["carlos", "asdasd"]},
+  "{digweed.docx}content": {"type": "Text", "value": ""}
 }
