@@ -13,14 +13,17 @@ pub struct RedisRouter {
     cluster_ips: Vec<String>,
     agent_sender: Sender<Vec<u8>>,
     channels_manager_receiver: Arc<Mutex<Receiver<Vec<u8>>>>,
+    intra: bool
 }
 
-const ADDR_NODE_1: &str = "172.28.0.10:6379";
+//const ADDR_NODE_1: &str = "172.28.0.10:6379";
+const ADDR_NODE_1: &str = "127.0.0.1:6379";
+
 
 impl RedisRouter {
-    pub fn new() -> Result<(RedisRouter, Receiver<Vec<u8>>), String> {
+    pub fn new(addresses: Vec<String>, intra: bool) -> Result<(RedisRouter, Receiver<Vec<u8>>), String> {
         //TODO: que itere sobre tres nodos y se conecte al que este disponible
-        let main_node = ClusterNode::new(ADDR_NODE_1)
+        let main_node = ClusterNode::new(&addresses[0])
             .map_err(|e| format!("Error al conectar con cluster: {}", e))?;
         let ip_current_node = main_node.get_addr();
 
@@ -29,7 +32,7 @@ impl RedisRouter {
 
         let (agent_sender, agent_receiver) = std::sync::mpsc::channel();
 
-        let cluster_ips = get_cluster_ips(cluster_nodes.get_mut(&ip_current_node).unwrap())
+        let cluster_ips = get_cluster_ips(cluster_nodes.get_mut(&ip_current_node).unwrap(), intra)
         .map_err(|e| format!("Error al obtener IPs del cluster: {}", e))?;
 
         let (channels_manager, channels_manager_receiver) = ChannelsManager::new(cluster_ips.clone())
@@ -45,6 +48,7 @@ impl RedisRouter {
             cluster_ips,
             agent_sender,
             channels_manager_receiver,
+            intra,
         };
 
 
@@ -213,7 +217,7 @@ impl RedisRouter {
             match self.cluster_nodes.get_mut(addr) {
                 Some(node) => {
                     // Si el nodo ya esta en la lista, no hacer nada
-                    match get_cluster_ips(node) {
+                    match get_cluster_ips(node, self.intra) {
                         Ok(ips) => {
                             //self.cluster_ips = ips;
                             self.ip_current_node = addr.clone();
@@ -233,7 +237,7 @@ impl RedisRouter {
                         Ok(_) => {
                             match self.cluster_nodes.get_mut(addr) {
                                 Some(new_node) => {
-                                    match get_cluster_ips(new_node) {
+                                    match get_cluster_ips(new_node, self.intra) {
                                         Ok(ips) => {
                                             self.ip_current_node = addr.clone();
                                             new_ips = ips;
@@ -288,7 +292,7 @@ impl RedisRouter {
     }
 }
 
-fn get_cluster_ips(node: &mut ClusterNode) -> Result<Vec<String>, RedisRouterError> {
+fn get_cluster_ips(node: &mut ClusterNode, intra: bool) -> Result<Vec<String>, RedisRouterError> {
     match node.send_command("neighbors") {
         Ok(RespValue::Array(Some(items))) => {
             Ok(items
@@ -302,7 +306,12 @@ fn get_cluster_ips(node: &mut ClusterNode) -> Result<Vec<String>, RedisRouterErr
                                 if let Some(addr_str) = parts.get(4) {
                                     let addr_parts: Vec<&str> = addr_str.split(':').collect();
                                     if addr_parts.len() == 2 {
-                                        let ip = addr_parts[0];
+                                        let ip = if intra {
+                                            addr_parts[0].to_string()
+                                        } else {
+                                            "127.0.0.1".to_string() //TODO: revisar
+                                        };
+
                                         if let Ok(cluster_port) = addr_parts[1].parse::<u16>() {
                                             let client_port = cluster_port.saturating_sub(10000); // evita overflow
                                             println!(

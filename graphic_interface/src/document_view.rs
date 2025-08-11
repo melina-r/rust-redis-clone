@@ -22,7 +22,8 @@ pub struct DocumentEditor {
 
 impl DocumentEditor {
     pub fn new(user: String, name: String) -> Result<Self, GraphicInterfaceError> {
-        let (mut router, receiver) = match RedisRouter::new(){
+        let addresses = utils::ADDRESSES.iter().map(|s| s.to_string()).collect();
+        let (mut router, receiver) = match RedisRouter::new(addresses, false){
             Ok(redis_router) => redis_router,
             Err(_) => return Err(GraphicInterfaceError::CantOpenRedisRouter),
         };        
@@ -76,6 +77,7 @@ impl DocumentEditor {
 impl App for DocumentEditor {
     fn update(&mut self, ctx: &egui::Context, _frame: &mut Frame) {
         while let Ok(data) = self.response_receiver.try_recv() {
+            println!("Received data: {:?}", data);
             let msg_u8 = decrypt_message(&data).unwrap_or_else(|_| data.to_vec());
             let msg = String::from_utf8_lossy(&msg_u8).to_string();
             if let Some(value) = utils::parse_messsage(msg.clone()){
@@ -107,6 +109,7 @@ impl App for DocumentEditor {
             }
 
             if output.response.changed() {
+                println!("ASXD!!!");
                 let vec_diff = lcs_diff(&old_content, self.content.as_str());
                 self.diff_text = parse_vec_diff_ops_to_string(&vec_diff);
                 if self.router.publish_to_channel_without_response(

@@ -150,7 +150,7 @@ fn handle_join_message(
     if let Some(file) = files.lock().unwrap().get_mut(channel) {
         file.add_user(user);
         let accept_join_message = build_accept_join_message(file.as_ref());
-        match router_locked.publish_to_channel(channel, &accept_join_message) {
+        match router_locked.publish_to_channel_without_response(channel, &accept_join_message) {
             Ok(_) => {
                 log_info!(
                     logger,

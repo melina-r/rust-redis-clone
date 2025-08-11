@@ -19,11 +19,20 @@ pub struct AIMicroservice {
     channels_receiver: Arc<Mutex<Receiver<Vec<u8>>>>,
 }
 
+
+static ADDRESSES: &[&str] = &[
+    "172.28.0.10:6379",
+    "172.28.0.13:6389",
+    "172.28.0.16:6399"
+];
+
+
 impl AIMicroservice {
     pub fn new() -> Result<AIMicroservice, String> {
         println!("Iniciando microservicio de IA...");
-        let (mut router, channels_receiver) = RedisRouter::new()?; // devuelve None si falla
-
+        let addresses: Vec<String> = ADDRESSES.iter().map(|s| s.to_string()).collect();
+        let (mut router, channels_receiver) = RedisRouter::new(addresses, true)?; // devuelve None si falla
+        
         let channels_receiver = Arc::new(Mutex::new(channels_receiver));
 
         router

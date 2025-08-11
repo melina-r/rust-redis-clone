@@ -20,7 +20,8 @@ pub struct UserFormApp {
 
 impl UserFormApp {
     pub fn new() -> Result<Self, GraphicInterfaceError> {
-        let (mut router, receiver) = match RedisRouter::new(){
+        let addresses = utils::ADDRESSES.iter().map(|s| s.to_string()).collect();
+        let (mut router, receiver) = match RedisRouter::new(addresses, false){
             Ok(redis_router) => redis_router,
             Err(_) => return Err(GraphicInterfaceError::CantOpenRedisRouter),
         };          let _ = router.subscribe_to_channel_without_response("control_channel");

@@ -24,7 +24,8 @@ enum AppState {
 
 impl UsernameApp {
     pub fn new(sender_user_info: Sender<String>) -> Result<Self, GraphicInterfaceError> {
-        let (mut router,receiver) = match RedisRouter::new(){
+        let addresses = utils::ADDRESSES.iter().map(|s| s.to_string()).collect();
+        let (mut router,receiver) = match RedisRouter::new(addresses, false){
             Ok(redis_router) => redis_router,
             Err(_) => return Err(GraphicInterfaceError::CantOpenRedisRouter),
         };        

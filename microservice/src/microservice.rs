@@ -25,10 +25,18 @@ pub struct Microservice {
     channels_receiver: Arc<Mutex<Receiver<Vec<u8>>>>,
 }
 
+static ADDRESSES: &[&str] = &[
+    "172.28.0.10:6379",
+    "172.28.0.13:6389",
+    "172.28.0.16:6399"
+];
+
+
 impl Microservice {
     pub fn new() -> Result<Microservice, String> {
         println!("Iniciando microservicio...");
-        let (mut router, channels_receiver) = RedisRouter::new()?; // devuelve None si falla
+        let addresses: Vec<String> = ADDRESSES.iter().map(|s| s.to_string()).collect();
+        let (mut router, channels_receiver) = RedisRouter::new(addresses, true)?; // devuelve None si falla
 
         let files = Arc::new(Mutex::new(HashMap::new()));
         let channels_receiver = Arc::new(Mutex::new(channels_receiver));

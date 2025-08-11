@@ -16,10 +16,10 @@ services:
       my-network:
         ipv4_address: 172.28.0.10
     ports:
-      - "10000:6379"
-      - "10001:16379"
-      - "10002:17379"
-      - "10003:7379"
+      - "6379:6379"
+      - "16379:16379"
+      - "17379:17379"
+      - "7379:7379"
     profiles:
       - initial-nodes
     container_name: redis-a
@@ -37,10 +37,10 @@ services:
       my-network:
         ipv4_address: 172.28.0.11
     ports:
-      - "10004:6378"
-      - "10005:16378"
-      - "10006:17378"
-      - "10007:7378"
+      - "6378:6378"
+      - "16378:16378"
+      - "17378:17378"
+      - "7378:7378"
     profiles:
       - initial-nodes
     container_name: redis-a1
@@ -58,10 +58,10 @@ services:
       my-network:
         ipv4_address: 172.28.0.12
     ports:
-      - "10008:6377"
-      - "10009:16377"
-      - "10010:17377"
-      - "10011:7377"
+      - "6377:6377"
+      - "16377:16377"
+      - "17377:17377"
+      - "7377:7377"
     profiles:
       - initial-nodes
     container_name: redis-a2
@@ -82,10 +82,10 @@ services:
       my-network:
         ipv4_address: 172.28.0.13
     ports:
-      - "10012:6389"
-      - "10013:16389"
-      - "10014:17389"
-      - "10015:7389"
+      - "6389:6389"
+      - "16389:16389"
+      - "17389:17389"
+      - "7389:7389"
     profiles:
       - initial-nodes
     container_name: redis-b
@@ -103,10 +103,10 @@ services:
       my-network:
         ipv4_address: 172.28.0.14
     ports:
-      - "10016:6388"
-      - "10017:16388"
-      - "10018:17388"
-      - "10019:7388"
+      - "6388:6388"
+      - "16388:16388"
+      - "17388:17388"
+      - "7388:7388"
     profiles:
       - initial-nodes
     container_name: redis-b1
@@ -124,10 +124,10 @@ services:
       my-network:
         ipv4_address: 172.28.0.15
     ports:
-      - "10020:6387"
-      - "10021:16387"
-      - "10022:17387"
-      - "10023:7387"
+      - "6387:6387"
+      - "16387:16387"
+      - "17387:17387"
+      - "7387:7387"
     profiles:
       - initial-nodes
     container_name: redis-b2
@@ -148,10 +148,10 @@ services:
       my-network:
         ipv4_address: 172.28.0.16
     ports:
-      - "10024:6399"
-      - "10025:16399"
-      - "10026:17399"
-      - "10027:7399"
+      - "6399:6399"
+      - "16399:16399"
+      - "17399:17399"
+      - "7399:7399"
     profiles:
       - initial-nodes
     container_name: redis-c
@@ -169,10 +169,10 @@ services:
       my-network:
         ipv4_address: 172.28.0.17
     ports:
-      - "10028:6398"
-      - "10029:16398"
-      - "10030:17398"
-      - "10031:7398"
+      - "6398:6398"
+      - "16398:16398"
+      - "17398:17398"
+      - "7398:7398"
     profiles:
       - initial-nodes
     container_name: redis-c1
@@ -190,10 +190,10 @@ services:
       my-network:
         ipv4_address: 172.28.0.18
     ports:
-      - "10032:6397"
-      - "10033:16397"
-      - "10034:17397"
-      - "10035:7397"
+      - "6397:6397"
+      - "16397:16397"
+      - "17397:17397"
+      - "7397:7397"
     profiles:
       - initial-nodes
     container_name: redis-c2
@@ -246,29 +246,18 @@ services:
       - ./:/app
       - cargo-target:/app/target
     command: cargo run --bin microservice
+    depends_on:
+      redis-a:
+        condition: service_healthy
+      redis-b:
+        condition: service_healthy
+      redis-c:
+        condition: service_healthy
     networks:
       my-network: {}
     profiles:
       - docsapp
     container_name: microservice
-
-  interface:
-    image: rust-cluster:latest
-    volumes:
-      - ./:/app
-      - cargo-target:/app/target
-    environment:
-      - DISPLAY=host.docker.internal:0.0
-      - QT_X11_NO_MITSHM=1          # evita errores con shared memory
-      - LIBGL_ALWAYS_INDIRECT=1     # para evitar problemas con OpenGL directo
-    command: cargo run --bin graphic_interface
-    depends_on:
-      - microservice
-    networks:
-      my-network: {}
-    profiles:
-      - docsapp
-    container_name: graphic_interface
 
 
 networks:
