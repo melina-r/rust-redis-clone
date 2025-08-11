@@ -22,8 +22,7 @@ const ADDR_NODE_1: &str = "127.0.0.1:6379";
 
 impl RedisRouter {
     pub fn new(addresses: Vec<String>, intra: bool) -> Result<(RedisRouter, Receiver<Vec<u8>>), String> {
-        //TODO: que itere sobre tres nodos y se conecte al que este disponible
-        let main_node = ClusterNode::new(&addresses[0])
+        let main_node = RedisRouter::connect_first(&addresses)
             .map_err(|e| format!("Error al conectar con cluster: {}", e))?;
         let ip_current_node = main_node.get_addr();
 
@@ -55,6 +54,30 @@ impl RedisRouter {
 
         router.start_listening_to_channels()?;
         Ok((router, agent_receiver))
+    }
+
+    fn connect_first(addresses: &[String]) -> Result<ClusterNode, String> {
+        if addresses.is_empty() {
+            return Err("Lista de direcciones vacía".into());
+        }
+
+        let mut errors = Vec::new();
+
+        for addr in addresses {
+            match ClusterNode::new(addr) {
+                Ok(node) => {
+                    return Ok(node);
+                }
+                Err(e) => {
+                    errors.push(format!("{addr}: {e}"));
+                }
+            }
+        }
+
+        Err(format!(
+            "No se logró conexión con ningún nodo. Errores: {}",
+            errors.join(" | ")
+        ))
     }
 
     pub fn get_current_node(&mut self) -> Result<&mut ClusterNode, String> {
