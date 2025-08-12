@@ -6,7 +6,7 @@ use std::{
 
 use protocol::{parser::Parser, resp_value::RespValue};
 
-use crate::pubsub_handlers::control_channel_handler;
+use crate::{logs::logger, pubsub_handlers::control_channel_handler};
 use crate::pubsub_handlers::documents_channel_handler;
 use crate::utils::{CONTROL_CHANNEL_NAME, LOG_PERSISTENCE_FILE, LOG_PUBSUB_FILE};
 use crate::{
@@ -40,6 +40,11 @@ impl Microservice {
 
         let files = Arc::new(Mutex::new(HashMap::new()));
         let channels_receiver = Arc::new(Mutex::new(channels_receiver));
+
+        let pubsub_logger = Logger::new(LOG_PUBSUB_FILE)
+            .ok_or("Error al crear el logger para thread de channels")?;
+        let pubsub_logger_channel = pubsub_logger.get_log_channel();
+
         {
             let mut files_locked = match files.lock() {
                 Ok(guard) => guard,
@@ -55,19 +60,26 @@ impl Microservice {
                 .map_err(|e| format!("Error al obtener hojas de cálculo existentes: {}", e))?;
 
             for file_name in files_locked.keys() {
-                if let Err(e) = router.subscribe_to_channel_without_response(file_name) {
-                    return Err(format!("Error al suscribirse al canal de control: {}", e));
+                log_info!(pubsub_logger_channel, "Suscribiendo al canal: {}", file_name);
+                match router.subscribe_to_channel(file_name) {
+                    Ok(resp) => {
+                        log_info!(pubsub_logger_channel, "Respuesta de subscribe: {:?}", resp);
+                    }
+                    Err(e) => {
+                        return Err(format!("Error al suscribirse al canal de control: {}", e));
+                    }
                 }
             }
         }
+
 
         router
             .subscribe_to_channel_without_response(CONTROL_CHANNEL_NAME)
             .map_err(|e| format!("Error al suscribirse al canal de control: {}", e))?;
 
-        let pubsub_logger = Logger::new(LOG_PUBSUB_FILE)
+        /* let pubsub_logger = Logger::new(LOG_PUBSUB_FILE)
             .ok_or("Error al crear el logger para thread de channels")?;
-        let pubsub_logger_channel = pubsub_logger.get_log_channel(); //manso nombre
+        let pubsub_logger_channel = pubsub_logger.get_log_channel(); */ //manso nombre
 
         let persistence_logger = Logger::new(LOG_PERSISTENCE_FILE)
             .ok_or("Error al crear el logger para thread de channels")?;
