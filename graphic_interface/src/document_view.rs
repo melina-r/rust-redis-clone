@@ -60,11 +60,11 @@ impl DocumentEditor {
                 }
             }
             "accept_join" => {
-                self.content = instruction_vec[2].to_string();
+                self.content = unescape(&instruction_vec[2].to_string());
                 self.active_users = instruction_vec[1].to_string()
             }
             "replace_content" => {
-                self.content = instruction_vec[1].to_string();
+                self.content = unescape(instruction_vec[1]);
             }
             "active_document_users" => self.active_users = instruction_vec[1].to_string(),
             &_ => return None,

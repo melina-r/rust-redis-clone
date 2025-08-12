@@ -6,6 +6,7 @@ use crate::{
         TYPE_UPDATE, TYPE_REPLACE_CONTENT
     },
 };
+use diff::diff::unescape;
 use std::sync::mpsc::Sender;
 
 pub fn handle_documents_message(
@@ -111,7 +112,7 @@ fn handle_replace_content_message(
 ){
 
     if let Some(file) = files.lock().unwrap().get_mut(document_name) {
-        file.replace_content(content);
+        file.replace_content(&unescape(content));
         log_info!(
             logger,
             "Contenido del documento '{}' reemplazado: {}",

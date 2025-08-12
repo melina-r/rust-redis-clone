@@ -101,7 +101,7 @@ fn handle_ai_document_message(
             Err(_) => {log_error!(logger, "Error en la conexión con Gemini AI");
                                     return},
         };
-        let message = format!("replace_content|{}", ai_result);
+        let message = format!("replace_content|{}", escape(&ai_result));
 
         let _ = router_locked.publish_to_channel_without_response(documento, &message);
 
