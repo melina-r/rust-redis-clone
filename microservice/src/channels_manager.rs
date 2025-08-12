@@ -5,14 +5,16 @@ use client::client::Client;
 
 use protocol::resp_value::RespValue;
 use std::io::Read;
+use std::net::Shutdown;
 use std::sync::mpsc::{Sender, Receiver};
-use std::thread;
+use std::thread::{self, sleep};
 
 pub struct ChannelsManager {
     pub client: Client,
     subscribed_channels: Vec<String>,
     pub cluster_ips: Vec<String>,
     agent_sender: Sender<Vec<u8>>,
+    current_ip: String
 }
 
 impl ChannelsManager {
@@ -21,6 +23,8 @@ impl ChannelsManager {
         let address = cluster_ips.first()
             .ok_or("No se proporcionaron IPs de nodos del cluster")?
             .to_string(); //TODO: obtener aleatoriamente
+
+        println!("Channels_manager conectado a {}", address);
         let client = Client::new(&address).ok_or("Fallo conexion a canales")?; //TODO: cambiar
 
         let (agent_sender, agent_receiver) = std::sync::mpsc::channel();
@@ -30,6 +34,7 @@ impl ChannelsManager {
             subscribed_channels: Vec::new(),
             cluster_ips,
             agent_sender,
+            current_ip: address,
         };
 
         channels_manager.start_listening_to_channels()?;
@@ -53,7 +58,6 @@ impl ChannelsManager {
                             continue; // Intentar con el siguiente IP
                         }
                     }
-                    println!("Reconectado a canales en {}", ip);
                     return Ok(());
                 }
                 None => {
@@ -68,6 +72,7 @@ impl ChannelsManager {
         //esta es la funcion propia de RedisRouter que se encarga de escuchar los canales
         let sender = self.agent_sender.clone();
         let mut stream = self.get_channels_stream(); // Obtenés el stream del Client
+        let killer = stream.try_clone().map_err(|e| e.to_string())?;
 
         thread::spawn(move || {
             loop {
@@ -88,6 +93,25 @@ impl ChannelsManager {
                 }
             }
         });
+
+        /* let address_clone = self.current_ip.clone();
+        thread::spawn(move || {
+            loop {
+                sleep(std::time::Duration::from_secs(5)); // Esperar 5 segundos antes de reconectar
+                println!("Heartbeat a {}", address_clone);
+                match Client::new(&address_clone) {
+                    Some(_) => {
+                        continue;
+                    }
+                    None => {
+                        println!("Conexión perdida con {}", address_clone);
+                        let _ = killer.shutdown(Shutdown::Both);
+                        break;
+                    }
+                }
+            }
+            
+        }); */
 
         Ok(())
     }
