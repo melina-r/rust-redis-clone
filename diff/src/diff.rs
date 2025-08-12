@@ -15,14 +15,14 @@ pub enum DiffOp {
     },
 }
 
-fn escape(text: &str) -> String {
+pub fn escape(text: &str) -> String {
     text.replace('\\', "\\\\")
         .replace('\n', "\\n")
         .replace(':', "\\:")
         .replace('-', "\\-")
 }
 
-fn unescape(text: &str) -> String {
+pub fn unescape(text: &str) -> String {
     let mut result = String::new();
     let mut chars = text.chars().peekable();
 

@@ -246,19 +246,23 @@ services:
       - ./:/app
       - cargo-target:/app/target
     command: cargo run --bin microservice
-    depends_on:
-      redis-a:
-        condition: service_healthy
-      redis-b:
-        condition: service_healthy
-      redis-c:
-        condition: service_healthy
     networks:
       my-network: {}
     profiles:
       - docsapp
     container_name: microservice
 
+  ia_microservice:
+    image: rust-cluster:latest
+    volumes:
+      - ./:/app
+      - cargo-target:/app/target
+    command: cargo run --bin ia_microservice
+    networks:
+      my-network: {}
+    profiles:
+      - docsapp
+    container_name: ia_microservice
 
 networks:
   my-network:

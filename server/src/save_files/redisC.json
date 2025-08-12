@@ -1,4 +1,6 @@
 {
-  "{digweed.docx}users": {"type": "Set", "value": ["carlos", "asdasd"]},
-  "{digweed.docx}content": {"type": "Text", "value": ""}
+  "{usernames}": {"type": "Set", "value": ["aaa", "melina"]},
+  "{melina}name": {"type": "Text", "value": "melina"},
+  "{melina}mail": {"type": "Text", "value": "melina"},
+  "{melina}password": {"type": "Text", "value": "123456"}
 }

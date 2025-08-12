@@ -1,4 +1,5 @@
 use std::sync::mpsc::Sender;
+use diff::diff::{escape, unescape};
 use microservice::{log_error, log_warning};
 use std::sync::{Arc, Mutex};
 use microservice::redis_router::RedisRouter;
@@ -57,7 +58,8 @@ fn handle_prompt_message(
             Err(_) => {log_error!(logger, "Error en la conexión con Gemini AI");
                                     return},
         };
-        let message= format!("update|{}|INSERT:{}:{}", "ai_microservice", position, ai_result);
+        let parsed_result = escape(&ai_result);
+        let message= format!("update|{}|INSERT:{}:{}", "ai_microservice", position, parsed_result);
 
         let _ = router_locked.publish_to_channel_without_response(documento, &message);
     }
@@ -91,7 +93,7 @@ fn handle_ai_document_message(
             }
         };
         let content_with_prompt = match resp{
-            RespValue::BulkString(Some(string)) => "Texto: ".to_string() + &string + "\nPrompt a usar:" + prompt + "(Responder unicamente modificando el texto) (No usar comillas dobles)",
+            RespValue::BulkString(Some(string)) => "Prompt a usar:".to_string() + prompt + "(Responder unicamente modificando el texto que colocaré a continuación de la frase TEXTO A MODIFICAR) (No usar comillas dobles)" + "\nTEXTO A MODIFICAR: \n" + &unescape(&string),
             _ => return,
         };
         let ai_result = match gemini_api::request_gemini(&content_with_prompt){

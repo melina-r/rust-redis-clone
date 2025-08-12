@@ -1,3 +1,7 @@
 {
-
+  "{aaa}name": {"type": "Text", "value": "aaa"},
+  "{aaa}password": {"type": "Text", "value": "aaa"},
+  "{aaa}mail": {"type": "Text", "value": "aaa"},
+  "{nuevo.docx}users": {"type": "Set", "value": ["aaa", "melina"]},
+  "{nuevo.docx}content": {"type": "Text", "value": "TEXTO\:TEXTO\:HOLA\:COMOESTAS?\nHOLA\:COMOESTAS?TODOBIENAQUÍTIENESUNALISTADECINCOFRUTAS\:\n\n\n1.MANZANA\n\n\n2.PLÁTAN\nO\n\n3.NARANJA\n4.FRESA\n5.UVAS\nHOLATODOBIEN"}
 }

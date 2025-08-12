@@ -77,7 +77,7 @@ fn handle_update_message(
     let content = parts[2..].join("|");
 
     if let Some(file) = files.lock().unwrap().get_mut(document_name) {
-        if !file.is_user_joined(user) {
+        if !file.is_user_joined(user) && user != "ai_microservice" {
             log_warning!(
                 logger,
                 "El usuario '{}' no se encuentra entre los usuarios del documento '{}'",

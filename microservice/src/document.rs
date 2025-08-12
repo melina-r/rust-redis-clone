@@ -23,7 +23,7 @@ impl Document {
             users,
         }
     }
-    
+
 }
 
 impl File for Document {
@@ -109,9 +109,10 @@ pub fn save_new_document(
 pub fn update_document(router: &mut RedisRouter, document: &Document) -> Result<(), String> {
     let name = &document.name;
     let content = &document.content;
+    let parsed_content = escape(content);
     let users: String = document.get_users_joined().replace(",", " ");
     let key = get_key_for_document(name, "content");
-    let message = format!("SET {} \"{}\"", key, content);
+    let message = format!("SET {} \"{}\"", key, parsed_content);
     match router.send_command_message(&message) {
         Ok(value) => match value {
             RespValue::SimpleString(_) => {
@@ -177,7 +178,10 @@ pub fn get_document_content(
     let resp = router.send_command_message(&message).unwrap();
 
     match resp {
-        RespValue::BulkString(Some(content)) => Ok(content),
+        RespValue::BulkString(Some(content)) => {
+            let parsed_content = unescape(&content);
+            Ok(parsed_content)
+        }
         RespValue::Error(s) => Err(MicroserviceError::RedisError(s)),
         _ => Err(MicroserviceError::UnexpectedRedisResponse),
     }
