@@ -4245,3 +4245,1550 @@
 12/08/2025 - 21:01:33 [INFO] Mensaje de documento recibido en canal "nuevo.docx": active_document_users|
 12/08/2025 - 21:01:33 [WARN] Tipo de mensaje no reconocido: active_document_users|
 12/08/2025 - 21:01:33 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 00:31:59 [INFO] Suscribiendo al canal: nuevo.docx
+13/08/2025 - 00:35:11 [INFO] Suscribiendo al canal: nuevo.docx
+13/08/2025 - 00:35:11 [INFO] Respuesta de subscribe: Array(Some([BulkString(Some("subscribe")), BulkString(Some("nuevo.docx")), BulkString(Some("1"))]))
+13/08/2025 - 00:35:11 [INFO] Iniciando thread de PUB/SUB
+13/08/2025 - 00:35:11 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 00:35:11 [INFO] Respuesta recibida: Array(Some([BulkString(Some("subscribe")), BulkString(Some("control_channel")), BulkString(Some("2"))]))
+13/08/2025 - 00:35:11 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 00:35:37 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("register|melina|123456|melina|melina"))]))
+13/08/2025 - 00:35:37 [INFO] [MENSAJE DE CANAL DE CONTROL] register|melina|123456|melina|melina
+13/08/2025 - 00:35:37 [WARN] Usuario melina ya existe!
+13/08/2025 - 00:35:37 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 00:40:37 [INFO] Iniciando thread de PUB/SUB
+13/08/2025 - 00:40:37 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 00:40:37 [INFO] Respuesta recibida: Array(Some([BulkString(Some("subscribe")), BulkString(Some("control_channel")), BulkString(Some("1"))]))
+13/08/2025 - 00:40:37 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 00:41:02 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("register|aaa|aaa|aaa|aaa"))]))
+13/08/2025 - 00:41:02 [INFO] [MENSAJE DE CANAL DE CONTROL] register|aaa|aaa|aaa|aaa
+13/08/2025 - 00:41:02 [INFO] Usuario creado con exito: aaa
+13/08/2025 - 00:41:02 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 00:41:02 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("user_registered|aaa"))]))
+13/08/2025 - 00:41:02 [INFO] [MENSAJE DE CANAL DE CONTROL] user_registered|aaa
+13/08/2025 - 00:41:02 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 00:41:11 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("login|aaa|aaa"))]))
+13/08/2025 - 00:41:11 [INFO] [MENSAJE DE CANAL DE CONTROL] login|aaa|aaa
+13/08/2025 - 00:41:11 [INFO] Login exitoso de usuario: aaa
+13/08/2025 - 00:41:11 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 00:41:11 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("successful_login|aaa"))]))
+13/08/2025 - 00:41:11 [INFO] [MENSAJE DE CANAL DE CONTROL] successful_login|aaa
+13/08/2025 - 00:41:11 [WARN] Tipo de mensaje de control no reconocido: successful_login|aaa
+13/08/2025 - 00:41:11 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 00:41:15 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("list_documents"))]))
+13/08/2025 - 00:41:15 [INFO] [MENSAJE DE CANAL DE CONTROL] list_documents
+13/08/2025 - 00:41:15 [INFO] Documentos presentes: 
+13/08/2025 - 00:41:15 [INFO] Enviando los documentos activos.
+13/08/2025 - 00:41:15 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 00:41:15 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("available_documents|"))]))
+13/08/2025 - 00:41:15 [INFO] [MENSAJE DE CANAL DE CONTROL] available_documents|
+13/08/2025 - 00:41:15 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 00:41:32 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("create|aaa|doc.docx"))]))
+13/08/2025 - 00:41:32 [INFO] [MENSAJE DE CANAL DE CONTROL] create|aaa|doc.docx
+13/08/2025 - 00:41:32 [INFO] Suscribiendo al canal del documento: doc.docx
+13/08/2025 - 00:41:32 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 00:41:32 [INFO] Respuesta recibida: Array(Some([BulkString(Some("subscribe")), BulkString(Some("doc.docx")), BulkString(Some("2"))]))
+13/08/2025 - 00:41:32 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 00:41:32 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("available_documents|doc.docx"))]))
+13/08/2025 - 00:41:32 [INFO] [MENSAJE DE CANAL DE CONTROL] available_documents|doc.docx
+13/08/2025 - 00:41:32 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 00:41:57 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("register|ddd|ddd|ddd|ddd"))]))
+13/08/2025 - 00:41:57 [INFO] [MENSAJE DE CANAL DE CONTROL] register|ddd|ddd|ddd|ddd
+13/08/2025 - 00:41:57 [INFO] Usuario creado con exito: ddd
+13/08/2025 - 00:41:57 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 00:41:57 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("user_registered|ddd"))]))
+13/08/2025 - 00:41:57 [INFO] [MENSAJE DE CANAL DE CONTROL] user_registered|ddd
+13/08/2025 - 00:41:57 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 00:42:00 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("login|ddd|ddd"))]))
+13/08/2025 - 00:42:00 [INFO] [MENSAJE DE CANAL DE CONTROL] login|ddd|ddd
+13/08/2025 - 00:42:00 [INFO] Login exitoso de usuario: ddd
+13/08/2025 - 00:42:00 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 00:42:00 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("successful_login|ddd"))]))
+13/08/2025 - 00:42:00 [INFO] [MENSAJE DE CANAL DE CONTROL] successful_login|ddd
+13/08/2025 - 00:42:00 [WARN] Tipo de mensaje de control no reconocido: successful_login|ddd
+13/08/2025 - 00:42:00 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 00:42:01 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("list_documents"))]))
+13/08/2025 - 00:42:01 [INFO] [MENSAJE DE CANAL DE CONTROL] list_documents
+13/08/2025 - 00:42:01 [INFO] Documentos presentes: doc.docx
+13/08/2025 - 00:42:01 [INFO] Enviando los documentos activos.
+13/08/2025 - 00:42:01 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 00:42:01 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("available_documents|doc.docx"))]))
+13/08/2025 - 00:42:01 [INFO] [MENSAJE DE CANAL DE CONTROL] available_documents|doc.docx
+13/08/2025 - 00:42:01 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 00:42:02 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("join|ddd"))]))
+13/08/2025 - 00:42:02 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: join|ddd
+13/08/2025 - 00:42:02 [INFO] Mensaje de documento recibido en canal "doc.docx": join|ddd
+13/08/2025 - 00:42:02 [INFO] Usuario 'ddd' quiere unirse al documento 'doc.docx'
+13/08/2025 - 00:42:02 [INFO] Usuario 'ddd' agregado al documento 'doc.docx'
+13/08/2025 - 00:42:02 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 00:42:02 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("accept_join|ddd|"))]))
+13/08/2025 - 00:42:02 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: accept_join|ddd|
+13/08/2025 - 00:42:02 [INFO] Mensaje de documento recibido en canal "doc.docx": accept_join|ddd|
+13/08/2025 - 00:42:02 [WARN] Tipo de mensaje no reconocido: accept_join|ddd|
+13/08/2025 - 00:42:02 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 00:42:07 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("join|aaa"))]))
+13/08/2025 - 00:42:07 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: join|aaa
+13/08/2025 - 00:42:07 [INFO] Mensaje de documento recibido en canal "doc.docx": join|aaa
+13/08/2025 - 00:42:07 [INFO] Usuario 'aaa' quiere unirse al documento 'doc.docx'
+13/08/2025 - 00:42:07 [INFO] Usuario 'aaa' agregado al documento 'doc.docx'
+13/08/2025 - 00:42:07 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 00:42:07 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("accept_join|ddd,aaa|"))]))
+13/08/2025 - 00:42:07 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: accept_join|ddd,aaa|
+13/08/2025 - 00:42:07 [INFO] Mensaje de documento recibido en canal "doc.docx": accept_join|ddd,aaa|
+13/08/2025 - 00:42:07 [WARN] Tipo de mensaje no reconocido: accept_join|ddd,aaa|
+13/08/2025 - 00:42:07 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 00:42:23 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|ddd|INSERT:0:h-"))]))
+13/08/2025 - 00:42:23 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|ddd|INSERT:0:h-
+13/08/2025 - 00:42:23 [INFO] Mensaje de documento recibido en canal "doc.docx": update|ddd|INSERT:0:h-
+13/08/2025 - 00:42:23 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:0:h-
+13/08/2025 - 00:42:23 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 00:42:23 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|ddd|INSERT:1:o-"))]))
+13/08/2025 - 00:42:23 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|ddd|INSERT:1:o-
+13/08/2025 - 00:42:23 [INFO] Mensaje de documento recibido en canal "doc.docx": update|ddd|INSERT:1:o-
+13/08/2025 - 00:42:23 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:1:o-
+13/08/2025 - 00:42:23 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 00:42:23 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|ddd|INSERT:2:l-"))]))
+13/08/2025 - 00:42:23 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|ddd|INSERT:2:l-
+13/08/2025 - 00:42:23 [INFO] Mensaje de documento recibido en canal "doc.docx": update|ddd|INSERT:2:l-
+13/08/2025 - 00:42:23 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:2:l-
+13/08/2025 - 00:42:23 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 00:42:23 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|ddd|INSERT:3:a-"))]))
+13/08/2025 - 00:42:23 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|ddd|INSERT:3:a-
+13/08/2025 - 00:42:23 [INFO] Mensaje de documento recibido en canal "doc.docx": update|ddd|INSERT:3:a-
+13/08/2025 - 00:42:23 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:3:a-
+13/08/2025 - 00:42:23 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 00:42:23 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|ddd|INSERT:4: -"))]))
+13/08/2025 - 00:42:23 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|ddd|INSERT:4: -
+13/08/2025 - 00:42:23 [INFO] Mensaje de documento recibido en canal "doc.docx": update|ddd|INSERT:4: -
+13/08/2025 - 00:42:23 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:4: -
+13/08/2025 - 00:42:23 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 00:42:24 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|ddd|INSERT:5:q-"))]))
+13/08/2025 - 00:42:24 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|ddd|INSERT:5:q-
+13/08/2025 - 00:42:24 [INFO] Mensaje de documento recibido en canal "doc.docx": update|ddd|INSERT:5:q-
+13/08/2025 - 00:42:24 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:5:q-
+13/08/2025 - 00:42:24 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 00:42:24 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|ddd|INSERT:6:u-"))]))
+13/08/2025 - 00:42:24 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|ddd|INSERT:6:u-
+13/08/2025 - 00:42:24 [INFO] Mensaje de documento recibido en canal "doc.docx": update|ddd|INSERT:6:u-
+13/08/2025 - 00:42:24 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:6:u-
+13/08/2025 - 00:42:24 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 00:42:24 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|ddd|INSERT:7:e-"))]))
+13/08/2025 - 00:42:24 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|ddd|INSERT:7:e-
+13/08/2025 - 00:42:24 [INFO] Mensaje de documento recibido en canal "doc.docx": update|ddd|INSERT:7:e-
+13/08/2025 - 00:42:24 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:7:e-
+13/08/2025 - 00:42:24 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 00:42:24 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|ddd|INSERT:8: -"))]))
+13/08/2025 - 00:42:24 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|ddd|INSERT:8: -
+13/08/2025 - 00:42:24 [INFO] Mensaje de documento recibido en canal "doc.docx": update|ddd|INSERT:8: -
+13/08/2025 - 00:42:24 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:8: -
+13/08/2025 - 00:42:24 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 00:42:25 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|ddd|INSERT:9:t-"))]))
+13/08/2025 - 00:42:25 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|ddd|INSERT:9:t-
+13/08/2025 - 00:42:25 [INFO] Mensaje de documento recibido en canal "doc.docx": update|ddd|INSERT:9:t-
+13/08/2025 - 00:42:25 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:9:t-
+13/08/2025 - 00:42:25 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 00:42:25 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|ddd|INSERT:10:a-"))]))
+13/08/2025 - 00:42:25 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|ddd|INSERT:10:a-
+13/08/2025 - 00:42:25 [INFO] Mensaje de documento recibido en canal "doc.docx": update|ddd|INSERT:10:a-
+13/08/2025 - 00:42:25 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:10:a-
+13/08/2025 - 00:42:25 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 00:42:25 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|ddd|INSERT:11:l-"))]))
+13/08/2025 - 00:42:25 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|ddd|INSERT:11:l-
+13/08/2025 - 00:42:25 [INFO] Mensaje de documento recibido en canal "doc.docx": update|ddd|INSERT:11:l-
+13/08/2025 - 00:42:25 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:11:l-
+13/08/2025 - 00:42:25 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 00:42:27 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|aaa|INSERT:12:\\n-"))]))
+13/08/2025 - 00:42:27 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|aaa|INSERT:12:\n-
+13/08/2025 - 00:42:27 [INFO] Mensaje de documento recibido en canal "doc.docx": update|aaa|INSERT:12:\n-
+13/08/2025 - 00:42:27 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:12:\n-
+13/08/2025 - 00:42:27 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 00:42:28 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|aaa|INSERT:13:t-"))]))
+13/08/2025 - 00:42:28 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|aaa|INSERT:13:t-
+13/08/2025 - 00:42:28 [INFO] Mensaje de documento recibido en canal "doc.docx": update|aaa|INSERT:13:t-
+13/08/2025 - 00:42:28 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:13:t-
+13/08/2025 - 00:42:28 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 00:42:28 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|aaa|INSERT:14:o-"))]))
+13/08/2025 - 00:42:28 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|aaa|INSERT:14:o-
+13/08/2025 - 00:42:28 [INFO] Mensaje de documento recibido en canal "doc.docx": update|aaa|INSERT:14:o-
+13/08/2025 - 00:42:28 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:14:o-
+13/08/2025 - 00:42:28 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 00:42:28 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|aaa|INSERT:15:d-"))]))
+13/08/2025 - 00:42:28 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|aaa|INSERT:15:d-
+13/08/2025 - 00:42:28 [INFO] Mensaje de documento recibido en canal "doc.docx": update|aaa|INSERT:15:d-
+13/08/2025 - 00:42:28 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:15:d-
+13/08/2025 - 00:42:28 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 00:42:28 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|aaa|INSERT:16:o-"))]))
+13/08/2025 - 00:42:28 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|aaa|INSERT:16:o-
+13/08/2025 - 00:42:28 [INFO] Mensaje de documento recibido en canal "doc.docx": update|aaa|INSERT:16:o-
+13/08/2025 - 00:42:28 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:16:o-
+13/08/2025 - 00:42:28 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 00:42:28 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|aaa|INSERT:17: -"))]))
+13/08/2025 - 00:42:28 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|aaa|INSERT:17: -
+13/08/2025 - 00:42:28 [INFO] Mensaje de documento recibido en canal "doc.docx": update|aaa|INSERT:17: -
+13/08/2025 - 00:42:28 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:17: -
+13/08/2025 - 00:42:28 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 00:42:29 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|aaa|INSERT:18:b-"))]))
+13/08/2025 - 00:42:29 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|aaa|INSERT:18:b-
+13/08/2025 - 00:42:29 [INFO] Mensaje de documento recibido en canal "doc.docx": update|aaa|INSERT:18:b-
+13/08/2025 - 00:42:29 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:18:b-
+13/08/2025 - 00:42:29 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 00:42:29 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|aaa|INSERT:19:i-"))]))
+13/08/2025 - 00:42:29 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|aaa|INSERT:19:i-
+13/08/2025 - 00:42:29 [INFO] Mensaje de documento recibido en canal "doc.docx": update|aaa|INSERT:19:i-
+13/08/2025 - 00:42:29 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:19:i-
+13/08/2025 - 00:42:29 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 00:42:29 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|aaa|INSERT:20:e-"))]))
+13/08/2025 - 00:42:29 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|aaa|INSERT:20:e-
+13/08/2025 - 00:42:29 [INFO] Mensaje de documento recibido en canal "doc.docx": update|aaa|INSERT:20:e-
+13/08/2025 - 00:42:29 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:20:e-
+13/08/2025 - 00:42:29 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 00:42:29 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|aaa|INSERT:21:n-"))]))
+13/08/2025 - 00:42:29 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|aaa|INSERT:21:n-
+13/08/2025 - 00:42:29 [INFO] Mensaje de documento recibido en canal "doc.docx": update|aaa|INSERT:21:n-
+13/08/2025 - 00:42:29 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:21:n-
+13/08/2025 - 00:42:29 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 00:42:30 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|aaa|INSERT:22:\\n-"))]))
+13/08/2025 - 00:42:30 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|aaa|INSERT:22:\n-
+13/08/2025 - 00:42:30 [INFO] Mensaje de documento recibido en canal "doc.docx": update|aaa|INSERT:22:\n-
+13/08/2025 - 00:42:30 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:22:\n-
+13/08/2025 - 00:42:30 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 00:45:02 [INFO] Respuesta recibida: Array(Some([BulkString(Some("subscribe")), BulkString(Some("control_channel")), BulkString(Some("1"))]))
+13/08/2025 - 00:45:02 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 00:45:02 [INFO] Respuesta recibida: Error("Invalid Command")
+13/08/2025 - 00:45:02 [ERROR] Respuesta inesperada: Error("Invalid Command")
+13/08/2025 - 00:45:02 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:00:47 [INFO] Suscribiendo al canal: doc.docx
+13/08/2025 - 01:00:47 [INFO] Respuesta de subscribe: Array(Some([BulkString(Some("subscribe")), BulkString(Some("doc.docx")), BulkString(Some("1"))]))
+13/08/2025 - 01:00:47 [INFO] Iniciando thread de PUB/SUB
+13/08/2025 - 01:00:47 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:00:47 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:00:47 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:00:47 [INFO] Respuesta recibida: Array(Some([BulkString(Some("subscribe")), BulkString(Some("control_channel")), BulkString(Some("2"))]))
+13/08/2025 - 01:00:47 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:00:47 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:00:47 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:01:03 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("login|aaa|aaa"))]))
+13/08/2025 - 01:01:03 [INFO] [MENSAJE DE CANAL DE CONTROL] login|aaa|aaa
+13/08/2025 - 01:01:03 [INFO] Login exitoso de usuario: aaa
+13/08/2025 - 01:01:03 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:01:03 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:01:03 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:01:03 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("successful_login|aaa"))]))
+13/08/2025 - 01:01:03 [INFO] [MENSAJE DE CANAL DE CONTROL] successful_login|aaa
+13/08/2025 - 01:01:03 [WARN] Tipo de mensaje de control no reconocido: successful_login|aaa
+13/08/2025 - 01:01:03 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:01:03 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:01:03 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:01:03 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("list_documents"))]))
+13/08/2025 - 01:01:03 [INFO] [MENSAJE DE CANAL DE CONTROL] list_documents
+13/08/2025 - 01:01:03 [INFO] Documentos presentes: doc.docx
+13/08/2025 - 01:01:03 [INFO] Enviando los documentos activos.
+13/08/2025 - 01:01:03 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:01:03 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:01:03 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:01:03 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("available_documents|doc.docx"))]))
+13/08/2025 - 01:01:03 [INFO] [MENSAJE DE CANAL DE CONTROL] available_documents|doc.docx
+13/08/2025 - 01:01:03 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:01:03 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:01:03 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:01:06 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("join|aaa"))]))
+13/08/2025 - 01:01:06 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: join|aaa
+13/08/2025 - 01:01:06 [INFO] Mensaje de documento recibido en canal "doc.docx": join|aaa
+13/08/2025 - 01:01:06 [INFO] Usuario 'aaa' quiere unirse al documento 'doc.docx'
+13/08/2025 - 01:01:06 [INFO] Usuario 'aaa' agregado al documento 'doc.docx'
+13/08/2025 - 01:01:06 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:01:06 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:01:06 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:01:06 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("accept_join|ddd,aaa|holaquetal\\ntodobien\\n"))]))
+13/08/2025 - 01:01:06 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: accept_join|ddd,aaa|holaquetal\ntodobien\n
+13/08/2025 - 01:01:06 [INFO] Mensaje de documento recibido en canal "doc.docx": accept_join|ddd,aaa|holaquetal\ntodobien\n
+13/08/2025 - 01:01:06 [WARN] Tipo de mensaje no reconocido: accept_join|ddd,aaa|holaquetal\ntodobien\n
+13/08/2025 - 01:01:06 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:01:06 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:01:06 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:01:14 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("login|ddd|ddd"))]))
+13/08/2025 - 01:01:14 [INFO] [MENSAJE DE CANAL DE CONTROL] login|ddd|ddd
+13/08/2025 - 01:01:14 [INFO] Login exitoso de usuario: ddd
+13/08/2025 - 01:01:14 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:01:14 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:01:14 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:01:14 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("successful_login|ddd"))]))
+13/08/2025 - 01:01:14 [INFO] [MENSAJE DE CANAL DE CONTROL] successful_login|ddd
+13/08/2025 - 01:01:14 [WARN] Tipo de mensaje de control no reconocido: successful_login|ddd
+13/08/2025 - 01:01:14 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:01:14 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:01:14 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:01:14 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("list_documents"))]))
+13/08/2025 - 01:01:14 [INFO] [MENSAJE DE CANAL DE CONTROL] list_documents
+13/08/2025 - 01:01:14 [INFO] Documentos presentes: doc.docx
+13/08/2025 - 01:01:14 [INFO] Enviando los documentos activos.
+13/08/2025 - 01:01:14 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:01:14 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:01:14 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:01:14 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("available_documents|doc.docx"))]))
+13/08/2025 - 01:01:14 [INFO] [MENSAJE DE CANAL DE CONTROL] available_documents|doc.docx
+13/08/2025 - 01:01:14 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:01:14 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:01:14 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:01:18 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("join|ddd"))]))
+13/08/2025 - 01:01:18 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: join|ddd
+13/08/2025 - 01:01:18 [INFO] Mensaje de documento recibido en canal "doc.docx": join|ddd
+13/08/2025 - 01:01:18 [INFO] Usuario 'ddd' quiere unirse al documento 'doc.docx'
+13/08/2025 - 01:01:18 [INFO] Usuario 'ddd' agregado al documento 'doc.docx'
+13/08/2025 - 01:01:18 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:01:18 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:01:18 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:01:18 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("accept_join|ddd,aaa|holaquetal\\ntodobien\\n"))]))
+13/08/2025 - 01:01:18 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: accept_join|ddd,aaa|holaquetal\ntodobien\n
+13/08/2025 - 01:01:18 [INFO] Mensaje de documento recibido en canal "doc.docx": accept_join|ddd,aaa|holaquetal\ntodobien\n
+13/08/2025 - 01:01:18 [WARN] Tipo de mensaje no reconocido: accept_join|ddd,aaa|holaquetal\ntodobien\n
+13/08/2025 - 01:01:18 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:01:18 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:01:18 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:01:24 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|aaa|INSERT:19:\\n-"))]))
+13/08/2025 - 01:01:24 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|aaa|INSERT:19:\n-
+13/08/2025 - 01:01:24 [INFO] Mensaje de documento recibido en canal "doc.docx": update|aaa|INSERT:19:\n-
+13/08/2025 - 01:01:24 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:19:\n-
+13/08/2025 - 01:01:24 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:01:24 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:01:24 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:01:26 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|aaa|INSERT:21:l-"))]))
+13/08/2025 - 01:01:26 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|aaa|INSERT:21:l-
+13/08/2025 - 01:01:26 [INFO] Mensaje de documento recibido en canal "doc.docx": update|aaa|INSERT:21:l-
+13/08/2025 - 01:01:26 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:21:l-
+13/08/2025 - 01:01:26 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:01:26 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:01:26 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:01:26 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|aaa|INSERT:22:i-"))]))
+13/08/2025 - 01:01:26 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|aaa|INSERT:22:i-
+13/08/2025 - 01:01:26 [INFO] Mensaje de documento recibido en canal "doc.docx": update|aaa|INSERT:22:i-
+13/08/2025 - 01:01:26 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:22:i-
+13/08/2025 - 01:01:26 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:01:26 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:01:26 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:01:26 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|aaa|INSERT:23:s-"))]))
+13/08/2025 - 01:01:26 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|aaa|INSERT:23:s-
+13/08/2025 - 01:01:26 [INFO] Mensaje de documento recibido en canal "doc.docx": update|aaa|INSERT:23:s-
+13/08/2025 - 01:01:26 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:23:s-
+13/08/2025 - 01:01:26 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:01:26 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:01:26 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:01:27 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|aaa|INSERT:24:t-"))]))
+13/08/2025 - 01:01:27 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|aaa|INSERT:24:t-
+13/08/2025 - 01:01:27 [INFO] Mensaje de documento recibido en canal "doc.docx": update|aaa|INSERT:24:t-
+13/08/2025 - 01:01:27 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:24:t-
+13/08/2025 - 01:01:27 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:01:27 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:01:27 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:01:27 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|aaa|INSERT:25:a-"))]))
+13/08/2025 - 01:01:27 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|aaa|INSERT:25:a-
+13/08/2025 - 01:01:27 [INFO] Mensaje de documento recibido en canal "doc.docx": update|aaa|INSERT:25:a-
+13/08/2025 - 01:01:27 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:25:a-
+13/08/2025 - 01:01:27 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:01:27 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:01:27 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:01:27 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|aaa|INSERT:26:_\\:-"))]))
+13/08/2025 - 01:01:27 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|aaa|INSERT:26:_\:-
+13/08/2025 - 01:01:27 [INFO] Mensaje de documento recibido en canal "doc.docx": update|aaa|INSERT:26:_\:-
+13/08/2025 - 01:01:27 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:26:_\:-
+13/08/2025 - 01:01:27 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:01:27 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:01:27 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:01:28 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|aaa|DELETE:27:1-"))]))
+13/08/2025 - 01:01:28 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|aaa|DELETE:27:1-
+13/08/2025 - 01:01:28 [INFO] Mensaje de documento recibido en canal "doc.docx": update|aaa|DELETE:27:1-
+13/08/2025 - 01:01:28 [INFO] Contenido del documento 'doc.docx' actualizado: DELETE:27:1-
+13/08/2025 - 01:01:28 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:01:28 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:01:28 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:01:28 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|aaa|DELETE:26:1-"))]))
+13/08/2025 - 01:01:28 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|aaa|DELETE:26:1-
+13/08/2025 - 01:01:28 [INFO] Mensaje de documento recibido en canal "doc.docx": update|aaa|DELETE:26:1-
+13/08/2025 - 01:01:28 [INFO] Contenido del documento 'doc.docx' actualizado: DELETE:26:1-
+13/08/2025 - 01:01:28 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:01:28 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:01:28 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:01:28 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|aaa|INSERT:26:\\:-"))]))
+13/08/2025 - 01:01:28 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|aaa|INSERT:26:\:-
+13/08/2025 - 01:01:28 [INFO] Mensaje de documento recibido en canal "doc.docx": update|aaa|INSERT:26:\:-
+13/08/2025 - 01:01:28 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:26:\:-
+13/08/2025 - 01:01:28 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:01:28 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:01:28 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:01:28 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|aaa|INSERT:27:\\n-"))]))
+13/08/2025 - 01:01:28 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|aaa|INSERT:27:\n-
+13/08/2025 - 01:01:28 [INFO] Mensaje de documento recibido en canal "doc.docx": update|aaa|INSERT:27:\n-
+13/08/2025 - 01:01:28 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:27:\n-
+13/08/2025 - 01:01:28 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:01:28 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:01:28 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:01:29 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|aaa|INSERT:28:1-"))]))
+13/08/2025 - 01:01:29 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|aaa|INSERT:28:1-
+13/08/2025 - 01:01:29 [INFO] Mensaje de documento recibido en canal "doc.docx": update|aaa|INSERT:28:1-
+13/08/2025 - 01:01:29 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:28:1-
+13/08/2025 - 01:01:29 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:01:29 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:01:29 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:01:29 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|aaa|INSERT:29:\\--"))]))
+13/08/2025 - 01:01:29 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|aaa|INSERT:29:\--
+13/08/2025 - 01:01:29 [INFO] Mensaje de documento recibido en canal "doc.docx": update|aaa|INSERT:29:\--
+13/08/2025 - 01:01:29 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:29:\--
+13/08/2025 - 01:01:29 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:01:29 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:01:29 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:01:30 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|aaa|INSERT:30: -"))]))
+13/08/2025 - 01:01:30 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|aaa|INSERT:30: -
+13/08/2025 - 01:01:30 [INFO] Mensaje de documento recibido en canal "doc.docx": update|aaa|INSERT:30: -
+13/08/2025 - 01:01:30 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:30: -
+13/08/2025 - 01:01:30 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:01:30 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:01:30 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:01:31 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|aaa|INSERT:31:u-"))]))
+13/08/2025 - 01:01:31 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|aaa|INSERT:31:u-
+13/08/2025 - 01:01:31 [INFO] Mensaje de documento recibido en canal "doc.docx": update|aaa|INSERT:31:u-
+13/08/2025 - 01:01:31 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:31:u-
+13/08/2025 - 01:01:31 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:01:31 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:01:31 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:01:31 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|aaa|INSERT:32:n-"))]))
+13/08/2025 - 01:01:31 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|aaa|INSERT:32:n-
+13/08/2025 - 01:01:31 [INFO] Mensaje de documento recibido en canal "doc.docx": update|aaa|INSERT:32:n-
+13/08/2025 - 01:01:31 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:32:n-
+13/08/2025 - 01:01:31 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:01:31 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:01:31 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:01:31 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|aaa|INSERT:33:o-"))]))
+13/08/2025 - 01:01:31 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|aaa|INSERT:33:o-
+13/08/2025 - 01:01:31 [INFO] Mensaje de documento recibido en canal "doc.docx": update|aaa|INSERT:33:o-
+13/08/2025 - 01:01:31 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:33:o-
+13/08/2025 - 01:01:31 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:01:31 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:01:31 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:01:31 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|aaa|INSERT:34:\\n-"))]))
+13/08/2025 - 01:01:31 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|aaa|INSERT:34:\n-
+13/08/2025 - 01:01:31 [INFO] Mensaje de documento recibido en canal "doc.docx": update|aaa|INSERT:34:\n-
+13/08/2025 - 01:01:31 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:34:\n-
+13/08/2025 - 01:01:31 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:01:31 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:01:31 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:01:32 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|aaa|INSERT:35:2-"))]))
+13/08/2025 - 01:01:32 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|aaa|INSERT:35:2-
+13/08/2025 - 01:01:32 [INFO] Mensaje de documento recibido en canal "doc.docx": update|aaa|INSERT:35:2-
+13/08/2025 - 01:01:32 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:35:2-
+13/08/2025 - 01:01:32 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:01:32 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:01:32 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:01:32 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|aaa|INSERT:36:\\--"))]))
+13/08/2025 - 01:01:32 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|aaa|INSERT:36:\--
+13/08/2025 - 01:01:32 [INFO] Mensaje de documento recibido en canal "doc.docx": update|aaa|INSERT:36:\--
+13/08/2025 - 01:01:32 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:36:\--
+13/08/2025 - 01:01:32 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:01:32 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:01:32 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:01:33 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|aaa|INSERT:37: -"))]))
+13/08/2025 - 01:01:33 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|aaa|INSERT:37: -
+13/08/2025 - 01:01:33 [INFO] Mensaje de documento recibido en canal "doc.docx": update|aaa|INSERT:37: -
+13/08/2025 - 01:01:33 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:37: -
+13/08/2025 - 01:01:33 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:01:33 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:01:33 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:01:33 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|aaa|INSERT:38:d-"))]))
+13/08/2025 - 01:01:33 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|aaa|INSERT:38:d-
+13/08/2025 - 01:01:33 [INFO] Mensaje de documento recibido en canal "doc.docx": update|aaa|INSERT:38:d-
+13/08/2025 - 01:01:33 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:38:d-
+13/08/2025 - 01:01:33 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:01:33 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:01:33 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:01:33 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|aaa|INSERT:39:o-"))]))
+13/08/2025 - 01:01:33 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|aaa|INSERT:39:o-
+13/08/2025 - 01:01:33 [INFO] Mensaje de documento recibido en canal "doc.docx": update|aaa|INSERT:39:o-
+13/08/2025 - 01:01:33 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:39:o-
+13/08/2025 - 01:01:33 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:01:33 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:01:33 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:01:33 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|aaa|INSERT:40:s-"))]))
+13/08/2025 - 01:01:33 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|aaa|INSERT:40:s-
+13/08/2025 - 01:01:33 [INFO] Mensaje de documento recibido en canal "doc.docx": update|aaa|INSERT:40:s-
+13/08/2025 - 01:01:33 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:40:s-
+13/08/2025 - 01:01:33 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:01:33 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:01:33 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:02:00 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|aaa|DELETE:27:7-DELETE:35:6-"))]))
+13/08/2025 - 01:02:00 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|aaa|DELETE:27:7-DELETE:35:6-
+13/08/2025 - 01:02:00 [INFO] Mensaje de documento recibido en canal "doc.docx": update|aaa|DELETE:27:7-DELETE:35:6-
+13/08/2025 - 01:02:00 [INFO] Contenido del documento 'doc.docx' actualizado: DELETE:27:7-DELETE:35:6-
+13/08/2025 - 01:02:00 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:02:00 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:02:00 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:02:04 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|ddd|DELETE:28:1-"))]))
+13/08/2025 - 01:02:04 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|ddd|DELETE:28:1-
+13/08/2025 - 01:02:04 [INFO] Mensaje de documento recibido en canal "doc.docx": update|ddd|DELETE:28:1-
+13/08/2025 - 01:02:04 [INFO] Contenido del documento 'doc.docx' actualizado: DELETE:28:1-
+13/08/2025 - 01:02:04 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:02:04 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:02:04 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:02:09 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|aaa|INSERT:28:h-"))]))
+13/08/2025 - 01:02:09 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|aaa|INSERT:28:h-
+13/08/2025 - 01:02:09 [INFO] Mensaje de documento recibido en canal "doc.docx": update|aaa|INSERT:28:h-
+13/08/2025 - 01:02:09 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:28:h-
+13/08/2025 - 01:02:09 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:02:09 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:02:09 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:02:09 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|aaa|INSERT:29:i-"))]))
+13/08/2025 - 01:02:09 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|aaa|INSERT:29:i-
+13/08/2025 - 01:02:09 [INFO] Mensaje de documento recibido en canal "doc.docx": update|aaa|INSERT:29:i-
+13/08/2025 - 01:02:09 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:29:i-
+13/08/2025 - 01:02:09 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:02:09 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:02:09 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:02:10 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|aaa|DELETE:29:1-"))]))
+13/08/2025 - 01:02:10 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|aaa|DELETE:29:1-
+13/08/2025 - 01:02:10 [INFO] Mensaje de documento recibido en canal "doc.docx": update|aaa|DELETE:29:1-
+13/08/2025 - 01:02:10 [INFO] Contenido del documento 'doc.docx' actualizado: DELETE:29:1-
+13/08/2025 - 01:02:10 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:02:10 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:02:10 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:02:10 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|aaa|INSERT:29:op-"))]))
+13/08/2025 - 01:02:10 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|aaa|INSERT:29:op-
+13/08/2025 - 01:02:10 [INFO] Mensaje de documento recibido en canal "doc.docx": update|aaa|INSERT:29:op-
+13/08/2025 - 01:02:10 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:29:op-
+13/08/2025 - 01:02:10 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:02:10 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:02:10 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:02:11 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|aaa|INSERT:31:l-"))]))
+13/08/2025 - 01:02:11 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|aaa|INSERT:31:l-
+13/08/2025 - 01:02:11 [INFO] Mensaje de documento recibido en canal "doc.docx": update|aaa|INSERT:31:l-
+13/08/2025 - 01:02:11 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:31:l-
+13/08/2025 - 01:02:11 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:02:11 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:02:11 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:02:11 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|aaa|INSERT:32:a-"))]))
+13/08/2025 - 01:02:11 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|aaa|INSERT:32:a-
+13/08/2025 - 01:02:11 [INFO] Mensaje de documento recibido en canal "doc.docx": update|aaa|INSERT:32:a-
+13/08/2025 - 01:02:11 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:32:a-
+13/08/2025 - 01:02:11 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:02:11 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:02:11 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:03:15 [ERROR] Error al parsear la respuesta: InvalidCommand
+13/08/2025 - 01:03:15 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:03:15 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:03:15 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:03:15 [INFO] Respuesta recibida: Array(Some([BulkString(Some("subscribe")), BulkString(Some("doc.docx")), BulkString(Some("3"))]))
+13/08/2025 - 01:03:15 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:03:15 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:03:15 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:03:15 [INFO] Respuesta recibida: Array(Some([BulkString(Some("subscribe")), BulkString(Some("control_channel")), BulkString(Some("3"))]))
+13/08/2025 - 01:03:15 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:03:15 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:03:15 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:09:21 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("join|aaa"))]))
+13/08/2025 - 01:09:21 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: join|aaa
+13/08/2025 - 01:09:21 [INFO] Mensaje de documento recibido en canal "doc.docx": join|aaa
+13/08/2025 - 01:09:21 [INFO] Usuario 'aaa' quiere unirse al documento 'doc.docx'
+13/08/2025 - 01:09:21 [INFO] Usuario 'aaa' agregado al documento 'doc.docx'
+13/08/2025 - 01:09:21 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:09:21 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:09:21 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:09:21 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("accept_join|ddd,aaa|holaquetal\\ntodobien\\n\\nlista\\:\\nhopla"))]))
+13/08/2025 - 01:09:21 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: accept_join|ddd,aaa|holaquetal\ntodobien\n\nlista\:\nhopla
+13/08/2025 - 01:09:21 [INFO] Mensaje de documento recibido en canal "doc.docx": accept_join|ddd,aaa|holaquetal\ntodobien\n\nlista\:\nhopla
+13/08/2025 - 01:09:21 [WARN] Tipo de mensaje no reconocido: accept_join|ddd,aaa|holaquetal\ntodobien\n\nlista\:\nhopla
+13/08/2025 - 01:09:21 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:09:21 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:09:21 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:09:25 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("join|ddd"))]))
+13/08/2025 - 01:09:25 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: join|ddd
+13/08/2025 - 01:09:25 [INFO] Mensaje de documento recibido en canal "doc.docx": join|ddd
+13/08/2025 - 01:09:25 [INFO] Usuario 'ddd' quiere unirse al documento 'doc.docx'
+13/08/2025 - 01:09:25 [INFO] Usuario 'ddd' agregado al documento 'doc.docx'
+13/08/2025 - 01:09:25 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:09:25 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:09:25 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:09:25 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("accept_join|ddd,aaa|holaquetal\\ntodobien\\n\\nlista\\:\\nhopla"))]))
+13/08/2025 - 01:09:25 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: accept_join|ddd,aaa|holaquetal\ntodobien\n\nlista\:\nhopla
+13/08/2025 - 01:09:25 [INFO] Mensaje de documento recibido en canal "doc.docx": accept_join|ddd,aaa|holaquetal\ntodobien\n\nlista\:\nhopla
+13/08/2025 - 01:09:25 [WARN] Tipo de mensaje no reconocido: accept_join|ddd,aaa|holaquetal\ntodobien\n\nlista\:\nhopla
+13/08/2025 - 01:09:25 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:09:25 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:09:25 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:09:26 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|ddd|INSERT:33:\\n-"))]))
+13/08/2025 - 01:09:26 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|ddd|INSERT:33:\n-
+13/08/2025 - 01:09:26 [INFO] Mensaje de documento recibido en canal "doc.docx": update|ddd|INSERT:33:\n-
+13/08/2025 - 01:09:26 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:33:\n-
+13/08/2025 - 01:09:26 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:09:26 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:09:26 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:09:27 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|ddd|INSERT:34:l-"))]))
+13/08/2025 - 01:09:27 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|ddd|INSERT:34:l-
+13/08/2025 - 01:09:27 [INFO] Mensaje de documento recibido en canal "doc.docx": update|ddd|INSERT:34:l-
+13/08/2025 - 01:09:27 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:34:l-
+13/08/2025 - 01:09:27 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:09:27 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:09:27 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:09:27 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|ddd|INSERT:34:l-"))]))
+13/08/2025 - 01:09:27 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|ddd|INSERT:34:l-
+13/08/2025 - 01:09:27 [INFO] Mensaje de documento recibido en canal "doc.docx": update|ddd|INSERT:34:l-
+13/08/2025 - 01:09:27 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:34:l-
+13/08/2025 - 01:09:27 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:09:27 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:09:27 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:09:27 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|ddd|INSERT:34:l-"))]))
+13/08/2025 - 01:09:27 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|ddd|INSERT:34:l-
+13/08/2025 - 01:09:27 [INFO] Mensaje de documento recibido en canal "doc.docx": update|ddd|INSERT:34:l-
+13/08/2025 - 01:09:27 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:34:l-
+13/08/2025 - 01:09:27 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:09:27 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:09:27 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:09:27 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|ddd|INSERT:34:l-"))]))
+13/08/2025 - 01:09:27 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|ddd|INSERT:34:l-
+13/08/2025 - 01:09:27 [INFO] Mensaje de documento recibido en canal "doc.docx": update|ddd|INSERT:34:l-
+13/08/2025 - 01:09:27 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:34:l-
+13/08/2025 - 01:09:27 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:09:27 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:09:27 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:09:31 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|aaa|INSERT:38:\\n-"))]))
+13/08/2025 - 01:09:31 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|aaa|INSERT:38:\n-
+13/08/2025 - 01:09:31 [INFO] Mensaje de documento recibido en canal "doc.docx": update|aaa|INSERT:38:\n-
+13/08/2025 - 01:09:31 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:38:\n-
+13/08/2025 - 01:09:31 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:09:31 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:09:31 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:09:32 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|aaa|INSERT:39:o-"))]))
+13/08/2025 - 01:09:32 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|aaa|INSERT:39:o-
+13/08/2025 - 01:09:32 [INFO] Mensaje de documento recibido en canal "doc.docx": update|aaa|INSERT:39:o-
+13/08/2025 - 01:09:32 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:39:o-
+13/08/2025 - 01:09:32 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:09:32 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:09:32 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:09:33 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|aaa|INSERT:39:o-"))]))
+13/08/2025 - 01:09:33 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|aaa|INSERT:39:o-
+13/08/2025 - 01:09:33 [INFO] Mensaje de documento recibido en canal "doc.docx": update|aaa|INSERT:39:o-
+13/08/2025 - 01:09:33 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:39:o-
+13/08/2025 - 01:09:33 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:09:33 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:09:33 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:09:33 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|aaa|INSERT:39:o-"))]))
+13/08/2025 - 01:09:33 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|aaa|INSERT:39:o-
+13/08/2025 - 01:09:33 [INFO] Mensaje de documento recibido en canal "doc.docx": update|aaa|INSERT:39:o-
+13/08/2025 - 01:09:33 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:39:o-
+13/08/2025 - 01:09:33 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:09:33 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:09:33 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:09:33 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|aaa|INSERT:39:o-"))]))
+13/08/2025 - 01:09:33 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|aaa|INSERT:39:o-
+13/08/2025 - 01:09:33 [INFO] Mensaje de documento recibido en canal "doc.docx": update|aaa|INSERT:39:o-
+13/08/2025 - 01:09:33 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:39:o-
+13/08/2025 - 01:09:33 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:09:33 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:09:33 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:09:33 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|aaa|INSERT:39:o-"))]))
+13/08/2025 - 01:09:33 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|aaa|INSERT:39:o-
+13/08/2025 - 01:09:33 [INFO] Mensaje de documento recibido en canal "doc.docx": update|aaa|INSERT:39:o-
+13/08/2025 - 01:09:33 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:39:o-
+13/08/2025 - 01:09:33 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:09:33 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:09:33 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:09:33 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|aaa|INSERT:39:o-"))]))
+13/08/2025 - 01:09:33 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|aaa|INSERT:39:o-
+13/08/2025 - 01:09:33 [INFO] Mensaje de documento recibido en canal "doc.docx": update|aaa|INSERT:39:o-
+13/08/2025 - 01:09:33 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:39:o-
+13/08/2025 - 01:09:33 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:09:33 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:09:33 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:09:33 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|aaa|INSERT:39:o-"))]))
+13/08/2025 - 01:09:33 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|aaa|INSERT:39:o-
+13/08/2025 - 01:09:33 [INFO] Mensaje de documento recibido en canal "doc.docx": update|aaa|INSERT:39:o-
+13/08/2025 - 01:09:33 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:39:o-
+13/08/2025 - 01:09:33 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:09:33 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:09:33 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:09:33 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|aaa|INSERT:39:o-"))]))
+13/08/2025 - 01:09:33 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|aaa|INSERT:39:o-
+13/08/2025 - 01:09:33 [INFO] Mensaje de documento recibido en canal "doc.docx": update|aaa|INSERT:39:o-
+13/08/2025 - 01:09:33 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:39:o-
+13/08/2025 - 01:09:33 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:09:33 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:09:33 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:09:33 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|aaa|INSERT:39:o-"))]))
+13/08/2025 - 01:09:33 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|aaa|INSERT:39:o-
+13/08/2025 - 01:09:33 [INFO] Mensaje de documento recibido en canal "doc.docx": update|aaa|INSERT:39:o-
+13/08/2025 - 01:09:33 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:39:o-
+13/08/2025 - 01:09:33 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:09:33 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:09:33 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:09:36 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|aaa|INSERT:48:\\n-"))]))
+13/08/2025 - 01:09:36 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|aaa|INSERT:48:\n-
+13/08/2025 - 01:09:36 [INFO] Mensaje de documento recibido en canal "doc.docx": update|aaa|INSERT:48:\n-
+13/08/2025 - 01:09:36 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:48:\n-
+13/08/2025 - 01:09:36 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:09:36 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:09:36 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:09:37 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|aaa|INSERT:49:p-"))]))
+13/08/2025 - 01:09:37 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|aaa|INSERT:49:p-
+13/08/2025 - 01:09:37 [INFO] Mensaje de documento recibido en canal "doc.docx": update|aaa|INSERT:49:p-
+13/08/2025 - 01:09:37 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:49:p-
+13/08/2025 - 01:09:37 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:09:37 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:09:37 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:09:37 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|aaa|INSERT:49:p-"))]))
+13/08/2025 - 01:09:37 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|aaa|INSERT:49:p-
+13/08/2025 - 01:09:37 [INFO] Mensaje de documento recibido en canal "doc.docx": update|aaa|INSERT:49:p-
+13/08/2025 - 01:09:37 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:49:p-
+13/08/2025 - 01:09:37 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:09:37 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:09:37 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:09:37 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|aaa|INSERT:49:p-"))]))
+13/08/2025 - 01:09:37 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|aaa|INSERT:49:p-
+13/08/2025 - 01:09:37 [INFO] Mensaje de documento recibido en canal "doc.docx": update|aaa|INSERT:49:p-
+13/08/2025 - 01:09:37 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:49:p-
+13/08/2025 - 01:09:37 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:09:37 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:09:37 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:09:37 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|aaa|INSERT:49:p-"))]))
+13/08/2025 - 01:09:37 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|aaa|INSERT:49:p-
+13/08/2025 - 01:09:37 [INFO] Mensaje de documento recibido en canal "doc.docx": update|aaa|INSERT:49:p-
+13/08/2025 - 01:09:37 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:49:p-
+13/08/2025 - 01:09:37 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:09:37 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:09:37 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:09:37 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|aaa|INSERT:49:p-"))]))
+13/08/2025 - 01:09:37 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|aaa|INSERT:49:p-
+13/08/2025 - 01:09:37 [INFO] Mensaje de documento recibido en canal "doc.docx": update|aaa|INSERT:49:p-
+13/08/2025 - 01:09:37 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:49:p-
+13/08/2025 - 01:09:37 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:09:37 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:09:37 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:09:37 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|aaa|INSERT:49:p-"))]))
+13/08/2025 - 01:09:37 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|aaa|INSERT:49:p-
+13/08/2025 - 01:09:37 [INFO] Mensaje de documento recibido en canal "doc.docx": update|aaa|INSERT:49:p-
+13/08/2025 - 01:09:37 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:49:p-
+13/08/2025 - 01:09:37 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:09:37 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:09:37 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:09:38 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|aaa|INSERT:49:p-"))]))
+13/08/2025 - 01:09:38 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|aaa|INSERT:49:p-
+13/08/2025 - 01:09:38 [INFO] Mensaje de documento recibido en canal "doc.docx": update|aaa|INSERT:49:p-
+13/08/2025 - 01:09:38 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:49:p-
+13/08/2025 - 01:09:38 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:09:38 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:09:38 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:09:38 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|aaa|INSERT:49:p-"))]))
+13/08/2025 - 01:09:38 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|aaa|INSERT:49:p-
+13/08/2025 - 01:09:38 [INFO] Mensaje de documento recibido en canal "doc.docx": update|aaa|INSERT:49:p-
+13/08/2025 - 01:09:38 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:49:p-
+13/08/2025 - 01:09:38 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:09:38 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:09:38 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:09:38 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|aaa|INSERT:49:p-"))]))
+13/08/2025 - 01:09:38 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|aaa|INSERT:49:p-
+13/08/2025 - 01:09:38 [INFO] Mensaje de documento recibido en canal "doc.docx": update|aaa|INSERT:49:p-
+13/08/2025 - 01:09:38 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:49:p-
+13/08/2025 - 01:09:38 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:09:38 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:09:38 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:09:38 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|aaa|INSERT:49:p-"))]))
+13/08/2025 - 01:09:38 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|aaa|INSERT:49:p-
+13/08/2025 - 01:09:38 [INFO] Mensaje de documento recibido en canal "doc.docx": update|aaa|INSERT:49:p-
+13/08/2025 - 01:09:38 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:49:p-
+13/08/2025 - 01:09:38 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:09:38 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:09:38 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:09:38 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|aaa|INSERT:49:p-"))]))
+13/08/2025 - 01:09:38 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|aaa|INSERT:49:p-
+13/08/2025 - 01:09:38 [INFO] Mensaje de documento recibido en canal "doc.docx": update|aaa|INSERT:49:p-
+13/08/2025 - 01:09:38 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:49:p-
+13/08/2025 - 01:09:38 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:09:38 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:09:38 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:09:40 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|aaa|INSERT:60:\\n-"))]))
+13/08/2025 - 01:09:40 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|aaa|INSERT:60:\n-
+13/08/2025 - 01:09:40 [INFO] Mensaje de documento recibido en canal "doc.docx": update|aaa|INSERT:60:\n-
+13/08/2025 - 01:09:40 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:60:\n-
+13/08/2025 - 01:09:40 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:09:40 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:09:40 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:09:41 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|aaa|INSERT:60:\\n-"))]))
+13/08/2025 - 01:09:41 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|aaa|INSERT:60:\n-
+13/08/2025 - 01:09:41 [INFO] Mensaje de documento recibido en canal "doc.docx": update|aaa|INSERT:60:\n-
+13/08/2025 - 01:09:41 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:60:\n-
+13/08/2025 - 01:09:41 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:09:41 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:09:41 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:09:42 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|aaa|INSERT:62:l-"))]))
+13/08/2025 - 01:09:42 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|aaa|INSERT:62:l-
+13/08/2025 - 01:09:42 [INFO] Mensaje de documento recibido en canal "doc.docx": update|aaa|INSERT:62:l-
+13/08/2025 - 01:09:42 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:62:l-
+13/08/2025 - 01:09:42 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:09:42 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:09:42 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:09:42 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|aaa|INSERT:62:l-"))]))
+13/08/2025 - 01:09:42 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|aaa|INSERT:62:l-
+13/08/2025 - 01:09:42 [INFO] Mensaje de documento recibido en canal "doc.docx": update|aaa|INSERT:62:l-
+13/08/2025 - 01:09:42 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:62:l-
+13/08/2025 - 01:09:42 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:09:42 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:09:42 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:09:42 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|aaa|INSERT:62:l-"))]))
+13/08/2025 - 01:09:42 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|aaa|INSERT:62:l-
+13/08/2025 - 01:09:42 [INFO] Mensaje de documento recibido en canal "doc.docx": update|aaa|INSERT:62:l-
+13/08/2025 - 01:09:42 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:62:l-
+13/08/2025 - 01:09:42 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:09:42 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:09:42 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:09:42 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|aaa|INSERT:62:l-"))]))
+13/08/2025 - 01:09:42 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|aaa|INSERT:62:l-
+13/08/2025 - 01:09:42 [INFO] Mensaje de documento recibido en canal "doc.docx": update|aaa|INSERT:62:l-
+13/08/2025 - 01:09:42 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:62:l-
+13/08/2025 - 01:09:42 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:09:42 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:09:42 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:09:42 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|aaa|INSERT:62:l-"))]))
+13/08/2025 - 01:09:42 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|aaa|INSERT:62:l-
+13/08/2025 - 01:09:42 [INFO] Mensaje de documento recibido en canal "doc.docx": update|aaa|INSERT:62:l-
+13/08/2025 - 01:09:42 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:62:l-
+13/08/2025 - 01:09:42 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:09:42 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:09:42 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:09:43 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|aaa|INSERT:62:l-"))]))
+13/08/2025 - 01:09:43 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|aaa|INSERT:62:l-
+13/08/2025 - 01:09:43 [INFO] Mensaje de documento recibido en canal "doc.docx": update|aaa|INSERT:62:l-
+13/08/2025 - 01:09:43 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:62:l-
+13/08/2025 - 01:09:43 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:09:43 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:09:43 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:09:43 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|aaa|INSERT:62:l-"))]))
+13/08/2025 - 01:09:43 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|aaa|INSERT:62:l-
+13/08/2025 - 01:09:43 [INFO] Mensaje de documento recibido en canal "doc.docx": update|aaa|INSERT:62:l-
+13/08/2025 - 01:09:43 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:62:l-
+13/08/2025 - 01:09:43 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:09:43 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:09:43 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:09:43 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|aaa|INSERT:62:l-"))]))
+13/08/2025 - 01:09:43 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|aaa|INSERT:62:l-
+13/08/2025 - 01:09:43 [INFO] Mensaje de documento recibido en canal "doc.docx": update|aaa|INSERT:62:l-
+13/08/2025 - 01:09:43 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:62:l-
+13/08/2025 - 01:09:43 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:09:43 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:09:43 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:09:43 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|aaa|INSERT:62:l-"))]))
+13/08/2025 - 01:09:43 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|aaa|INSERT:62:l-
+13/08/2025 - 01:09:43 [INFO] Mensaje de documento recibido en canal "doc.docx": update|aaa|INSERT:62:l-
+13/08/2025 - 01:09:43 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:62:l-
+13/08/2025 - 01:09:43 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:09:43 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:09:43 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:09:43 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|aaa|INSERT:62:l-"))]))
+13/08/2025 - 01:09:43 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|aaa|INSERT:62:l-
+13/08/2025 - 01:09:43 [INFO] Mensaje de documento recibido en canal "doc.docx": update|aaa|INSERT:62:l-
+13/08/2025 - 01:09:43 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:62:l-
+13/08/2025 - 01:09:43 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:09:43 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:09:43 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:09:43 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|aaa|INSERT:62:l-"))]))
+13/08/2025 - 01:09:43 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|aaa|INSERT:62:l-
+13/08/2025 - 01:09:43 [INFO] Mensaje de documento recibido en canal "doc.docx": update|aaa|INSERT:62:l-
+13/08/2025 - 01:09:43 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:62:l-
+13/08/2025 - 01:09:43 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:09:43 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:09:43 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:09:43 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|aaa|INSERT:62:l-"))]))
+13/08/2025 - 01:09:43 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|aaa|INSERT:62:l-
+13/08/2025 - 01:09:43 [INFO] Mensaje de documento recibido en canal "doc.docx": update|aaa|INSERT:62:l-
+13/08/2025 - 01:09:43 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:62:l-
+13/08/2025 - 01:09:43 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:09:43 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:09:43 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:09:55 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("join|aaa"))]))
+13/08/2025 - 01:09:55 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: join|aaa
+13/08/2025 - 01:09:55 [INFO] Mensaje de documento recibido en canal "doc.docx": join|aaa
+13/08/2025 - 01:09:55 [INFO] Usuario 'aaa' quiere unirse al documento 'doc.docx'
+13/08/2025 - 01:09:55 [INFO] Usuario 'aaa' agregado al documento 'doc.docx'
+13/08/2025 - 01:09:55 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:09:55 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:09:55 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:09:55 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("accept_join|ddd,aaa|holaquetal\\ntodobien\\n\\nlista\\:\\nhopla\\nllll\\nooooooooo\\nppppppppppp\\n\\nllllllllllll"))]))
+13/08/2025 - 01:09:55 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: accept_join|ddd,aaa|holaquetal\ntodobien\n\nlista\:\nhopla\nllll\nooooooooo\nppppppppppp\n\nllllllllllll
+13/08/2025 - 01:09:55 [INFO] Mensaje de documento recibido en canal "doc.docx": accept_join|ddd,aaa|holaquetal\ntodobien\n\nlista\:\nhopla\nllll\nooooooooo\nppppppppppp\n\nllllllllllll
+13/08/2025 - 01:09:55 [WARN] Tipo de mensaje no reconocido: accept_join|ddd,aaa|holaquetal\ntodobien\n\nlista\:\nhopla\nllll\nooooooooo\nppppppppppp\n\nllllllllllll
+13/08/2025 - 01:09:55 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:09:55 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:09:55 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:10:00 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("join|ddd"))]))
+13/08/2025 - 01:10:00 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: join|ddd
+13/08/2025 - 01:10:00 [INFO] Mensaje de documento recibido en canal "doc.docx": join|ddd
+13/08/2025 - 01:10:00 [INFO] Usuario 'ddd' quiere unirse al documento 'doc.docx'
+13/08/2025 - 01:10:00 [INFO] Usuario 'ddd' agregado al documento 'doc.docx'
+13/08/2025 - 01:10:00 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:10:00 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:10:00 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:10:01 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("accept_join|ddd,aaa|holaquetal\\ntodobien\\n\\nlista\\:\\nhopla\\nllll\\nooooooooo\\nppppppppppp\\n\\nllllllllllll"))]))
+13/08/2025 - 01:10:01 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: accept_join|ddd,aaa|holaquetal\ntodobien\n\nlista\:\nhopla\nllll\nooooooooo\nppppppppppp\n\nllllllllllll
+13/08/2025 - 01:10:01 [INFO] Mensaje de documento recibido en canal "doc.docx": accept_join|ddd,aaa|holaquetal\ntodobien\n\nlista\:\nhopla\nllll\nooooooooo\nppppppppppp\n\nllllllllllll
+13/08/2025 - 01:10:01 [WARN] Tipo de mensaje no reconocido: accept_join|ddd,aaa|holaquetal\ntodobien\n\nlista\:\nhopla\nllll\nooooooooo\nppppppppppp\n\nllllllllllll
+13/08/2025 - 01:10:01 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:10:01 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:10:01 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:10:11 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|aaa|INSERT:74:\\n-"))]))
+13/08/2025 - 01:10:11 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|aaa|INSERT:74:\n-
+13/08/2025 - 01:10:11 [INFO] Mensaje de documento recibido en canal "doc.docx": update|aaa|INSERT:74:\n-
+13/08/2025 - 01:10:11 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:74:\n-
+13/08/2025 - 01:10:11 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:10:11 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:10:11 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:10:26 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|ai_microservice|INSERT:75:Aquí tienes 5 países\\:\\n\\n1. España\\n2. México\\n3. Japón\\n4. Brasil\\n5. Alemania"))]))
+13/08/2025 - 01:10:26 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|ai_microservice|INSERT:75:Aquí tienes 5 países\:\n\n1. España\n2. México\n3. Japón\n4. Brasil\n5. Alemania
+13/08/2025 - 01:10:26 [INFO] Mensaje de documento recibido en canal "doc.docx": update|ai_microservice|INSERT:75:Aquí tienes 5 países\:\n\n1. España\n2. México\n3. Japón\n4. Brasil\n5. Alemania
+13/08/2025 - 01:10:26 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:75:Aquí tienes 5 países\:\n\n1. España\n2. México\n3. Japón\n4. Brasil\n5. Alemania
+13/08/2025 - 01:10:26 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:10:26 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:10:26 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:11:00 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|ai_microservice|INSERT:75:Aquí tienes 15 países\\:\\n\\n1. España\\n2. México\\n3. Argentina\\n4. Colombia\\n5. Chile\\n6. Perú\\n7. Brasil\\n8. Canadá\\n9. Estados Unidos\\n10. Francia\\n11. Alemania\\n12. Italia\\n13. China\\n14. Japón\\n15. Australia"))]))
+13/08/2025 - 01:11:00 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|ai_microservice|INSERT:75:Aquí tienes 15 países\:\n\n1. España\n2. México\n3. Argentina\n4. Colombia\n5. Chile\n6. Perú\n7. Brasil\n8. Canadá\n9. Estados Unidos\n10. Francia\n11. Alemania\n12. Italia\n13. China\n14. Japón\n15. Australia
+13/08/2025 - 01:11:00 [INFO] Mensaje de documento recibido en canal "doc.docx": update|ai_microservice|INSERT:75:Aquí tienes 15 países\:\n\n1. España\n2. México\n3. Argentina\n4. Colombia\n5. Chile\n6. Perú\n7. Brasil\n8. Canadá\n9. Estados Unidos\n10. Francia\n11. Alemania\n12. Italia\n13. China\n14. Japón\n15. Australia
+13/08/2025 - 01:11:00 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:75:Aquí tienes 15 países\:\n\n1. España\n2. México\n3. Argentina\n4. Colombia\n5. Chile\n6. Perú\n7. Brasil\n8. Canadá\n9. Estados Unidos\n10. Francia\n11. Alemania\n12. Italia\n13. China\n14. Japón\n15. Australia
+13/08/2025 - 01:11:00 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:11:00 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:11:00 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:11:01 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|ai_microservice|INSERT:0:Manzana"))]))
+13/08/2025 - 01:11:01 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|ai_microservice|INSERT:0:Manzana
+13/08/2025 - 01:11:01 [INFO] Mensaje de documento recibido en canal "doc.docx": update|ai_microservice|INSERT:0:Manzana
+13/08/2025 - 01:11:01 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:0:Manzana
+13/08/2025 - 01:11:01 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:11:01 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:11:01 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:11:26 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|ai_microservice|INSERT:0:Manzana"))]))
+13/08/2025 - 01:11:26 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|ai_microservice|INSERT:0:Manzana
+13/08/2025 - 01:11:26 [INFO] Mensaje de documento recibido en canal "doc.docx": update|ai_microservice|INSERT:0:Manzana
+13/08/2025 - 01:11:26 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:0:Manzana
+13/08/2025 - 01:11:26 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:11:26 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:11:26 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:11:54 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("login|aaa|aaa"))]))
+13/08/2025 - 01:11:54 [INFO] [MENSAJE DE CANAL DE CONTROL] login|aaa|aaa
+13/08/2025 - 01:11:54 [INFO] Login exitoso de usuario: aaa
+13/08/2025 - 01:11:54 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:11:54 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:11:54 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:11:54 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("successful_login|aaa"))]))
+13/08/2025 - 01:11:54 [INFO] [MENSAJE DE CANAL DE CONTROL] successful_login|aaa
+13/08/2025 - 01:11:54 [WARN] Tipo de mensaje de control no reconocido: successful_login|aaa
+13/08/2025 - 01:11:54 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:11:54 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:11:54 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:11:57 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("list_documents"))]))
+13/08/2025 - 01:11:57 [INFO] [MENSAJE DE CANAL DE CONTROL] list_documents
+13/08/2025 - 01:11:57 [INFO] Documentos presentes: doc.docx
+13/08/2025 - 01:11:57 [INFO] Enviando los documentos activos.
+13/08/2025 - 01:11:57 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:11:57 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:11:57 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:11:57 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("available_documents|doc.docx"))]))
+13/08/2025 - 01:11:57 [INFO] [MENSAJE DE CANAL DE CONTROL] available_documents|doc.docx
+13/08/2025 - 01:11:57 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:11:57 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:11:57 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:11:57 [INFO] Respuesta recibida: Error("Invalid Command")
+13/08/2025 - 01:11:57 [ERROR] Respuesta inesperada: Error("Invalid Command")
+13/08/2025 - 01:11:57 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:11:57 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:11:57 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:16:19 [INFO] Suscribiendo al canal: doc.docx
+13/08/2025 - 01:16:19 [INFO] Respuesta de subscribe: Array(Some([BulkString(Some("subscribe")), BulkString(Some("doc.docx")), BulkString(Some("1"))]))
+13/08/2025 - 01:16:19 [INFO] Iniciando thread de PUB/SUB
+13/08/2025 - 01:16:19 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:16:19 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:16:19 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:16:19 [INFO] Respuesta recibida: Array(Some([BulkString(Some("subscribe")), BulkString(Some("control_channel")), BulkString(Some("2"))]))
+13/08/2025 - 01:16:19 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:16:19 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:16:19 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:16:51 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("login|aaa|aaa"))]))
+13/08/2025 - 01:16:51 [INFO] [MENSAJE DE CANAL DE CONTROL] login|aaa|aaa
+13/08/2025 - 01:16:51 [INFO] Login exitoso de usuario: aaa
+13/08/2025 - 01:16:51 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:16:51 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:16:51 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:16:51 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("successful_login|aaa"))]))
+13/08/2025 - 01:16:51 [INFO] [MENSAJE DE CANAL DE CONTROL] successful_login|aaa
+13/08/2025 - 01:16:51 [WARN] Tipo de mensaje de control no reconocido: successful_login|aaa
+13/08/2025 - 01:16:51 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:16:51 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:16:51 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:16:51 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("list_documents"))]))
+13/08/2025 - 01:16:51 [INFO] [MENSAJE DE CANAL DE CONTROL] list_documents
+13/08/2025 - 01:16:51 [INFO] Documentos presentes: doc.docx
+13/08/2025 - 01:16:51 [INFO] Enviando los documentos activos.
+13/08/2025 - 01:16:51 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:16:51 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:16:51 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:16:51 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("available_documents|doc.docx"))]))
+13/08/2025 - 01:16:51 [INFO] [MENSAJE DE CANAL DE CONTROL] available_documents|doc.docx
+13/08/2025 - 01:16:51 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:16:51 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:16:51 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:16:53 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("join|aaa"))]))
+13/08/2025 - 01:16:53 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: join|aaa
+13/08/2025 - 01:16:53 [INFO] Mensaje de documento recibido en canal "doc.docx": join|aaa
+13/08/2025 - 01:16:53 [INFO] Usuario 'aaa' quiere unirse al documento 'doc.docx'
+13/08/2025 - 01:16:53 [INFO] Usuario 'aaa' agregado al documento 'doc.docx'
+13/08/2025 - 01:16:53 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:16:53 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:16:53 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:16:53 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("accept_join|ddd,aaa|ManzanaManzanaholaquetal\\ntodobien\\n\\nlista\\:\\nhopla\\nllll\\nooooooooo\\nppppppppppp\\n\\nllllllllllll\\nAquítienes15países\\:\\n\\n1.España\\n2.México\\n3.Argentina\\n4.Colombia\\n5.Chile\\n6.Perú\\n7.Brasil\\n8.Canadá\\n9.EstadosUnidos\\n10.Francia\\n11.Alemania\\n12.Italia\\n13.China\\n14.Japón\\n15.AustraliaAquítienes5países\\:\\n\\n1.España\\n2.México\\n3.Japón\\n4.Brasil\\n5.Alemania"))]))
+13/08/2025 - 01:16:53 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: accept_join|ddd,aaa|ManzanaManzanaholaquetal\ntodobien\n\nlista\:\nhopla\nllll\nooooooooo\nppppppppppp\n\nllllllllllll\nAquítienes15países\:\n\n1.España\n2.México\n3.Argentina\n4.Colombia\n5.Chile\n6.Perú\n7.Brasil\n8.Canadá\n9.EstadosUnidos\n10.Francia\n11.Alemania\n12.Italia\n13.China\n14.Japón\n15.AustraliaAquítienes5países\:\n\n1.España\n2.México\n3.Japón\n4.Brasil\n5.Alemania
+13/08/2025 - 01:16:53 [INFO] Mensaje de documento recibido en canal "doc.docx": accept_join|ddd,aaa|ManzanaManzanaholaquetal\ntodobien\n\nlista\:\nhopla\nllll\nooooooooo\nppppppppppp\n\nllllllllllll\nAquítienes15países\:\n\n1.España\n2.México\n3.Argentina\n4.Colombia\n5.Chile\n6.Perú\n7.Brasil\n8.Canadá\n9.EstadosUnidos\n10.Francia\n11.Alemania\n12.Italia\n13.China\n14.Japón\n15.AustraliaAquítienes5países\:\n\n1.España\n2.México\n3.Japón\n4.Brasil\n5.Alemania
+13/08/2025 - 01:16:53 [WARN] Tipo de mensaje no reconocido: accept_join|ddd,aaa|ManzanaManzanaholaquetal\ntodobien\n\nlista\:\nhopla\nllll\nooooooooo\nppppppppppp\n\nllllllllllll\nAquítienes15países\:\n\n1.España\n2.México\n3.Argentina\n4.Colombia\n5.Chile\n6.Perú\n7.Brasil\n8.Canadá\n9.EstadosUnidos\n10.Francia\n11.Alemania\n12.Italia\n13.China\n14.Japón\n15.AustraliaAquítienes5países\:\n\n1.España\n2.México\n3.Japón\n4.Brasil\n5.Alemania
+13/08/2025 - 01:16:53 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:16:53 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:16:53 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:16:58 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|aaa|DELETE:0:237-DELETE:238:90-"))]))
+13/08/2025 - 01:16:58 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|aaa|DELETE:0:237-DELETE:238:90-
+13/08/2025 - 01:16:58 [INFO] Mensaje de documento recibido en canal "doc.docx": update|aaa|DELETE:0:237-DELETE:238:90-
+13/08/2025 - 01:16:58 [INFO] Contenido del documento 'doc.docx' actualizado: DELETE:0:237-DELETE:238:90-
+13/08/2025 - 01:16:58 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:16:58 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:16:58 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:16:58 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|aaa|INSERT:1:o-"))]))
+13/08/2025 - 01:16:58 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|aaa|INSERT:1:o-
+13/08/2025 - 01:16:58 [INFO] Mensaje de documento recibido en canal "doc.docx": update|aaa|INSERT:1:o-
+13/08/2025 - 01:16:58 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:1:o-
+13/08/2025 - 01:16:58 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:16:58 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:16:58 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:16:58 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|aaa|INSERT:2:l-"))]))
+13/08/2025 - 01:16:58 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|aaa|INSERT:2:l-
+13/08/2025 - 01:16:58 [INFO] Mensaje de documento recibido en canal "doc.docx": update|aaa|INSERT:2:l-
+13/08/2025 - 01:16:58 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:2:l-
+13/08/2025 - 01:16:58 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:16:58 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:16:58 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:16:59 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|aaa|INSERT:3:a-"))]))
+13/08/2025 - 01:16:59 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|aaa|INSERT:3:a-
+13/08/2025 - 01:16:59 [INFO] Mensaje de documento recibido en canal "doc.docx": update|aaa|INSERT:3:a-
+13/08/2025 - 01:16:59 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:3:a-
+13/08/2025 - 01:16:59 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:16:59 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:16:59 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:16:59 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|aaa|INSERT:4:\\n-"))]))
+13/08/2025 - 01:16:59 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|aaa|INSERT:4:\n-
+13/08/2025 - 01:16:59 [INFO] Mensaje de documento recibido en canal "doc.docx": update|aaa|INSERT:4:\n-
+13/08/2025 - 01:16:59 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:4:\n-
+13/08/2025 - 01:16:59 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:16:59 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:16:59 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:17:12 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("login|ddd|ddd"))]))
+13/08/2025 - 01:17:12 [INFO] [MENSAJE DE CANAL DE CONTROL] login|ddd|ddd
+13/08/2025 - 01:17:12 [INFO] Login exitoso de usuario: ddd
+13/08/2025 - 01:17:12 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:17:12 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:17:12 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:17:12 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("successful_login|ddd"))]))
+13/08/2025 - 01:17:12 [INFO] [MENSAJE DE CANAL DE CONTROL] successful_login|ddd
+13/08/2025 - 01:17:12 [WARN] Tipo de mensaje de control no reconocido: successful_login|ddd
+13/08/2025 - 01:17:12 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:17:12 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:17:12 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:17:12 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("list_documents"))]))
+13/08/2025 - 01:17:12 [INFO] [MENSAJE DE CANAL DE CONTROL] list_documents
+13/08/2025 - 01:17:12 [INFO] Documentos presentes: doc.docx
+13/08/2025 - 01:17:12 [INFO] Enviando los documentos activos.
+13/08/2025 - 01:17:12 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:17:12 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:17:12 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:17:12 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("available_documents|doc.docx"))]))
+13/08/2025 - 01:17:12 [INFO] [MENSAJE DE CANAL DE CONTROL] available_documents|doc.docx
+13/08/2025 - 01:17:12 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:17:12 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:17:12 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:17:14 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("join|ddd"))]))
+13/08/2025 - 01:17:14 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: join|ddd
+13/08/2025 - 01:17:14 [INFO] Mensaje de documento recibido en canal "doc.docx": join|ddd
+13/08/2025 - 01:17:14 [INFO] Usuario 'ddd' quiere unirse al documento 'doc.docx'
+13/08/2025 - 01:17:14 [INFO] Usuario 'ddd' agregado al documento 'doc.docx'
+13/08/2025 - 01:17:14 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:17:14 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:17:14 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:17:15 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("accept_join|ddd,aaa|hola\\n"))]))
+13/08/2025 - 01:17:15 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: accept_join|ddd,aaa|hola\n
+13/08/2025 - 01:17:15 [INFO] Mensaje de documento recibido en canal "doc.docx": accept_join|ddd,aaa|hola\n
+13/08/2025 - 01:17:15 [WARN] Tipo de mensaje no reconocido: accept_join|ddd,aaa|hola\n
+13/08/2025 - 01:17:15 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:17:15 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:17:15 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:17:20 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|aaa|INSERT:5:c-"))]))
+13/08/2025 - 01:17:20 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|aaa|INSERT:5:c-
+13/08/2025 - 01:17:20 [INFO] Mensaje de documento recibido en canal "doc.docx": update|aaa|INSERT:5:c-
+13/08/2025 - 01:17:20 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:5:c-
+13/08/2025 - 01:17:20 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:17:20 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:17:20 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:17:20 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|aaa|INSERT:6:o-"))]))
+13/08/2025 - 01:17:20 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|aaa|INSERT:6:o-
+13/08/2025 - 01:17:20 [INFO] Mensaje de documento recibido en canal "doc.docx": update|aaa|INSERT:6:o-
+13/08/2025 - 01:17:20 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:6:o-
+13/08/2025 - 01:17:20 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:17:20 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:17:20 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:17:20 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|aaa|INSERT:7:m-"))]))
+13/08/2025 - 01:17:20 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|aaa|INSERT:7:m-
+13/08/2025 - 01:17:20 [INFO] Mensaje de documento recibido en canal "doc.docx": update|aaa|INSERT:7:m-
+13/08/2025 - 01:17:20 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:7:m-
+13/08/2025 - 01:17:20 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:17:20 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:17:20 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:17:21 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|aaa|INSERT:8:o-"))]))
+13/08/2025 - 01:17:21 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|aaa|INSERT:8:o-
+13/08/2025 - 01:17:21 [INFO] Mensaje de documento recibido en canal "doc.docx": update|aaa|INSERT:8:o-
+13/08/2025 - 01:17:21 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:8:o-
+13/08/2025 - 01:17:21 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:17:21 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:17:21 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:17:21 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|aaa|INSERT:9: -"))]))
+13/08/2025 - 01:17:21 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|aaa|INSERT:9: -
+13/08/2025 - 01:17:21 [INFO] Mensaje de documento recibido en canal "doc.docx": update|aaa|INSERT:9: -
+13/08/2025 - 01:17:21 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:9: -
+13/08/2025 - 01:17:21 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:17:21 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:17:21 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:17:21 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|aaa|INSERT:10:v-"))]))
+13/08/2025 - 01:17:21 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|aaa|INSERT:10:v-
+13/08/2025 - 01:17:21 [INFO] Mensaje de documento recibido en canal "doc.docx": update|aaa|INSERT:10:v-
+13/08/2025 - 01:17:21 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:10:v-
+13/08/2025 - 01:17:21 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:17:21 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:17:21 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:17:21 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|aaa|INSERT:11:a-"))]))
+13/08/2025 - 01:17:21 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|aaa|INSERT:11:a-
+13/08/2025 - 01:17:21 [INFO] Mensaje de documento recibido en canal "doc.docx": update|aaa|INSERT:11:a-
+13/08/2025 - 01:17:21 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:11:a-
+13/08/2025 - 01:17:21 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:17:21 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:17:21 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:18:55 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|aaa|INSERT:12:\\n-"))]))
+13/08/2025 - 01:18:55 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|aaa|INSERT:12:\n-
+13/08/2025 - 01:18:55 [INFO] Mensaje de documento recibido en canal "doc.docx": update|aaa|INSERT:12:\n-
+13/08/2025 - 01:18:55 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:12:\n-
+13/08/2025 - 01:18:55 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:18:55 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:18:55 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:18:57 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|aaa|INSERT:13:t-"))]))
+13/08/2025 - 01:18:57 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|aaa|INSERT:13:t-
+13/08/2025 - 01:18:57 [INFO] Mensaje de documento recibido en canal "doc.docx": update|aaa|INSERT:13:t-
+13/08/2025 - 01:18:57 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:13:t-
+13/08/2025 - 01:18:57 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:18:57 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:18:57 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:18:58 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|aaa|INSERT:14:o-"))]))
+13/08/2025 - 01:18:58 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|aaa|INSERT:14:o-
+13/08/2025 - 01:18:58 [INFO] Mensaje de documento recibido en canal "doc.docx": update|aaa|INSERT:14:o-
+13/08/2025 - 01:18:58 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:14:o-
+13/08/2025 - 01:18:58 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:18:58 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:18:58 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:18:58 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|aaa|INSERT:15:d-"))]))
+13/08/2025 - 01:18:58 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|aaa|INSERT:15:d-
+13/08/2025 - 01:18:58 [INFO] Mensaje de documento recibido en canal "doc.docx": update|aaa|INSERT:15:d-
+13/08/2025 - 01:18:58 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:15:d-
+13/08/2025 - 01:18:58 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:18:58 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:18:58 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:18:58 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|aaa|INSERT:16:o-"))]))
+13/08/2025 - 01:18:58 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|aaa|INSERT:16:o-
+13/08/2025 - 01:18:58 [INFO] Mensaje de documento recibido en canal "doc.docx": update|aaa|INSERT:16:o-
+13/08/2025 - 01:18:58 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:16:o-
+13/08/2025 - 01:18:58 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:18:58 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:18:58 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:18:58 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|aaa|INSERT:17: -"))]))
+13/08/2025 - 01:18:58 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|aaa|INSERT:17: -
+13/08/2025 - 01:18:58 [INFO] Mensaje de documento recibido en canal "doc.docx": update|aaa|INSERT:17: -
+13/08/2025 - 01:18:58 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:17: -
+13/08/2025 - 01:18:58 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:18:58 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:18:58 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:18:59 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|aaa|INSERT:18:b-"))]))
+13/08/2025 - 01:18:59 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|aaa|INSERT:18:b-
+13/08/2025 - 01:18:59 [INFO] Mensaje de documento recibido en canal "doc.docx": update|aaa|INSERT:18:b-
+13/08/2025 - 01:18:59 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:18:b-
+13/08/2025 - 01:18:59 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:18:59 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:18:59 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:18:59 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|aaa|INSERT:19:i-"))]))
+13/08/2025 - 01:18:59 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|aaa|INSERT:19:i-
+13/08/2025 - 01:18:59 [INFO] Mensaje de documento recibido en canal "doc.docx": update|aaa|INSERT:19:i-
+13/08/2025 - 01:18:59 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:19:i-
+13/08/2025 - 01:18:59 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:18:59 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:18:59 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:19:00 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|aaa|INSERT:20:e-"))]))
+13/08/2025 - 01:19:00 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|aaa|INSERT:20:e-
+13/08/2025 - 01:19:00 [INFO] Mensaje de documento recibido en canal "doc.docx": update|aaa|INSERT:20:e-
+13/08/2025 - 01:19:00 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:20:e-
+13/08/2025 - 01:19:00 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:19:00 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:19:00 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:19:00 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|aaa|INSERT:21:nb-"))]))
+13/08/2025 - 01:19:00 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|aaa|INSERT:21:nb-
+13/08/2025 - 01:19:00 [INFO] Mensaje de documento recibido en canal "doc.docx": update|aaa|INSERT:21:nb-
+13/08/2025 - 01:19:00 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:21:nb-
+13/08/2025 - 01:19:00 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:19:00 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:19:00 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:19:04 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|ddd|INSERT:23:\\n-"))]))
+13/08/2025 - 01:19:04 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|ddd|INSERT:23:\n-
+13/08/2025 - 01:19:04 [INFO] Mensaje de documento recibido en canal "doc.docx": update|ddd|INSERT:23:\n-
+13/08/2025 - 01:19:04 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:23:\n-
+13/08/2025 - 01:19:04 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:19:04 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:19:04 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:19:05 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|ddd|INSERT:24:o-"))]))
+13/08/2025 - 01:19:05 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|ddd|INSERT:24:o-
+13/08/2025 - 01:19:05 [INFO] Mensaje de documento recibido en canal "doc.docx": update|ddd|INSERT:24:o-
+13/08/2025 - 01:19:05 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:24:o-
+13/08/2025 - 01:19:05 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:19:05 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:19:05 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:19:06 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|ddd|INSERT:24:o-"))]))
+13/08/2025 - 01:19:06 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|ddd|INSERT:24:o-
+13/08/2025 - 01:19:06 [INFO] Mensaje de documento recibido en canal "doc.docx": update|ddd|INSERT:24:o-
+13/08/2025 - 01:19:06 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:24:o-
+13/08/2025 - 01:19:06 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:19:06 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:19:06 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:19:06 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|ddd|INSERT:24:o-"))]))
+13/08/2025 - 01:19:06 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|ddd|INSERT:24:o-
+13/08/2025 - 01:19:06 [INFO] Mensaje de documento recibido en canal "doc.docx": update|ddd|INSERT:24:o-
+13/08/2025 - 01:19:06 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:24:o-
+13/08/2025 - 01:19:06 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:19:06 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:19:06 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:19:06 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|ddd|INSERT:24:o-"))]))
+13/08/2025 - 01:19:06 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|ddd|INSERT:24:o-
+13/08/2025 - 01:19:06 [INFO] Mensaje de documento recibido en canal "doc.docx": update|ddd|INSERT:24:o-
+13/08/2025 - 01:19:06 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:24:o-
+13/08/2025 - 01:19:06 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:19:06 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:19:06 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:19:06 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|ddd|INSERT:24:o-"))]))
+13/08/2025 - 01:19:06 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|ddd|INSERT:24:o-
+13/08/2025 - 01:19:06 [INFO] Mensaje de documento recibido en canal "doc.docx": update|ddd|INSERT:24:o-
+13/08/2025 - 01:19:06 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:24:o-
+13/08/2025 - 01:19:06 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:19:06 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:19:06 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:19:10 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("exit|aaa"))]))
+13/08/2025 - 01:19:10 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: exit|aaa
+13/08/2025 - 01:19:10 [INFO] Mensaje de documento recibido en canal "doc.docx": exit|aaa
+13/08/2025 - 01:19:10 [INFO] Usuario 'aaa' salio del documento 'doc.docx'
+13/08/2025 - 01:19:10 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:19:10 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:19:10 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:19:10 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("active_document_users|ddd"))]))
+13/08/2025 - 01:19:10 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: active_document_users|ddd
+13/08/2025 - 01:19:10 [INFO] Mensaje de documento recibido en canal "doc.docx": active_document_users|ddd
+13/08/2025 - 01:19:10 [WARN] Tipo de mensaje no reconocido: active_document_users|ddd
+13/08/2025 - 01:19:10 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:19:10 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:19:10 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:19:14 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("join|aaa"))]))
+13/08/2025 - 01:19:14 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: join|aaa
+13/08/2025 - 01:19:14 [INFO] Mensaje de documento recibido en canal "doc.docx": join|aaa
+13/08/2025 - 01:19:14 [INFO] Usuario 'aaa' quiere unirse al documento 'doc.docx'
+13/08/2025 - 01:19:14 [INFO] Usuario 'aaa' agregado al documento 'doc.docx'
+13/08/2025 - 01:19:14 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:19:14 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:19:14 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:19:14 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("accept_join|ddd,aaa|hola\\ncomo va\\ntodo bienb\\nooooo"))]))
+13/08/2025 - 01:19:14 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: accept_join|ddd,aaa|hola\ncomo va\ntodo bienb\nooooo
+13/08/2025 - 01:19:14 [INFO] Mensaje de documento recibido en canal "doc.docx": accept_join|ddd,aaa|hola\ncomo va\ntodo bienb\nooooo
+13/08/2025 - 01:19:14 [WARN] Tipo de mensaje no reconocido: accept_join|ddd,aaa|hola\ncomo va\ntodo bienb\nooooo
+13/08/2025 - 01:19:14 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:19:14 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:19:14 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:19:28 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("exit|ddd"))]))
+13/08/2025 - 01:19:28 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: exit|ddd
+13/08/2025 - 01:19:28 [INFO] Mensaje de documento recibido en canal "doc.docx": exit|ddd
+13/08/2025 - 01:19:28 [INFO] Usuario 'ddd' salio del documento 'doc.docx'
+13/08/2025 - 01:19:28 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:19:28 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:19:28 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:19:28 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("active_document_users|aaa"))]))
+13/08/2025 - 01:19:28 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: active_document_users|aaa
+13/08/2025 - 01:19:28 [INFO] Mensaje de documento recibido en canal "doc.docx": active_document_users|aaa
+13/08/2025 - 01:19:28 [WARN] Tipo de mensaje no reconocido: active_document_users|aaa
+13/08/2025 - 01:19:28 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:19:28 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:19:28 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:19:32 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("join|ddd"))]))
+13/08/2025 - 01:19:32 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: join|ddd
+13/08/2025 - 01:19:32 [INFO] Mensaje de documento recibido en canal "doc.docx": join|ddd
+13/08/2025 - 01:19:32 [INFO] Usuario 'ddd' quiere unirse al documento 'doc.docx'
+13/08/2025 - 01:19:32 [INFO] Usuario 'ddd' agregado al documento 'doc.docx'
+13/08/2025 - 01:19:32 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:19:32 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:19:32 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:19:32 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("accept_join|aaa,ddd|hola\\ncomo va\\ntodo bienb\\nooooo"))]))
+13/08/2025 - 01:19:32 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: accept_join|aaa,ddd|hola\ncomo va\ntodo bienb\nooooo
+13/08/2025 - 01:19:32 [INFO] Mensaje de documento recibido en canal "doc.docx": accept_join|aaa,ddd|hola\ncomo va\ntodo bienb\nooooo
+13/08/2025 - 01:19:32 [WARN] Tipo de mensaje no reconocido: accept_join|aaa,ddd|hola\ncomo va\ntodo bienb\nooooo
+13/08/2025 - 01:19:32 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:19:32 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:19:32 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:19:38 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|ddd|INSERT:29:\\n-"))]))
+13/08/2025 - 01:19:38 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|ddd|INSERT:29:\n-
+13/08/2025 - 01:19:38 [INFO] Mensaje de documento recibido en canal "doc.docx": update|ddd|INSERT:29:\n-
+13/08/2025 - 01:19:38 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:29:\n-
+13/08/2025 - 01:19:38 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:19:38 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:19:38 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:19:39 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|ddd|INSERT:30:l-"))]))
+13/08/2025 - 01:19:39 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|ddd|INSERT:30:l-
+13/08/2025 - 01:19:39 [INFO] Mensaje de documento recibido en canal "doc.docx": update|ddd|INSERT:30:l-
+13/08/2025 - 01:19:39 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:30:l-
+13/08/2025 - 01:19:39 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:19:39 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:19:39 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:19:39 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|ddd|INSERT:31:o-"))]))
+13/08/2025 - 01:19:39 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|ddd|INSERT:31:o-
+13/08/2025 - 01:19:39 [INFO] Mensaje de documento recibido en canal "doc.docx": update|ddd|INSERT:31:o-
+13/08/2025 - 01:19:39 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:31:o-
+13/08/2025 - 01:19:39 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:19:39 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:19:39 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:19:40 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|ddd|INSERT:32:s-"))]))
+13/08/2025 - 01:19:40 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|ddd|INSERT:32:s-
+13/08/2025 - 01:19:40 [INFO] Mensaje de documento recibido en canal "doc.docx": update|ddd|INSERT:32:s-
+13/08/2025 - 01:19:40 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:32:s-
+13/08/2025 - 01:19:40 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:19:40 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:19:40 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:19:40 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|ddd|INSERT:33: -"))]))
+13/08/2025 - 01:19:40 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|ddd|INSERT:33: -
+13/08/2025 - 01:19:40 [INFO] Mensaje de documento recibido en canal "doc.docx": update|ddd|INSERT:33: -
+13/08/2025 - 01:19:40 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:33: -
+13/08/2025 - 01:19:40 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:19:40 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:19:40 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:19:44 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|ddd|INSERT:34:v-"))]))
+13/08/2025 - 01:19:44 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|ddd|INSERT:34:v-
+13/08/2025 - 01:19:44 [INFO] Mensaje de documento recibido en canal "doc.docx": update|ddd|INSERT:34:v-
+13/08/2025 - 01:19:44 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:34:v-
+13/08/2025 - 01:19:44 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:19:44 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:19:44 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:19:44 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|ddd|INSERT:35:a-"))]))
+13/08/2025 - 01:19:44 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|ddd|INSERT:35:a-
+13/08/2025 - 01:19:44 [INFO] Mensaje de documento recibido en canal "doc.docx": update|ddd|INSERT:35:a-
+13/08/2025 - 01:19:44 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:35:a-
+13/08/2025 - 01:19:44 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:19:44 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:19:44 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:19:44 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|ddd|INSERT:36:s-"))]))
+13/08/2025 - 01:19:44 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|ddd|INSERT:36:s-
+13/08/2025 - 01:19:44 [INFO] Mensaje de documento recibido en canal "doc.docx": update|ddd|INSERT:36:s-
+13/08/2025 - 01:19:44 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:36:s-
+13/08/2025 - 01:19:44 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:19:44 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:19:44 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:19:45 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|ddd|INSERT:37:o-"))]))
+13/08/2025 - 01:19:45 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|ddd|INSERT:37:o-
+13/08/2025 - 01:19:45 [INFO] Mensaje de documento recibido en canal "doc.docx": update|ddd|INSERT:37:o-
+13/08/2025 - 01:19:45 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:37:o-
+13/08/2025 - 01:19:45 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:19:45 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:19:45 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:19:45 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|ddd|INSERT:38:s-"))]))
+13/08/2025 - 01:19:45 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|ddd|INSERT:38:s-
+13/08/2025 - 01:19:45 [INFO] Mensaje de documento recibido en canal "doc.docx": update|ddd|INSERT:38:s-
+13/08/2025 - 01:19:45 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:38:s-
+13/08/2025 - 01:19:45 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:19:45 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:19:45 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:20:13 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|ai_microservice|INSERT:39:Ecuador"))]))
+13/08/2025 - 01:20:13 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|ai_microservice|INSERT:39:Ecuador
+13/08/2025 - 01:20:13 [INFO] Mensaje de documento recibido en canal "doc.docx": update|ai_microservice|INSERT:39:Ecuador
+13/08/2025 - 01:20:13 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:39:Ecuador
+13/08/2025 - 01:20:13 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:20:13 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:20:13 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:20:15 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|ai_microservice|INSERT:39:Aquí tienes una\\:\\n\\n**Cada amanecer es una nueva oportunidad para ser quien quieres ser y alcanzar lo que sueñas. Deja atrás el miedo, confía en tu fuerza interior y da ese paso valiente. ¡El mundo espera por tu brillo!**"))]))
+13/08/2025 - 01:20:15 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|ai_microservice|INSERT:39:Aquí tienes una\:\n\n**Cada amanecer es una nueva oportunidad para ser quien quieres ser y alcanzar lo que sueñas. Deja atrás el miedo, confía en tu fuerza interior y da ese paso valiente. ¡El mundo espera por tu brillo!**
+13/08/2025 - 01:20:15 [INFO] Mensaje de documento recibido en canal "doc.docx": update|ai_microservice|INSERT:39:Aquí tienes una\:\n\n**Cada amanecer es una nueva oportunidad para ser quien quieres ser y alcanzar lo que sueñas. Deja atrás el miedo, confía en tu fuerza interior y da ese paso valiente. ¡El mundo espera por tu brillo!**
+13/08/2025 - 01:20:15 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:39:Aquí tienes una\:\n\n**Cada amanecer es una nueva oportunidad para ser quien quieres ser y alcanzar lo que sueñas. Deja atrás el miedo, confía en tu fuerza interior y da ese paso valiente. ¡El mundo espera por tu brillo!**
+13/08/2025 - 01:20:15 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:20:15 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:20:15 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:20:44 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("exit|aaa"))]))
+13/08/2025 - 01:20:44 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: exit|aaa
+13/08/2025 - 01:20:44 [INFO] Mensaje de documento recibido en canal "doc.docx": exit|aaa
+13/08/2025 - 01:20:44 [INFO] Usuario 'aaa' salio del documento 'doc.docx'
+13/08/2025 - 01:20:44 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:20:44 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:20:44 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:20:44 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("active_document_users|ddd"))]))
+13/08/2025 - 01:20:44 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: active_document_users|ddd
+13/08/2025 - 01:20:44 [INFO] Mensaje de documento recibido en canal "doc.docx": active_document_users|ddd
+13/08/2025 - 01:20:44 [WARN] Tipo de mensaje no reconocido: active_document_users|ddd
+13/08/2025 - 01:20:44 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:20:44 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:20:44 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:20:49 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("join|aaa"))]))
+13/08/2025 - 01:20:49 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: join|aaa
+13/08/2025 - 01:20:49 [INFO] Mensaje de documento recibido en canal "doc.docx": join|aaa
+13/08/2025 - 01:20:49 [INFO] Usuario 'aaa' quiere unirse al documento 'doc.docx'
+13/08/2025 - 01:20:49 [INFO] Usuario 'aaa' agregado al documento 'doc.docx'
+13/08/2025 - 01:20:49 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:20:49 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:20:49 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:20:49 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("accept_join|ddd,aaa|hola\\ncomo va\\ntodo bienb\\nooooo\\nlos vasosAquí tienes una\\:\\n\\n**Cada amanecer es una nueva oportunidad para ser quien quieres ser y alcanzar lo que sueñas. Deja atrás el miedo, confía en tu fuerza interior y da ese paso valiente. ¡El mundo espera por tu brillo!**Ecuador"))]))
+13/08/2025 - 01:20:49 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: accept_join|ddd,aaa|hola\ncomo va\ntodo bienb\nooooo\nlos vasosAquí tienes una\:\n\n**Cada amanecer es una nueva oportunidad para ser quien quieres ser y alcanzar lo que sueñas. Deja atrás el miedo, confía en tu fuerza interior y da ese paso valiente. ¡El mundo espera por tu brillo!**Ecuador
+13/08/2025 - 01:20:49 [INFO] Mensaje de documento recibido en canal "doc.docx": accept_join|ddd,aaa|hola\ncomo va\ntodo bienb\nooooo\nlos vasosAquí tienes una\:\n\n**Cada amanecer es una nueva oportunidad para ser quien quieres ser y alcanzar lo que sueñas. Deja atrás el miedo, confía en tu fuerza interior y da ese paso valiente. ¡El mundo espera por tu brillo!**Ecuador
+13/08/2025 - 01:20:49 [WARN] Tipo de mensaje no reconocido: accept_join|ddd,aaa|hola\ncomo va\ntodo bienb\nooooo\nlos vasosAquí tienes una\:\n\n**Cada amanecer es una nueva oportunidad para ser quien quieres ser y alcanzar lo que sueñas. Deja atrás el miedo, confía en tu fuerza interior y da ese paso valiente. ¡El mundo espera por tu brillo!**Ecuador
+13/08/2025 - 01:20:49 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:20:49 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:20:49 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:24:48 [INFO] Suscribiendo al canal: doc.docx
+13/08/2025 - 01:24:48 [INFO] Respuesta de subscribe: Array(Some([BulkString(Some("subscribe")), BulkString(Some("doc.docx")), BulkString(Some("1"))]))
+13/08/2025 - 01:24:48 [INFO] Iniciando thread de PUB/SUB
+13/08/2025 - 01:24:48 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:24:48 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:24:48 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:24:48 [INFO] Respuesta recibida: Array(Some([BulkString(Some("subscribe")), BulkString(Some("control_channel")), BulkString(Some("2"))]))
+13/08/2025 - 01:24:48 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:24:48 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:24:48 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:26:17 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("login|aaa|aaa"))]))
+13/08/2025 - 01:26:17 [INFO] [MENSAJE DE CANAL DE CONTROL] login|aaa|aaa
+13/08/2025 - 01:26:17 [INFO] Login exitoso de usuario: aaa
+13/08/2025 - 01:26:17 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:26:17 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:26:17 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:26:17 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("successful_login|aaa"))]))
+13/08/2025 - 01:26:17 [INFO] [MENSAJE DE CANAL DE CONTROL] successful_login|aaa
+13/08/2025 - 01:26:17 [WARN] Tipo de mensaje de control no reconocido: successful_login|aaa
+13/08/2025 - 01:26:17 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:26:17 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:26:17 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:26:18 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("list_documents"))]))
+13/08/2025 - 01:26:18 [INFO] [MENSAJE DE CANAL DE CONTROL] list_documents
+13/08/2025 - 01:26:18 [INFO] Documentos presentes: doc.docx
+13/08/2025 - 01:26:18 [INFO] Enviando los documentos activos.
+13/08/2025 - 01:26:18 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:26:18 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:26:18 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:26:18 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("available_documents|doc.docx"))]))
+13/08/2025 - 01:26:18 [INFO] [MENSAJE DE CANAL DE CONTROL] available_documents|doc.docx
+13/08/2025 - 01:26:18 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:26:18 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:26:18 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:26:29 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("login|ddd|ddd"))]))
+13/08/2025 - 01:26:29 [INFO] [MENSAJE DE CANAL DE CONTROL] login|ddd|ddd
+13/08/2025 - 01:26:29 [INFO] Login exitoso de usuario: ddd
+13/08/2025 - 01:26:29 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:26:29 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:26:29 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:26:29 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("successful_login|ddd"))]))
+13/08/2025 - 01:26:29 [INFO] [MENSAJE DE CANAL DE CONTROL] successful_login|ddd
+13/08/2025 - 01:26:29 [WARN] Tipo de mensaje de control no reconocido: successful_login|ddd
+13/08/2025 - 01:26:29 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:26:29 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:26:29 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:26:29 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("list_documents"))]))
+13/08/2025 - 01:26:29 [INFO] [MENSAJE DE CANAL DE CONTROL] list_documents
+13/08/2025 - 01:26:29 [INFO] Documentos presentes: doc.docx
+13/08/2025 - 01:26:29 [INFO] Enviando los documentos activos.
+13/08/2025 - 01:26:29 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:26:29 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:26:29 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:26:29 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("available_documents|doc.docx"))]))
+13/08/2025 - 01:26:29 [INFO] [MENSAJE DE CANAL DE CONTROL] available_documents|doc.docx
+13/08/2025 - 01:26:29 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:26:29 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:26:29 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:26:32 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("join|ddd"))]))
+13/08/2025 - 01:26:32 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: join|ddd
+13/08/2025 - 01:26:32 [INFO] Mensaje de documento recibido en canal "doc.docx": join|ddd
+13/08/2025 - 01:26:32 [INFO] Usuario 'ddd' quiere unirse al documento 'doc.docx'
+13/08/2025 - 01:26:32 [INFO] Usuario 'ddd' agregado al documento 'doc.docx'
+13/08/2025 - 01:26:32 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:26:32 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:26:32 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:26:32 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("accept_join|aaa,ddd|hola\\ncomova\\ntodobienb\\nooooo\\nlosvasosAquítienesuna\\:\\n\\n**Cadaamaneceresunanuevaoportunidadparaserquienquieresseryalcanzarloquesueñas.Dejaatráselmiedo,confíaentufuerzainteriorydaesepasovaliente.¡Elmundoesperaportubrillo!**Ecuador"))]))
+13/08/2025 - 01:26:32 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: accept_join|aaa,ddd|hola\ncomova\ntodobienb\nooooo\nlosvasosAquítienesuna\:\n\n**Cadaamaneceresunanuevaoportunidadparaserquienquieresseryalcanzarloquesueñas.Dejaatráselmiedo,confíaentufuerzainteriorydaesepasovaliente.¡Elmundoesperaportubrillo!**Ecuador
+13/08/2025 - 01:26:32 [INFO] Mensaje de documento recibido en canal "doc.docx": accept_join|aaa,ddd|hola\ncomova\ntodobienb\nooooo\nlosvasosAquítienesuna\:\n\n**Cadaamaneceresunanuevaoportunidadparaserquienquieresseryalcanzarloquesueñas.Dejaatráselmiedo,confíaentufuerzainteriorydaesepasovaliente.¡Elmundoesperaportubrillo!**Ecuador
+13/08/2025 - 01:26:32 [WARN] Tipo de mensaje no reconocido: accept_join|aaa,ddd|hola\ncomova\ntodobienb\nooooo\nlosvasosAquítienesuna\:\n\n**Cadaamaneceresunanuevaoportunidadparaserquienquieresseryalcanzarloquesueñas.Dejaatráselmiedo,confíaentufuerzainteriorydaesepasovaliente.¡Elmundoesperaportubrillo!**Ecuador
+13/08/2025 - 01:26:32 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:26:32 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:26:32 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:26:35 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("join|aaa"))]))
+13/08/2025 - 01:26:35 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: join|aaa
+13/08/2025 - 01:26:35 [INFO] Mensaje de documento recibido en canal "doc.docx": join|aaa
+13/08/2025 - 01:26:35 [INFO] Usuario 'aaa' quiere unirse al documento 'doc.docx'
+13/08/2025 - 01:26:35 [INFO] Usuario 'aaa' agregado al documento 'doc.docx'
+13/08/2025 - 01:26:35 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:26:35 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:26:35 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:26:35 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("accept_join|aaa,ddd|hola\\ncomova\\ntodobienb\\nooooo\\nlosvasosAquítienesuna\\:\\n\\n**Cadaamaneceresunanuevaoportunidadparaserquienquieresseryalcanzarloquesueñas.Dejaatráselmiedo,confíaentufuerzainteriorydaesepasovaliente.¡Elmundoesperaportubrillo!**Ecuador"))]))
+13/08/2025 - 01:26:35 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: accept_join|aaa,ddd|hola\ncomova\ntodobienb\nooooo\nlosvasosAquítienesuna\:\n\n**Cadaamaneceresunanuevaoportunidadparaserquienquieresseryalcanzarloquesueñas.Dejaatráselmiedo,confíaentufuerzainteriorydaesepasovaliente.¡Elmundoesperaportubrillo!**Ecuador
+13/08/2025 - 01:26:35 [INFO] Mensaje de documento recibido en canal "doc.docx": accept_join|aaa,ddd|hola\ncomova\ntodobienb\nooooo\nlosvasosAquítienesuna\:\n\n**Cadaamaneceresunanuevaoportunidadparaserquienquieresseryalcanzarloquesueñas.Dejaatráselmiedo,confíaentufuerzainteriorydaesepasovaliente.¡Elmundoesperaportubrillo!**Ecuador
+13/08/2025 - 01:26:35 [WARN] Tipo de mensaje no reconocido: accept_join|aaa,ddd|hola\ncomova\ntodobienb\nooooo\nlosvasosAquítienesuna\:\n\n**Cadaamaneceresunanuevaoportunidadparaserquienquieresseryalcanzarloquesueñas.Dejaatráselmiedo,confíaentufuerzainteriorydaesepasovaliente.¡Elmundoesperaportubrillo!**Ecuador
+13/08/2025 - 01:26:35 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:26:35 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:26:35 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:26:48 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|ddd|INSERT:225:\\n-"))]))
+13/08/2025 - 01:26:48 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|ddd|INSERT:225:\n-
+13/08/2025 - 01:26:48 [INFO] Mensaje de documento recibido en canal "doc.docx": update|ddd|INSERT:225:\n-
+13/08/2025 - 01:26:48 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:225:\n-
+13/08/2025 - 01:26:48 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:26:48 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:26:48 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:26:48 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|ddd|INSERT:225:\\n-"))]))
+13/08/2025 - 01:26:48 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|ddd|INSERT:225:\n-
+13/08/2025 - 01:26:48 [INFO] Mensaje de documento recibido en canal "doc.docx": update|ddd|INSERT:225:\n-
+13/08/2025 - 01:26:48 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:225:\n-
+13/08/2025 - 01:26:48 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:26:48 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:26:48 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:26:49 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|ddd|INSERT:227:k-"))]))
+13/08/2025 - 01:26:49 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|ddd|INSERT:227:k-
+13/08/2025 - 01:26:49 [INFO] Mensaje de documento recibido en canal "doc.docx": update|ddd|INSERT:227:k-
+13/08/2025 - 01:26:49 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:227:k-
+13/08/2025 - 01:26:49 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:26:49 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:26:49 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:26:49 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|ddd|INSERT:228:o-"))]))
+13/08/2025 - 01:26:49 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|ddd|INSERT:228:o-
+13/08/2025 - 01:26:49 [INFO] Mensaje de documento recibido en canal "doc.docx": update|ddd|INSERT:228:o-
+13/08/2025 - 01:26:49 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:228:o-
+13/08/2025 - 01:26:49 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:26:49 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:26:49 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:26:50 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|ddd|INSERT:229:l-"))]))
+13/08/2025 - 01:26:50 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|ddd|INSERT:229:l-
+13/08/2025 - 01:26:50 [INFO] Mensaje de documento recibido en canal "doc.docx": update|ddd|INSERT:229:l-
+13/08/2025 - 01:26:50 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:229:l-
+13/08/2025 - 01:26:50 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:26:50 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:26:50 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:26:50 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|ddd|INSERT:229:l-"))]))
+13/08/2025 - 01:26:50 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|ddd|INSERT:229:l-
+13/08/2025 - 01:26:50 [INFO] Mensaje de documento recibido en canal "doc.docx": update|ddd|INSERT:229:l-
+13/08/2025 - 01:26:50 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:229:l-
+13/08/2025 - 01:26:50 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:26:50 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:26:50 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:26:51 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("doc.docx")), BulkString(Some("update|ddd|INSERT:231:k-"))]))
+13/08/2025 - 01:26:51 [INFO] [MENSAJE DE DOCUMENTO] Canal: doc.docx, Contenido: update|ddd|INSERT:231:k-
+13/08/2025 - 01:26:51 [INFO] Mensaje de documento recibido en canal "doc.docx": update|ddd|INSERT:231:k-
+13/08/2025 - 01:26:51 [INFO] Contenido del documento 'doc.docx' actualizado: INSERT:231:k-
+13/08/2025 - 01:26:51 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:26:51 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:26:51 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:27:06 [INFO] Respuesta recibida: Array(Some([BulkString(Some("subscribe")), BulkString(Some("doc.docx")), BulkString(Some("1"))]))
+13/08/2025 - 01:27:06 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:27:06 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:27:06 [INFO] libero lock receptor de canales start pubsub thread
+13/08/2025 - 01:27:06 [INFO] Respuesta recibida: Array(Some([BulkString(Some("subscribe")), BulkString(Some("control_channel")), BulkString(Some("2"))]))
+13/08/2025 - 01:27:06 [INFO] Esperando mensajes en el canal de control...
+13/08/2025 - 01:27:06 [INFO] lock receptor de canales start pubsub thread
+13/08/2025 - 01:27:06 [INFO] libero lock receptor de canales start pubsub thread

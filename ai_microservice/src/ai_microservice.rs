@@ -32,7 +32,7 @@ impl AIMicroservice {
         let addresses: Vec<String> = ADDRESSES.iter().map(|s| s.to_string()).collect();
         let router_logger = Logger::new(ROUTER_LOG_FILE)
             .ok_or("Error al crear el logger para el router")?;
-        let (mut router, channels_receiver) = RedisRouter::new(addresses, true, router_logger)?; // devuelve None si falla
+        let (mut router, channels_receiver) = RedisRouter::new(addresses, true, router_logger.get_log_channel())?; // devuelve None si falla
 
         router
             .subscribe_to_channel_without_response(AI_CHANNEL_NAME)

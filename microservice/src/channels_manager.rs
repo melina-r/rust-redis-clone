@@ -5,19 +5,16 @@ use client::client::Client;
 
 use protocol::resp_value::RespValue;
 use std::io::Read;
-use std::net::Shutdown;
 use std::sync::mpsc::{Sender, Receiver};
-use std::thread::{self, sleep};
+use std::thread::{self};
 
 use crate::{log_error, log_info};
-use crate::logs::logger::{self, Logger};
 
 pub struct ChannelsManager {
     pub client: Client,
     subscribed_channels: Vec<String>,
     pub cluster_ips: Vec<String>,
     agent_sender: Sender<Vec<u8>>,
-    current_ip: String,
     logger: Sender<Vec<u8>>,
 }
 
@@ -38,7 +35,6 @@ impl ChannelsManager {
             subscribed_channels: Vec::new(),
             cluster_ips,
             agent_sender,
-            current_ip: address,
             logger,
         };
 
@@ -75,6 +71,7 @@ impl ChannelsManager {
     }
 
     fn start_listening_to_channels(&mut self) -> Result<(), String> {
+        log_info!(self.logger, "Iniciando escucha de canales");
         //esta es la funcion propia de RedisRouter que se encarga de escuchar los canales
         let sender = self.agent_sender.clone();
         let mut stream = self.get_channels_stream(); // Obtenés el stream del Client
@@ -85,6 +82,7 @@ impl ChannelsManager {
                 let mut data = [0; 2048];
                 match stream.read(&mut data) {
                     Ok(0) => {
+                        log_error!(logger_ref, "Stream cerrado, finalizando thread de canales");
                         let _ = sender.send(vec![]); // Enviar un mensaje vacío para indicar cierre
                         break;
                     }

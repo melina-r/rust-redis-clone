@@ -6,7 +6,7 @@ use std::{
 
 use protocol::{parser::Parser, resp_value::RespValue};
 
-use crate::{logs::logger, pubsub_handlers::control_channel_handler};
+use crate::{pubsub_handlers::control_channel_handler};
 use crate::pubsub_handlers::documents_channel_handler;
 use crate::utils::{CONTROL_CHANNEL_NAME, LOG_PERSISTENCE_FILE, LOG_PUBSUB_FILE, ROUTER_LOG};
 use crate::{
@@ -36,11 +36,11 @@ impl Microservice {
     pub fn new() -> Result<Microservice, String> {
         println!("Iniciando microservicio...");
         let addresses: Vec<String> = ADDRESSES.iter().map(|s| s.to_string()).collect();
-        
-        
+
+
         let redis_logger = Logger::new(ROUTER_LOG)
             .ok_or("Error al crear el logger para redis router")?;
-        
+
         let (mut router, channels_receiver) = RedisRouter::new(addresses, true, redis_logger.get_log_channel())?; // devuelve None si falla
 
         let files = Arc::new(Mutex::new(HashMap::new()));
@@ -114,6 +114,7 @@ impl Microservice {
                 log_info!(logger, "Esperando mensajes en el canal de control...");
 
                 let message_result = {
+                    log_info!(logger, "lock receptor de canales start pubsub thread");
                     let receiver_guard = match channels_receiver.lock() {
                         Ok(guard) => guard,
                         Err(e) => {
@@ -121,6 +122,7 @@ impl Microservice {
                             continue;
                         }
                     };
+                    log_info!(logger, "libero lock receptor de canales start pubsub thread");
                     receiver_guard.recv()
                 };
 

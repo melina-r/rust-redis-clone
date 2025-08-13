@@ -4,7 +4,7 @@ use std::sync::{Arc, Mutex};
 
 use protocol::resp_value::RespValue;
 
-use crate::{channels_manager::ChannelsManager, cluster_node::ClusterNode, log_error, log_info, logs::logger::Logger, redis_router_error::RedisRouterError};
+use crate::{channels_manager::ChannelsManager, cluster_node::ClusterNode, log_error, log_info, redis_router_error::RedisRouterError};
 
 pub struct RedisRouter {
     pub channels_manager: Arc<Mutex<ChannelsManager>>,
@@ -17,8 +17,6 @@ pub struct RedisRouter {
     logger: Sender<Vec<u8>>,
 }
 
-//const ADDR_NODE_1: &str = "172.28.0.10:6379";
-const ADDR_NODE_1: &str = "127.0.0.1:6379";
 
 
 impl RedisRouter {
@@ -49,7 +47,7 @@ impl RedisRouter {
             agent_sender,
             channels_manager_receiver,
             intra,
-            logger: logger
+            logger
         };
 
 
@@ -109,6 +107,7 @@ impl RedisRouter {
                 let message_result = {
                     log_info!(logger_clone, "Haciendo lock para aguardar proximo mensaje");
                     let receiver_guard = channels_manager_receiver.lock().unwrap();
+                    log_info!(logger_clone, "Lock obtenido para aguardar proximo mensaje, esperando mensaje");
                     receiver_guard.recv()
                 };
 
@@ -119,15 +118,34 @@ impl RedisRouter {
                             {
                                 log_info!(logger_clone, "Haciendo lock para reconectar con channels por data empty");
                                 let _ = channels_manager_mutex.lock().unwrap().reconnect_channels();
+                                log_info!(logger_clone, "Reconexión con channels completa");
+
+                                if let Ok(rx) = channels_manager_receiver.lock() {
+                                    while let Ok(d) = rx.try_recv() {
+                                        if !d.is_empty() {
+                                            let _ = sender.send(d);
+                                        }
+                                    }
+                                }
                             }
                         } else {
                             let _ = sender.send(data);
+                            log_info!(logger_clone, "Mensaje recibido y enviado al agente");
                         }
                     }
                     Err(_) => {
                         {
                             log_info!(logger_clone, "Haciendo lock para reconectar con channels por error");
                             let _ = channels_manager_mutex.lock().unwrap().reconnect_channels();
+                            log_info!(logger_clone, "Reconexión con channels completa");
+
+                            if let Ok(rx) = channels_manager_receiver.lock() {
+                                while let Ok(d) = rx.try_recv() {
+                                    if !d.is_empty() {
+                                        let _ = sender.send(d);
+                                    }
+                                }
+                            }
                         }
                     }
 
@@ -142,7 +160,7 @@ impl RedisRouter {
 
     pub fn send_command_message(&mut self, message: &str) -> Result<RespValue, RedisRouterError> {
         log_info!(self.logger, "Enviando comando: {}", message);
-        
+
         match self.get_current_node() {
             Ok(node) => match node.send_command(message) {
                 Ok(resp) => match &resp {
@@ -174,7 +192,6 @@ impl RedisRouter {
     }
 
     pub fn subscribe_to_channel(&mut self, channel: &str) -> Result<RespValue, String> {
-        log_info!(self.logger.clone(), "Haciendo lock de subscribe_to_channel");
         self.channels_manager
             .lock()
             .unwrap()
@@ -183,7 +200,6 @@ impl RedisRouter {
     }
 
     pub fn subscribe_to_channel_without_response(&mut self, channel: &str) -> Result<(), String> {
-        log_info!(self.logger.clone(), "Haciendo lock de subscribe_to_channel_without_response");
         self.channels_manager
             .lock()
             .unwrap()
@@ -196,7 +212,6 @@ impl RedisRouter {
         channel: &str,
         message: &str,
     ) -> Result<RespValue, String> {
-        log_info!(self.logger.clone(), "Haciendo lock de publish_to_channel");
         self.channels_manager
             .lock()
             .unwrap()
@@ -209,7 +224,6 @@ impl RedisRouter {
         channel: &str,
         message: &str,
     ) -> Result<(), String> {
-        log_info!(self.logger.clone(), "Haciendo lock de publish_to_channel_without_response");
         self.channels_manager
             .lock()
             .unwrap()
@@ -252,6 +266,7 @@ impl RedisRouter {
         let cluster_ips = self.cluster_ips.clone();
         log_info!(self.logger, "Buscando nuevo nodo principal entre: {:?}", cluster_ips);
         for addr in &cluster_ips {
+            log_info!(self.logger, "Probando con nodo: {}", addr);
             match self.cluster_nodes.get_mut(addr) {
                 Some(node) => {
                     // Si el nodo ya esta en la lista, no hacer nada
@@ -308,7 +323,9 @@ impl RedisRouter {
                     self.cluster_ips.push(ip);
                 }
             }
+            log_info!(self.logger, "Haciendo lock en find new main node");
             self.channels_manager.lock().unwrap().set_cluster_ips(self.cluster_ips.clone());
+            log_info!(self.logger, "lock liberado en find new main node");
             log_info!(self.logger, "Nuevo nodo principal encontrado: {}", self.ip_current_node);
             log_info!(self.logger, "IPs del cluster actualizadas: {:?}", self.cluster_ips);
             Ok(())

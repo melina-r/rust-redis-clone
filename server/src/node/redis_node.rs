@@ -255,8 +255,6 @@ impl Node {
             Ok(mut stream) => {
                 if let Err(e) = stream.write_all(&command_bytes) {
                     log_error!(logger, "Error al enviar publish a {}: {}", &addr, e);
-                } else {
-                    log_info!(logger, "Publish enviado a {} - COMANDO: {}", &addr, String::from_utf8_lossy(&command_bytes));
                 }
             }
             Err(e) => {
