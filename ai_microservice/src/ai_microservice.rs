@@ -1,10 +1,6 @@
-use std::{
-    sync::{
-        Arc, Mutex,
-        mpsc::{Receiver, Sender},
-    },
-    thread,
-    time::Instant,
+use std::sync::{
+    Arc, Mutex,
+    mpsc::{Receiver, Sender},
 };
 
 use protocol::{parser::Parser, resp_value::RespValue};
@@ -94,15 +90,11 @@ impl AIMicroservice {
                                             let logger_clone = logger.clone();
                                             let msg_clone = msg.clone();
                                             pool.execute(move || {
-                                                let start = Instant::now();
-                                                let tid = thread::current().id();
-
                                                 ai_channel_handler::handle_ia_message(
                                                     logger_clone,
                                                     router_clone,
                                                     &msg_clone,
                                                 );
-                                                let dur = start.elapsed();
                                             });
                                         }
                                     }

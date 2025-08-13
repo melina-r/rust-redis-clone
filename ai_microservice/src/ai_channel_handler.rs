@@ -68,6 +68,7 @@ fn handle_prompt_message(
     }
 }
 
+
 fn handle_ai_document_message(
     logger: Sender<Vec<u8>>,
     router: Arc<Mutex<RedisRouter>>,
