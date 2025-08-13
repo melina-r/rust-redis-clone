@@ -1,6 +1,7 @@
 use crate::{errors::GraphicInterfaceError, user_register_view::UserFormApp};
 use crate::utils;
 use eframe::egui::{self, Align, FontId, RichText, Ui};
+use microservice::logs::logger::Logger;
 use microservice::redis_router::RedisRouter;
 use std::sync::mpsc::{Receiver, Sender};
 use encrypted_connection::encryption::decrypt_message;
@@ -25,7 +26,9 @@ enum AppState {
 impl UsernameApp {
     pub fn new(sender_user_info: Sender<String>) -> Result<Self, GraphicInterfaceError> {
         let addresses = utils::ADDRESSES.iter().map(|s| s.to_string()).collect();
-        let (mut router,receiver) = match RedisRouter::new(addresses, false){
+        let router_logger = Logger::new(utils::ROUTER_LOG_FILE)
+            .ok_or(GraphicInterfaceError::CantOpenRedisRouter)?;
+        let (mut router,receiver) = match RedisRouter::new(addresses, false, router_logger.get_log_channel()){
             Ok(redis_router) => redis_router,
             Err(_) => return Err(GraphicInterfaceError::CantOpenRedisRouter),
         };        

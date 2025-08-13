@@ -4,7 +4,7 @@ use std::sync::{Arc, Mutex};
 
 use protocol::resp_value::RespValue;
 
-use crate::{cluster_node::ClusterNode, redis_router_error::RedisRouterError, channels_manager::ChannelsManager};
+use crate::{channels_manager::ChannelsManager, cluster_node::ClusterNode, log_error, log_info, logs::logger::Logger, redis_router_error::RedisRouterError};
 
 pub struct RedisRouter {
     pub channels_manager: Arc<Mutex<ChannelsManager>>,
@@ -13,7 +13,8 @@ pub struct RedisRouter {
     cluster_ips: Vec<String>,
     agent_sender: Sender<Vec<u8>>,
     channels_manager_receiver: Arc<Mutex<Receiver<Vec<u8>>>>,
-    intra: bool
+    intra: bool,
+    logger: Sender<Vec<u8>>,
 }
 
 //const ADDR_NODE_1: &str = "172.28.0.10:6379";
@@ -21,8 +22,8 @@ const ADDR_NODE_1: &str = "127.0.0.1:6379";
 
 
 impl RedisRouter {
-    pub fn new(addresses: Vec<String>, intra: bool) -> Result<(RedisRouter, Receiver<Vec<u8>>), String> {
-        let main_node = RedisRouter::connect_first(&addresses)
+    pub fn new(addresses: Vec<String>, intra: bool, logger: Sender<Vec<u8>>) -> Result<(RedisRouter, Receiver<Vec<u8>>), String> {
+        let main_node = RedisRouter::connect_first(&addresses, logger.clone())
             .map_err(|e| format!("Error al conectar con cluster: {}", e))?;
         let ip_current_node = main_node.get_addr();
 
@@ -31,10 +32,10 @@ impl RedisRouter {
 
         let (agent_sender, agent_receiver) = std::sync::mpsc::channel();
 
-        let cluster_ips = get_cluster_ips(cluster_nodes.get_mut(&ip_current_node).unwrap(), intra)
+        let cluster_ips = get_cluster_ips(cluster_nodes.get_mut(&ip_current_node).unwrap(), intra, logger.clone())
         .map_err(|e| format!("Error al obtener IPs del cluster: {}", e))?;
 
-        let (channels_manager, channels_manager_receiver) = ChannelsManager::new(cluster_ips.clone())
+        let (channels_manager, channels_manager_receiver) = ChannelsManager::new(cluster_ips.clone(), logger.clone())
             .map_err(|e| format!("Fallo conexion a canales: {}", e))?;
         let channels_manager = Arc::new(Mutex::new(channels_manager));
         let channels_manager_receiver = Arc::new(Mutex::new(channels_manager_receiver));
@@ -48,6 +49,7 @@ impl RedisRouter {
             agent_sender,
             channels_manager_receiver,
             intra,
+            logger: logger
         };
 
 
@@ -56,7 +58,7 @@ impl RedisRouter {
         Ok((router, agent_receiver))
     }
 
-    fn connect_first(addresses: &[String]) -> Result<ClusterNode, String> {
+    fn connect_first(addresses: &[String], logger: Sender<Vec<u8>>) -> Result<ClusterNode, String> {
         if addresses.is_empty() {
             return Err("Lista de direcciones vacía".into());
         }
@@ -64,6 +66,7 @@ impl RedisRouter {
         let mut errors = Vec::new();
 
         for addr in addresses {
+            log_info!(logger, "Intentando conectar a {}", addr);
             match ClusterNode::new(addr) {
                 Ok(node) => {
                     return Ok(node);
@@ -81,7 +84,7 @@ impl RedisRouter {
     }
 
     pub fn get_current_node(&mut self) -> Result<&mut ClusterNode, String> {
-        println!("{}", self.ip_current_node);
+        log_info!(self.logger, "Nodo actual: {}", self.ip_current_node);
         self.cluster_nodes
             .get_mut(&self.ip_current_node)
             .ok_or("Nodo actual no encontrado".to_string())
@@ -99,11 +102,12 @@ impl RedisRouter {
         let sender = self.agent_sender.clone();
         let channels_manager_mutex = self.channels_manager.clone();
         let channels_manager_receiver = self.channels_manager_receiver.clone();
-
+        let logger_clone = self.logger.clone();
         thread::spawn(move || {
 
             loop {
                 let message_result = {
+                    log_info!(logger_clone, "Haciendo lock para aguardar proximo mensaje");
                     let receiver_guard = channels_manager_receiver.lock().unwrap();
                     receiver_guard.recv()
                 };
@@ -112,13 +116,19 @@ impl RedisRouter {
 
                     Ok(data) => {
                         if data.is_empty() {
-                            let _ = channels_manager_mutex.lock().unwrap().reconnect_channels();
+                            {
+                                log_info!(logger_clone, "Haciendo lock para reconectar con channels por data empty");
+                                let _ = channels_manager_mutex.lock().unwrap().reconnect_channels();
+                            }
                         } else {
                             let _ = sender.send(data);
                         }
                     }
                     Err(_) => {
-                        let _ = channels_manager_mutex.lock().unwrap().reconnect_channels();
+                        {
+                            log_info!(logger_clone, "Haciendo lock para reconectar con channels por error");
+                            let _ = channels_manager_mutex.lock().unwrap().reconnect_channels();
+                        }
                     }
 
                 }
@@ -131,13 +141,14 @@ impl RedisRouter {
 
 
     pub fn send_command_message(&mut self, message: &str) -> Result<RespValue, RedisRouterError> {
-        println!("Enviando comando: {}", message);
+        log_info!(self.logger, "Enviando comando: {}", message);
+        
         match self.get_current_node() {
             Ok(node) => match node.send_command(message) {
                 Ok(resp) => match &resp {
                     RespValue::Error(e) => {
                         let parts: Vec<&str> = e.split_whitespace().collect();
-                        println!("Error de Redis: {}", e);
+                        log_error!(self.logger, "Error de Redis: {}", e);
                         if let Some(&"-MOVED") = parts.first() {
                             if let Some(&new_address) = parts.get(2) {
                                 self.redirect(new_address)?;
@@ -150,12 +161,12 @@ impl RedisRouter {
                 },
                 Err(e) => {
                     self.find_new_main_node()?;
-                    println!("HA PASADO ALGO MALO: {}", e);
+                    log_error!(self.logger, "HA PASADO ALGO MALO: {}", e);
                     Err(e)
                 }
             },
             Err(e) => {
-                println!("Error al obtener el nodo actual ACA: {}", e);
+                log_error!(self.logger, "Error al obtener el nodo actual ACA: {}", e);
                 self.find_new_main_node()?;
                 Err(RedisRouterError::Error(e))
             }
@@ -163,6 +174,7 @@ impl RedisRouter {
     }
 
     pub fn subscribe_to_channel(&mut self, channel: &str) -> Result<RespValue, String> {
+        log_info!(self.logger.clone(), "Haciendo lock de subscribe_to_channel");
         self.channels_manager
             .lock()
             .unwrap()
@@ -171,6 +183,7 @@ impl RedisRouter {
     }
 
     pub fn subscribe_to_channel_without_response(&mut self, channel: &str) -> Result<(), String> {
+        log_info!(self.logger.clone(), "Haciendo lock de subscribe_to_channel_without_response");
         self.channels_manager
             .lock()
             .unwrap()
@@ -183,6 +196,7 @@ impl RedisRouter {
         channel: &str,
         message: &str,
     ) -> Result<RespValue, String> {
+        log_info!(self.logger.clone(), "Haciendo lock de publish_to_channel");
         self.channels_manager
             .lock()
             .unwrap()
@@ -195,6 +209,7 @@ impl RedisRouter {
         channel: &str,
         message: &str,
     ) -> Result<(), String> {
+        log_info!(self.logger.clone(), "Haciendo lock de publish_to_channel_without_response");
         self.channels_manager
             .lock()
             .unwrap()
@@ -235,17 +250,17 @@ impl RedisRouter {
         let mut found = false;
         let mut new_ips = Vec::new();
         let cluster_ips = self.cluster_ips.clone();
-        println!("Buscando nuevo nodo principal entre: {:?}", cluster_ips);
+        log_info!(self.logger, "Buscando nuevo nodo principal entre: {:?}", cluster_ips);
         for addr in &cluster_ips {
             match self.cluster_nodes.get_mut(addr) {
                 Some(node) => {
                     // Si el nodo ya esta en la lista, no hacer nada
-                    match get_cluster_ips(node, self.intra) {
+                    match get_cluster_ips(node, self.intra, self.logger.clone()) {
                         Ok(ips) => {
                             //self.cluster_ips = ips;
                             self.ip_current_node = addr.clone();
                             new_ips = ips;
-                            println!("Nodo encontrado: {}", addr);
+                            log_info!(self.logger, "Nodo encontrado: {}", addr);
                             found = true;
                             break; // Salimos del bucle si encontramos un nodo que devolvio neighbors. Asumimos que funciona
                         }
@@ -260,11 +275,11 @@ impl RedisRouter {
                         Ok(_) => {
                             match self.cluster_nodes.get_mut(addr) {
                                 Some(new_node) => {
-                                    match get_cluster_ips(new_node, self.intra) {
+                                    match get_cluster_ips(new_node, self.intra, self.logger.clone()) {
                                         Ok(ips) => {
                                             self.ip_current_node = addr.clone();
                                             new_ips = ips;
-                                            println!("Nuevo nodo creado: {}", addr);
+                                            log_info!(self.logger, "Nuevo nodo creado: {}", addr);
                                             found = true;
                                             //self.cluster_nodes.insert(addr.to_string(), new_node);
                                             break;
@@ -294,11 +309,11 @@ impl RedisRouter {
                 }
             }
             self.channels_manager.lock().unwrap().set_cluster_ips(self.cluster_ips.clone());
-            println!("Nuevo nodo principal encontrado: {}", self.ip_current_node);
-            println!("IPs del cluster actualizadas: {:?}", self.cluster_ips);
+            log_info!(self.logger, "Nuevo nodo principal encontrado: {}", self.ip_current_node);
+            log_info!(self.logger, "IPs del cluster actualizadas: {:?}", self.cluster_ips);
             Ok(())
         } else {
-            println!("No se pudo encontrar un nuevo nodo principal");
+            log_error!(self.logger, "No se pudo encontrar un nuevo nodo principal");
             Err(RedisRouterError::CannotFindNewNode)
         }
     }
@@ -315,7 +330,7 @@ impl RedisRouter {
     }
 }
 
-fn get_cluster_ips(node: &mut ClusterNode, intra: bool) -> Result<Vec<String>, RedisRouterError> {
+fn get_cluster_ips(node: &mut ClusterNode, intra: bool, logger: Sender<Vec<u8>>) -> Result<Vec<String>, RedisRouterError> {
     match node.send_command("neighbors") {
         Ok(RespValue::Array(Some(items))) => {
             Ok(items
@@ -323,7 +338,7 @@ fn get_cluster_ips(node: &mut ClusterNode, intra: bool) -> Result<Vec<String>, R
                 .filter_map(|item| {
                     match item {
                         RespValue::BulkString(Some(s)) => {
-                            println!("Procesando item");
+                            log_info!(logger, "Procesando neighbor: {}", s);
                             let parts: Vec<&str> = s.split_whitespace().collect();
                             if Some(&"00000000-0000-0000-0000-000000000000") == parts.get(2) { //TODO: refactorizar tema de 0
                                 if let Some(addr_str) = parts.get(4) {
@@ -337,10 +352,7 @@ fn get_cluster_ips(node: &mut ClusterNode, intra: bool) -> Result<Vec<String>, R
 
                                         if let Ok(cluster_port) = addr_parts[1].parse::<u16>() {
                                             let client_port = cluster_port.saturating_sub(10000); // evita overflow
-                                            println!(
-                                                "IP obtenida: {}, Puerto cliente: {}",
-                                                ip, client_port
-                                            );
+                                            log_info!(logger, "IP obtenida: {}, Puerto cliente: {}", ip, client_port);
                                             return Some(format!("{}:{}", ip, client_port));
                                         }
                                     }

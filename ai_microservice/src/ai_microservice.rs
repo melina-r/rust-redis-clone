@@ -7,7 +7,7 @@ use threadpool::ThreadPool;
 
 //use crate::pubsub_handlers::control_channel_handler;
 //use crate::pubsub_handlers::documents_channel_handler;
-use crate::{ai_channel_handler, utils::{AI_CHANNEL_NAME, LOG_PUBSUB_FILE}};
+use crate::{ai_channel_handler, utils::{AI_CHANNEL_NAME, LOG_PUBSUB_FILE, ROUTER_LOG_FILE}};
 use microservice::{log_error, log_info, logs::logger::Logger};
 
 use microservice::redis_router::RedisRouter;
@@ -30,7 +30,9 @@ impl AIMicroservice {
     pub fn new() -> Result<AIMicroservice, String> {
         println!("Iniciando microservicio de IA...");
         let addresses: Vec<String> = ADDRESSES.iter().map(|s| s.to_string()).collect();
-        let (mut router, channels_receiver) = RedisRouter::new(addresses, true)?; // devuelve None si falla
+        let router_logger = Logger::new(ROUTER_LOG_FILE)
+            .ok_or("Error al crear el logger para el router")?;
+        let (mut router, channels_receiver) = RedisRouter::new(addresses, true, router_logger)?; // devuelve None si falla
 
         router
             .subscribe_to_channel_without_response(AI_CHANNEL_NAME)

@@ -1,7 +1,7 @@
 use crate::{errors::GraphicInterfaceError, utils};
 use diff::diff::*;
 use eframe::{App, Frame, egui};
-use microservice::redis_router::RedisRouter;
+use microservice::{logs::logger::Logger, redis_router::RedisRouter};
 use std::sync::mpsc::Receiver;
 use encrypted_connection::encryption::decrypt_message;
 
@@ -23,7 +23,9 @@ pub struct DocumentEditor {
 impl DocumentEditor {
     pub fn new(user: String, name: String) -> Result<Self, GraphicInterfaceError> {
         let addresses = utils::ADDRESSES.iter().map(|s| s.to_string()).collect();
-        let (mut router, receiver) = match RedisRouter::new(addresses, false){
+        let router_logger = Logger::new(utils::ROUTER_LOG_FILE)
+            .ok_or(GraphicInterfaceError::CantOpenRedisRouter)?;
+        let (mut router, receiver) = match RedisRouter::new(addresses, false, router_logger.get_log_channel()){
             Ok(redis_router) => redis_router,
             Err(_) => return Err(GraphicInterfaceError::CantOpenRedisRouter),
         };        
@@ -109,7 +111,6 @@ impl App for DocumentEditor {
             }
 
             if output.response.changed() {
-                println!("ASXD!!!");
                 let vec_diff = lcs_diff(&old_content, self.content.as_str());
                 self.diff_text = parse_vec_diff_ops_to_string(&vec_diff);
                 if self.router.publish_to_channel_without_response(

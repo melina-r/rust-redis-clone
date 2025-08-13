@@ -6,6 +6,7 @@ use chrono::{FixedOffset, Utc};
 
 pub struct Logger {
     tx_channel: Sender<Vec<u8>>,
+    pub path: String
 }
 
 impl Logger {
@@ -24,7 +25,7 @@ impl Logger {
 
         Logger::save_logs(rx, writer);
 
-        Some(Logger { tx_channel: tx })
+        Some(Logger { tx_channel: tx, path: path.to_string() })
     }
 
     pub fn get_log_channel(self) -> Sender<Vec<u8>> {

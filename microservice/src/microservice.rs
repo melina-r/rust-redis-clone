@@ -8,7 +8,7 @@ use protocol::{parser::Parser, resp_value::RespValue};
 
 use crate::{logs::logger, pubsub_handlers::control_channel_handler};
 use crate::pubsub_handlers::documents_channel_handler;
-use crate::utils::{CONTROL_CHANNEL_NAME, LOG_PERSISTENCE_FILE, LOG_PUBSUB_FILE};
+use crate::utils::{CONTROL_CHANNEL_NAME, LOG_PERSISTENCE_FILE, LOG_PUBSUB_FILE, ROUTER_LOG};
 use crate::{
     document::{self},
     logs::{log_error, log_info, logger::Logger},
@@ -36,7 +36,12 @@ impl Microservice {
     pub fn new() -> Result<Microservice, String> {
         println!("Iniciando microservicio...");
         let addresses: Vec<String> = ADDRESSES.iter().map(|s| s.to_string()).collect();
-        let (mut router, channels_receiver) = RedisRouter::new(addresses, true)?; // devuelve None si falla
+        
+        
+        let redis_logger = Logger::new(ROUTER_LOG)
+            .ok_or("Error al crear el logger para redis router")?;
+        
+        let (mut router, channels_receiver) = RedisRouter::new(addresses, true, redis_logger.get_log_channel())?; // devuelve None si falla
 
         let files = Arc::new(Mutex::new(HashMap::new()));
         let channels_receiver = Arc::new(Mutex::new(channels_receiver));
@@ -121,7 +126,6 @@ impl Microservice {
 
                 match message_result {
                     Ok(data) => {
-                        log_info!(logger, "Recibidos {} bytes: ", data.len());
                         let msg = decrypt_message(&data)
                                                     .unwrap_or_else(|_| data.to_vec());
                         let parsed_response = parser.parse(&msg);

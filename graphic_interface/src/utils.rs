@@ -45,3 +45,5 @@ pub static ADDRESSES: &[&str] = &[
     "127.0.0.1:6389",
     "127.0.0.1:6399"
 ];
+
+pub const ROUTER_LOG_FILE: &str = "./src/logs/microservice_router.log";
