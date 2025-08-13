@@ -263,11 +263,7 @@ impl Node {
         }
     }
 
-    pub fn broadcast_publish(
-        &mut self,
-        data: &[String],
-        logger: &Sender<Vec<u8>>,
-    ) {
+    pub fn broadcast_publish(&mut self, data: &[String], logger: &Sender<Vec<u8>>) {
         // Nos vamos a conectar a todos los nodos vecinos como clientes y enviar el publish
 
         if let Ok(cluster) = self.cluster_info.lock() {
@@ -279,7 +275,10 @@ impl Node {
                 Node::connect_and_send_publish(neighbor, data, logger, is_master);
             }
         } else {
-            log_error!(logger, "Error al obtener los nodos conocidos para broadcast");
+            log_error!(
+                logger,
+                "Error al obtener los nodos conocidos para broadcast"
+            );
         }
     }
 
@@ -324,9 +323,7 @@ impl Node {
         log_info!(&logger, "Conectando al socket del master en {}", addr);
 
         let mut stream = match TcpStream::connect((ip, port)) {
-            Ok(value) => {
-                value
-            },
+            Ok(value) => value,
             Err(err) => {
                 log_error!(&logger, "Error al conectar al master: {}", err);
                 return None;

@@ -49,9 +49,7 @@ pub fn recv_pong(
         .read(&mut buffer)
         .map_err(|_| CommandError::NoValueAssociated)?;
 
-    let msg = decrypt_message(&buffer[..bytes]).unwrap_or_else(|_| {
-        buffer[..bytes].to_vec()
-    });
+    let msg = decrypt_message(&buffer[..bytes]).unwrap_or_else(|_| buffer[..bytes].to_vec());
     match Message::from_bytes(&msg) {
         Ok(msg) => Ok(msg),
         Err(e) => {
@@ -1125,9 +1123,8 @@ pub fn handle_messages(
                     return;
                 }
 
-                let msg = decrypt_message(&buf[..bytes_read]).unwrap_or_else(|_| {
-                    buf[..bytes_read].to_vec()
-                });
+                let msg = decrypt_message(&buf[..bytes_read])
+                    .unwrap_or_else(|_| buf[..bytes_read].to_vec());
 
                 match Message::from_bytes(&msg) {
                     Ok(message) => {
@@ -1257,9 +1254,7 @@ pub fn handle_replicas(
                     log_warning!(logger, "Empty connection");
                     return;
                 }
-                let msg = decrypt_message(&buf[..bytes_read]).unwrap_or_else(|_| {
-                    buf.to_vec()
-                });
+                let msg = decrypt_message(&buf[..bytes_read]).unwrap_or_else(|_| buf.to_vec());
 
                 match Message::from_bytes(&msg) {
                     Ok(message) => match message.data {

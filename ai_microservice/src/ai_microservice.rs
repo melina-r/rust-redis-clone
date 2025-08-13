@@ -1,5 +1,10 @@
 use std::{
-    sync::{mpsc::{Receiver, Sender}, Arc, Mutex}, thread, time::Instant
+    sync::{
+        Arc, Mutex,
+        mpsc::{Receiver, Sender},
+    },
+    thread,
+    time::Instant,
 };
 
 use protocol::{parser::Parser, resp_value::RespValue};
@@ -7,31 +12,29 @@ use threadpool::ThreadPool;
 
 //use crate::pubsub_handlers::control_channel_handler;
 //use crate::pubsub_handlers::documents_channel_handler;
-use crate::{ai_channel_handler, utils::{AI_CHANNEL_NAME, LOG_PUBSUB_FILE, ROUTER_LOG_FILE}};
+use crate::{
+    ai_channel_handler,
+    utils::{AI_CHANNEL_NAME, LOG_PUBSUB_FILE, ROUTER_LOG_FILE},
+};
 use microservice::{log_error, log_info, logs::logger::Logger};
 
-use microservice::redis_router::RedisRouter;
 use encrypted_connection::encryption::decrypt_message;
+use microservice::redis_router::RedisRouter;
 
 pub struct AIMicroservice {
     router: Arc<Mutex<RedisRouter>>,
     channels_receiver: Receiver<Vec<u8>>,
 }
 
-
-static ADDRESSES: &[&str] = &[
-    "172.28.0.10:6379",
-    "172.28.0.13:6389",
-    "172.28.0.16:6399"
-];
-
+static ADDRESSES: &[&str] = &["172.28.0.10:6379", "172.28.0.13:6389", "172.28.0.16:6399"];
 
 impl AIMicroservice {
     pub fn new() -> Result<AIMicroservice, String> {
         let addresses: Vec<String> = ADDRESSES.iter().map(|s| s.to_string()).collect();
-        let router_logger = Logger::new(ROUTER_LOG_FILE)
-            .ok_or("Error al crear el logger para el router")?;
-        let (mut router, channels_receiver) = RedisRouter::new(addresses, true, router_logger.get_log_channel())?; // devuelve None si falla
+        let router_logger =
+            Logger::new(ROUTER_LOG_FILE).ok_or("Error al crear el logger para el router")?;
+        let (mut router, channels_receiver) =
+            RedisRouter::new(addresses, true, router_logger.get_log_channel())?; // devuelve None si falla
 
         router
             .subscribe_to_channel_without_response(AI_CHANNEL_NAME)
@@ -43,7 +46,7 @@ impl AIMicroservice {
 
         let ms = AIMicroservice {
             router: Arc::new(Mutex::new(router)),
-            channels_receiver
+            channels_receiver,
         };
 
         ms.start_pubsub_thread(pubsub_logger_channel);
@@ -65,8 +68,7 @@ impl AIMicroservice {
             match message_result {
                 Ok(data) => {
                     log_info!(logger, "Recibidos {} bytes: ", data.len());
-                    let msg = decrypt_message(&data)
-                                                .unwrap_or_else(|_| data.to_vec());
+                    let msg = decrypt_message(&data).unwrap_or_else(|_| data.to_vec());
                     let parsed_response = parser.parse(&msg);
                     match parsed_response {
                         Ok((resp_val, _)) => {
@@ -101,7 +103,6 @@ impl AIMicroservice {
                                                     &msg_clone,
                                                 );
                                                 let dur = start.elapsed();
-
                                             });
                                         }
                                     }
@@ -119,5 +120,4 @@ impl AIMicroservice {
             }
         }
     }
-
 }

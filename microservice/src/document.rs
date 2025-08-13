@@ -23,7 +23,6 @@ impl Document {
             users,
         }
     }
-
 }
 
 impl File for Document {
@@ -71,7 +70,7 @@ impl File for Document {
         escape(&self.content.clone())
     }
 
-    fn replace_content(&mut self, new_content: &str){
+    fn replace_content(&mut self, new_content: &str) {
         self.content = new_content.to_string();
     }
 }

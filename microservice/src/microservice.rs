@@ -1,12 +1,15 @@
 use std::{
     collections::HashMap,
-    sync::{Arc, Mutex, mpsc::{Sender, Receiver}},
+    sync::{
+        Arc, Mutex,
+        mpsc::{Receiver, Sender},
+    },
     thread,
 };
 
 use protocol::{parser::Parser, resp_value::RespValue};
 
-use crate::{pubsub_handlers::control_channel_handler};
+use crate::pubsub_handlers::control_channel_handler;
 use crate::pubsub_handlers::documents_channel_handler;
 use crate::utils::{CONTROL_CHANNEL_NAME, LOG_PERSISTENCE_FILE, LOG_PUBSUB_FILE, ROUTER_LOG};
 use crate::{
@@ -25,22 +28,17 @@ pub struct Microservice {
     channels_receiver: Arc<Mutex<Receiver<Vec<u8>>>>,
 }
 
-static ADDRESSES: &[&str] = &[
-    "172.28.0.10:6379",
-    "172.28.0.13:6389",
-    "172.28.0.16:6399"
-];
-
+static ADDRESSES: &[&str] = &["172.28.0.10:6379", "172.28.0.13:6389", "172.28.0.16:6399"];
 
 impl Microservice {
     pub fn new() -> Result<Microservice, String> {
         let addresses: Vec<String> = ADDRESSES.iter().map(|s| s.to_string()).collect();
 
+        let redis_logger =
+            Logger::new(ROUTER_LOG).ok_or("Error al crear el logger para redis router")?;
 
-        let redis_logger = Logger::new(ROUTER_LOG)
-            .ok_or("Error al crear el logger para redis router")?;
-
-        let (mut router, channels_receiver) = RedisRouter::new(addresses, true, redis_logger.get_log_channel())?; // devuelve None si falla
+        let (mut router, channels_receiver) =
+            RedisRouter::new(addresses, true, redis_logger.get_log_channel())?; // devuelve None si falla
 
         let files = Arc::new(Mutex::new(HashMap::new()));
         let channels_receiver = Arc::new(Mutex::new(channels_receiver));
@@ -64,7 +62,11 @@ impl Microservice {
                 .map_err(|e| format!("Error al obtener hojas de cálculo existentes: {}", e))?;
 
             for file_name in files_locked.keys() {
-                log_info!(pubsub_logger_channel, "Suscribiendo al canal: {}", file_name);
+                log_info!(
+                    pubsub_logger_channel,
+                    "Suscribiendo al canal: {}",
+                    file_name
+                );
                 match router.subscribe_to_channel(file_name) {
                     Ok(resp) => {
                         log_info!(pubsub_logger_channel, "Respuesta de subscribe: {:?}", resp);
@@ -75,7 +77,6 @@ impl Microservice {
                 }
             }
         }
-
 
         router
             .subscribe_to_channel_without_response(CONTROL_CHANNEL_NAME)
@@ -88,7 +89,7 @@ impl Microservice {
         let ms = Microservice {
             router: Arc::new(Mutex::new(router)),
             files,
-            channels_receiver
+            channels_receiver,
         };
 
         ms.start_pubsub_thread(pubsub_logger_channel);
@@ -117,14 +118,16 @@ impl Microservice {
                             continue;
                         }
                     };
-                    log_info!(logger, "libero lock receptor de canales start pubsub thread");
+                    log_info!(
+                        logger,
+                        "libero lock receptor de canales start pubsub thread"
+                    );
                     receiver_guard.recv()
                 };
 
                 match message_result {
                     Ok(data) => {
-                        let msg = decrypt_message(&data)
-                                                    .unwrap_or_else(|_| data.to_vec());
+                        let msg = decrypt_message(&data).unwrap_or_else(|_| data.to_vec());
                         let parsed_response = parser.parse(&msg);
                         match parsed_response {
                             Ok((resp_val, _)) => {
@@ -213,7 +216,12 @@ impl Microservice {
                         }
                     };
                     if let Err(e) = file.save_state(&mut router_locked) {
-                        log_error!(logger, "Error al actualizar el archivo {}: {}", file_name, e);
+                        log_error!(
+                            logger,
+                            "Error al actualizar el archivo {}: {}",
+                            file_name,
+                            e
+                        );
                     }
                 }
             }

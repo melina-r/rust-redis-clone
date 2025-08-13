@@ -1,10 +1,9 @@
 use crate::{errors::GraphicInterfaceError, utils};
 use diff::diff::*;
 use eframe::egui;
+use encrypted_connection::encryption::decrypt_message;
 use microservice::{logs::logger::Logger, redis_router::RedisRouter};
 use std::{collections::HashMap, sync::mpsc::Receiver};
-use encrypted_connection::encryption::decrypt_message;
-
 
 type CellKey = (usize, usize);
 
@@ -77,15 +76,16 @@ impl SpreadsheetApp {
         let addresses = utils::ADDRESSES.iter().map(|s| s.to_string()).collect();
         let router_logger = Logger::new(utils::ROUTER_LOG_FILE)
             .ok_or(GraphicInterfaceError::CantOpenRedisRouter)?;
-        let (mut router, receiver) = match RedisRouter::new(addresses, false, router_logger.get_log_channel()){
-            Ok(redis_router) => redis_router,
-            Err(_) => return Err(GraphicInterfaceError::CantOpenRedisRouter),
-        };
+        let (mut router, receiver) =
+            match RedisRouter::new(addresses, false, router_logger.get_log_channel()) {
+                Ok(redis_router) => redis_router,
+                Err(_) => return Err(GraphicInterfaceError::CantOpenRedisRouter),
+            };
         let _ = router.subscribe_to_channel_without_response(&name);
         let message = format!("join|{}", user);
-        match router.publish_to_channel_without_response(&name, &message){
+        match router.publish_to_channel_without_response(&name, &message) {
             Ok(_) => (),
-            Err(e) => println!("{}",e),
+            Err(e) => println!("{}", e),
         }
         let sheet = Spreadsheet {
             rows: 20,
@@ -110,7 +110,9 @@ impl SpreadsheetApp {
         match instruction_vec[0] {
             "update" => {
                 if instruction_vec[1] != self.user {
-                    if let Some((key, diff_ops)) = self.parse_update_content(instruction_vec[2].to_string()){
+                    if let Some((key, diff_ops)) =
+                        self.parse_update_content(instruction_vec[2].to_string())
+                    {
                         if let Some(cell) = self.sheet.cells.get_mut(&key) {
                             cell.raw = apply_diff_ops_lcs(cell.raw.as_str(), &diff_ops);
                             cell.evaluate_itself();
@@ -131,7 +133,7 @@ impl SpreadsheetApp {
 
     fn parse_update_content(&self, message: String) -> Option<((usize, usize), Vec<DiffOp>)> {
         let message = message[1..message.len() - 1].to_string();
-        let (key_part,diff_part) = message.split_once('|')?;
+        let (key_part, diff_part) = message.split_once('|')?;
 
         let mut keys = key_part.splitn(2, ':');
 
@@ -193,7 +195,7 @@ impl eframe::App for SpreadsheetApp {
         while let Ok(data) = self.response_receiver.try_recv() {
             let msg_u8 = decrypt_message(&data).unwrap_or_else(|_| data.to_vec());
             let msg = String::from_utf8_lossy(&msg_u8).to_string();
-            if let Some(value) = utils::parse_messsage(msg.clone()){
+            if let Some(value) = utils::parse_messsage(msg.clone()) {
                 self.apply_diff(value);
             }
             self.last_response = msg;
@@ -236,17 +238,19 @@ impl eframe::App for SpreadsheetApp {
                                     let vec_diff = lcs_diff(&temp_buffer, &cell.raw);
                                     self.diff_text = parse_vec_diff_ops_to_string(&vec_diff);
                                     let cell_position = format!("{}:{}", key.0, key.1);
-                                    if self.router
+                                    if self
+                                        .router
                                         .publish_to_channel_without_response(
                                             &self.document_name,
                                             &format!(
                                                 "update|{}|<{}|{}>",
                                                 self.user, cell_position, self.diff_text
                                             ),
-                                        ).is_err(){
-                                            println!("Error al enviar actualización de contenido");
-                                        }
-
+                                        )
+                                        .is_err()
+                                    {
+                                        println!("Error al enviar actualización de contenido");
+                                    }
                                 }
 
                                 cell.evaluate_itself();

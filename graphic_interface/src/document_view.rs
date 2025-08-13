@@ -1,10 +1,9 @@
 use crate::{errors::GraphicInterfaceError, utils};
 use diff::diff::*;
 use eframe::{App, Frame, egui};
+use encrypted_connection::encryption::decrypt_message;
 use microservice::{logs::logger::Logger, redis_router::RedisRouter};
 use std::sync::mpsc::Receiver;
-use encrypted_connection::encryption::decrypt_message;
-
 
 pub struct DocumentEditor {
     response_receiver: Receiver<Vec<u8>>,
@@ -25,15 +24,16 @@ impl DocumentEditor {
         let addresses = utils::ADDRESSES.iter().map(|s| s.to_string()).collect();
         let router_logger = Logger::new(utils::ROUTER_LOG_FILE)
             .ok_or(GraphicInterfaceError::CantOpenRedisRouter)?;
-        let (mut router, receiver) = match RedisRouter::new(addresses, false, router_logger.get_log_channel()){
-            Ok(redis_router) => redis_router,
-            Err(_) => return Err(GraphicInterfaceError::CantOpenRedisRouter),
-        };
+        let (mut router, receiver) =
+            match RedisRouter::new(addresses, false, router_logger.get_log_channel()) {
+                Ok(redis_router) => redis_router,
+                Err(_) => return Err(GraphicInterfaceError::CantOpenRedisRouter),
+            };
         let _ = router.subscribe_to_channel_without_response(&name);
         let message = format!("join|{}", user);
-        match router.publish_to_channel_without_response(&name, &message){
+        match router.publish_to_channel_without_response(&name, &message) {
             Ok(_) => (),
-            Err(e) => println!("{}",e),
+            Err(e) => println!("{}", e),
         }
         Ok(Self {
             response_receiver: receiver,
@@ -81,7 +81,7 @@ impl App for DocumentEditor {
         while let Ok(data) = self.response_receiver.try_recv() {
             let msg_u8: Vec<u8> = decrypt_message(&data).unwrap_or_else(|_| data.to_vec());
             let msg = String::from_utf8_lossy(&msg_u8).to_string();
-            if let Some(value) = utils::parse_messsage(msg.clone()){
+            if let Some(value) = utils::parse_messsage(msg.clone()) {
                 self.apply_diff(value);
             }
             self.last_response = msg;
@@ -112,10 +112,14 @@ impl App for DocumentEditor {
             if output.response.changed() {
                 let vec_diff = lcs_diff(&old_content, self.content.as_str());
                 self.diff_text = parse_vec_diff_ops_to_string(&vec_diff);
-                if self.router.publish_to_channel_without_response(
-                    &self.document_name,
-                    &format!("update|{}|{}", self.user, self.diff_text),
-                ).is_err() {
+                if self
+                    .router
+                    .publish_to_channel_without_response(
+                        &self.document_name,
+                        &format!("update|{}|{}", self.user, self.diff_text),
+                    )
+                    .is_err()
+                {
                     println!("Error al enviar actualización de contenido");
                 }
             }
@@ -131,11 +135,23 @@ impl App for DocumentEditor {
                 ui.checkbox(&mut self.ai_checkbox_enabled, "Modificar todo el documento");
 
                 if ui.button("Enviar a IA").clicked() {
-                    let _ = match self.ai_checkbox_enabled{
-                        true => {let message = format!("ai_document|{}|{}|{}", self.user, self.document_name, self.ai_input);
-                            self.router.publish_to_channel_without_response("ai_channel", &message)},
-                        false => {let message = format!("ai_prompt|{}|{}|{}|{}", self.user, self.document_name, self.cursor_index, self.ai_input);
-                            self.router.publish_to_channel_without_response("ai_channel", &message)},
+                    let _ = match self.ai_checkbox_enabled {
+                        true => {
+                            let message = format!(
+                                "ai_document|{}|{}|{}",
+                                self.user, self.document_name, self.ai_input
+                            );
+                            self.router
+                                .publish_to_channel_without_response("ai_channel", &message)
+                        }
+                        false => {
+                            let message = format!(
+                                "ai_prompt|{}|{}|{}|{}",
+                                self.user, self.document_name, self.cursor_index, self.ai_input
+                            );
+                            self.router
+                                .publish_to_channel_without_response("ai_channel", &message)
+                        }
                     };
                 }
             });
