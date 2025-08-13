@@ -28,7 +28,6 @@ static ADDRESSES: &[&str] = &[
 
 impl AIMicroservice {
     pub fn new() -> Result<AIMicroservice, String> {
-        println!("Iniciando microservicio de IA...");
         let addresses: Vec<String> = ADDRESSES.iter().map(|s| s.to_string()).collect();
         let router_logger = Logger::new(ROUTER_LOG_FILE)
             .ok_or("Error al crear el logger para el router")?;
@@ -95,7 +94,6 @@ impl AIMicroservice {
                                             pool.execute(move || {
                                                 let start = Instant::now();
                                                 let tid = thread::current().id();
-                                                println!("TASK START thread={:?} msg_len={} time={:?}", tid, msg_clone.len(), start);
 
                                                 ai_channel_handler::handle_ia_message(
                                                     logger_clone,
@@ -103,7 +101,6 @@ impl AIMicroservice {
                                                     &msg_clone,
                                                 );
                                                 let dur = start.elapsed();
-                                                println!("TASK END   thread={:?} dur={:?}", tid, dur);
 
                                             });
                                         }

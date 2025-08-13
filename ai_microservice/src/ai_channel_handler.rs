@@ -12,7 +12,6 @@ pub fn handle_ia_message(
     message: &str,
 ) {
     //Estructura esperada del mensaje: user|nombre documento
-    println!("Mensaje de control recibido: {}", message);
     let parts = message.split('|').collect::<Vec<&str>>();
 
     match parts.first() {
@@ -54,7 +53,6 @@ fn handle_prompt_message(
         let parsed_result = escape(&ai_result);
         let message= format!("update|{}|INSERT:{}:{}", "ai_microservice", position, parsed_result);
 
-        println!("VAMOS A INTENTAR LOCKEAR EL ROUTER para {} ---------------------", prompt);
         let mut router_locked = match router.lock() {
             Ok(guard) => guard,
             Err(e) => {
@@ -62,7 +60,6 @@ fn handle_prompt_message(
                 return;
             }
         };
-        println!("ROUTER BLOQUEADO para {} --------------------------------------", prompt);
         let _ = router_locked.publish_to_channel_without_response(documento, &message);
     }
 }

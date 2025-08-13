@@ -17,7 +17,6 @@ fn main() -> Result<(), eframe::Error> {
     )?;
 
     if let Ok(username) = rx.recv() {
-        println!("Usuario confirmado: {}", username);
         let options = eframe::NativeOptions::default();
         let menu_app = match MainApp::new(username){
             Ok(menu) => menu,

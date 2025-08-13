@@ -34,7 +34,6 @@ static ADDRESSES: &[&str] = &[
 
 impl Microservice {
     pub fn new() -> Result<Microservice, String> {
-        println!("Iniciando microservicio...");
         let addresses: Vec<String> = ADDRESSES.iter().map(|s| s.to_string()).collect();
 
 
@@ -81,10 +80,6 @@ impl Microservice {
         router
             .subscribe_to_channel_without_response(CONTROL_CHANNEL_NAME)
             .map_err(|e| format!("Error al suscribirse al canal de control: {}", e))?;
-
-        /* let pubsub_logger = Logger::new(LOG_PUBSUB_FILE)
-            .ok_or("Error al crear el logger para thread de channels")?;
-        let pubsub_logger_channel = pubsub_logger.get_log_channel(); */ //manso nombre
 
         let persistence_logger = Logger::new(LOG_PERSISTENCE_FILE)
             .ok_or("Error al crear el logger para thread de channels")?;
@@ -218,9 +213,7 @@ impl Microservice {
                         }
                     };
                     if let Err(e) = file.save_state(&mut router_locked) {
-                        println!("Error al actualizar el archivo {}: {}", file_name, e);
-                    } else {
-                        println!("Archivo '{}' persistido correctamente.", file_name);
+                        log_error!(logger, "Error al actualizar el archivo {}: {}", file_name, e);
                     }
                 }
             }

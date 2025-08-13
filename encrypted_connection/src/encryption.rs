@@ -31,7 +31,6 @@ pub fn decrypt_message(encrypted: &[u8]) -> Result<Vec<u8>, Box<dyn Error>> {
     let (nonce_bytes, ciphertext) = encrypted.split_at(12);
 
     let key_bytes = load_encryption_key().map_err(|e| {
-        println!("Error al cargar la clave de encriptación: {}", e);
         e.to_string()
     })?;
     let key = Key::<Aes256Gcm>::from_slice(&key_bytes);

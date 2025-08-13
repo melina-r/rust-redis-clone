@@ -18,7 +18,6 @@ pub fn handle_control_message(
     message: &str,
 ) {
     //Estructura esperada del mensaje: user|nombre documento
-    println!("Mensaje de control recibido: {}", message);
     let parts = message.split('|').collect::<Vec<&str>>();
 
     match parts.first() {
@@ -65,8 +64,7 @@ fn handle_create_message(
         match doc_extension {
             DOC_EXTENSION => {
                 document::save_new_document(&mut router_locked, &mut files_locked, doc_name, user)
-                    .unwrap_or_else(|e| println!("Error al guardar el nuevo documento: {}", e));
-                println!("Documento '{}' creado por usuario '{}'", doc_name, user);
+                    .unwrap_or_else(|e| log_error!(logger, "Error al guardar el nuevo documento: {}", e));
                 let docs_name = files_locked.keys().cloned().collect::<Vec<_>>().join("|");
                 let message = format!("available_documents|{}", docs_name);
                 let _ =
@@ -74,13 +72,8 @@ fn handle_create_message(
             }
             CSV_EXTENSION => {
                 spreadsheet::save_new_file(&mut router_locked, &mut files_locked, doc_name, user)
-                    .unwrap_or_else(|e| {
-                        println!("Error al guardar la nueva hoja de calculo: {}", e)
-                    });
-                println!(
-                    "Hoja de calculo '{}' creada por usuario '{}'",
-                    doc_name, user
-                );
+                    .unwrap_or_else(|e| log_error!(logger, "Error al guardar la nueva hoja de calculo: {}", e));
+                log_info!(logger, "Hoja de calculo '{}' creada por usuario '{}'", doc_name, user);
                 let docs_name = files_locked.keys().cloned().collect::<Vec<_>>().join("|");
                 let message = format!("available_documents|{}", docs_name);
                 let _ =

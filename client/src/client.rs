@@ -51,7 +51,6 @@ impl Client {
     }
 
     pub fn send_message(&mut self, buffer: &str) -> Result<(), std::io::Error> {
-        println!("enviando comando al servidor...");
         let data: Vec<String> = self.split_buffer(buffer);
         let req_bytes = self.serializer.serialize_bulk_strings_array(&data);
         let msg = encrypt_message(&req_bytes).unwrap_or(req_bytes);
@@ -101,8 +100,6 @@ impl Client {
                     decrypt_message(&data[..value]).unwrap_or_else(|_| data[..value].to_vec());
                 let mut parser = Parser::new();
 
-                println!("read() devolvió value = {}", value);
-                println!("Pre-parse: {:?}", String::from_utf8_lossy(&msg));
                 let parsed_response = parser.parse(&msg);
 
                 match parsed_response {
@@ -126,7 +123,6 @@ impl Client {
                 }
                 let msg =
                     decrypt_message(&data[..value]).unwrap_or_else(|_| data[..value].to_vec());
-                println!("read() devolvió value = {}", value);
                 String::from_utf8_lossy(&msg).to_string()
             }
             Err(_) => {
@@ -150,8 +146,6 @@ impl Client {
                     decrypt_message(&data[..value]).unwrap_or_else(|_| data[..value].to_vec());
                 let mut parser = Parser::new();
 
-                println!("read() devolvió value = {}", value);
-                println!("Pre-parse: {:?}", String::from_utf8_lossy(&msg));
                 let parsed_response = parser.parse(&msg);
 
                 match parsed_response {
@@ -202,7 +196,6 @@ impl Client {
             }
             let _ = stream.shutdown(Shutdown::Both);
         });
-        println!("Thread de lectura de respuestas cerrado.");
     }
 
     pub fn read_responses_with_receiver(&self) -> Receiver<String> {

@@ -144,8 +144,7 @@ impl ChannelsManager {
         channel: &str,
         message: &str,
     ) -> Result<RespValue, String> {
-        let to_print = format!("publish {} {}", channel, message);
-        log_info!(self.logger, "{}", to_print);
+        log_info!(self.logger, "publicando en canal {}: {}", channel, message);
         send_message(
             &mut self.client,
             &format!("publish {} {}", channel, message),
@@ -158,8 +157,7 @@ impl ChannelsManager {
         channel: &str,
         message: &str,
     ) -> Result<(), String> {
-        let to_print = format!("publish {} {}", channel, message);
-        log_info!(self.logger, "{}", to_print);
+        log_info!(self.logger, "publicando en canal {}: {}", channel, message);
         send_message_without_response(
             &mut self.client,
             &format!("publish {} {}", channel, message),

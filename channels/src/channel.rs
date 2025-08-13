@@ -34,8 +34,7 @@ impl Channel {
         for mut stream in self.subscribers.values() {
             let reply: [&String; 3] = [&"message".to_string(), &self.name, &message];
             let msg = serializer.serialize_bulk_strings_array_with_references(&reply);
-            let crypted_msg = encrypt_message(&msg).unwrap_or_else(|_| {
-                println!("Error al cifrar el mensaje.");
+            let crypted_msg = encrypt_message(&msg).unwrap_or({
                 msg
             });
             stream.write_all(&crypted_msg)?;
@@ -69,8 +68,7 @@ impl Channel {
         let subs = subscriptions_count - 1;
         let reply: [&String; 3] = [&"unsubscribe".to_string(), &self.name, &subs.to_string()];
         let msg = serializer.serialize_bulk_strings_array_with_references(&reply);
-        let crypted_msg = encrypt_message(&msg).unwrap_or_else(|_| {
-            println!("Error al cifrar el mensaje.");
+        let crypted_msg = encrypt_message(&msg).unwrap_or({
             msg
         });
         stream.write_all(&crypted_msg).unwrap_or_else(|_| {
@@ -109,8 +107,7 @@ impl Channel {
             None => return Err(ChannelError::InvalidChannel.into()),
         };
 
-        let encrypted_msg = encrypt_message(&msg).unwrap_or_else(|_| {
-            println!("Error al cifrar el mensaje.");
+        let encrypted_msg = encrypt_message(&msg).unwrap_or({
             msg
         });
         tcp.write_all(&encrypted_msg)?;

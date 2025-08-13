@@ -70,7 +70,6 @@ fn start_commands_connection(client: &mut Client) -> Result<(), String> {
 
 fn send_message(client: &mut Client, message: &str) -> Result<RespValue, String> {
     // Enviar el mensaje
-    println!("Enviando mensaje: {}", message);
     client
         .send_message(message)
         .map_err(|e| format!("Error al enviar mensaje: {}", e))?;
