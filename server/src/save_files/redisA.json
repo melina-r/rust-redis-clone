@@ -1,4 +1,3 @@
 {
-  "documents": {"type": "List", "value": ["digweed.docx"]},
-  "{3.docxx}users": {"type": "Set", "value": ["alan"]}
+  "documents": {"type": "List", "value": ["nuevo.docx"]}
 }

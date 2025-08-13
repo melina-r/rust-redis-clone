@@ -20,7 +20,7 @@ impl ClusterNode {
             .parse()
             .map_err(|_| "Puerto inválido".to_string())?;
 
-        let mut client = Client::new(address).ok_or("Fallo al crear el cliente".to_string())?;
+        let client = Client::new(address).ok_or("Fallo al crear el cliente".to_string())?;
         //start_commands_connection(&mut client)?;
 
         Ok(ClusterNode { ip, port, client })

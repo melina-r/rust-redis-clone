@@ -1,7 +1,7 @@
 use crate::{errors::GraphicInterfaceError, utils};
 use diff::diff::*;
 use eframe::{App, Frame, egui};
-use microservice::redis_router::RedisRouter;
+use microservice::{logs::logger::Logger, redis_router::RedisRouter};
 use std::sync::mpsc::Receiver;
 use encrypted_connection::encryption::decrypt_message;
 
@@ -22,10 +22,13 @@ pub struct DocumentEditor {
 
 impl DocumentEditor {
     pub fn new(user: String, name: String) -> Result<Self, GraphicInterfaceError> {
-        let (mut router, receiver) = match RedisRouter::new(){
+        let addresses = utils::ADDRESSES.iter().map(|s| s.to_string()).collect();
+        let router_logger = Logger::new(utils::ROUTER_LOG_FILE)
+            .ok_or(GraphicInterfaceError::CantOpenRedisRouter)?;
+        let (mut router, receiver) = match RedisRouter::new(addresses, false, router_logger.get_log_channel()){
             Ok(redis_router) => redis_router,
             Err(_) => return Err(GraphicInterfaceError::CantOpenRedisRouter),
-        };        
+        };
         let _ = router.subscribe_to_channel_without_response(&name);
         let message = format!("join|{}", user);
         match router.publish_to_channel_without_response(&name, &message){
@@ -59,11 +62,11 @@ impl DocumentEditor {
                 }
             }
             "accept_join" => {
-                self.content = instruction_vec[2].to_string();
+                self.content = unescape(instruction_vec[2]);
                 self.active_users = instruction_vec[1].to_string()
             }
             "replace_content" => {
-                self.content = instruction_vec[1].to_string();
+                self.content = unescape(instruction_vec[1]);
             }
             "active_document_users" => self.active_users = instruction_vec[1].to_string(),
             &_ => return None,
@@ -76,7 +79,7 @@ impl DocumentEditor {
 impl App for DocumentEditor {
     fn update(&mut self, ctx: &egui::Context, _frame: &mut Frame) {
         while let Ok(data) = self.response_receiver.try_recv() {
-            let msg_u8 = decrypt_message(&data).unwrap_or_else(|_| data.to_vec());
+            let msg_u8: Vec<u8> = decrypt_message(&data).unwrap_or_else(|_| data.to_vec());
             let msg = String::from_utf8_lossy(&msg_u8).to_string();
             if let Some(value) = utils::parse_messsage(msg.clone()){
                 self.apply_diff(value);
@@ -126,7 +129,7 @@ impl App for DocumentEditor {
 
             ui.horizontal(|ui| {
                 ui.checkbox(&mut self.ai_checkbox_enabled, "Modificar todo el documento");
-                
+
                 if ui.button("Enviar a IA").clicked() {
                     let _ = match self.ai_checkbox_enabled{
                         true => {let message = format!("ai_document|{}|{}|{}", self.user, self.document_name, self.ai_input);

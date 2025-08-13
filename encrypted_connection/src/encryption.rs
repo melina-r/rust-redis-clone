@@ -15,7 +15,6 @@ pub fn encrypt_message(message: &[u8]) -> Result<Vec<u8>, Box<dyn Error>> {
     let nonce = Nonce::from_slice(&nonce_bytes);
 
     let ciphertext = cipher.encrypt(nonce, message).map_err(|e| {
-        println!("Error al encriptar el mensaje: {}", e);
         e.to_string()
     })?;
 
@@ -41,7 +40,6 @@ pub fn decrypt_message(encrypted: &[u8]) -> Result<Vec<u8>, Box<dyn Error>> {
     let nonce = Nonce::from_slice(nonce_bytes);
 
     let plaintext = cipher.decrypt(nonce, ciphertext).map_err(|e| {
-        println!("Error al desencriptar el mensaje: {}", e);
         e.to_string()
     })?;
     Ok(plaintext)

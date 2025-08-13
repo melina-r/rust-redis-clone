@@ -1,0 +1,275 @@
+services:
+  redis-a:
+    image: rust-cluster:latest
+    build: .
+    volumes:
+      - ./:/app
+      - cargo-target:/app/target
+    command: cargo run --bin server ./server/src/save_files/redisA.config
+    healthcheck:
+      test: ["CMD", "nc", "-zv", "172.28.0.10", "6379"]
+      interval: 30s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
+    networks:
+      my-network:
+        ipv4_address: 172.28.0.10
+    ports:
+      - "6379:6379"
+      - "16379:16379"
+      - "17379:17379"
+      - "7379:7379"
+    profiles:
+      - initial-nodes
+    container_name: redis-a
+
+  redis-a1:
+    image: rust-cluster:latest
+    volumes:
+      - ./:/app
+      - cargo-target:/app/target
+    command: cargo run --bin server ./server/src/save_files/replA1.config --replicaof=172.28.0.10:17379
+    depends_on:
+      redis-a:
+        condition: service_healthy
+    networks:
+      my-network:
+        ipv4_address: 172.28.0.11
+    ports:
+      - "6378:6378"
+      - "16378:16378"
+      - "17378:17378"
+      - "7378:7378"
+    profiles:
+      - initial-nodes
+    container_name: redis-a1
+
+  redis-a2:
+    image: rust-cluster:latest
+    volumes:
+      - ./:/app
+      - cargo-target:/app/target
+    command: cargo run --bin server ./server/src/save_files/replA2.config --replicaof=172.28.0.10:17379
+    depends_on:
+      redis-a:
+        condition: service_healthy
+    networks:
+      my-network:
+        ipv4_address: 172.28.0.12
+    ports:
+      - "6377:6377"
+      - "16377:16377"
+      - "17377:17377"
+      - "7377:7377"
+    profiles:
+      - initial-nodes
+    container_name: redis-a2
+
+  redis-b:
+    image: rust-cluster:latest
+    volumes:
+      - ./:/app
+      - cargo-target:/app/target
+    command: cargo run --bin server ./server/src/save_files/redisB.config
+    healthcheck:
+      test: ["CMD", "nc", "-zv", "172.28.0.13", "6389"]
+      interval: 30s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
+    networks:
+      my-network:
+        ipv4_address: 172.28.0.13
+    ports:
+      - "6389:6389"
+      - "16389:16389"
+      - "17389:17389"
+      - "7389:7389"
+    profiles:
+      - initial-nodes
+    container_name: redis-b
+
+  redis-b1:
+    image: rust-cluster:latest
+    volumes:
+      - ./:/app
+      - cargo-target:/app/target
+    command: cargo run --bin server ./server/src/save_files/replB1.config --replicaof=172.28.0.13:17389
+    depends_on:
+      redis-b:
+        condition: service_healthy
+    networks:
+      my-network:
+        ipv4_address: 172.28.0.14
+    ports:
+      - "6388:6388"
+      - "16388:16388"
+      - "17388:17388"
+      - "7388:7388"
+    profiles:
+      - initial-nodes
+    container_name: redis-b1
+
+  redis-b2:
+    image: rust-cluster:latest
+    volumes:
+      - ./:/app
+      - cargo-target:/app/target
+    command: cargo run --bin server ./server/src/save_files/replB2.config --replicaof=172.28.0.13:17389
+    depends_on:
+      redis-b:
+        condition: service_healthy
+    networks:
+      my-network:
+        ipv4_address: 172.28.0.15
+    ports:
+      - "6387:6387"
+      - "16387:16387"
+      - "17387:17387"
+      - "7387:7387"
+    profiles:
+      - initial-nodes
+    container_name: redis-b2
+
+  redis-c:
+    image: rust-cluster:latest
+    volumes:
+      - ./:/app
+      - cargo-target:/app/target
+    command: cargo run --bin server ./server/src/save_files/redisC.config
+    healthcheck:
+      test: ["CMD", "nc", "-zv", "172.28.0.16", "6399"]
+      interval: 30s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
+    networks:
+      my-network:
+        ipv4_address: 172.28.0.16
+    ports:
+      - "6399:6399"
+      - "16399:16399"
+      - "17399:17399"
+      - "7399:7399"
+    profiles:
+      - initial-nodes
+    container_name: redis-c
+
+  redis-c1:
+    image: rust-cluster:latest
+    volumes:
+      - ./:/app
+      - cargo-target:/app/target
+    command: cargo run --bin server ./server/src/save_files/replC1.config --replicaof=172.28.0.16:17399
+    depends_on:
+      redis-c:
+        condition: service_healthy
+    networks:
+      my-network:
+        ipv4_address: 172.28.0.17
+    ports:
+      - "6398:6398"
+      - "16398:16398"
+      - "17398:17398"
+      - "7398:7398"
+    profiles:
+      - initial-nodes
+    container_name: redis-c1
+
+  redis-c2:
+    image: rust-cluster:latest
+    volumes:
+      - ./:/app
+      - cargo-target:/app/target
+    command: cargo run --bin server ./server/src/save_files/replC2.config --replicaof=172.28.0.16:17399
+    depends_on:
+      redis-c:
+        condition: service_healthy
+    networks:
+      my-network:
+        ipv4_address: 172.28.0.18
+    ports:
+      - "6397:6397"
+      - "16397:16397"
+      - "17397:17397"
+      - "7397:7397"
+    profiles:
+      - initial-nodes
+    container_name: redis-c2
+
+  cluster_meets_b:
+    image: rust-cluster:latest
+    volumes:
+      - ./:/app
+      - cargo-target:/app/target
+    working_dir: /app
+
+    command: ["sh","-lc","tr -d '\r' < meet_commands.txt | /usr/local/cargo/bin/cargo run --bin client"]
+    depends_on:
+      redis-a:
+        condition: service_healthy
+      redis-b:
+        condition: service_healthy
+      redis-c:
+        condition: service_healthy
+    networks:
+      my-network: {}
+    profiles:
+      - initial-nodes
+    container_name: cluster_meets_b
+
+  cluster_meets_c:
+    image: rust-cluster:latest
+    volumes:
+      - ./:/app
+      - cargo-target:/app/target
+    working_dir: /app
+
+    command: ["sh","-lc","tr -d '\r' < meet_commands2.txt | /usr/local/cargo/bin/cargo run --bin client"]
+    depends_on:
+      redis-a:
+        condition: service_healthy
+      redis-b:
+        condition: service_healthy
+      redis-c:
+        condition: service_healthy
+    networks:
+      my-network: {}
+    profiles:
+      - initial-nodes
+    container_name: cluster_meets_c
+
+  microservice:
+    image: rust-cluster:latest
+    volumes:
+      - ./:/app
+      - cargo-target:/app/target
+    command: cargo run --bin microservice
+    networks:
+      my-network: {}
+    profiles:
+      - docsapp
+    container_name: microservice
+
+  ia_microservice:
+    image: rust-cluster:latest
+    volumes:
+      - ./:/app
+      - cargo-target:/app/target
+    command: cargo run --bin ia_microservice
+    networks:
+      my-network: {}
+    profiles:
+      - docsapp
+    container_name: ia_microservice
+
+networks:
+  my-network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.28.0.0/24
+
+volumes:
+  cargo-target:

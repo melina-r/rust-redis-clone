@@ -1,7 +1,7 @@
 use crate::{errors::GraphicInterfaceError, utils};
 use diff::diff::*;
 use eframe::egui;
-use microservice::redis_router::RedisRouter;
+use microservice::{logs::logger::Logger, redis_router::RedisRouter};
 use std::{collections::HashMap, sync::mpsc::Receiver};
 use encrypted_connection::encryption::decrypt_message;
 
@@ -74,7 +74,10 @@ pub struct SpreadsheetApp {
 
 impl SpreadsheetApp {
     pub fn new(user: String, name: String) -> Result<Self, GraphicInterfaceError> {
-        let (mut router, receiver) = match RedisRouter::new(){
+        let addresses = utils::ADDRESSES.iter().map(|s| s.to_string()).collect();
+        let router_logger = Logger::new(utils::ROUTER_LOG_FILE)
+            .ok_or(GraphicInterfaceError::CantOpenRedisRouter)?;
+        let (mut router, receiver) = match RedisRouter::new(addresses, false, router_logger.get_log_channel()){
             Ok(redis_router) => redis_router,
             Err(_) => return Err(GraphicInterfaceError::CantOpenRedisRouter),
         };

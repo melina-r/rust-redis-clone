@@ -15,14 +15,14 @@ pub enum DiffOp {
     },
 }
 
-fn escape(text: &str) -> String {
+pub fn escape(text: &str) -> String {
     text.replace('\\', "\\\\")
         .replace('\n', "\\n")
         .replace(':', "\\:")
         .replace('-', "\\-")
 }
 
-fn unescape(text: &str) -> String {
+pub fn unescape(text: &str) -> String {
     let mut result = String::new();
     let mut chars = text.chars().peekable();
 
@@ -267,7 +267,6 @@ pub fn parse_string_to_vec_diff_ops(input: &str) -> Vec<DiffOp> {
 }
 
 #[cfg(test)]
-
 mod test {
     use crate::diff::*;
 
@@ -339,7 +338,7 @@ mod test {
 
     #[test]
     fn test06_diff_correctly_makes_multiple_operation() {
-        let old = "This text is going to be the longest test in this test-suit, because in this one we have to do 
+        let old = "This text is going to be the longest test in this test-suit, because in this one we have to do
         insert, replace and delete operations";
         //notice that we added "not " in the new text so the vec diff must have 4 DiffOp Insertions
         let new = "This text is in this test-suit, cause in this one it have to perform another operations";
@@ -351,10 +350,10 @@ mod test {
 
     #[test]
     fn test07_diff_correctly_deletes_in_both_sides() {
-        let old = "This text is going to be the longest test in this test-suit, because in this one we have to do 
+        let old = "This text is going to be the longest test in this test-suit, because in this one we have to do
         insert, replace and delete operations";
         //notice that we added "not " in the new text so the vec diff must have 4 DiffOp Insertions
-        let new = "longest test in this test-suit, because in this one we have to do 
+        let new = "longest test in this test-suit, because in this one we have to do
         insert, replace";
         let diff_vec = lcs_diff(old, new);
 

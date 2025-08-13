@@ -1,7 +1,7 @@
 use std::sync::mpsc::Receiver;
 
 use eframe::egui;
-use microservice::redis_router::RedisRouter;
+use microservice::{logs::logger::Logger, redis_router::RedisRouter};
 use encrypted_connection::encryption::decrypt_message;
 
 use crate::{errors::GraphicInterfaceError, utils};
@@ -20,7 +20,10 @@ pub struct UserFormApp {
 
 impl UserFormApp {
     pub fn new() -> Result<Self, GraphicInterfaceError> {
-        let (mut router, receiver) = match RedisRouter::new(){
+        let addresses = utils::ADDRESSES.iter().map(|s| s.to_string()).collect();
+        let router_logger = Logger::new(utils::ROUTER_LOG_FILE)
+            .ok_or(GraphicInterfaceError::CantOpenRedisRouter)?;
+        let (mut router, receiver) = match RedisRouter::new(addresses, false, router_logger.get_log_channel()) {
             Ok(redis_router) => redis_router,
             Err(_) => return Err(GraphicInterfaceError::CantOpenRedisRouter),
         };          let _ = router.subscribe_to_channel_without_response("control_channel");

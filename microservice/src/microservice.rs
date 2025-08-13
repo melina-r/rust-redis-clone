@@ -6,9 +6,9 @@ use std::{
 
 use protocol::{parser::Parser, resp_value::RespValue};
 
-use crate::pubsub_handlers::control_channel_handler;
+use crate::{pubsub_handlers::control_channel_handler};
 use crate::pubsub_handlers::documents_channel_handler;
-use crate::utils::{CONTROL_CHANNEL_NAME, LOG_PERSISTENCE_FILE, LOG_PUBSUB_FILE};
+use crate::utils::{CONTROL_CHANNEL_NAME, LOG_PERSISTENCE_FILE, LOG_PUBSUB_FILE, ROUTER_LOG};
 use crate::{
     document::{self},
     logs::{log_error, log_info, logger::Logger},
@@ -25,17 +25,35 @@ pub struct Microservice {
     channels_receiver: Arc<Mutex<Receiver<Vec<u8>>>>,
 }
 
+static ADDRESSES: &[&str] = &[
+    "172.28.0.10:6379",
+    "172.28.0.13:6389",
+    "172.28.0.16:6399"
+];
+
+
 impl Microservice {
     pub fn new() -> Result<Microservice, String> {
         println!("Iniciando microservicio...");
-        let (mut router, channels_receiver) = RedisRouter::new()?; // devuelve None si falla
+        let addresses: Vec<String> = ADDRESSES.iter().map(|s| s.to_string()).collect();
+
+
+        let redis_logger = Logger::new(ROUTER_LOG)
+            .ok_or("Error al crear el logger para redis router")?;
+
+        let (mut router, channels_receiver) = RedisRouter::new(addresses, true, redis_logger.get_log_channel())?; // devuelve None si falla
 
         let files = Arc::new(Mutex::new(HashMap::new()));
         let channels_receiver = Arc::new(Mutex::new(channels_receiver));
+
+        let pubsub_logger = Logger::new(LOG_PUBSUB_FILE)
+            .ok_or("Error al crear el logger para thread de channels")?;
+        let pubsub_logger_channel = pubsub_logger.get_log_channel();
+
         {
             let mut files_locked = match files.lock() {
                 Ok(guard) => guard,
-                Err(e) => {
+                Err(_e) => {
                     return Err("Error al bloquear el hashmap de archivos".to_string());
                 }
             };
@@ -47,19 +65,26 @@ impl Microservice {
                 .map_err(|e| format!("Error al obtener hojas de cálculo existentes: {}", e))?;
 
             for file_name in files_locked.keys() {
-                if let Err(e) = router.subscribe_to_channel_without_response(file_name) {
-                    return Err(format!("Error al suscribirse al canal de control: {}", e));
+                log_info!(pubsub_logger_channel, "Suscribiendo al canal: {}", file_name);
+                match router.subscribe_to_channel(file_name) {
+                    Ok(resp) => {
+                        log_info!(pubsub_logger_channel, "Respuesta de subscribe: {:?}", resp);
+                    }
+                    Err(e) => {
+                        return Err(format!("Error al suscribirse al canal de control: {}", e));
+                    }
                 }
             }
         }
+
 
         router
             .subscribe_to_channel_without_response(CONTROL_CHANNEL_NAME)
             .map_err(|e| format!("Error al suscribirse al canal de control: {}", e))?;
 
-        let pubsub_logger = Logger::new(LOG_PUBSUB_FILE)
+        /* let pubsub_logger = Logger::new(LOG_PUBSUB_FILE)
             .ok_or("Error al crear el logger para thread de channels")?;
-        let pubsub_logger_channel = pubsub_logger.get_log_channel(); //manso nombre
+        let pubsub_logger_channel = pubsub_logger.get_log_channel(); */ //manso nombre
 
         let persistence_logger = Logger::new(LOG_PERSISTENCE_FILE)
             .ok_or("Error al crear el logger para thread de channels")?;
@@ -89,6 +114,7 @@ impl Microservice {
                 log_info!(logger, "Esperando mensajes en el canal de control...");
 
                 let message_result = {
+                    log_info!(logger, "lock receptor de canales start pubsub thread");
                     let receiver_guard = match channels_receiver.lock() {
                         Ok(guard) => guard,
                         Err(e) => {
@@ -96,12 +122,12 @@ impl Microservice {
                             continue;
                         }
                     };
+                    log_info!(logger, "libero lock receptor de canales start pubsub thread");
                     receiver_guard.recv()
                 };
 
                 match message_result {
                     Ok(data) => {
-                        log_info!(logger, "Recibidos {} bytes: ", data.len());
                         let msg = decrypt_message(&data)
                                                     .unwrap_or_else(|_| data.to_vec());
                         let parsed_response = parser.parse(&msg);

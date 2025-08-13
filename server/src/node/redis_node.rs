@@ -14,8 +14,7 @@ use crate::{
 };
 use crc16::{State, XMODEM};
 use encrypted_connection::encryption::encrypt_message;
-use protocol::parser::Parser;
-use protocol::serializer::{self, Serializer};
+use protocol::serializer::Serializer;
 
 use super::hash_encoding::redis_hash_encoding;
 use hashdata::HashData;
@@ -256,8 +255,6 @@ impl Node {
             Ok(mut stream) => {
                 if let Err(e) = stream.write_all(&command_bytes) {
                     log_error!(logger, "Error al enviar publish a {}: {}", &addr, e);
-                } else {
-                    log_info!(logger, "Publish enviado a {} - COMANDO: {}", &addr, String::from_utf8_lossy(&command_bytes));
                 }
             }
             Err(e) => {
@@ -327,7 +324,9 @@ impl Node {
         log_info!(&logger, "Conectando al socket del master en {}", addr);
 
         let mut stream = match TcpStream::connect((ip, port)) {
-            Ok(value) => value,
+            Ok(value) => {
+                value
+            },
             Err(err) => {
                 log_error!(&logger, "Error al conectar al master: {}", err);
                 return None;
