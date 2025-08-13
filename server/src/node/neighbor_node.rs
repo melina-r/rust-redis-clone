@@ -113,9 +113,7 @@ impl NeighborNode {
 
     pub fn send_message(&mut self, bytes: &[u8]) -> std::io::Result<()> {
         if let Some(socket) = self.socket.as_mut() {
-            let msg = encrypt_message(bytes).unwrap_or_else(|_| {
-                bytes.to_vec()
-            });
+            let msg = encrypt_message(bytes).unwrap_or_else(|_| bytes.to_vec());
             socket.write_all(&msg)
         } else {
             Err(std::io::Error::new(

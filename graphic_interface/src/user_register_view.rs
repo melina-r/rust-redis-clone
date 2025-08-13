@@ -1,8 +1,8 @@
 use std::sync::mpsc::Receiver;
 
 use eframe::egui;
-use microservice::{logs::logger::Logger, redis_router::RedisRouter};
 use encrypted_connection::encryption::decrypt_message;
+use microservice::{logs::logger::Logger, redis_router::RedisRouter};
 
 use crate::{errors::GraphicInterfaceError, utils};
 
@@ -23,10 +23,12 @@ impl UserFormApp {
         let addresses = utils::ADDRESSES.iter().map(|s| s.to_string()).collect();
         let router_logger = Logger::new(utils::ROUTER_LOG_FILE)
             .ok_or(GraphicInterfaceError::CantOpenRedisRouter)?;
-        let (mut router, receiver) = match RedisRouter::new(addresses, false, router_logger.get_log_channel()) {
-            Ok(redis_router) => redis_router,
-            Err(_) => return Err(GraphicInterfaceError::CantOpenRedisRouter),
-        };          let _ = router.subscribe_to_channel_without_response("control_channel");
+        let (mut router, receiver) =
+            match RedisRouter::new(addresses, false, router_logger.get_log_channel()) {
+                Ok(redis_router) => redis_router,
+                Err(_) => return Err(GraphicInterfaceError::CantOpenRedisRouter),
+            };
+        let _ = router.subscribe_to_channel_without_response("control_channel");
         Ok(Self {
             nombre: String::new(),
             mail: String::new(),
@@ -76,7 +78,7 @@ impl eframe::App for UserFormApp {
         while let Ok(data) = self.receiver.try_recv() {
             let msg_u8 = decrypt_message(&data).unwrap_or_else(|_| data.to_vec());
             let msg = String::from_utf8_lossy(&msg_u8).to_string();
-            if let Some(value) = utils::parse_messsage(msg){
+            if let Some(value) = utils::parse_messsage(msg) {
                 if self.validate_new_user(value) {
                     self.mensaje = Some("¡Usuario creado exitosamente!".to_string());
                     self.clear_all();

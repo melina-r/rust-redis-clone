@@ -110,7 +110,7 @@ impl File for SpreadSheet {
         _save_state(self, router)
     }
 
-    fn replace_content(&mut self, _new_content: &str){}
+    fn replace_content(&mut self, _new_content: &str) {}
 }
 
 fn _save_state(spread_sheet: &SpreadSheet, router: &mut RedisRouter) -> Result<(), String> {

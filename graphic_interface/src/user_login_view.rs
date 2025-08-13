@@ -1,11 +1,10 @@
-use crate::{errors::GraphicInterfaceError, user_register_view::UserFormApp};
 use crate::utils;
+use crate::{errors::GraphicInterfaceError, user_register_view::UserFormApp};
 use eframe::egui::{self, Align, FontId, RichText, Ui};
+use encrypted_connection::encryption::decrypt_message;
 use microservice::logs::logger::Logger;
 use microservice::redis_router::RedisRouter;
 use std::sync::mpsc::{Receiver, Sender};
-use encrypted_connection::encryption::decrypt_message;
-
 
 pub struct UsernameApp {
     username_input: String,
@@ -28,10 +27,11 @@ impl UsernameApp {
         let addresses = utils::ADDRESSES.iter().map(|s| s.to_string()).collect();
         let router_logger = Logger::new(utils::ROUTER_LOG_FILE)
             .ok_or(GraphicInterfaceError::CantOpenRedisRouter)?;
-        let (mut router,receiver) = match RedisRouter::new(addresses, false, router_logger.get_log_channel()){
-            Ok(redis_router) => redis_router,
-            Err(_) => return Err(GraphicInterfaceError::CantOpenRedisRouter),
-        };        
+        let (mut router, receiver) =
+            match RedisRouter::new(addresses, false, router_logger.get_log_channel()) {
+                Ok(redis_router) => redis_router,
+                Err(_) => return Err(GraphicInterfaceError::CantOpenRedisRouter),
+            };
         let _ = router.subscribe_to_channel_without_response("control_channel");
         Ok(Self {
             username_input: String::new(),
@@ -81,7 +81,7 @@ impl eframe::App for UsernameApp {
         while let Ok(data) = self.receiver.try_recv() {
             let msg_u8 = decrypt_message(&data).unwrap_or_else(|_| data.to_vec());
             let msg = String::from_utf8_lossy(&msg_u8).to_string();
-            if let Some(value) = utils::parse_messsage(msg){
+            if let Some(value) = utils::parse_messsage(msg) {
                 if value[2].contains(&self.username_input)
                     && !self.username_input.is_empty()
                     && self.validate_login(value[2].clone())
@@ -164,14 +164,17 @@ impl eframe::App for UsernameApp {
                                     ui.add_space(10.0);
 
                                     if ui.link("¿No tenés cuenta? Registrate").clicked() {
-                                        let user_form= match UserFormApp::new(){
+                                        let user_form = match UserFormApp::new() {
                                             Ok(user_form) => user_form,
-                                            Err(e) => {e.print();
-                                            ui.ctx().send_viewport_cmd(egui::ViewportCommand::Close);
-                                            return;
-                                        },}; 
-                                        next_state =
-                                            Some(AppState::UserRegister(user_form));
+                                            Err(e) => {
+                                                e.print();
+                                                ui.ctx().send_viewport_cmd(
+                                                    egui::ViewportCommand::Close,
+                                                );
+                                                return;
+                                            }
+                                        };
+                                        next_state = Some(AppState::UserRegister(user_form));
                                     }
 
                                     if let Some(msg) = &self.mensaje {

@@ -1,11 +1,8 @@
-
-
-
 use client::client::Client;
 
 use protocol::resp_value::RespValue;
 use std::io::Read;
-use std::sync::mpsc::{Sender, Receiver};
+use std::sync::mpsc::{Receiver, Sender};
 use std::thread::{self};
 
 use crate::{log_error, log_info};
@@ -19,9 +16,12 @@ pub struct ChannelsManager {
 }
 
 impl ChannelsManager {
-
-    pub fn new(cluster_ips: Vec<String>, logger: Sender<Vec<u8>>) -> Result<(ChannelsManager, Receiver<Vec<u8>>), String> {
-        let address = cluster_ips.first()
+    pub fn new(
+        cluster_ips: Vec<String>,
+        logger: Sender<Vec<u8>>,
+    ) -> Result<(ChannelsManager, Receiver<Vec<u8>>), String> {
+        let address = cluster_ips
+            .first()
             .ok_or("No se proporcionaron IPs de nodos del cluster")?
             .to_string(); //TODO: obtener aleatoriamente
 
@@ -44,7 +44,11 @@ impl ChannelsManager {
     }
 
     pub fn reconnect_channels(&mut self) -> Result<(), String> {
-        log_info!(self.logger, "Reconectando a canales con IPs: {:?}", self.cluster_ips);
+        log_info!(
+            self.logger,
+            "Reconectando a canales con IPs: {:?}",
+            self.cluster_ips
+        );
         let cluster_ips = self.cluster_ips.clone();
 
         for ip in cluster_ips {
@@ -55,14 +59,23 @@ impl ChannelsManager {
                     match self.start_listening_to_channels() {
                         Ok(_) => log_info!(self.logger, "Reconectado a canales en {}", ip),
                         Err(e) => {
-                            log_error!(self.logger, "Error al iniciar escucha de canales en {}: {}", ip, e);
+                            log_error!(
+                                self.logger,
+                                "Error al iniciar escucha de canales en {}: {}",
+                                ip,
+                                e
+                            );
                             continue; // Intentar con el siguiente IP
                         }
                     }
                     return Ok(());
                 }
                 None => {
-                    log_error!(self.logger, "Error al reconectar a {}: No se pudo crear el cliente", ip);
+                    log_error!(
+                        self.logger,
+                        "Error al reconectar a {}: No se pudo crear el cliente",
+                        ip
+                    );
                 }
             }
         }
@@ -106,7 +119,12 @@ impl ChannelsManager {
         for channel in subscribed_channels {
             match self.subscribe_to_channel_without_response(&channel) {
                 Ok(_) => log_info!(self.logger, "Suscrito al canal: {}", channel),
-                Err(e) => log_error!(self.logger, "Error al suscribirse al canal {}: {}", channel, e),
+                Err(e) => log_error!(
+                    self.logger,
+                    "Error al suscribirse al canal {}: {}",
+                    channel,
+                    e
+                ),
             }
         }
         Ok(())
@@ -116,14 +134,22 @@ impl ChannelsManager {
         let subscribe = format!("subscribe {}", channel);
         log_info!(self.logger, "{}", subscribe);
         self.subscribed_channels.push(channel.to_string());
-        send_message(&mut self.client, &format!("subscribe {}", channel), self.logger.clone())
+        send_message(
+            &mut self.client,
+            &format!("subscribe {}", channel),
+            self.logger.clone(),
+        )
     }
 
     pub fn subscribe_to_channel_without_response(&mut self, channel: &str) -> Result<(), String> {
         let subscribe = format!("subscribe {}", channel);
         log_info!(self.logger, "{}", subscribe);
         self.subscribed_channels.push(channel.to_string());
-        send_message_without_response(&mut self.client, &format!("subscribe {}", channel), self.logger.clone())
+        send_message_without_response(
+            &mut self.client,
+            &format!("subscribe {}", channel),
+            self.logger.clone(),
+        )
     }
 
     pub fn set_cluster_ips(&mut self, cluster_ips: Vec<String>) {
@@ -149,7 +175,7 @@ impl ChannelsManager {
         send_message(
             &mut self.client,
             &format!("publish {} {}", channel, message),
-            self.logger.clone()
+            self.logger.clone(),
         )
     }
 
@@ -163,13 +189,16 @@ impl ChannelsManager {
         send_message_without_response(
             &mut self.client,
             &format!("publish {} {}", channel, message),
-            self.logger.clone()
+            self.logger.clone(),
         )
     }
-
 }
 
-fn send_message(client: &mut Client, message: &str, logger: Sender<Vec<u8>>) -> Result<RespValue, String> {
+fn send_message(
+    client: &mut Client,
+    message: &str,
+    logger: Sender<Vec<u8>>,
+) -> Result<RespValue, String> {
     // Enviar el mensaje
     log_info!(logger, "Enviando mensaje con respuesta: {}", message);
     client
@@ -184,7 +213,11 @@ fn send_message(client: &mut Client, message: &str, logger: Sender<Vec<u8>>) -> 
     }
 }
 
-fn send_message_without_response(client: &mut Client, message: &str, logger: Sender<Vec<u8>>) -> Result<(), String> {
+fn send_message_without_response(
+    client: &mut Client,
+    message: &str,
+    logger: Sender<Vec<u8>>,
+) -> Result<(), String> {
     // Enviar el mensaje
     log_info!(logger, "Enviando mensaje: {}", message);
     client

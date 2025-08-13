@@ -4,10 +4,12 @@ use std::sync::mpsc;
 
 fn main() -> Result<(), eframe::Error> {
     let (tx, rx) = mpsc::channel();
-    let app = match UsernameApp::new(tx){
+    let app = match UsernameApp::new(tx) {
         Ok(user_app) => user_app,
-        Err(e) => {e.print();
-        return Ok(());},
+        Err(e) => {
+            e.print();
+            return Ok(());
+        }
     };
 
     eframe::run_native(
@@ -19,16 +21,14 @@ fn main() -> Result<(), eframe::Error> {
     if let Ok(username) = rx.recv() {
         println!("Usuario confirmado: {}", username);
         let options = eframe::NativeOptions::default();
-        let menu_app = match MainApp::new(username){
+        let menu_app = match MainApp::new(username) {
             Ok(menu) => menu,
-            Err(e) => {e.print();
-            return Ok(());},
+            Err(e) => {
+                e.print();
+                return Ok(());
+            }
         };
-        eframe::run_native(
-            "Menu App",
-            options,
-            Box::new(|_cc| Ok(Box::new(menu_app))),
-        )?;
+        eframe::run_native("Menu App", options, Box::new(|_cc| Ok(Box::new(menu_app))))?;
     };
 
     Ok(())

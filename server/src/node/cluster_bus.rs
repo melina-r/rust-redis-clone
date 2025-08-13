@@ -49,9 +49,7 @@ pub fn recv_pong(
         .read(&mut buffer)
         .map_err(|_| CommandError::NoValueAssociated)?;
 
-    let msg = decrypt_message(&buffer[..bytes]).unwrap_or_else(|_| {
-        buffer[..bytes].to_vec()
-    });
+    let msg = decrypt_message(&buffer[..bytes]).unwrap_or_else(|_| buffer[..bytes].to_vec());
     match Message::from_bytes(&msg) {
         Ok(msg) => Ok(msg),
         Err(e) => {
@@ -810,8 +808,8 @@ fn start_failover_process(cluster: ClusterInfoReference, logger: &Sender<Vec<u8>
         "Esperamos un tiempo prudente para que todos los nodos se enteren que el master está caído."
     );
     let mut rng = rand::thread_rng();
-    let sleep_rand: i32 = rng.gen_range(500..1000);
-    sleep(Duration::from_millis(30000 + sleep_rand as u64)); // espero un pingpong completo mas un delay aleatorio para que no manden las dos replicas al mismo tiempo
+    let sleep_rand: i32 = rng.gen_range(500..2000);
+    sleep(Duration::from_millis(15000 + sleep_rand as u64)); // espero un pingpong completo mas un delay aleatorio para que no manden las dos replicas al mismo tiempo
 
     send_failover_request(&cluster, msg, logger);
     let promote = wait_to_promotion(&cluster, logger, old_master_id);
@@ -834,9 +832,9 @@ fn start_failover_process(cluster: ClusterInfoReference, logger: &Sender<Vec<u8>
         }
         log_info!(
             logger,
-            "No se logró promover el nodo a master, esperando NODE_TIME_OUT * 16 para reintentar"
+            "No se logró promover el nodo a master, esperando NODE_TIME_OUT * 5 para reintentar"
         );
-        sleep(Duration::from_millis(NODE_TIME_OUT * 16)); // espero a que pase un pingpong completo
+        sleep(Duration::from_millis(NODE_TIME_OUT * 10)); // espero a que pase un pingpong completo
 
         let actual_master = {
             if let Ok(guard) = cluster.lock() {
@@ -1125,9 +1123,8 @@ pub fn handle_messages(
                     return;
                 }
 
-                let msg = decrypt_message(&buf[..bytes_read]).unwrap_or_else(|_| {
-                    buf[..bytes_read].to_vec()
-                });
+                let msg = decrypt_message(&buf[..bytes_read])
+                    .unwrap_or_else(|_| buf[..bytes_read].to_vec());
 
                 match Message::from_bytes(&msg) {
                     Ok(message) => {
@@ -1257,9 +1254,7 @@ pub fn handle_replicas(
                     log_warning!(logger, "Empty connection");
                     return;
                 }
-                let msg = decrypt_message(&buf[..bytes_read]).unwrap_or_else(|_| {
-                    buf.to_vec()
-                });
+                let msg = decrypt_message(&buf[..bytes_read]).unwrap_or_else(|_| buf.to_vec());
 
                 match Message::from_bytes(&msg) {
                     Ok(message) => match message.data {
@@ -1331,7 +1326,7 @@ pub fn send_ping(node: &mut Node) {
                 );
             }
 
-            sleep(time::Duration::from_millis(30000));
+            sleep(time::Duration::from_millis(15000));
         }
     });
 }

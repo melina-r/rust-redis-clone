@@ -401,11 +401,17 @@ impl Server {
                             log_debug!(
                                 logger,
                                 "Comando de canal recibido: {}",
-                                data.iter().map(|s| s.as_str()).collect::<Vec<&str>>().join(" ")
+                                data.iter()
+                                    .map(|s| s.as_str())
+                                    .collect::<Vec<&str>>()
+                                    .join(" ")
                             );
                             println!(
                                 "BROADCAST? {}",
-                                data.iter().map(|s| s.as_str()).collect::<Vec<&str>>().join(" ")
+                                data.iter()
+                                    .map(|s| s.as_str())
+                                    .collect::<Vec<&str>>()
+                                    .join(" ")
                             );
                             if command == "publish" {
                                 if let Ok(mut node) = node.lock() {
@@ -544,9 +550,8 @@ fn read_from_stream(
 ) -> usize {
     match stream.read(buffer) {
         Ok(value) => {
-            let msg = decrypt_message(&buffer[..value]).unwrap_or_else(|_| {
-                buffer[..value].to_vec()
-            });
+            let msg =
+                decrypt_message(&buffer[..value]).unwrap_or_else(|_| buffer[..value].to_vec());
             let msg_len = msg.len().min(buffer.len());
             buffer[..msg_len].copy_from_slice(&msg[..msg_len]);
 
@@ -560,9 +565,7 @@ fn read_from_stream(
 }
 
 fn send_response(stream: &mut TcpStream, response: Vec<u8>, logger: &Sender<Vec<u8>>) {
-    let msg = encrypt_message(&response).unwrap_or_else(|_| {
-        response.clone()
-    });
+    let msg = encrypt_message(&response).unwrap_or_else(|_| response.clone());
 
     if stream.write_all(&msg).is_err() {
         log_error!(logger, "Error al enviar la respuesta: {:?}", response);

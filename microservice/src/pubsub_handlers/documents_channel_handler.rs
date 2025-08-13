@@ -3,7 +3,7 @@ use crate::{
     logs::{log_error, log_info, log_warning},
     utils::{
         ArcMutexFilesHashmap, ArcMutexRedisRouter, TYPE_ACCEPT_JOIN, TYPE_EXIT, TYPE_JOIN,
-        TYPE_UPDATE, TYPE_REPLACE_CONTENT
+        TYPE_REPLACE_CONTENT, TYPE_UPDATE,
     },
 };
 use diff::diff::unescape;
@@ -44,12 +44,16 @@ pub fn handle_documents_message(
                 log_warning!(logger, "Mensaje de exit mal formado: {}", message);
             }
         }
-        Some(&TYPE_REPLACE_CONTENT) =>{
-            if parts.len() == 2{
+        Some(&TYPE_REPLACE_CONTENT) => {
+            if parts.len() == 2 {
                 let content = parts[1];
                 handle_replace_content_message(logger, files, channel, content);
-            }else{
-                log_warning!(logger, "Mensaje de replace_content mal formado: {}", message);
+            } else {
+                log_warning!(
+                    logger,
+                    "Mensaje de replace_content mal formado: {}",
+                    message
+                );
             }
         }
         _ => {
@@ -109,8 +113,7 @@ fn handle_replace_content_message(
     files: ArcMutexFilesHashmap,
     document_name: &str,
     content: &str,
-){
-
+) {
     if let Some(file) = files.lock().unwrap().get_mut(document_name) {
         file.replace_content(&unescape(content));
         log_info!(
@@ -126,7 +129,6 @@ fn handle_replace_content_message(
             document_name
         );
     }
-
 }
 
 fn handle_join_message(

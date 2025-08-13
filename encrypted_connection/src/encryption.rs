@@ -14,9 +14,7 @@ pub fn encrypt_message(message: &[u8]) -> Result<Vec<u8>, Box<dyn Error>> {
     OsRng.fill_bytes(&mut nonce_bytes);
     let nonce = Nonce::from_slice(&nonce_bytes);
 
-    let ciphertext = cipher.encrypt(nonce, message).map_err(|e| {
-        e.to_string()
-    })?;
+    let ciphertext = cipher.encrypt(nonce, message).map_err(|e| e.to_string())?;
 
     let mut result = nonce_bytes.to_vec();
     result.extend(ciphertext);
@@ -39,9 +37,9 @@ pub fn decrypt_message(encrypted: &[u8]) -> Result<Vec<u8>, Box<dyn Error>> {
     let cipher = Aes256Gcm::new(key);
     let nonce = Nonce::from_slice(nonce_bytes);
 
-    let plaintext = cipher.decrypt(nonce, ciphertext).map_err(|e| {
-        e.to_string()
-    })?;
+    let plaintext = cipher
+        .decrypt(nonce, ciphertext)
+        .map_err(|e| e.to_string())?;
     Ok(plaintext)
 }
 

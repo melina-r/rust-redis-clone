@@ -6,9 +6,11 @@ use eframe::{
 };
 use microservice::{logs::logger::Logger, redis_router::RedisRouter};
 
-use crate::{document_view::DocumentEditor, errors::GraphicInterfaceError, spreadsheet_view::SpreadsheetApp, utils};
+use crate::{
+    document_view::DocumentEditor, errors::GraphicInterfaceError, spreadsheet_view::SpreadsheetApp,
+    utils,
+};
 use encrypted_connection::encryption::decrypt_message;
-
 
 enum AppState {
     Menu,
@@ -34,16 +36,18 @@ impl MainApp {
         let addresses = utils::ADDRESSES.iter().map(|s| s.to_string()).collect();
         let router_logger = Logger::new(utils::ROUTER_LOG_FILE)
             .ok_or(GraphicInterfaceError::CantOpenRedisRouter)?;
-        let (mut router, receiver) = match RedisRouter::new(addresses, false, router_logger.get_log_channel()){
-            Ok(redis_router) => redis_router,
-            Err(_) => return Err(GraphicInterfaceError::CantOpenRedisRouter),
-        };
+        let (mut router, receiver) =
+            match RedisRouter::new(addresses, false, router_logger.get_log_channel()) {
+                Ok(redis_router) => redis_router,
+                Err(_) => return Err(GraphicInterfaceError::CantOpenRedisRouter),
+            };
         let _ = router.subscribe_to_channel_without_response("control_channel");
         if router
             .publish_to_channel_without_response("control_channel", "list_documents")
-            .is_err(){
-                println!("Error al enviar actualización de contenido");
-            }
+            .is_err()
+        {
+            println!("Error al enviar actualización de contenido");
+        }
         Ok(Self {
             state: AppState::Menu,
             redis_router: router,
@@ -87,10 +91,12 @@ impl MainApp {
                 "No se aceptan espacios o barras verticales en el nombre.".to_string();
         } else {
             let message = format!("create|{}|{}", self.user, self.new_document_name.trim());
-            if self.redis_router
+            if self
+                .redis_router
                 .publish_to_channel_without_response("control_channel", &message)
-                .is_err(){
-                    println!("Error al enviar actualización de contenido");
+                .is_err()
+            {
+                println!("Error al enviar actualización de contenido");
             }
             self.new_document_name.clear();
         }
@@ -105,7 +111,7 @@ impl App for MainApp {
         while let Ok(data) = self.receiver.try_recv() {
             let msg_u8 = decrypt_message(&data).unwrap_or_else(|_| data.to_vec());
             let msg = String::from_utf8_lossy(&msg_u8).to_string();
-            if let Some(value) = utils::parse_messsage(msg){
+            if let Some(value) = utils::parse_messsage(msg) {
                 if let Some(val) = value.get(2) {
                     if val.contains("available_documents") {
                         self.actualizar_documentos(value)
@@ -173,12 +179,17 @@ impl App for MainApp {
                                 )
                                 .clicked()
                             {
-                                let document_app= match DocumentEditor::new(self.user.clone(), doc_name.clone()){
+                                let document_app = match DocumentEditor::new(
+                                    self.user.clone(),
+                                    doc_name.clone(),
+                                ) {
                                     Ok(spread) => spread,
-                                    Err(e) => {e.print();
-                                    ui.ctx().send_viewport_cmd(egui::ViewportCommand::Close);
-                                    return;
-                                },};
+                                    Err(e) => {
+                                        e.print();
+                                        ui.ctx().send_viewport_cmd(egui::ViewportCommand::Close);
+                                        return;
+                                    }
+                                };
                                 next_state = Some(AppState::DocumentEditor(document_app));
                                 self.active_doc = doc_name.clone();
                             }
@@ -200,13 +211,18 @@ impl App for MainApp {
                                         .min_size(egui::vec2(300.0, 30.0)),
                                 )
                                 .clicked()
-                            {   
-                                let spreadsheet_app= match SpreadsheetApp::new(self.user.clone(), sheet_name.clone()){
+                            {
+                                let spreadsheet_app = match SpreadsheetApp::new(
+                                    self.user.clone(),
+                                    sheet_name.clone(),
+                                ) {
                                     Ok(spread) => spread,
-                                    Err(e) => {e.print();
-                                    ui.ctx().send_viewport_cmd(egui::ViewportCommand::Close);
-                                    return;
-                                },};
+                                    Err(e) => {
+                                        e.print();
+                                        ui.ctx().send_viewport_cmd(egui::ViewportCommand::Close);
+                                        return;
+                                    }
+                                };
                                 next_state = Some(AppState::SpreadsheetApp(spreadsheet_app));
                                 self.active_doc = sheet_name.clone();
                             }

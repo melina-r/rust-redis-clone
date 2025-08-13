@@ -1,0 +1,297 @@
+13/08/2025 - 15:02:09 [INFO] Intentando conectar a 172.28.0.10:6379
+13/08/2025 - 15:02:10 [INFO] Procesando neighbor: REPLICA OF: 00000000-0000-0000-0000-000000000000 22a3c856-6ae7-4c1b-a940-73caea7412dc 172.28.0.13:16389 5462-10923 1755108129762 1755108129739 0
+13/08/2025 - 15:02:10 [INFO] IP obtenida: 172.28.0.13, Puerto cliente: 6389
+13/08/2025 - 15:02:10 [INFO] Procesando neighbor: REPLICA OF: 00000000-0000-0000-0000-000000000000 0201aee8-bfd1-452d-bcbb-bacda4943c10 172.28.0.16:16399 10924-16383 1755108129762 1755108129742 0
+13/08/2025 - 15:02:10 [INFO] IP obtenida: 172.28.0.16, Puerto cliente: 6399
+13/08/2025 - 15:02:10 [INFO] Procesando neighbor: REPLICA OF: 22a3c856-6ae7-4c1b-a940-73caea7412dc 6bd53e04-4204-418c-8082-628efabce884 172.28.0.14:16388 5462-10923 1755108129762 1755108129745 0
+13/08/2025 - 15:02:10 [INFO] Procesando neighbor: REPLICA OF: 0201aee8-bfd1-452d-bcbb-bacda4943c10 036a466a-a843-4bc0-b4b6-ff7d60eca843 172.28.0.18:16397 10924-16383 1755108129763 1755108129749 0
+13/08/2025 - 15:02:10 [INFO] Procesando neighbor: REPLICA OF: 0201aee8-bfd1-452d-bcbb-bacda4943c10 4816214f-1f57-40ae-92e0-45322e7bb641 172.28.0.17:16398 10924-16383 1755108129763 1755108129753 0
+13/08/2025 - 15:02:10 [INFO] Procesando neighbor: REPLICA OF: c2ff30d9-a184-4f34-85d1-351cf28efadc e0ac5f0c-81bb-4bb3-b659-5baa468a2de3 172.28.0.11:16378 0-5461 1755108081472 1755108129756 0
+13/08/2025 - 15:02:10 [INFO] Procesando neighbor: REPLICA OF: c2ff30d9-a184-4f34-85d1-351cf28efadc 7d3d675e-8198-49aa-acb4-e68511b0d0c7 172.28.0.12:16377 0-5461 1755108083817 1755108129759 0
+13/08/2025 - 15:02:10 [INFO] Procesando neighbor: REPLICA OF: 22a3c856-6ae7-4c1b-a940-73caea7412dc 8f0a86ba-6fd0-4bdc-8c87-034f5f0d6ede 172.28.0.15:16387 5462-10923 1755108129771 1755108129762 0
+13/08/2025 - 15:02:10 [INFO] Channels_manager conectado a 172.28.0.13:6389
+13/08/2025 - 15:02:10 [INFO] Iniciando escucha de canales
+13/08/2025 - 15:02:10 [INFO] subscribe ai_channel
+13/08/2025 - 15:02:10 [INFO] Enviando mensaje: subscribe ai_channel
+13/08/2025 - 15:02:10 [INFO] Haciendo lock para aguardar proximo mensaje
+13/08/2025 - 15:02:10 [INFO] Lock obtenido para aguardar proximo mensaje, esperando mensaje
+13/08/2025 - 15:02:10 [INFO] Mensaje recibido y enviado al agente
+13/08/2025 - 15:02:10 [INFO] Haciendo lock para aguardar proximo mensaje
+13/08/2025 - 15:02:10 [INFO] Lock obtenido para aguardar proximo mensaje, esperando mensaje
+13/08/2025 - 15:03:05 [INFO] Mensaje recibido y enviado al agente
+13/08/2025 - 15:03:05 [INFO] Haciendo lock para aguardar proximo mensaje
+13/08/2025 - 15:03:05 [INFO] Lock obtenido para aguardar proximo mensaje, esperando mensaje
+13/08/2025 - 15:03:05 [INFO] Enviando comando: GET {nuevo.docx}content
+13/08/2025 - 15:03:05 [INFO] Nodo actual: 172.28.0.10:6379
+13/08/2025 - 15:03:05 [ERROR] Error de Redis: -MOVED 5678 172.28.0.13:6389
+13/08/2025 - 15:03:05 [INFO] Enviando comando: GET {nuevo.docx}content
+13/08/2025 - 15:03:05 [INFO] Nodo actual: 172.28.0.13:6389
+13/08/2025 - 15:03:08 [INFO] publish nuevo.docx replace_content|TEXTO A MODIFICAR\: \nhello\n\nhello
+13/08/2025 - 15:03:08 [INFO] Enviando mensaje: publish nuevo.docx replace_content|TEXTO A MODIFICAR\: \nhello\n\nhello
+13/08/2025 - 15:03:13 [INFO] Mensaje recibido y enviado al agente
+13/08/2025 - 15:03:13 [INFO] Haciendo lock para aguardar proximo mensaje
+13/08/2025 - 15:03:13 [INFO] Lock obtenido para aguardar proximo mensaje, esperando mensaje
+13/08/2025 - 15:03:13 [INFO] Enviando comando: GET {nuevo.docx}content
+13/08/2025 - 15:03:13 [INFO] Nodo actual: 172.28.0.13:6389
+13/08/2025 - 15:03:15 [INFO] publish nuevo.docx replace_content|hello\n\nhello
+13/08/2025 - 15:03:15 [INFO] Enviando mensaje: publish nuevo.docx replace_content|hello\n\nhello
+13/08/2025 - 15:03:23 [INFO] Mensaje recibido y enviado al agente
+13/08/2025 - 15:03:23 [INFO] Haciendo lock para aguardar proximo mensaje
+13/08/2025 - 15:03:23 [INFO] Lock obtenido para aguardar proximo mensaje, esperando mensaje
+13/08/2025 - 15:03:23 [INFO] Enviando comando: GET {nuevo.docx}content
+13/08/2025 - 15:03:23 [INFO] Nodo actual: 172.28.0.13:6389
+13/08/2025 - 15:03:25 [INFO] publish nuevo.docx replace_content|hola\n\nhola
+13/08/2025 - 15:03:25 [INFO] Enviando mensaje: publish nuevo.docx replace_content|hola\n\nhola
+13/08/2025 - 15:03:46 [INFO] Mensaje recibido y enviado al agente
+13/08/2025 - 15:03:46 [INFO] Haciendo lock para aguardar proximo mensaje
+13/08/2025 - 15:03:46 [INFO] Lock obtenido para aguardar proximo mensaje, esperando mensaje
+13/08/2025 - 15:03:48 [INFO] publish nuevo.docx update|ai_microservice|INSERT:5:Claro, aquí tienes 5 nombres de planetas\:\n\n1.  Marte\n2.  Júpiter\n3.  Tierra\n4.  Saturno\n5.  Neptuno
+13/08/2025 - 15:03:48 [INFO] Enviando mensaje: publish nuevo.docx update|ai_microservice|INSERT:5:Claro, aquí tienes 5 nombres de planetas\:\n\n1.  Marte\n2.  Júpiter\n3.  Tierra\n4.  Saturno\n5.  Neptuno
+13/08/2025 - 15:37:50 [INFO] Intentando conectar a 172.28.0.10:6379
+13/08/2025 - 15:37:50 [INFO] Procesando neighbor: REPLICA OF: 00000000-0000-0000-0000-000000000000 74638fe1-d711-4351-a212-135e2bd14062 172.28.0.16:16399 10924-16383 1755110175645 1755110262337 0
+13/08/2025 - 15:37:50 [INFO] IP obtenida: 172.28.0.16, Puerto cliente: 6399
+13/08/2025 - 15:37:50 [INFO] Procesando neighbor: REPLICA OF: 00000000-0000-0000-0000-000000000000 c29d4e46-7c78-4c7e-a3ab-fb30bfa995b6 172.28.0.13:16389 5462-10923 1755110262402 1755110262341 0
+13/08/2025 - 15:37:50 [INFO] IP obtenida: 172.28.0.13, Puerto cliente: 6389
+13/08/2025 - 15:37:50 [INFO] Procesando neighbor: REPLICA OF: c29d4e46-7c78-4c7e-a3ab-fb30bfa995b6 f9bab722-dcf9-4422-995b-039110c5875f 172.28.0.14:16388 5462-10923 1755110262366 1755110262347 0
+13/08/2025 - 15:37:50 [INFO] Procesando neighbor: REPLICA OF: 74638fe1-d711-4351-a212-135e2bd14062 dc2a9b88-07ec-4d6b-b689-c703e5c98c37 172.28.0.17:16398 10924-16383 1755110262366 1755110262352 0
+13/08/2025 - 15:37:50 [INFO] Procesando neighbor: REPLICA OF: 74638fe1-d711-4351-a212-135e2bd14062 f4f313dc-1bbf-40d3-b1be-34ff2b173218 172.28.0.18:16397 10924-16383 1755110262366 1755110262355 0
+13/08/2025 - 15:37:50 [INFO] Procesando neighbor: REPLICA OF: 3a925b6e-13b0-4ff2-8742-98f8e75ba475 ae4aa2b7-f905-41c1-8ef5-c4b012bdb963 172.28.0.12:16377 0-5461 1755110195035 1755110262359 0
+13/08/2025 - 15:37:50 [INFO] Procesando neighbor: REPLICA OF: c29d4e46-7c78-4c7e-a3ab-fb30bfa995b6 b5dbbde3-292a-4941-b031-e5a5891fd0af 172.28.0.15:16387 5462-10923 1755110262372 1755110262363 0
+13/08/2025 - 15:37:50 [INFO] Procesando neighbor: REPLICA OF: 3a925b6e-13b0-4ff2-8742-98f8e75ba475 cf52b91d-e331-4e15-ab1e-4c684602feba 172.28.0.11:16378 0-5461 1755110202918 1755110262366 0
+13/08/2025 - 15:37:50 [INFO] Channels_manager conectado a 172.28.0.16:6399
+13/08/2025 - 15:37:50 [INFO] Iniciando escucha de canales
+13/08/2025 - 15:37:50 [INFO] subscribe ai_channel
+13/08/2025 - 15:37:50 [INFO] Enviando mensaje: subscribe ai_channel
+13/08/2025 - 15:37:50 [INFO] Haciendo lock para aguardar proximo mensaje
+13/08/2025 - 15:37:50 [INFO] Lock obtenido para aguardar proximo mensaje, esperando mensaje
+13/08/2025 - 15:37:50 [INFO] Mensaje recibido y enviado al agente
+13/08/2025 - 15:37:50 [INFO] Haciendo lock para aguardar proximo mensaje
+13/08/2025 - 15:37:50 [INFO] Lock obtenido para aguardar proximo mensaje, esperando mensaje
+13/08/2025 - 15:39:00 [ERROR] Stream cerrado, finalizando thread de canales
+13/08/2025 - 15:39:00 [INFO] Haciendo lock para reconectar con channels por data empty
+13/08/2025 - 15:39:00 [INFO] Reconectando a canales con IPs: ["172.28.0.16:6399", "172.28.0.13:6389"]
+13/08/2025 - 15:39:00 [ERROR] Error al reconectar a 172.28.0.16:6399: No se pudo crear el cliente
+13/08/2025 - 15:39:00 [INFO] subscribe ai_channel
+13/08/2025 - 15:39:00 [INFO] Enviando mensaje: subscribe ai_channel
+13/08/2025 - 15:39:00 [INFO] Suscrito al canal: ai_channel
+13/08/2025 - 15:39:00 [INFO] Iniciando escucha de canales
+13/08/2025 - 15:39:00 [INFO] Reconectado a canales en 172.28.0.13:6389
+13/08/2025 - 15:39:00 [INFO] Reconexión con channels completa
+13/08/2025 - 15:39:00 [INFO] Haciendo lock para aguardar proximo mensaje
+13/08/2025 - 15:39:00 [INFO] Lock obtenido para aguardar proximo mensaje, esperando mensaje
+13/08/2025 - 15:39:00 [INFO] Mensaje recibido y enviado al agente
+13/08/2025 - 15:39:00 [INFO] Haciendo lock para aguardar proximo mensaje
+13/08/2025 - 15:39:00 [INFO] Lock obtenido para aguardar proximo mensaje, esperando mensaje
+13/08/2025 - 15:50:20 [INFO] Intentando conectar a 172.28.0.10:6379
+13/08/2025 - 15:50:20 [INFO] Procesando neighbor: REPLICA OF: 00000000-0000-0000-0000-000000000000 19918eb3-54b2-41cb-9a5f-764ed1abeb1b 172.28.0.16:16399 10924-16383 1755110942868 1755111000827 0
+13/08/2025 - 15:50:20 [INFO] IP obtenida: 172.28.0.16, Puerto cliente: 6399
+13/08/2025 - 15:50:20 [INFO] Procesando neighbor: REPLICA OF: 00000000-0000-0000-0000-000000000000 1275cedf-ce35-4020-8987-37aa75e5bd04 172.28.0.13:16389 5462-10923 1755110941554 1755111000837 0
+13/08/2025 - 15:50:20 [INFO] IP obtenida: 172.28.0.13, Puerto cliente: 6389
+13/08/2025 - 15:50:20 [INFO] Procesando neighbor: REPLICA OF: 64485e08-a778-47db-8441-807cd851f378 1fd4c8a6-cfe9-4024-a735-101a9e044845 172.28.0.12:16377 0-5461 1755110940836 1755111000844 0
+13/08/2025 - 15:50:20 [INFO] Procesando neighbor: REPLICA OF: 19918eb3-54b2-41cb-9a5f-764ed1abeb1b e6186d77-8a76-4fbd-a492-c2a619f1601c 172.28.0.17:16398 10924-16383 1755111001832 1755111000851 0
+13/08/2025 - 15:50:20 [INFO] Procesando neighbor: REPLICA OF: 64485e08-a778-47db-8441-807cd851f378 6366943d-d8db-4679-9b1b-88794c7219eb 172.28.0.11:16378 0-5461 1755110948684 1755111000860 0
+13/08/2025 - 15:50:20 [INFO] Procesando neighbor: REPLICA OF: 1275cedf-ce35-4020-8987-37aa75e5bd04 65f5c2a2-4a4f-43ad-811a-277bf1c9232f 172.28.0.15:16387 5462-10923 1755111007293 1755111000867 0
+13/08/2025 - 15:50:20 [INFO] Procesando neighbor: REPLICA OF: 1275cedf-ce35-4020-8987-37aa75e5bd04 f40fb0a5-bb26-4d96-9496-bc02af04df95 172.28.0.14:16388 5462-10923 1755111008274 1755111000874 0
+13/08/2025 - 15:50:20 [INFO] Procesando neighbor: REPLICA OF: 19918eb3-54b2-41cb-9a5f-764ed1abeb1b e34855a3-628a-452b-9a53-b488ed8fd6f2 172.28.0.18:16397 10924-16383 1755111010853 1755111000881 0
+13/08/2025 - 15:50:20 [INFO] Channels_manager conectado a 172.28.0.16:6399
+13/08/2025 - 15:50:20 [INFO] Iniciando escucha de canales
+13/08/2025 - 15:50:20 [INFO] Haciendo lock para aguardar proximo mensaje
+13/08/2025 - 15:50:20 [INFO] subscribe ai_channel
+13/08/2025 - 15:50:20 [INFO] Enviando mensaje: subscribe ai_channel
+13/08/2025 - 15:50:20 [INFO] Lock obtenido para aguardar proximo mensaje, esperando mensaje
+13/08/2025 - 15:50:20 [INFO] Mensaje recibido y enviado al agente
+13/08/2025 - 15:50:20 [INFO] Haciendo lock para aguardar proximo mensaje
+13/08/2025 - 15:50:20 [INFO] Lock obtenido para aguardar proximo mensaje, esperando mensaje
+13/08/2025 - 15:50:52 [ERROR] Stream cerrado, finalizando thread de canales
+13/08/2025 - 15:50:52 [INFO] Haciendo lock para reconectar con channels por data empty
+13/08/2025 - 15:50:52 [INFO] Reconectando a canales con IPs: ["172.28.0.16:6399", "172.28.0.13:6389"]
+13/08/2025 - 15:50:52 [ERROR] Error al reconectar a 172.28.0.16:6399: No se pudo crear el cliente
+13/08/2025 - 15:50:52 [INFO] subscribe ai_channel
+13/08/2025 - 15:50:52 [INFO] Enviando mensaje: subscribe ai_channel
+13/08/2025 - 15:50:52 [INFO] Suscrito al canal: ai_channel
+13/08/2025 - 15:50:52 [INFO] Iniciando escucha de canales
+13/08/2025 - 15:50:52 [INFO] Reconectado a canales en 172.28.0.13:6389
+13/08/2025 - 15:50:52 [INFO] Reconexión con channels completa
+13/08/2025 - 15:50:52 [INFO] Haciendo lock para aguardar proximo mensaje
+13/08/2025 - 15:50:52 [INFO] Lock obtenido para aguardar proximo mensaje, esperando mensaje
+13/08/2025 - 15:50:52 [INFO] Mensaje recibido y enviado al agente
+13/08/2025 - 15:50:52 [INFO] Haciendo lock para aguardar proximo mensaje
+13/08/2025 - 15:50:52 [INFO] Lock obtenido para aguardar proximo mensaje, esperando mensaje
+13/08/2025 - 16:22:15 [INFO] Intentando conectar a 172.28.0.10:6379
+13/08/2025 - 16:22:15 [INFO] Procesando neighbor: REPLICA OF: 00000000-0000-0000-0000-000000000000 b25d9786-714b-4ea4-8f59-fd3ce8e64ac3 172.28.0.13:16389 5462-10923 1755112931741 1755112931384 0
+13/08/2025 - 16:22:15 [INFO] IP obtenida: 172.28.0.13, Puerto cliente: 6389
+13/08/2025 - 16:22:15 [INFO] Procesando neighbor: REPLICA OF: 376147e7-6a2c-4450-913e-d0af39e7bf75 b6b1cf88-36a8-466c-9190-997085c35781 172.28.0.12:16377 0-5461 1755112862584 1755112931397 0
+13/08/2025 - 16:22:15 [INFO] Procesando neighbor: REPLICA OF: 00000000-0000-0000-0000-000000000000 866668f1-1eb3-4368-8fa6-6fabac63ded4 172.28.0.16:16399 10924-16383 1755112931495 1755112931402 0
+13/08/2025 - 16:22:15 [INFO] IP obtenida: 172.28.0.16, Puerto cliente: 6399
+13/08/2025 - 16:22:15 [INFO] Procesando neighbor: REPLICA OF: b25d9786-714b-4ea4-8f59-fd3ce8e64ac3 3f7e2249-2955-4c71-a915-f58cb53d295a 172.28.0.14:16388 5462-10923 1755112931465 1755112931419 0
+13/08/2025 - 16:22:15 [INFO] Procesando neighbor: REPLICA OF: 866668f1-1eb3-4368-8fa6-6fabac63ded4 46a0582e-73d8-4a3d-8d4b-1322ff796d61 172.28.0.17:16398 10924-16383 1755112931465 1755112931439 0
+13/08/2025 - 16:22:15 [INFO] Procesando neighbor: REPLICA OF: 866668f1-1eb3-4368-8fa6-6fabac63ded4 16480fe0-22e5-44c0-8400-786a76ff83fb 172.28.0.18:16397 10924-16383 1755112931490 1755112931445 0
+13/08/2025 - 16:22:15 [INFO] Procesando neighbor: REPLICA OF: b25d9786-714b-4ea4-8f59-fd3ce8e64ac3 dddfc8a4-c173-43cc-8c3a-404c10255772 172.28.0.15:16387 5462-10923 1755112931507 1755112931458 0
+13/08/2025 - 16:22:15 [INFO] Procesando neighbor: REPLICA OF: 376147e7-6a2c-4450-913e-d0af39e7bf75 8cd1e809-4496-41b6-9ec4-35a677709ed3 172.28.0.11:16378 0-5461 1755112892330 1755112931463 0
+13/08/2025 - 16:22:15 [INFO] Channels_manager conectado a 172.28.0.13:6389
+13/08/2025 - 16:22:15 [INFO] Iniciando escucha de canales
+13/08/2025 - 16:22:15 [INFO] subscribe ai_channel
+13/08/2025 - 16:22:15 [INFO] Enviando mensaje: subscribe ai_channel
+13/08/2025 - 16:22:15 [INFO] Haciendo lock para aguardar proximo mensaje
+13/08/2025 - 16:22:15 [INFO] Lock obtenido para aguardar proximo mensaje, esperando mensaje
+13/08/2025 - 16:22:15 [INFO] Mensaje recibido y enviado al agente
+13/08/2025 - 16:22:15 [INFO] Haciendo lock para aguardar proximo mensaje
+13/08/2025 - 16:22:15 [INFO] Lock obtenido para aguardar proximo mensaje, esperando mensaje
+13/08/2025 - 16:29:15 [INFO] Mensaje recibido y enviado al agente
+13/08/2025 - 16:29:15 [INFO] Haciendo lock para aguardar proximo mensaje
+13/08/2025 - 16:29:15 [INFO] Lock obtenido para aguardar proximo mensaje, esperando mensaje
+13/08/2025 - 16:29:15 [INFO] Enviando comando: GET {hola.docx}content
+13/08/2025 - 16:29:15 [INFO] Nodo actual: 172.28.0.10:6379
+13/08/2025 - 16:29:18 [INFO] Buscando nuevo nodo principal entre: ["172.28.0.13:6389", "172.28.0.16:6399"]
+13/08/2025 - 16:29:18 [INFO] Probando con nodo: 172.28.0.13:6389
+13/08/2025 - 16:29:18 [INFO] Procesando neighbor: REPLICA OF: 8cd1e809-4496-41b6-9ec4-35a677709ed3 b6b1cf88-36a8-466c-9190-997085c35781 172.28.0.12:16377 0-5461 1755113357771 1755113358609 0
+13/08/2025 - 16:29:18 [INFO] Procesando neighbor: REPLICA OF: b25d9786-714b-4ea4-8f59-fd3ce8e64ac3 3f7e2249-2955-4c71-a915-f58cb53d295a 172.28.0.14:16388 5462-10923 1755112889215 1755113358617 0
+13/08/2025 - 16:29:18 [INFO] Procesando neighbor: REPLICA OF: 00000000-0000-0000-0000-000000000000 46a0582e-73d8-4a3d-8d4b-1322ff796d61 172.28.0.17:16398 10924-16383 1755113358656 1755113358624 2
+13/08/2025 - 16:29:18 [INFO] IP obtenida: 172.28.0.17, Puerto cliente: 6398
+13/08/2025 - 16:29:18 [INFO] Procesando neighbor: REPLICA OF: 46a0582e-73d8-4a3d-8d4b-1322ff796d61 16480fe0-22e5-44c0-8400-786a76ff83fb 172.28.0.18:16397 10924-16383 1755113358665 1755113358633 1
+13/08/2025 - 16:29:18 [INFO] Procesando neighbor: REPLICA OF: b25d9786-714b-4ea4-8f59-fd3ce8e64ac3 dddfc8a4-c173-43cc-8c3a-404c10255772 172.28.0.15:16387 5462-10923 1755112891885 1755113358643 0
+13/08/2025 - 16:29:18 [INFO] Procesando neighbor: REPLICA OF: 00000000-0000-0000-0000-000000000000 8cd1e809-4496-41b6-9ec4-35a677709ed3 172.28.0.11:16378 0-5461 1755113358686 1755113358651 3
+13/08/2025 - 16:29:18 [INFO] IP obtenida: 172.28.0.11, Puerto cliente: 6378
+13/08/2025 - 16:29:18 [INFO] Nuevo nodo creado: 172.28.0.13:6389
+13/08/2025 - 16:29:18 [INFO] Haciendo lock en find new main node
+13/08/2025 - 16:29:18 [INFO] lock liberado en find new main node
+13/08/2025 - 16:29:18 [INFO] Nuevo nodo principal encontrado: 172.28.0.13:6389
+13/08/2025 - 16:29:18 [INFO] IPs del cluster actualizadas: ["172.28.0.13:6389", "172.28.0.16:6399", "172.28.0.17:6398", "172.28.0.11:6378"]
+13/08/2025 - 16:29:18 [ERROR] HA PASADO ALGO MALO: Error al intentar conectar al nodo: 172.28.0.10:6379
+13/08/2025 - 16:29:52 [INFO] Mensaje recibido y enviado al agente
+13/08/2025 - 16:29:52 [INFO] Haciendo lock para aguardar proximo mensaje
+13/08/2025 - 16:29:52 [INFO] Lock obtenido para aguardar proximo mensaje, esperando mensaje
+13/08/2025 - 16:29:52 [INFO] Enviando comando: GET {hola.docx}content
+13/08/2025 - 16:29:52 [INFO] Nodo actual: 172.28.0.13:6389
+13/08/2025 - 16:29:52 [ERROR] Error de Redis: -MOVED 15594 172.28.0.17:6398
+13/08/2025 - 16:29:52 [INFO] Enviando comando: GET {hola.docx}content
+13/08/2025 - 16:29:52 [INFO] Nodo actual: 172.28.0.17:6398
+13/08/2025 - 16:29:55 [INFO] publish hola.docx replace_content|hello\n\ngoodbyes hello\n\nhello hello hello goodbye\n\nhello
+13/08/2025 - 16:29:55 [INFO] Enviando mensaje: publish hola.docx replace_content|hello\n\ngoodbyes hello\n\nhello hello hello goodbye\n\nhello
+13/08/2025 - 16:37:04 [INFO] Intentando conectar a 172.28.0.10:6379
+13/08/2025 - 16:37:04 [INFO] Procesando neighbor: REPLICA OF: 00000000-0000-0000-0000-000000000000 24d55e48-b050-4978-8335-d532d57c9508 172.28.0.13:16389 5462-10923 1755113820195 1755113820162 0
+13/08/2025 - 16:37:04 [INFO] IP obtenida: 172.28.0.13, Puerto cliente: 6389
+13/08/2025 - 16:37:04 [INFO] Procesando neighbor: REPLICA OF: 17b96d46-a4fc-4776-9ec4-4dc8ae6d09c3 8d216187-788e-4c6f-a956-2c0a16a269df 172.28.0.11:16378 0-5461 1755113759101 1755113820165 0
+13/08/2025 - 16:37:04 [INFO] Procesando neighbor: REPLICA OF: 00000000-0000-0000-0000-000000000000 256e39ff-273f-467c-8baf-217e1f2e1457 172.28.0.16:16399 10924-16383 1755113820195 1755113820171 0
+13/08/2025 - 16:37:04 [INFO] IP obtenida: 172.28.0.16, Puerto cliente: 6399
+13/08/2025 - 16:37:04 [INFO] Procesando neighbor: REPLICA OF: 256e39ff-273f-467c-8baf-217e1f2e1457 fc1a8da6-0276-4738-9f8f-233b0574fe6c 172.28.0.18:16397 10924-16383 1755113824041 1755113820179 0
+13/08/2025 - 16:37:04 [INFO] Procesando neighbor: REPLICA OF: 24d55e48-b050-4978-8335-d532d57c9508 ee26edfa-9e6d-4d8a-a1bd-189ab35ed896 172.28.0.15:16387 5462-10923 1755113822621 1755113820183 0
+13/08/2025 - 16:37:04 [INFO] Procesando neighbor: REPLICA OF: 24d55e48-b050-4978-8335-d532d57c9508 7239e7ed-e932-4c9b-af9b-adb30f64623a 172.28.0.14:16388 5462-10923 1755113820213 1755113820187 0
+13/08/2025 - 16:37:04 [INFO] Procesando neighbor: REPLICA OF: 17b96d46-a4fc-4776-9ec4-4dc8ae6d09c3 b4e58b97-6d55-4cfb-b9dd-437e21989623 172.28.0.12:16377 0-5461 1755113765421 1755113820192 0
+13/08/2025 - 16:37:04 [INFO] Procesando neighbor: REPLICA OF: 256e39ff-273f-467c-8baf-217e1f2e1457 2f29b2a0-1361-4889-a2aa-382c6bc4c4c7 172.28.0.17:16398 10924-16383 1755113820206 1755113820195 0
+13/08/2025 - 16:37:04 [INFO] Channels_manager conectado a 172.28.0.13:6389
+13/08/2025 - 16:37:04 [INFO] Iniciando escucha de canales
+13/08/2025 - 16:37:04 [INFO] subscribe ai_channel
+13/08/2025 - 16:37:04 [INFO] Enviando mensaje: subscribe ai_channel
+13/08/2025 - 16:37:04 [INFO] Haciendo lock para aguardar proximo mensaje
+13/08/2025 - 16:37:04 [INFO] Lock obtenido para aguardar proximo mensaje, esperando mensaje
+13/08/2025 - 16:37:04 [INFO] Mensaje recibido y enviado al agente
+13/08/2025 - 16:37:04 [INFO] Haciendo lock para aguardar proximo mensaje
+13/08/2025 - 16:37:04 [INFO] Lock obtenido para aguardar proximo mensaje, esperando mensaje
+13/08/2025 - 16:48:19 [INFO] Intentando conectar a 172.28.0.10:6379
+13/08/2025 - 16:48:19 [INFO] Procesando neighbor: REPLICA OF: 00000000-0000-0000-0000-000000000000 417b204b-853a-4051-b25b-90ebc8c5ddec 172.28.0.13:16389 5462-10923 1755114494898 1755114494862 0
+13/08/2025 - 16:48:19 [INFO] IP obtenida: 172.28.0.13, Puerto cliente: 6389
+13/08/2025 - 16:48:19 [INFO] Procesando neighbor: REPLICA OF: 00000000-0000-0000-0000-000000000000 ac455ab7-b351-4986-9579-e0b65456f0c1 172.28.0.16:16399 10924-16383 1755114494898 1755114494868 0
+13/08/2025 - 16:48:19 [INFO] IP obtenida: 172.28.0.16, Puerto cliente: 6399
+13/08/2025 - 16:48:19 [INFO] Procesando neighbor: REPLICA OF: 417b204b-853a-4051-b25b-90ebc8c5ddec 624d3834-9490-4b7a-aa8a-7c599a6b7beb 172.28.0.15:16387 5462-10923 1755114497506 1755114494873 0
+13/08/2025 - 16:48:19 [INFO] Procesando neighbor: REPLICA OF: 417b204b-853a-4051-b25b-90ebc8c5ddec 31f04ee8-3a25-4b3a-bad5-3a030ebfe888 172.28.0.14:16388 5462-10923 1755114497713 1755114494877 0
+13/08/2025 - 16:48:19 [INFO] Procesando neighbor: REPLICA OF: 8902a75c-bac4-443e-8629-2f5577bf36fe 14c4c91a-bb07-4d0d-aef2-20abf9c05a44 172.28.0.12:16377 0-5461 1755114449949 1755114494881 0
+13/08/2025 - 16:48:19 [INFO] Procesando neighbor: REPLICA OF: ac455ab7-b351-4986-9579-e0b65456f0c1 2e21ec97-3a2d-4097-99b0-c5fc8c29f2fe 172.28.0.18:16397 10924-16383 1755114494901 1755114494884 0
+13/08/2025 - 16:48:19 [INFO] Procesando neighbor: REPLICA OF: ac455ab7-b351-4986-9579-e0b65456f0c1 245ff4a7-61e3-4210-a76a-e8c25a6f1a29 172.28.0.17:16398 10924-16383 1755114494905 1755114494890 0
+13/08/2025 - 16:48:19 [INFO] Procesando neighbor: REPLICA OF: 8902a75c-bac4-443e-8629-2f5577bf36fe 8d51e64f-7276-4d35-a09d-2c762782da73 172.28.0.11:16378 0-5461 1755114453557 1755114494897 0
+13/08/2025 - 16:48:19 [INFO] Channels_manager conectado a 172.28.0.13:6389
+13/08/2025 - 16:48:19 [INFO] Iniciando escucha de canales
+13/08/2025 - 16:48:19 [INFO] Haciendo lock para aguardar proximo mensaje
+13/08/2025 - 16:48:19 [INFO] subscribe ai_channel
+13/08/2025 - 16:48:19 [INFO] Enviando mensaje: subscribe ai_channel
+13/08/2025 - 16:48:19 [INFO] Lock obtenido para aguardar proximo mensaje, esperando mensaje
+13/08/2025 - 16:48:19 [INFO] Mensaje recibido y enviado al agente
+13/08/2025 - 16:48:19 [INFO] Haciendo lock para aguardar proximo mensaje
+13/08/2025 - 16:48:19 [INFO] Lock obtenido para aguardar proximo mensaje, esperando mensaje
+13/08/2025 - 16:54:55 [INFO] Intentando conectar a 172.28.0.10:6379
+13/08/2025 - 16:54:55 [INFO] Procesando neighbor: REPLICA OF: 00000000-0000-0000-0000-000000000000 2885e5e0-79f5-4262-983f-7069f3d9d998 172.28.0.13:16389 5462-10923 1755114894173 1755114894045 0
+13/08/2025 - 16:54:55 [INFO] IP obtenida: 172.28.0.13, Puerto cliente: 6389
+13/08/2025 - 16:54:55 [INFO] Procesando neighbor: REPLICA OF: 3db03706-968c-4544-bed8-4896074aa82e be2e63bb-57e2-44d8-92b9-01452e4bd3a1 172.28.0.12:16377 0-5461 1755114847388 1755114894055 0
+13/08/2025 - 16:54:55 [INFO] Procesando neighbor: REPLICA OF: 2885e5e0-79f5-4262-983f-7069f3d9d998 99a5dd23-ae1a-44a1-9f93-28c182d0639c 172.28.0.15:16387 5462-10923 1755114894173 1755114894091 0
+13/08/2025 - 16:54:55 [INFO] Procesando neighbor: REPLICA OF: 00000000-0000-0000-0000-000000000000 c18f7efc-f1d1-4645-a89f-215fb275c8a6 172.28.0.16:16399 10924-16383 1755114894174 1755114894122 0
+13/08/2025 - 16:54:55 [INFO] IP obtenida: 172.28.0.16, Puerto cliente: 6399
+13/08/2025 - 16:54:55 [INFO] Procesando neighbor: REPLICA OF: c18f7efc-f1d1-4645-a89f-215fb275c8a6 c2d2c16f-67eb-4eaf-bb34-da7f8fc15f86 172.28.0.18:16397 10924-16383 1755114894202 1755114894129 0
+13/08/2025 - 16:54:55 [INFO] Procesando neighbor: REPLICA OF: 2885e5e0-79f5-4262-983f-7069f3d9d998 d398db92-4c20-467c-a759-ede714042609 172.28.0.14:16388 5462-10923 1755114894192 1755114894153 0
+13/08/2025 - 16:54:55 [INFO] Procesando neighbor: REPLICA OF: c18f7efc-f1d1-4645-a89f-215fb275c8a6 02eb1140-7aba-44e3-8368-55d29f2a1a31 172.28.0.17:16398 10924-16383 1755114894200 1755114894161 0
+13/08/2025 - 16:54:55 [INFO] Procesando neighbor: REPLICA OF: 3db03706-968c-4544-bed8-4896074aa82e 17dfeb0d-7efe-4ce2-a6e8-8cae61174d05 172.28.0.11:16378 0-5461 1755114865006 1755114894172 0
+13/08/2025 - 16:54:55 [INFO] Channels_manager conectado a 172.28.0.13:6389
+13/08/2025 - 16:54:55 [INFO] Iniciando escucha de canales
+13/08/2025 - 16:54:55 [INFO] Haciendo lock para aguardar proximo mensaje
+13/08/2025 - 16:54:55 [INFO] Lock obtenido para aguardar proximo mensaje, esperando mensaje
+13/08/2025 - 16:54:55 [INFO] subscribe ai_channel
+13/08/2025 - 16:54:55 [INFO] Enviando mensaje: subscribe ai_channel
+13/08/2025 - 16:54:55 [INFO] Mensaje recibido y enviado al agente
+13/08/2025 - 16:54:55 [INFO] Haciendo lock para aguardar proximo mensaje
+13/08/2025 - 16:54:55 [INFO] Lock obtenido para aguardar proximo mensaje, esperando mensaje
+13/08/2025 - 16:58:29 [ERROR] Stream cerrado, finalizando thread de canales
+13/08/2025 - 16:58:29 [INFO] Haciendo lock para reconectar con channels por data empty
+13/08/2025 - 16:58:29 [INFO] Reconectando a canales con IPs: ["172.28.0.13:6389", "172.28.0.16:6399"]
+13/08/2025 - 16:58:29 [ERROR] Error al reconectar a 172.28.0.13:6389: No se pudo crear el cliente
+13/08/2025 - 16:58:29 [INFO] subscribe ai_channel
+13/08/2025 - 16:58:29 [INFO] Enviando mensaje: subscribe ai_channel
+13/08/2025 - 16:58:29 [INFO] Suscrito al canal: ai_channel
+13/08/2025 - 16:58:29 [INFO] Iniciando escucha de canales
+13/08/2025 - 16:58:29 [INFO] Reconectado a canales en 172.28.0.16:6399
+13/08/2025 - 16:58:29 [INFO] Reconexión con channels completa
+13/08/2025 - 16:58:29 [INFO] Haciendo lock para aguardar proximo mensaje
+13/08/2025 - 16:58:29 [INFO] Lock obtenido para aguardar proximo mensaje, esperando mensaje
+13/08/2025 - 16:58:29 [INFO] Mensaje recibido y enviado al agente
+13/08/2025 - 16:58:29 [INFO] Haciendo lock para aguardar proximo mensaje
+13/08/2025 - 16:58:29 [INFO] Lock obtenido para aguardar proximo mensaje, esperando mensaje
+13/08/2025 - 17:11:20 [INFO] Intentando conectar a 172.28.0.10:6379
+13/08/2025 - 17:11:20 [INFO] Procesando neighbor: REPLICA OF: 00000000-0000-0000-0000-000000000000 b42fa02c-badc-467f-9138-2961a2598a04 172.28.0.13:16389 5462-10923 1755115821145 1755115866549 0
+13/08/2025 - 17:11:20 [INFO] IP obtenida: 172.28.0.13, Puerto cliente: 6389
+13/08/2025 - 17:11:20 [INFO] Procesando neighbor: REPLICA OF: 00000000-0000-0000-0000-000000000000 f59360cc-dbca-4ff9-9ac6-61ad289ca500 172.28.0.16:16399 10924-16383 1755115821115 1755115866560 0
+13/08/2025 - 17:11:20 [INFO] IP obtenida: 172.28.0.16, Puerto cliente: 6399
+13/08/2025 - 17:11:20 [INFO] Procesando neighbor: REPLICA OF: f59360cc-dbca-4ff9-9ac6-61ad289ca500 76b6b583-9ae1-4aaa-954d-678b3a3bcc4c 172.28.0.17:16398 10924-16383 1755115876423 1755115866567 0
+13/08/2025 - 17:11:20 [INFO] Procesando neighbor: REPLICA OF: b42fa02c-badc-467f-9138-2961a2598a04 610e0f38-7aa1-4f84-b4b0-058fa840beb5 172.28.0.14:16388 5462-10923 1755115876110 1755115866577 0
+13/08/2025 - 17:11:20 [INFO] Procesando neighbor: REPLICA OF: 8c2a795b-be6e-47a1-a2e7-c392b6f1530d 6c236977-00dc-4731-a909-28e022112586 172.28.0.12:16377 0-5461 1755115821793 1755115866583 0
+13/08/2025 - 17:11:20 [INFO] Procesando neighbor: REPLICA OF: f59360cc-dbca-4ff9-9ac6-61ad289ca500 d0199419-8d04-4fa5-bb50-2dbdcff95fdb 172.28.0.18:16397 10924-16383 1755115880069 1755115866595 0
+13/08/2025 - 17:11:20 [INFO] Procesando neighbor: REPLICA OF: b42fa02c-badc-467f-9138-2961a2598a04 12149b8f-5a80-4c94-8c2a-5ee3e933f714 172.28.0.15:16387 5462-10923 1755115866631 1755115866604 0
+13/08/2025 - 17:11:20 [INFO] Procesando neighbor: REPLICA OF: 8c2a795b-be6e-47a1-a2e7-c392b6f1530d ea2ad499-11a9-456f-9dc6-a691343ca044 172.28.0.11:16378 0-5461 1755115824430 1755115866619 0
+13/08/2025 - 17:11:20 [INFO] Channels_manager conectado a 172.28.0.13:6389
+13/08/2025 - 17:11:20 [INFO] Iniciando escucha de canales
+13/08/2025 - 17:11:20 [INFO] Haciendo lock para aguardar proximo mensaje
+13/08/2025 - 17:11:20 [INFO] Lock obtenido para aguardar proximo mensaje, esperando mensaje
+13/08/2025 - 17:11:20 [INFO] subscribe ai_channel
+13/08/2025 - 17:11:20 [INFO] Enviando mensaje: subscribe ai_channel
+13/08/2025 - 17:11:20 [INFO] Mensaje recibido y enviado al agente
+13/08/2025 - 17:11:20 [INFO] Haciendo lock para aguardar proximo mensaje
+13/08/2025 - 17:11:20 [INFO] Lock obtenido para aguardar proximo mensaje, esperando mensaje
+13/08/2025 - 17:14:28 [ERROR] Stream cerrado, finalizando thread de canales
+13/08/2025 - 17:14:28 [INFO] Haciendo lock para reconectar con channels por data empty
+13/08/2025 - 17:14:28 [INFO] Reconectando a canales con IPs: ["172.28.0.13:6389", "172.28.0.16:6399"]
+13/08/2025 - 17:14:28 [INFO] subscribe ai_channel
+13/08/2025 - 17:14:28 [INFO] Enviando mensaje: subscribe ai_channel
+13/08/2025 - 17:14:28 [ERROR] Error al suscribirse al canal ai_channel: Error al enviar mensaje: Connection reset by peer (os error 104)
+13/08/2025 - 17:14:28 [INFO] Iniciando escucha de canales
+13/08/2025 - 17:14:28 [INFO] Reconectado a canales en 172.28.0.13:6389
+13/08/2025 - 17:14:28 [INFO] Reconexión con channels completa
+13/08/2025 - 17:14:28 [INFO] Haciendo lock para aguardar proximo mensaje
+13/08/2025 - 17:14:28 [ERROR] Stream cerrado, finalizando thread de canales
+13/08/2025 - 17:14:28 [INFO] Lock obtenido para aguardar proximo mensaje, esperando mensaje
+13/08/2025 - 17:14:28 [INFO] Haciendo lock para reconectar con channels por data empty
+13/08/2025 - 17:14:28 [INFO] Reconectando a canales con IPs: ["172.28.0.13:6389", "172.28.0.16:6399"]
+13/08/2025 - 17:14:28 [ERROR] Error al reconectar a 172.28.0.13:6389: No se pudo crear el cliente
+13/08/2025 - 17:14:28 [INFO] subscribe ai_channel
+13/08/2025 - 17:14:28 [INFO] Enviando mensaje: subscribe ai_channel
+13/08/2025 - 17:14:28 [INFO] Suscrito al canal: ai_channel
+13/08/2025 - 17:14:28 [INFO] subscribe ai_channel
+13/08/2025 - 17:14:28 [INFO] Enviando mensaje: subscribe ai_channel
+13/08/2025 - 17:14:28 [INFO] Suscrito al canal: ai_channel
+13/08/2025 - 17:14:28 [INFO] Iniciando escucha de canales
+13/08/2025 - 17:14:28 [INFO] Reconectado a canales en 172.28.0.16:6399
+13/08/2025 - 17:14:28 [INFO] Reconexión con channels completa
+13/08/2025 - 17:14:28 [INFO] Haciendo lock para aguardar proximo mensaje
+13/08/2025 - 17:14:28 [INFO] Lock obtenido para aguardar proximo mensaje, esperando mensaje
+13/08/2025 - 17:14:28 [INFO] Mensaje recibido y enviado al agente
+13/08/2025 - 17:14:28 [INFO] Haciendo lock para aguardar proximo mensaje
+13/08/2025 - 17:14:28 [INFO] Lock obtenido para aguardar proximo mensaje, esperando mensaje
+13/08/2025 - 17:14:28 [INFO] Mensaje recibido y enviado al agente
+13/08/2025 - 17:14:28 [INFO] Haciendo lock para aguardar proximo mensaje
+13/08/2025 - 17:14:28 [INFO] Lock obtenido para aguardar proximo mensaje, esperando mensaje

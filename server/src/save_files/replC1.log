@@ -1,0 +1,1117 @@
+13/08/2025 - 17:09:49 [INFO] Server conectado. Esperando conexiones...
+13/08/2025 - 17:09:49 [INFO] Iniciando replicación con el master: 172.28.0.16:17399
+13/08/2025 - 17:09:49 [INFO] A punto de conectar al nodo maestro: 172.28.0.16:17399
+13/08/2025 - 17:09:49 [INFO] Master creado correctamente.
+13/08/2025 - 17:09:49 [INFO] Nodo creado con ID: 76b6b583-9ae1-4aaa-954d-678b3a3bcc4c
+13/08/2025 - 17:09:49 [INFO] Escuchando comandos del master en el puerto de replicacion: 172.28.0.17:7398
+13/08/2025 - 17:09:49 [INFO] Vamos a conectar al nodo master: 172.28.0.16:17399
+13/08/2025 - 17:09:49 [INFO] Conectando al nodo maestro: 172.28.0.16
+13/08/2025 - 17:09:49 [INFO] Conectando al socket del master en 172.28.0.16:17399
+13/08/2025 - 17:09:49 [INFO] Mensaje MEET enviado al master en 172.28.0.16:17399
+13/08/2025 - 17:09:49 [DEBUG] Bytes leídos para el pong del master: 86
+13/08/2025 - 17:09:49 [INFO] PONG recibido del master
+13/08/2025 - 17:09:49 [INFO] Hilo de recepción de mensajes iniciado
+13/08/2025 - 17:09:59 [INFO] Conexion establecida con el nodo maestro: 172.28.0.16:17399
+13/08/2025 - 17:09:59 [INFO] A punto de lanzar el thread del cliente: 1755115799176464704
+13/08/2025 - 17:10:04 [INFO] PING enviado a 172.28.0.16:17399
+13/08/2025 - 17:10:04 [INFO] PONG recibido de nodo: f59360cc-dbca-4ff9-9ac6-61ad289ca500
+13/08/2025 - 17:10:07 [INFO] PING actualizado para nodo: f59360cc-dbca-4ff9-9ac6-61ad289ca500
+13/08/2025 - 17:10:09 [INFO] Conexion aceptada
+13/08/2025 - 17:10:09 [INFO] Nodo agregado: b42fa02c-badc-467f-9138-2961a2598a04
+13/08/2025 - 17:10:09 [INFO] Conectando al nodo 172.28.0.14:16388
+13/08/2025 - 17:10:09 [INFO] Conexión establecida con el nodo 172.28.0.14:16388
+13/08/2025 - 17:10:09 [INFO] Mensaje PONG recibido correctamente de 172.28.0.14:16388
+13/08/2025 - 17:10:09 [INFO] Nodo vecino agregado: 610e0f38-7aa1-4f84-b4b0-058fa840beb5
+13/08/2025 - 17:10:09 [INFO] Hilo de recepción de mensajes iniciado
+13/08/2025 - 17:10:09 [INFO] Conectando al nodo 172.28.0.10:16379
+13/08/2025 - 17:10:09 [INFO] Conexión establecida con el nodo 172.28.0.10:16379
+13/08/2025 - 17:10:09 [INFO] Mensaje PONG recibido correctamente de 172.28.0.10:16379
+13/08/2025 - 17:10:09 [INFO] Nodo vecino agregado: 8c2a795b-be6e-47a1-a2e7-c392b6f1530d
+13/08/2025 - 17:10:09 [INFO] Hilo de recepción de mensajes iniciado
+13/08/2025 - 17:10:17 [INFO] PING actualizado para nodo: 610e0f38-7aa1-4f84-b4b0-058fa840beb5
+13/08/2025 - 17:10:18 [INFO] PING enviado a 172.28.0.16:17399
+13/08/2025 - 17:10:18 [INFO] PING enviado a 172.28.0.13:16389
+13/08/2025 - 17:10:18 [INFO] PING enviado a 172.28.0.14:16388
+13/08/2025 - 17:10:18 [INFO] PING enviado a 172.28.0.10:16379
+13/08/2025 - 17:10:18 [INFO] PONG recibido de nodo: f59360cc-dbca-4ff9-9ac6-61ad289ca500
+13/08/2025 - 17:10:18 [INFO] Conectando al nodo 172.28.0.12:16377
+13/08/2025 - 17:10:18 [INFO] PONG recibido de nodo: b42fa02c-badc-467f-9138-2961a2598a04
+13/08/2025 - 17:10:18 [INFO] Conectando al nodo 172.28.0.12:16377
+13/08/2025 - 17:10:18 [INFO] Conexión establecida con el nodo 172.28.0.12:16377
+13/08/2025 - 17:10:18 [INFO] Conexión establecida con el nodo 172.28.0.12:16377
+13/08/2025 - 17:10:18 [INFO] PONG recibido de nodo: 610e0f38-7aa1-4f84-b4b0-058fa840beb5
+13/08/2025 - 17:10:18 [INFO] PONG recibido de nodo: 8c2a795b-be6e-47a1-a2e7-c392b6f1530d
+13/08/2025 - 17:10:18 [INFO] Mensaje PONG recibido correctamente de 172.28.0.12:16377
+13/08/2025 - 17:10:18 [INFO] Nodo vecino agregado: 6c236977-00dc-4731-a909-28e022112586
+13/08/2025 - 17:10:18 [INFO] Hilo de recepción de mensajes iniciado
+13/08/2025 - 17:10:21 [INFO] PING actualizado para nodo: f59360cc-dbca-4ff9-9ac6-61ad289ca500
+13/08/2025 - 17:10:21 [INFO] Conexion aceptada
+13/08/2025 - 17:10:21 [INFO] Nodo agregado: d0199419-8d04-4fa5-bb50-2dbdcff95fdb
+13/08/2025 - 17:10:21 [INFO] PING actualizado para nodo: 6c236977-00dc-4731-a909-28e022112586
+13/08/2025 - 17:10:22 [INFO] Conexion aceptada
+13/08/2025 - 17:10:22 [INFO] Nodo agregado: 12149b8f-5a80-4c94-8c2a-5ee3e933f714
+13/08/2025 - 17:10:22 [INFO] PING actualizado para nodo: 8c2a795b-be6e-47a1-a2e7-c392b6f1530d
+13/08/2025 - 17:10:24 [INFO] Conexion aceptada
+13/08/2025 - 17:10:24 [INFO] Nodo agregado: ea2ad499-11a9-456f-9dc6-a691343ca044
+13/08/2025 - 17:10:32 [INFO] PING actualizado para nodo: 610e0f38-7aa1-4f84-b4b0-058fa840beb5
+13/08/2025 - 17:10:33 [INFO] PING enviado a 172.28.0.16:17399
+13/08/2025 - 17:10:33 [INFO] PING enviado a 172.28.0.13:16389
+13/08/2025 - 17:10:33 [INFO] PING enviado a 172.28.0.14:16388
+13/08/2025 - 17:10:33 [INFO] PING enviado a 172.28.0.10:16379
+13/08/2025 - 17:10:33 [INFO] PING enviado a 172.28.0.12:16377
+13/08/2025 - 17:10:33 [INFO] PING enviado a 172.28.0.18:16397
+13/08/2025 - 17:10:33 [INFO] PING enviado a 172.28.0.15:16387
+13/08/2025 - 17:10:33 [INFO] PING enviado a 172.28.0.11:16378
+13/08/2025 - 17:10:33 [INFO] PONG recibido de nodo: f59360cc-dbca-4ff9-9ac6-61ad289ca500
+13/08/2025 - 17:10:33 [INFO] PONG recibido de nodo: 610e0f38-7aa1-4f84-b4b0-058fa840beb5
+13/08/2025 - 17:10:33 [INFO] PONG recibido de nodo: 8c2a795b-be6e-47a1-a2e7-c392b6f1530d
+13/08/2025 - 17:10:33 [INFO] PONG recibido de nodo: 6c236977-00dc-4731-a909-28e022112586
+13/08/2025 - 17:10:33 [INFO] PONG recibido de nodo: d0199419-8d04-4fa5-bb50-2dbdcff95fdb
+13/08/2025 - 17:10:33 [INFO] PONG recibido de nodo: 12149b8f-5a80-4c94-8c2a-5ee3e933f714
+13/08/2025 - 17:10:33 [INFO] PONG recibido de nodo: ea2ad499-11a9-456f-9dc6-a691343ca044
+13/08/2025 - 17:10:36 [INFO] PING actualizado para nodo: f59360cc-dbca-4ff9-9ac6-61ad289ca500
+13/08/2025 - 17:10:36 [INFO] PING actualizado para nodo: d0199419-8d04-4fa5-bb50-2dbdcff95fdb
+13/08/2025 - 17:10:37 [INFO] PING actualizado para nodo: 6c236977-00dc-4731-a909-28e022112586
+13/08/2025 - 17:10:37 [INFO] PING actualizado para nodo: 12149b8f-5a80-4c94-8c2a-5ee3e933f714
+13/08/2025 - 17:10:37 [INFO] PING actualizado para nodo: 8c2a795b-be6e-47a1-a2e7-c392b6f1530d
+13/08/2025 - 17:10:39 [INFO] PING actualizado para nodo: ea2ad499-11a9-456f-9dc6-a691343ca044
+13/08/2025 - 17:10:47 [INFO] PING actualizado para nodo: 610e0f38-7aa1-4f84-b4b0-058fa840beb5
+13/08/2025 - 17:10:47 [INFO] PING enviado a 172.28.0.16:17399
+13/08/2025 - 17:10:47 [INFO] PING enviado a 172.28.0.13:16389
+13/08/2025 - 17:10:47 [INFO] PING enviado a 172.28.0.14:16388
+13/08/2025 - 17:10:47 [INFO] PING enviado a 172.28.0.10:16379
+13/08/2025 - 17:10:47 [INFO] PING enviado a 172.28.0.12:16377
+13/08/2025 - 17:10:47 [INFO] PING enviado a 172.28.0.18:16397
+13/08/2025 - 17:10:47 [INFO] PING enviado a 172.28.0.15:16387
+13/08/2025 - 17:10:47 [INFO] PING enviado a 172.28.0.11:16378
+13/08/2025 - 17:10:47 [INFO] PONG recibido de nodo: f59360cc-dbca-4ff9-9ac6-61ad289ca500
+13/08/2025 - 17:10:47 [INFO] PONG recibido de nodo: 8c2a795b-be6e-47a1-a2e7-c392b6f1530d
+13/08/2025 - 17:10:47 [INFO] PONG recibido de nodo: 610e0f38-7aa1-4f84-b4b0-058fa840beb5
+13/08/2025 - 17:10:47 [INFO] PONG recibido de nodo: 6c236977-00dc-4731-a909-28e022112586
+13/08/2025 - 17:10:47 [INFO] PONG recibido de nodo: d0199419-8d04-4fa5-bb50-2dbdcff95fdb
+13/08/2025 - 17:10:47 [INFO] PONG recibido de nodo: 12149b8f-5a80-4c94-8c2a-5ee3e933f714
+13/08/2025 - 17:10:47 [INFO] PONG recibido de nodo: ea2ad499-11a9-456f-9dc6-a691343ca044
+13/08/2025 - 17:10:50 [INFO] PING actualizado para nodo: f59360cc-dbca-4ff9-9ac6-61ad289ca500
+13/08/2025 - 17:10:51 [INFO] PING actualizado para nodo: d0199419-8d04-4fa5-bb50-2dbdcff95fdb
+13/08/2025 - 17:10:51 [INFO] PING actualizado para nodo: 6c236977-00dc-4731-a909-28e022112586
+13/08/2025 - 17:10:51 [INFO] PING actualizado para nodo: 12149b8f-5a80-4c94-8c2a-5ee3e933f714
+13/08/2025 - 17:10:51 [INFO] PING actualizado para nodo: 8c2a795b-be6e-47a1-a2e7-c392b6f1530d
+13/08/2025 - 17:10:53 [INFO] PING actualizado para nodo: ea2ad499-11a9-456f-9dc6-a691343ca044
+13/08/2025 - 17:11:02 [INFO] PING actualizado para nodo: 610e0f38-7aa1-4f84-b4b0-058fa840beb5
+13/08/2025 - 17:11:02 [INFO] PING enviado a 172.28.0.16:17399
+13/08/2025 - 17:11:02 [INFO] PING enviado a 172.28.0.13:16389
+13/08/2025 - 17:11:02 [INFO] PING enviado a 172.28.0.14:16388
+13/08/2025 - 17:11:02 [INFO] PING enviado a 172.28.0.10:16379
+13/08/2025 - 17:11:02 [INFO] PING enviado a 172.28.0.12:16377
+13/08/2025 - 17:11:02 [INFO] PING enviado a 172.28.0.18:16397
+13/08/2025 - 17:11:02 [INFO] PING enviado a 172.28.0.15:16387
+13/08/2025 - 17:11:02 [INFO] PING enviado a 172.28.0.11:16378
+13/08/2025 - 17:11:02 [INFO] PONG recibido de nodo: f59360cc-dbca-4ff9-9ac6-61ad289ca500
+13/08/2025 - 17:11:02 [INFO] PONG recibido de nodo: 610e0f38-7aa1-4f84-b4b0-058fa840beb5
+13/08/2025 - 17:11:02 [INFO] PONG recibido de nodo: 8c2a795b-be6e-47a1-a2e7-c392b6f1530d
+13/08/2025 - 17:11:02 [INFO] PONG recibido de nodo: 6c236977-00dc-4731-a909-28e022112586
+13/08/2025 - 17:11:02 [INFO] PONG recibido de nodo: d0199419-8d04-4fa5-bb50-2dbdcff95fdb
+13/08/2025 - 17:11:02 [INFO] PONG recibido de nodo: 12149b8f-5a80-4c94-8c2a-5ee3e933f714
+13/08/2025 - 17:11:02 [INFO] PONG recibido de nodo: ea2ad499-11a9-456f-9dc6-a691343ca044
+13/08/2025 - 17:11:05 [INFO] PING actualizado para nodo: f59360cc-dbca-4ff9-9ac6-61ad289ca500
+13/08/2025 - 17:11:06 [INFO] PING actualizado para nodo: d0199419-8d04-4fa5-bb50-2dbdcff95fdb
+13/08/2025 - 17:11:06 [INFO] PING actualizado para nodo: 6c236977-00dc-4731-a909-28e022112586
+13/08/2025 - 17:11:06 [INFO] PING actualizado para nodo: 12149b8f-5a80-4c94-8c2a-5ee3e933f714
+13/08/2025 - 17:11:06 [INFO] PING actualizado para nodo: 8c2a795b-be6e-47a1-a2e7-c392b6f1530d
+13/08/2025 - 17:11:08 [INFO] PING actualizado para nodo: ea2ad499-11a9-456f-9dc6-a691343ca044
+13/08/2025 - 17:11:16 [INFO] PING actualizado para nodo: 610e0f38-7aa1-4f84-b4b0-058fa840beb5
+13/08/2025 - 17:11:16 [INFO] PING enviado a 172.28.0.16:17399
+13/08/2025 - 17:11:16 [INFO] PING enviado a 172.28.0.13:16389
+13/08/2025 - 17:11:16 [INFO] PING enviado a 172.28.0.14:16388
+13/08/2025 - 17:11:16 [INFO] PING enviado a 172.28.0.10:16379
+13/08/2025 - 17:11:16 [INFO] PING enviado a 172.28.0.12:16377
+13/08/2025 - 17:11:16 [INFO] PING enviado a 172.28.0.18:16397
+13/08/2025 - 17:11:16 [INFO] PING enviado a 172.28.0.15:16387
+13/08/2025 - 17:11:16 [INFO] PING enviado a 172.28.0.11:16378
+13/08/2025 - 17:11:16 [INFO] PONG recibido de nodo: f59360cc-dbca-4ff9-9ac6-61ad289ca500
+13/08/2025 - 17:11:16 [INFO] PONG recibido de nodo: 610e0f38-7aa1-4f84-b4b0-058fa840beb5
+13/08/2025 - 17:11:16 [INFO] PONG recibido de nodo: 6c236977-00dc-4731-a909-28e022112586
+13/08/2025 - 17:11:16 [INFO] PONG recibido de nodo: 8c2a795b-be6e-47a1-a2e7-c392b6f1530d
+13/08/2025 - 17:11:16 [INFO] PONG recibido de nodo: d0199419-8d04-4fa5-bb50-2dbdcff95fdb
+13/08/2025 - 17:11:16 [INFO] PONG recibido de nodo: 12149b8f-5a80-4c94-8c2a-5ee3e933f714
+13/08/2025 - 17:11:16 [INFO] PONG recibido de nodo: ea2ad499-11a9-456f-9dc6-a691343ca044
+13/08/2025 - 17:11:19 [INFO] PING actualizado para nodo: f59360cc-dbca-4ff9-9ac6-61ad289ca500
+13/08/2025 - 17:11:20 [INFO] PING actualizado para nodo: d0199419-8d04-4fa5-bb50-2dbdcff95fdb
+13/08/2025 - 17:11:20 [INFO] PING actualizado para nodo: 6c236977-00dc-4731-a909-28e022112586
+13/08/2025 - 17:11:20 [INFO] PING actualizado para nodo: 12149b8f-5a80-4c94-8c2a-5ee3e933f714
+13/08/2025 - 17:11:20 [INFO] PING actualizado para nodo: 8c2a795b-be6e-47a1-a2e7-c392b6f1530d
+13/08/2025 - 17:11:22 [INFO] PING actualizado para nodo: ea2ad499-11a9-456f-9dc6-a691343ca044
+13/08/2025 - 17:11:31 [INFO] PING actualizado para nodo: 610e0f38-7aa1-4f84-b4b0-058fa840beb5
+13/08/2025 - 17:11:31 [INFO] PING enviado a 172.28.0.16:17399
+13/08/2025 - 17:11:31 [INFO] PING enviado a 172.28.0.13:16389
+13/08/2025 - 17:11:31 [INFO] PING enviado a 172.28.0.14:16388
+13/08/2025 - 17:11:31 [INFO] PING enviado a 172.28.0.10:16379
+13/08/2025 - 17:11:31 [INFO] PING enviado a 172.28.0.12:16377
+13/08/2025 - 17:11:31 [INFO] PING enviado a 172.28.0.18:16397
+13/08/2025 - 17:11:31 [INFO] PING enviado a 172.28.0.15:16387
+13/08/2025 - 17:11:31 [INFO] PING enviado a 172.28.0.11:16378
+13/08/2025 - 17:11:31 [INFO] PONG recibido de nodo: f59360cc-dbca-4ff9-9ac6-61ad289ca500
+13/08/2025 - 17:11:31 [INFO] PONG recibido de nodo: 610e0f38-7aa1-4f84-b4b0-058fa840beb5
+13/08/2025 - 17:11:31 [INFO] PONG recibido de nodo: 8c2a795b-be6e-47a1-a2e7-c392b6f1530d
+13/08/2025 - 17:11:31 [INFO] PONG recibido de nodo: 6c236977-00dc-4731-a909-28e022112586
+13/08/2025 - 17:11:31 [INFO] PONG recibido de nodo: d0199419-8d04-4fa5-bb50-2dbdcff95fdb
+13/08/2025 - 17:11:31 [INFO] PONG recibido de nodo: 12149b8f-5a80-4c94-8c2a-5ee3e933f714
+13/08/2025 - 17:11:31 [INFO] PONG recibido de nodo: ea2ad499-11a9-456f-9dc6-a691343ca044
+13/08/2025 - 17:11:34 [INFO] PING actualizado para nodo: f59360cc-dbca-4ff9-9ac6-61ad289ca500
+13/08/2025 - 17:11:35 [INFO] PING actualizado para nodo: d0199419-8d04-4fa5-bb50-2dbdcff95fdb
+13/08/2025 - 17:11:35 [INFO] PING actualizado para nodo: 6c236977-00dc-4731-a909-28e022112586
+13/08/2025 - 17:11:35 [INFO] PING actualizado para nodo: 12149b8f-5a80-4c94-8c2a-5ee3e933f714
+13/08/2025 - 17:11:35 [INFO] PING actualizado para nodo: 8c2a795b-be6e-47a1-a2e7-c392b6f1530d
+13/08/2025 - 17:11:37 [INFO] PING actualizado para nodo: ea2ad499-11a9-456f-9dc6-a691343ca044
+13/08/2025 - 17:11:41 [INFO] Conexión establecida
+13/08/2025 - 17:11:41 [INFO] A punto de lanzar el thread del cliente: 1755115901413985037
+13/08/2025 - 17:11:41 [DEBUG] Comando de canal recibido: publish_nb control_channel register|felipe|123|felipe|felipe@gmail.com
+13/08/2025 - 17:11:41 [INFO] Comando de canal recibido: publish
+13/08/2025 - 17:11:41 [WARN] Se ha cerrado la conexion de canales con el cliente 1755115901413985037
+13/08/2025 - 17:11:41 [INFO] Comando recibido: SISMEMBER
+13/08/2025 - 17:11:41 [INFO] Comando recibido: sismember
+13/08/2025 - 17:11:41 [INFO] Comando recibido: MSET
+13/08/2025 - 17:11:41 [INFO] Comando recibido: mset
+13/08/2025 - 17:11:41 [INFO] Comando recibido: SADD
+13/08/2025 - 17:11:41 [INFO] Comando recibido: sadd
+13/08/2025 - 17:11:41 [INFO] Conexión establecida
+13/08/2025 - 17:11:41 [INFO] A punto de lanzar el thread del cliente: 1755115901836252186
+13/08/2025 - 17:11:41 [DEBUG] Comando de canal recibido: publish_nb control_channel user_registered|felipe
+13/08/2025 - 17:11:41 [INFO] Comando de canal recibido: publish
+13/08/2025 - 17:11:41 [WARN] Se ha cerrado la conexion de canales con el cliente 1755115901836252186
+13/08/2025 - 17:11:45 [INFO] PING actualizado para nodo: 610e0f38-7aa1-4f84-b4b0-058fa840beb5
+13/08/2025 - 17:11:45 [INFO] PING enviado a 172.28.0.16:17399
+13/08/2025 - 17:11:45 [INFO] PING enviado a 172.28.0.13:16389
+13/08/2025 - 17:11:45 [INFO] PING enviado a 172.28.0.14:16388
+13/08/2025 - 17:11:45 [INFO] PING enviado a 172.28.0.10:16379
+13/08/2025 - 17:11:45 [INFO] PING enviado a 172.28.0.12:16377
+13/08/2025 - 17:11:45 [INFO] PING enviado a 172.28.0.18:16397
+13/08/2025 - 17:11:45 [INFO] PING enviado a 172.28.0.15:16387
+13/08/2025 - 17:11:45 [INFO] PING enviado a 172.28.0.11:16378
+13/08/2025 - 17:11:45 [INFO] PONG recibido de nodo: f59360cc-dbca-4ff9-9ac6-61ad289ca500
+13/08/2025 - 17:11:45 [INFO] PONG recibido de nodo: 610e0f38-7aa1-4f84-b4b0-058fa840beb5
+13/08/2025 - 17:11:45 [INFO] PONG recibido de nodo: 8c2a795b-be6e-47a1-a2e7-c392b6f1530d
+13/08/2025 - 17:11:45 [INFO] PONG recibido de nodo: 6c236977-00dc-4731-a909-28e022112586
+13/08/2025 - 17:11:45 [INFO] PONG recibido de nodo: d0199419-8d04-4fa5-bb50-2dbdcff95fdb
+13/08/2025 - 17:11:45 [INFO] PONG recibido de nodo: 12149b8f-5a80-4c94-8c2a-5ee3e933f714
+13/08/2025 - 17:11:45 [INFO] PONG recibido de nodo: ea2ad499-11a9-456f-9dc6-a691343ca044
+13/08/2025 - 17:11:46 [INFO] Conexión establecida
+13/08/2025 - 17:11:46 [INFO] A punto de lanzar el thread del cliente: 1755115906126224064
+13/08/2025 - 17:11:46 [DEBUG] Comando de canal recibido: publish_nb control_channel login|felipe|123
+13/08/2025 - 17:11:46 [INFO] Comando de canal recibido: publish
+13/08/2025 - 17:11:46 [WARN] Se ha cerrado la conexion de canales con el cliente 1755115906126224064
+13/08/2025 - 17:11:46 [INFO] Comando recibido: SISMEMBER
+13/08/2025 - 17:11:46 [INFO] Comando recibido: sismember
+13/08/2025 - 17:11:46 [INFO] Comando recibido: GET
+13/08/2025 - 17:11:46 [INFO] Comando recibido: get
+13/08/2025 - 17:11:46 [INFO] Conexión establecida
+13/08/2025 - 17:11:46 [INFO] A punto de lanzar el thread del cliente: 1755115906320222963
+13/08/2025 - 17:11:46 [DEBUG] Comando de canal recibido: publish_nb control_channel successful_login|felipe
+13/08/2025 - 17:11:46 [INFO] Comando de canal recibido: publish
+13/08/2025 - 17:11:46 [WARN] Se ha cerrado la conexion de canales con el cliente 1755115906320222963
+13/08/2025 - 17:11:46 [INFO] Conexión establecida
+13/08/2025 - 17:11:46 [INFO] A punto de lanzar el thread del cliente: 1755115906452879944
+13/08/2025 - 17:11:46 [DEBUG] Comando de canal recibido: publish_nb control_channel list_documents
+13/08/2025 - 17:11:46 [INFO] Comando de canal recibido: publish
+13/08/2025 - 17:11:46 [WARN] Se ha cerrado la conexion de canales con el cliente 1755115906452879944
+13/08/2025 - 17:11:46 [INFO] Conexión establecida
+13/08/2025 - 17:11:46 [INFO] A punto de lanzar el thread del cliente: 1755115906521155785
+13/08/2025 - 17:11:46 [DEBUG] Comando de canal recibido: publish_nb control_channel available_documents|
+13/08/2025 - 17:11:46 [INFO] Comando de canal recibido: publish
+13/08/2025 - 17:11:46 [WARN] Se ha cerrado la conexion de canales con el cliente 1755115906521155785
+13/08/2025 - 17:11:48 [INFO] PING actualizado para nodo: f59360cc-dbca-4ff9-9ac6-61ad289ca500
+13/08/2025 - 17:11:49 [INFO] PING actualizado para nodo: d0199419-8d04-4fa5-bb50-2dbdcff95fdb
+13/08/2025 - 17:11:49 [INFO] PING actualizado para nodo: 6c236977-00dc-4731-a909-28e022112586
+13/08/2025 - 17:11:49 [INFO] PING actualizado para nodo: 12149b8f-5a80-4c94-8c2a-5ee3e933f714
+13/08/2025 - 17:11:49 [INFO] PING actualizado para nodo: 8c2a795b-be6e-47a1-a2e7-c392b6f1530d
+13/08/2025 - 17:11:51 [INFO] PING actualizado para nodo: ea2ad499-11a9-456f-9dc6-a691343ca044
+13/08/2025 - 17:12:00 [INFO] PING actualizado para nodo: 610e0f38-7aa1-4f84-b4b0-058fa840beb5
+13/08/2025 - 17:12:00 [INFO] PING enviado a 172.28.0.16:17399
+13/08/2025 - 17:12:00 [INFO] PING enviado a 172.28.0.13:16389
+13/08/2025 - 17:12:00 [INFO] PING enviado a 172.28.0.14:16388
+13/08/2025 - 17:12:00 [INFO] PING enviado a 172.28.0.10:16379
+13/08/2025 - 17:12:00 [INFO] PING enviado a 172.28.0.12:16377
+13/08/2025 - 17:12:00 [INFO] PING enviado a 172.28.0.18:16397
+13/08/2025 - 17:12:00 [INFO] PING enviado a 172.28.0.15:16387
+13/08/2025 - 17:12:00 [INFO] PING enviado a 172.28.0.11:16378
+13/08/2025 - 17:12:00 [INFO] PONG recibido de nodo: f59360cc-dbca-4ff9-9ac6-61ad289ca500
+13/08/2025 - 17:12:00 [INFO] PONG recibido de nodo: 610e0f38-7aa1-4f84-b4b0-058fa840beb5
+13/08/2025 - 17:12:00 [INFO] PONG recibido de nodo: 8c2a795b-be6e-47a1-a2e7-c392b6f1530d
+13/08/2025 - 17:12:00 [INFO] PONG recibido de nodo: 6c236977-00dc-4731-a909-28e022112586
+13/08/2025 - 17:12:00 [INFO] PONG recibido de nodo: d0199419-8d04-4fa5-bb50-2dbdcff95fdb
+13/08/2025 - 17:12:00 [INFO] PONG recibido de nodo: 12149b8f-5a80-4c94-8c2a-5ee3e933f714
+13/08/2025 - 17:12:00 [INFO] PONG recibido de nodo: ea2ad499-11a9-456f-9dc6-a691343ca044
+13/08/2025 - 17:12:03 [INFO] PING actualizado para nodo: f59360cc-dbca-4ff9-9ac6-61ad289ca500
+13/08/2025 - 17:12:04 [INFO] PING actualizado para nodo: d0199419-8d04-4fa5-bb50-2dbdcff95fdb
+13/08/2025 - 17:12:04 [INFO] PING actualizado para nodo: 6c236977-00dc-4731-a909-28e022112586
+13/08/2025 - 17:12:04 [INFO] PING actualizado para nodo: 12149b8f-5a80-4c94-8c2a-5ee3e933f714
+13/08/2025 - 17:12:04 [INFO] PING actualizado para nodo: 8c2a795b-be6e-47a1-a2e7-c392b6f1530d
+13/08/2025 - 17:12:06 [INFO] PING actualizado para nodo: ea2ad499-11a9-456f-9dc6-a691343ca044
+13/08/2025 - 17:12:12 [INFO] Conexión establecida
+13/08/2025 - 17:12:12 [INFO] A punto de lanzar el thread del cliente: 1755115932244440596
+13/08/2025 - 17:12:12 [DEBUG] Comando de canal recibido: publish_nb control_channel register|test|123|test|test@gmail.com
+13/08/2025 - 17:12:12 [INFO] Comando de canal recibido: publish
+13/08/2025 - 17:12:12 [WARN] Se ha cerrado la conexion de canales con el cliente 1755115932244440596
+13/08/2025 - 17:12:12 [INFO] Comando recibido: SISMEMBER
+13/08/2025 - 17:12:12 [INFO] Comando recibido: sismember
+13/08/2025 - 17:12:12 [INFO] Comando recibido: MSET
+13/08/2025 - 17:12:12 [INFO] Comando recibido: mset
+13/08/2025 - 17:12:12 [INFO] Comando recibido: SADD
+13/08/2025 - 17:12:12 [INFO] Comando recibido: sadd
+13/08/2025 - 17:12:12 [INFO] Conexión establecida
+13/08/2025 - 17:12:12 [INFO] A punto de lanzar el thread del cliente: 1755115932521548749
+13/08/2025 - 17:12:12 [DEBUG] Comando de canal recibido: publish_nb control_channel user_registered|test
+13/08/2025 - 17:12:12 [INFO] Comando de canal recibido: publish
+13/08/2025 - 17:12:12 [WARN] Se ha cerrado la conexion de canales con el cliente 1755115932521548749
+13/08/2025 - 17:12:14 [INFO] PING actualizado para nodo: 610e0f38-7aa1-4f84-b4b0-058fa840beb5
+13/08/2025 - 17:12:14 [INFO] PING enviado a 172.28.0.16:17399
+13/08/2025 - 17:12:14 [INFO] PING enviado a 172.28.0.13:16389
+13/08/2025 - 17:12:14 [INFO] PING enviado a 172.28.0.14:16388
+13/08/2025 - 17:12:14 [INFO] PING enviado a 172.28.0.10:16379
+13/08/2025 - 17:12:14 [INFO] PING enviado a 172.28.0.12:16377
+13/08/2025 - 17:12:14 [INFO] PING enviado a 172.28.0.18:16397
+13/08/2025 - 17:12:14 [INFO] PING enviado a 172.28.0.15:16387
+13/08/2025 - 17:12:14 [INFO] PING enviado a 172.28.0.11:16378
+13/08/2025 - 17:12:14 [INFO] PONG recibido de nodo: f59360cc-dbca-4ff9-9ac6-61ad289ca500
+13/08/2025 - 17:12:14 [INFO] PONG recibido de nodo: 610e0f38-7aa1-4f84-b4b0-058fa840beb5
+13/08/2025 - 17:12:14 [INFO] PONG recibido de nodo: 8c2a795b-be6e-47a1-a2e7-c392b6f1530d
+13/08/2025 - 17:12:14 [INFO] PONG recibido de nodo: 6c236977-00dc-4731-a909-28e022112586
+13/08/2025 - 17:12:14 [INFO] PONG recibido de nodo: d0199419-8d04-4fa5-bb50-2dbdcff95fdb
+13/08/2025 - 17:12:14 [INFO] PONG recibido de nodo: 12149b8f-5a80-4c94-8c2a-5ee3e933f714
+13/08/2025 - 17:12:14 [INFO] PONG recibido de nodo: ea2ad499-11a9-456f-9dc6-a691343ca044
+13/08/2025 - 17:12:15 [INFO] Conexión establecida
+13/08/2025 - 17:12:15 [INFO] A punto de lanzar el thread del cliente: 1755115935117143120
+13/08/2025 - 17:12:15 [DEBUG] Comando de canal recibido: publish_nb control_channel login|test|123
+13/08/2025 - 17:12:15 [INFO] Comando de canal recibido: publish
+13/08/2025 - 17:12:15 [WARN] Se ha cerrado la conexion de canales con el cliente 1755115935117143120
+13/08/2025 - 17:12:15 [INFO] Comando recibido: SISMEMBER
+13/08/2025 - 17:12:15 [INFO] Comando recibido: sismember
+13/08/2025 - 17:12:15 [INFO] Comando recibido: GET
+13/08/2025 - 17:12:15 [INFO] Comando recibido: get
+13/08/2025 - 17:12:15 [INFO] Conexión establecida
+13/08/2025 - 17:12:15 [INFO] A punto de lanzar el thread del cliente: 1755115935334543189
+13/08/2025 - 17:12:15 [DEBUG] Comando de canal recibido: publish_nb control_channel successful_login|test
+13/08/2025 - 17:12:15 [INFO] Comando de canal recibido: publish
+13/08/2025 - 17:12:15 [WARN] Se ha cerrado la conexion de canales con el cliente 1755115935334543189
+13/08/2025 - 17:12:15 [INFO] Conexión establecida
+13/08/2025 - 17:12:15 [INFO] A punto de lanzar el thread del cliente: 1755115935495282088
+13/08/2025 - 17:12:15 [DEBUG] Comando de canal recibido: publish_nb control_channel list_documents
+13/08/2025 - 17:12:15 [INFO] Comando de canal recibido: publish
+13/08/2025 - 17:12:15 [WARN] Se ha cerrado la conexion de canales con el cliente 1755115935495282088
+13/08/2025 - 17:12:15 [INFO] Conexión establecida
+13/08/2025 - 17:12:15 [INFO] A punto de lanzar el thread del cliente: 1755115935568544510
+13/08/2025 - 17:12:15 [DEBUG] Comando de canal recibido: publish_nb control_channel available_documents|
+13/08/2025 - 17:12:15 [INFO] Comando de canal recibido: publish
+13/08/2025 - 17:12:15 [WARN] Se ha cerrado la conexion de canales con el cliente 1755115935568544510
+13/08/2025 - 17:12:17 [INFO] PING actualizado para nodo: f59360cc-dbca-4ff9-9ac6-61ad289ca500
+13/08/2025 - 17:12:18 [INFO] PING actualizado para nodo: d0199419-8d04-4fa5-bb50-2dbdcff95fdb
+13/08/2025 - 17:12:18 [INFO] PING actualizado para nodo: 12149b8f-5a80-4c94-8c2a-5ee3e933f714
+13/08/2025 - 17:12:18 [INFO] PING actualizado para nodo: 6c236977-00dc-4731-a909-28e022112586
+13/08/2025 - 17:12:18 [INFO] PING actualizado para nodo: 8c2a795b-be6e-47a1-a2e7-c392b6f1530d
+13/08/2025 - 17:12:20 [INFO] Conexión establecida
+13/08/2025 - 17:12:20 [INFO] A punto de lanzar el thread del cliente: 1755115940537033686
+13/08/2025 - 17:12:20 [DEBUG] Comando de canal recibido: publish_nb control_channel create|test|prueba.docx
+13/08/2025 - 17:12:20 [INFO] Comando de canal recibido: publish
+13/08/2025 - 17:12:20 [WARN] Se ha cerrado la conexion de canales con el cliente 1755115940537033686
+13/08/2025 - 17:12:20 [INFO] PING actualizado para nodo: ea2ad499-11a9-456f-9dc6-a691343ca044
+13/08/2025 - 17:12:21 [INFO] Conexión establecida
+13/08/2025 - 17:12:21 [INFO] A punto de lanzar el thread del cliente: 1755115941027484941
+13/08/2025 - 17:12:21 [DEBUG] Comando de canal recibido: publish_nb control_channel available_documents|prueba.docx
+13/08/2025 - 17:12:21 [INFO] Comando de canal recibido: publish
+13/08/2025 - 17:12:21 [WARN] Se ha cerrado la conexion de canales con el cliente 1755115941027484941
+13/08/2025 - 17:12:21 [INFO] Conexión establecida
+13/08/2025 - 17:12:21 [INFO] A punto de lanzar el thread del cliente: 1755115941816319274
+13/08/2025 - 17:12:21 [DEBUG] Comando de canal recibido: publish_nb prueba.docx join|test
+13/08/2025 - 17:12:21 [INFO] Comando de canal recibido: publish
+13/08/2025 - 17:12:21 [WARN] Se ha cerrado la conexion de canales con el cliente 1755115941816319274
+13/08/2025 - 17:12:21 [INFO] Conexión establecida
+13/08/2025 - 17:12:21 [INFO] A punto de lanzar el thread del cliente: 1755115941925544119
+13/08/2025 - 17:12:21 [DEBUG] Comando de canal recibido: publish_nb prueba.docx accept_join|test|
+13/08/2025 - 17:12:21 [INFO] Comando de canal recibido: publish
+13/08/2025 - 17:12:21 [WARN] Se ha cerrado la conexion de canales con el cliente 1755115941925544119
+13/08/2025 - 17:12:22 [INFO] Conexión establecida
+13/08/2025 - 17:12:22 [INFO] A punto de lanzar el thread del cliente: 1755115942306579928
+13/08/2025 - 17:12:22 [DEBUG] Comando de canal recibido: publish_nb prueba.docx update|test|INSERT:0:h-
+13/08/2025 - 17:12:22 [INFO] Comando de canal recibido: publish
+13/08/2025 - 17:12:22 [WARN] Se ha cerrado la conexion de canales con el cliente 1755115942306579928
+13/08/2025 - 17:12:22 [INFO] Conexión establecida
+13/08/2025 - 17:12:22 [INFO] A punto de lanzar el thread del cliente: 1755115942655246060
+13/08/2025 - 17:12:22 [DEBUG] Comando de canal recibido: publish_nb prueba.docx update|test|INSERT:1:o-
+13/08/2025 - 17:12:22 [INFO] Comando de canal recibido: publish
+13/08/2025 - 17:12:22 [WARN] Se ha cerrado la conexion de canales con el cliente 1755115942655246060
+13/08/2025 - 17:12:22 [INFO] Conexión establecida
+13/08/2025 - 17:12:22 [INFO] A punto de lanzar el thread del cliente: 1755115942793578898
+13/08/2025 - 17:12:22 [DEBUG] Comando de canal recibido: publish_nb prueba.docx update|test|INSERT:2:l-
+13/08/2025 - 17:12:22 [INFO] Comando de canal recibido: publish
+13/08/2025 - 17:12:22 [WARN] Se ha cerrado la conexion de canales con el cliente 1755115942793578898
+13/08/2025 - 17:12:22 [INFO] Conexión establecida
+13/08/2025 - 17:12:22 [INFO] A punto de lanzar el thread del cliente: 1755115942895069256
+13/08/2025 - 17:12:22 [DEBUG] Comando de canal recibido: publish_nb prueba.docx update|test|INSERT:3:a-
+13/08/2025 - 17:12:22 [INFO] Comando de canal recibido: publish
+13/08/2025 - 17:12:22 [WARN] Se ha cerrado la conexion de canales con el cliente 1755115942895069256
+13/08/2025 - 17:12:25 [INFO] Conexión establecida
+13/08/2025 - 17:12:25 [INFO] A punto de lanzar el thread del cliente: 1755115945249506438
+13/08/2025 - 17:12:25 [DEBUG] Comando de canal recibido: publish_nb prueba.docx join|felipe
+13/08/2025 - 17:12:25 [INFO] Comando de canal recibido: publish
+13/08/2025 - 17:12:25 [WARN] Se ha cerrado la conexion de canales con el cliente 1755115945249506438
+13/08/2025 - 17:12:25 [INFO] Conexión establecida
+13/08/2025 - 17:12:25 [INFO] A punto de lanzar el thread del cliente: 1755115945347267210
+13/08/2025 - 17:12:25 [DEBUG] Comando de canal recibido: publish_nb prueba.docx accept_join|test,felipe|hola
+13/08/2025 - 17:12:25 [INFO] Comando de canal recibido: publish
+13/08/2025 - 17:12:25 [WARN] Se ha cerrado la conexion de canales con el cliente 1755115945347267210
+13/08/2025 - 17:12:25 [INFO] Conexión establecida
+13/08/2025 - 17:12:25 [INFO] A punto de lanzar el thread del cliente: 1755115945856234058
+13/08/2025 - 17:12:25 [DEBUG] Comando de canal recibido: publish_nb prueba.docx update|felipe|INSERT:4: -
+13/08/2025 - 17:12:25 [INFO] Comando de canal recibido: publish
+13/08/2025 - 17:12:25 [WARN] Se ha cerrado la conexion de canales con el cliente 1755115945856234058
+13/08/2025 - 17:12:26 [INFO] Conexión establecida
+13/08/2025 - 17:12:26 [INFO] A punto de lanzar el thread del cliente: 1755115946070841526
+13/08/2025 - 17:12:26 [DEBUG] Comando de canal recibido: publish_nb prueba.docx update|felipe|INSERT:5:q-
+13/08/2025 - 17:12:26 [INFO] Comando de canal recibido: publish
+13/08/2025 - 17:12:26 [WARN] Se ha cerrado la conexion de canales con el cliente 1755115946070841526
+13/08/2025 - 17:12:26 [INFO] Conexión establecida
+13/08/2025 - 17:12:26 [INFO] A punto de lanzar el thread del cliente: 1755115946643521715
+13/08/2025 - 17:12:26 [DEBUG] Comando de canal recibido: publish_nb prueba.docx update|felipe|INSERT:6:u-
+13/08/2025 - 17:12:26 [INFO] Comando de canal recibido: publish
+13/08/2025 - 17:12:26 [WARN] Se ha cerrado la conexion de canales con el cliente 1755115946643521715
+13/08/2025 - 17:12:26 [INFO] Conexión establecida
+13/08/2025 - 17:12:26 [INFO] A punto de lanzar el thread del cliente: 1755115946772389899
+13/08/2025 - 17:12:26 [DEBUG] Comando de canal recibido: publish_nb prueba.docx update|felipe|INSERT:7:e-
+13/08/2025 - 17:12:26 [INFO] Comando de canal recibido: publish
+13/08/2025 - 17:12:26 [WARN] Se ha cerrado la conexion de canales con el cliente 1755115946772389899
+13/08/2025 - 17:12:26 [INFO] Conexión establecida
+13/08/2025 - 17:12:26 [INFO] A punto de lanzar el thread del cliente: 1755115946839468675
+13/08/2025 - 17:12:26 [DEBUG] Comando de canal recibido: publish_nb prueba.docx update|felipe|INSERT:8: -
+13/08/2025 - 17:12:26 [INFO] Comando de canal recibido: publish
+13/08/2025 - 17:12:26 [WARN] Se ha cerrado la conexion de canales con el cliente 1755115946839468675
+13/08/2025 - 17:12:26 [INFO] Conexión establecida
+13/08/2025 - 17:12:26 [INFO] A punto de lanzar el thread del cliente: 1755115946992415962
+13/08/2025 - 17:12:27 [DEBUG] Comando de canal recibido: publish_nb prueba.docx update|felipe|INSERT:9:t-
+13/08/2025 - 17:12:27 [INFO] Comando de canal recibido: publish
+13/08/2025 - 17:12:27 [WARN] Se ha cerrado la conexion de canales con el cliente 1755115946992415962
+13/08/2025 - 17:12:27 [INFO] Conexión establecida
+13/08/2025 - 17:12:27 [INFO] A punto de lanzar el thread del cliente: 1755115947057186818
+13/08/2025 - 17:12:27 [DEBUG] Comando de canal recibido: publish_nb prueba.docx update|felipe|INSERT:10:a-
+13/08/2025 - 17:12:27 [INFO] Comando de canal recibido: publish
+13/08/2025 - 17:12:27 [WARN] Se ha cerrado la conexion de canales con el cliente 1755115947057186818
+13/08/2025 - 17:12:27 [INFO] Conexión establecida
+13/08/2025 - 17:12:27 [INFO] A punto de lanzar el thread del cliente: 1755115947098888541
+13/08/2025 - 17:12:27 [DEBUG] Comando de canal recibido: publish_nb prueba.docx update|felipe|INSERT:11:l-
+13/08/2025 - 17:12:27 [INFO] Comando de canal recibido: publish
+13/08/2025 - 17:12:27 [WARN] Se ha cerrado la conexion de canales con el cliente 1755115947098888541
+13/08/2025 - 17:12:29 [INFO] PING actualizado para nodo: 610e0f38-7aa1-4f84-b4b0-058fa840beb5
+13/08/2025 - 17:12:29 [INFO] PING enviado a 172.28.0.16:17399
+13/08/2025 - 17:12:29 [INFO] PING enviado a 172.28.0.13:16389
+13/08/2025 - 17:12:29 [INFO] PING enviado a 172.28.0.14:16388
+13/08/2025 - 17:12:29 [INFO] PING enviado a 172.28.0.10:16379
+13/08/2025 - 17:12:29 [INFO] PING enviado a 172.28.0.12:16377
+13/08/2025 - 17:12:29 [INFO] PING enviado a 172.28.0.18:16397
+13/08/2025 - 17:12:29 [INFO] PING enviado a 172.28.0.15:16387
+13/08/2025 - 17:12:29 [INFO] PING enviado a 172.28.0.11:16378
+13/08/2025 - 17:12:29 [INFO] PONG recibido de nodo: f59360cc-dbca-4ff9-9ac6-61ad289ca500
+13/08/2025 - 17:12:29 [INFO] PONG recibido de nodo: 610e0f38-7aa1-4f84-b4b0-058fa840beb5
+13/08/2025 - 17:12:29 [INFO] PONG recibido de nodo: 8c2a795b-be6e-47a1-a2e7-c392b6f1530d
+13/08/2025 - 17:12:29 [INFO] PONG recibido de nodo: 6c236977-00dc-4731-a909-28e022112586
+13/08/2025 - 17:12:29 [INFO] PONG recibido de nodo: d0199419-8d04-4fa5-bb50-2dbdcff95fdb
+13/08/2025 - 17:12:29 [INFO] PONG recibido de nodo: 12149b8f-5a80-4c94-8c2a-5ee3e933f714
+13/08/2025 - 17:12:29 [INFO] PONG recibido de nodo: ea2ad499-11a9-456f-9dc6-a691343ca044
+13/08/2025 - 17:12:32 [INFO] PING actualizado para nodo: f59360cc-dbca-4ff9-9ac6-61ad289ca500
+13/08/2025 - 17:12:33 [INFO] PING actualizado para nodo: d0199419-8d04-4fa5-bb50-2dbdcff95fdb
+13/08/2025 - 17:12:33 [INFO] PING actualizado para nodo: 12149b8f-5a80-4c94-8c2a-5ee3e933f714
+13/08/2025 - 17:12:33 [INFO] PING actualizado para nodo: 6c236977-00dc-4731-a909-28e022112586
+13/08/2025 - 17:12:33 [INFO] PING actualizado para nodo: 8c2a795b-be6e-47a1-a2e7-c392b6f1530d
+13/08/2025 - 17:12:35 [INFO] PING actualizado para nodo: ea2ad499-11a9-456f-9dc6-a691343ca044
+13/08/2025 - 17:12:43 [INFO] PING actualizado para nodo: 610e0f38-7aa1-4f84-b4b0-058fa840beb5
+13/08/2025 - 17:12:43 [INFO] PING enviado a 172.28.0.16:17399
+13/08/2025 - 17:12:43 [INFO] PING enviado a 172.28.0.13:16389
+13/08/2025 - 17:12:43 [INFO] PING enviado a 172.28.0.14:16388
+13/08/2025 - 17:12:43 [INFO] PING enviado a 172.28.0.10:16379
+13/08/2025 - 17:12:43 [INFO] PING enviado a 172.28.0.12:16377
+13/08/2025 - 17:12:43 [INFO] PING enviado a 172.28.0.18:16397
+13/08/2025 - 17:12:43 [INFO] PING enviado a 172.28.0.15:16387
+13/08/2025 - 17:12:43 [INFO] PING enviado a 172.28.0.11:16378
+13/08/2025 - 17:12:43 [INFO] PONG recibido de nodo: f59360cc-dbca-4ff9-9ac6-61ad289ca500
+13/08/2025 - 17:12:43 [INFO] PONG recibido de nodo: 610e0f38-7aa1-4f84-b4b0-058fa840beb5
+13/08/2025 - 17:12:43 [INFO] PONG recibido de nodo: 8c2a795b-be6e-47a1-a2e7-c392b6f1530d
+13/08/2025 - 17:12:43 [INFO] PONG recibido de nodo: 6c236977-00dc-4731-a909-28e022112586
+13/08/2025 - 17:12:43 [INFO] PONG recibido de nodo: d0199419-8d04-4fa5-bb50-2dbdcff95fdb
+13/08/2025 - 17:12:43 [INFO] PONG recibido de nodo: 12149b8f-5a80-4c94-8c2a-5ee3e933f714
+13/08/2025 - 17:12:43 [INFO] PONG recibido de nodo: ea2ad499-11a9-456f-9dc6-a691343ca044
+13/08/2025 - 17:12:45 [WARN] Leimos 0 bytes vamos a cerrar la conexión con 172.28.0.10:16379
+13/08/2025 - 17:12:45 [INFO] Nodo vecino en la dirección 172.28.0.10:16379 se ha desconectado
+13/08/2025 - 17:12:46 [INFO] PING actualizado para nodo: f59360cc-dbca-4ff9-9ac6-61ad289ca500
+13/08/2025 - 17:12:47 [INFO] PING actualizado para nodo: d0199419-8d04-4fa5-bb50-2dbdcff95fdb
+13/08/2025 - 17:12:47 [INFO] PING actualizado para nodo: 6c236977-00dc-4731-a909-28e022112586
+13/08/2025 - 17:12:47 [INFO] PING actualizado para nodo: 12149b8f-5a80-4c94-8c2a-5ee3e933f714
+13/08/2025 - 17:12:49 [INFO] PING actualizado para nodo: ea2ad499-11a9-456f-9dc6-a691343ca044
+13/08/2025 - 17:12:58 [INFO] PING actualizado para nodo: 610e0f38-7aa1-4f84-b4b0-058fa840beb5
+13/08/2025 - 17:12:58 [INFO] PING enviado a 172.28.0.16:17399
+13/08/2025 - 17:12:58 [INFO] PING enviado a 172.28.0.13:16389
+13/08/2025 - 17:12:58 [INFO] PING enviado a 172.28.0.14:16388
+13/08/2025 - 17:12:58 [WARN] Nodo 172.28.0.10:16379 está desconectado, no se enviará PING
+13/08/2025 - 17:12:58 [INFO] PING enviado a 172.28.0.12:16377
+13/08/2025 - 17:12:58 [INFO] PING enviado a 172.28.0.18:16397
+13/08/2025 - 17:12:58 [INFO] PING enviado a 172.28.0.15:16387
+13/08/2025 - 17:12:58 [INFO] PING enviado a 172.28.0.11:16378
+13/08/2025 - 17:12:58 [INFO] PONG recibido de nodo: f59360cc-dbca-4ff9-9ac6-61ad289ca500
+13/08/2025 - 17:12:58 [INFO] PONG recibido de nodo: 610e0f38-7aa1-4f84-b4b0-058fa840beb5
+13/08/2025 - 17:12:58 [INFO] PONG recibido de nodo: 6c236977-00dc-4731-a909-28e022112586
+13/08/2025 - 17:12:58 [INFO] PONG recibido de nodo: d0199419-8d04-4fa5-bb50-2dbdcff95fdb
+13/08/2025 - 17:12:58 [INFO] PONG recibido de nodo: 12149b8f-5a80-4c94-8c2a-5ee3e933f714
+13/08/2025 - 17:12:58 [INFO] PONG recibido de nodo: ea2ad499-11a9-456f-9dc6-a691343ca044
+13/08/2025 - 17:13:01 [INFO] PING actualizado para nodo: f59360cc-dbca-4ff9-9ac6-61ad289ca500
+13/08/2025 - 17:13:01 [INFO] PING actualizado para nodo: 6c236977-00dc-4731-a909-28e022112586
+13/08/2025 - 17:13:01 [INFO] Reemplazando master inactivo por uno activo para slots (0, 5461)
+13/08/2025 - 17:13:01 [INFO] Nodo master duplicado removido: 8c2a795b-be6e-47a1-a2e7-c392b6f1530d para slots (0, 5461)
+13/08/2025 - 17:13:02 [INFO] PING actualizado para nodo: d0199419-8d04-4fa5-bb50-2dbdcff95fdb
+13/08/2025 - 17:13:02 [INFO] PING actualizado para nodo: 6c236977-00dc-4731-a909-28e022112586
+13/08/2025 - 17:13:02 [INFO] PING actualizado para nodo: 12149b8f-5a80-4c94-8c2a-5ee3e933f714
+13/08/2025 - 17:13:04 [INFO] PING actualizado para nodo: ea2ad499-11a9-456f-9dc6-a691343ca044
+13/08/2025 - 17:13:12 [INFO] PING actualizado para nodo: 610e0f38-7aa1-4f84-b4b0-058fa840beb5
+13/08/2025 - 17:13:12 [INFO] PING enviado a 172.28.0.16:17399
+13/08/2025 - 17:13:12 [INFO] PING enviado a 172.28.0.13:16389
+13/08/2025 - 17:13:12 [INFO] PING enviado a 172.28.0.14:16388
+13/08/2025 - 17:13:12 [INFO] PING enviado a 172.28.0.12:16377
+13/08/2025 - 17:13:12 [INFO] PING enviado a 172.28.0.18:16397
+13/08/2025 - 17:13:12 [INFO] PING enviado a 172.28.0.15:16387
+13/08/2025 - 17:13:12 [INFO] PING enviado a 172.28.0.11:16378
+13/08/2025 - 17:13:12 [INFO] PONG recibido de nodo: f59360cc-dbca-4ff9-9ac6-61ad289ca500
+13/08/2025 - 17:13:12 [INFO] PONG recibido de nodo: 610e0f38-7aa1-4f84-b4b0-058fa840beb5
+13/08/2025 - 17:13:12 [INFO] PONG recibido de nodo: 6c236977-00dc-4731-a909-28e022112586
+13/08/2025 - 17:13:12 [INFO] PONG recibido de nodo: d0199419-8d04-4fa5-bb50-2dbdcff95fdb
+13/08/2025 - 17:13:12 [INFO] PONG recibido de nodo: 12149b8f-5a80-4c94-8c2a-5ee3e933f714
+13/08/2025 - 17:13:12 [INFO] PONG recibido de nodo: ea2ad499-11a9-456f-9dc6-a691343ca044
+13/08/2025 - 17:13:15 [INFO] PING actualizado para nodo: f59360cc-dbca-4ff9-9ac6-61ad289ca500
+13/08/2025 - 17:13:16 [INFO] PING actualizado para nodo: d0199419-8d04-4fa5-bb50-2dbdcff95fdb
+13/08/2025 - 17:13:16 [INFO] PING actualizado para nodo: 6c236977-00dc-4731-a909-28e022112586
+13/08/2025 - 17:13:16 [INFO] PING actualizado para nodo: 12149b8f-5a80-4c94-8c2a-5ee3e933f714
+13/08/2025 - 17:13:18 [INFO] PING actualizado para nodo: ea2ad499-11a9-456f-9dc6-a691343ca044
+13/08/2025 - 17:13:27 [INFO] PING actualizado para nodo: 610e0f38-7aa1-4f84-b4b0-058fa840beb5
+13/08/2025 - 17:13:27 [INFO] PING enviado a 172.28.0.16:17399
+13/08/2025 - 17:13:27 [INFO] PING enviado a 172.28.0.13:16389
+13/08/2025 - 17:13:27 [INFO] PING enviado a 172.28.0.14:16388
+13/08/2025 - 17:13:27 [INFO] PING enviado a 172.28.0.12:16377
+13/08/2025 - 17:13:27 [INFO] PING enviado a 172.28.0.18:16397
+13/08/2025 - 17:13:27 [INFO] PING enviado a 172.28.0.15:16387
+13/08/2025 - 17:13:27 [INFO] PING enviado a 172.28.0.11:16378
+13/08/2025 - 17:13:27 [INFO] PONG recibido de nodo: f59360cc-dbca-4ff9-9ac6-61ad289ca500
+13/08/2025 - 17:13:27 [INFO] PONG recibido de nodo: 6c236977-00dc-4731-a909-28e022112586
+13/08/2025 - 17:13:27 [INFO] PONG recibido de nodo: d0199419-8d04-4fa5-bb50-2dbdcff95fdb
+13/08/2025 - 17:13:27 [INFO] PONG recibido de nodo: 12149b8f-5a80-4c94-8c2a-5ee3e933f714
+13/08/2025 - 17:13:27 [INFO] PONG recibido de nodo: ea2ad499-11a9-456f-9dc6-a691343ca044
+13/08/2025 - 17:13:27 [INFO] PONG recibido de nodo: 610e0f38-7aa1-4f84-b4b0-058fa840beb5
+13/08/2025 - 17:13:31 [INFO] PING actualizado para nodo: f59360cc-dbca-4ff9-9ac6-61ad289ca500
+13/08/2025 - 17:13:31 [INFO] PING actualizado para nodo: d0199419-8d04-4fa5-bb50-2dbdcff95fdb
+13/08/2025 - 17:13:31 [INFO] PING actualizado para nodo: 6c236977-00dc-4731-a909-28e022112586
+13/08/2025 - 17:13:31 [INFO] PING actualizado para nodo: 12149b8f-5a80-4c94-8c2a-5ee3e933f714
+13/08/2025 - 17:13:33 [INFO] PING actualizado para nodo: ea2ad499-11a9-456f-9dc6-a691343ca044
+13/08/2025 - 17:13:39 [INFO] Conexión establecida
+13/08/2025 - 17:13:39 [INFO] A punto de lanzar el thread del cliente: 1755116019109504880
+13/08/2025 - 17:13:39 [DEBUG] Comando de canal recibido: publish_nb prueba.docx update|test|INSERT:12: -
+13/08/2025 - 17:13:39 [INFO] Comando de canal recibido: publish
+13/08/2025 - 17:13:39 [WARN] Se ha cerrado la conexion de canales con el cliente 1755116019109504880
+13/08/2025 - 17:13:39 [INFO] Conexión establecida
+13/08/2025 - 17:13:39 [INFO] A punto de lanzar el thread del cliente: 1755116019253499428
+13/08/2025 - 17:13:39 [DEBUG] Comando de canal recibido: publish_nb prueba.docx update|test|INSERT:13:a-
+13/08/2025 - 17:13:39 [INFO] Comando de canal recibido: publish
+13/08/2025 - 17:13:39 [WARN] Se ha cerrado la conexion de canales con el cliente 1755116019253499428
+13/08/2025 - 17:13:39 [INFO] Conexión establecida
+13/08/2025 - 17:13:39 [INFO] A punto de lanzar el thread del cliente: 1755116019404203150
+13/08/2025 - 17:13:39 [DEBUG] Comando de canal recibido: publish_nb prueba.docx update|test|INSERT:14:d-
+13/08/2025 - 17:13:39 [INFO] Comando de canal recibido: publish
+13/08/2025 - 17:13:39 [WARN] Se ha cerrado la conexion de canales con el cliente 1755116019404203150
+13/08/2025 - 17:13:41 [INFO] Conexión establecida
+13/08/2025 - 17:13:41 [INFO] A punto de lanzar el thread del cliente: 1755116021383539985
+13/08/2025 - 17:13:41 [DEBUG] Comando de canal recibido: publish_nb prueba.docx update|felipe|INSERT:15: -
+13/08/2025 - 17:13:41 [INFO] Comando de canal recibido: publish
+13/08/2025 - 17:13:41 [WARN] Se ha cerrado la conexion de canales con el cliente 1755116021383539985
+13/08/2025 - 17:13:41 [INFO] Conexión establecida
+13/08/2025 - 17:13:41 [INFO] A punto de lanzar el thread del cliente: 1755116021644863892
+13/08/2025 - 17:13:41 [DEBUG] Comando de canal recibido: publish_nb prueba.docx update|felipe|INSERT:16:h-
+13/08/2025 - 17:13:41 [INFO] Comando de canal recibido: publish
+13/08/2025 - 17:13:41 [WARN] Se ha cerrado la conexion de canales con el cliente 1755116021644863892
+13/08/2025 - 17:13:41 [INFO] PING enviado a 172.28.0.16:17399
+13/08/2025 - 17:13:41 [INFO] PING enviado a 172.28.0.13:16389
+13/08/2025 - 17:13:41 [INFO] PING enviado a 172.28.0.14:16388
+13/08/2025 - 17:13:41 [INFO] PING enviado a 172.28.0.12:16377
+13/08/2025 - 17:13:41 [INFO] PING enviado a 172.28.0.18:16397
+13/08/2025 - 17:13:41 [INFO] Conexión establecida
+13/08/2025 - 17:13:41 [INFO] A punto de lanzar el thread del cliente: 1755116021741610438
+13/08/2025 - 17:13:41 [INFO] PING enviado a 172.28.0.15:16387
+13/08/2025 - 17:13:41 [INFO] PING enviado a 172.28.0.11:16378
+13/08/2025 - 17:13:41 [DEBUG] Comando de canal recibido: publish_nb prueba.docx update|felipe|INSERT:17:o-
+13/08/2025 - 17:13:41 [INFO] Comando de canal recibido: publish
+13/08/2025 - 17:13:41 [WARN] Se ha cerrado la conexion de canales con el cliente 1755116021741610438
+13/08/2025 - 17:13:41 [INFO] PING actualizado para nodo: 610e0f38-7aa1-4f84-b4b0-058fa840beb5
+13/08/2025 - 17:13:41 [INFO] PONG recibido de nodo: 6c236977-00dc-4731-a909-28e022112586
+13/08/2025 - 17:13:41 [INFO] PONG recibido de nodo: f59360cc-dbca-4ff9-9ac6-61ad289ca500
+13/08/2025 - 17:13:41 [INFO] PONG recibido de nodo: d0199419-8d04-4fa5-bb50-2dbdcff95fdb
+13/08/2025 - 17:13:41 [INFO] PONG recibido de nodo: ea2ad499-11a9-456f-9dc6-a691343ca044
+13/08/2025 - 17:13:41 [INFO] PONG recibido de nodo: 12149b8f-5a80-4c94-8c2a-5ee3e933f714
+13/08/2025 - 17:13:41 [INFO] PONG recibido de nodo: 610e0f38-7aa1-4f84-b4b0-058fa840beb5
+13/08/2025 - 17:13:41 [INFO] Conexión establecida
+13/08/2025 - 17:13:41 [INFO] A punto de lanzar el thread del cliente: 1755116021876019982
+13/08/2025 - 17:13:41 [DEBUG] Comando de canal recibido: publish_nb prueba.docx update|felipe|INSERT:18:l-
+13/08/2025 - 17:13:41 [INFO] Comando de canal recibido: publish
+13/08/2025 - 17:13:41 [WARN] Se ha cerrado la conexion de canales con el cliente 1755116021876019982
+13/08/2025 - 17:13:41 [INFO] Conexión establecida
+13/08/2025 - 17:13:41 [INFO] A punto de lanzar el thread del cliente: 1755116021951444153
+13/08/2025 - 17:13:41 [DEBUG] Comando de canal recibido: publish_nb prueba.docx update|felipe|INSERT:19:a-
+13/08/2025 - 17:13:41 [INFO] Comando de canal recibido: publish
+13/08/2025 - 17:13:41 [WARN] Se ha cerrado la conexion de canales con el cliente 1755116021951444153
+13/08/2025 - 17:13:43 [INFO] Conexión establecida
+13/08/2025 - 17:13:43 [INFO] A punto de lanzar el thread del cliente: 1755116023226889926
+13/08/2025 - 17:13:43 [DEBUG] Comando de canal recibido: publish_nb prueba.docx exit|felipe
+13/08/2025 - 17:13:43 [INFO] Comando de canal recibido: publish
+13/08/2025 - 17:13:43 [WARN] Se ha cerrado la conexion de canales con el cliente 1755116023226889926
+13/08/2025 - 17:13:43 [INFO] Conexión establecida
+13/08/2025 - 17:13:43 [INFO] A punto de lanzar el thread del cliente: 1755116023318564617
+13/08/2025 - 17:13:43 [DEBUG] Comando de canal recibido: publish_nb prueba.docx active_document_users|test
+13/08/2025 - 17:13:43 [INFO] Comando de canal recibido: publish
+13/08/2025 - 17:13:43 [WARN] Se ha cerrado la conexion de canales con el cliente 1755116023318564617
+13/08/2025 - 17:13:45 [INFO] PING actualizado para nodo: f59360cc-dbca-4ff9-9ac6-61ad289ca500
+13/08/2025 - 17:13:45 [INFO] PING actualizado para nodo: d0199419-8d04-4fa5-bb50-2dbdcff95fdb
+13/08/2025 - 17:13:46 [INFO] PING actualizado para nodo: 6c236977-00dc-4731-a909-28e022112586
+13/08/2025 - 17:13:46 [INFO] PING actualizado para nodo: 12149b8f-5a80-4c94-8c2a-5ee3e933f714
+13/08/2025 - 17:13:47 [INFO] PING actualizado para nodo: ea2ad499-11a9-456f-9dc6-a691343ca044
+13/08/2025 - 17:13:55 [INFO] Conexión establecida
+13/08/2025 - 17:13:55 [INFO] A punto de lanzar el thread del cliente: 1755116035560852003
+13/08/2025 - 17:13:55 [DEBUG] Comando de canal recibido: publish_nb prueba.docx exit|felipe
+13/08/2025 - 17:13:55 [INFO] Comando de canal recibido: publish
+13/08/2025 - 17:13:55 [WARN] Se ha cerrado la conexion de canales con el cliente 1755116035560852003
+13/08/2025 - 17:13:55 [INFO] Conexión establecida
+13/08/2025 - 17:13:55 [INFO] A punto de lanzar el thread del cliente: 1755116035693688916
+13/08/2025 - 17:13:55 [DEBUG] Comando de canal recibido: publish_nb prueba.docx active_document_users|test
+13/08/2025 - 17:13:55 [INFO] Comando de canal recibido: publish
+13/08/2025 - 17:13:55 [WARN] Se ha cerrado la conexion de canales con el cliente 1755116035693688916
+13/08/2025 - 17:13:56 [INFO] PING enviado a 172.28.0.16:17399
+13/08/2025 - 17:13:56 [INFO] PING enviado a 172.28.0.13:16389
+13/08/2025 - 17:13:56 [INFO] PING enviado a 172.28.0.14:16388
+13/08/2025 - 17:13:56 [INFO] PING enviado a 172.28.0.12:16377
+13/08/2025 - 17:13:56 [INFO] PING enviado a 172.28.0.18:16397
+13/08/2025 - 17:13:56 [INFO] PING enviado a 172.28.0.15:16387
+13/08/2025 - 17:13:56 [INFO] PING enviado a 172.28.0.11:16378
+13/08/2025 - 17:13:56 [INFO] PING actualizado para nodo: 610e0f38-7aa1-4f84-b4b0-058fa840beb5
+13/08/2025 - 17:13:56 [INFO] PONG recibido de nodo: 6c236977-00dc-4731-a909-28e022112586
+13/08/2025 - 17:13:56 [INFO] PONG recibido de nodo: f59360cc-dbca-4ff9-9ac6-61ad289ca500
+13/08/2025 - 17:13:56 [INFO] PONG recibido de nodo: d0199419-8d04-4fa5-bb50-2dbdcff95fdb
+13/08/2025 - 17:13:56 [INFO] PONG recibido de nodo: 12149b8f-5a80-4c94-8c2a-5ee3e933f714
+13/08/2025 - 17:13:56 [INFO] PONG recibido de nodo: 610e0f38-7aa1-4f84-b4b0-058fa840beb5
+13/08/2025 - 17:13:56 [INFO] PONG recibido de nodo: ea2ad499-11a9-456f-9dc6-a691343ca044
+13/08/2025 - 17:13:58 [INFO] Conexión establecida
+13/08/2025 - 17:13:58 [INFO] A punto de lanzar el thread del cliente: 1755116038565855816
+13/08/2025 - 17:13:58 [DEBUG] Comando de canal recibido: publish_nb prueba.docx join|felipe
+13/08/2025 - 17:13:58 [INFO] Comando de canal recibido: publish
+13/08/2025 - 17:13:58 [WARN] Se ha cerrado la conexion de canales con el cliente 1755116038565855816
+13/08/2025 - 17:13:58 [INFO] Conexión establecida
+13/08/2025 - 17:13:58 [INFO] A punto de lanzar el thread del cliente: 1755116038636954167
+13/08/2025 - 17:13:58 [DEBUG] Comando de canal recibido: publish_nb prueba.docx accept_join|test,felipe|hola que tal ad hola
+13/08/2025 - 17:13:58 [INFO] Comando de canal recibido: publish
+13/08/2025 - 17:13:58 [WARN] Se ha cerrado la conexion de canales con el cliente 1755116038636954167
+13/08/2025 - 17:14:00 [INFO] PING actualizado para nodo: f59360cc-dbca-4ff9-9ac6-61ad289ca500
+13/08/2025 - 17:14:00 [INFO] Conexión establecida
+13/08/2025 - 17:14:00 [INFO] A punto de lanzar el thread del cliente: 1755116040525212423
+13/08/2025 - 17:14:00 [DEBUG] Comando de canal recibido: publish_nb prueba.docx update|felipe|INSERT:20: -
+13/08/2025 - 17:14:00 [INFO] Comando de canal recibido: publish
+13/08/2025 - 17:14:00 [WARN] Se ha cerrado la conexion de canales con el cliente 1755116040525212423
+13/08/2025 - 17:14:00 [INFO] PING actualizado para nodo: d0199419-8d04-4fa5-bb50-2dbdcff95fdb
+13/08/2025 - 17:14:00 [INFO] Conexión establecida
+13/08/2025 - 17:14:00 [INFO] A punto de lanzar el thread del cliente: 1755116040838707126
+13/08/2025 - 17:14:00 [DEBUG] Comando de canal recibido: publish_nb prueba.docx update|felipe|INSERT:21:o-
+13/08/2025 - 17:14:00 [INFO] Comando de canal recibido: publish
+13/08/2025 - 17:14:00 [WARN] Se ha cerrado la conexion de canales con el cliente 1755116040838707126
+13/08/2025 - 17:14:00 [INFO] Conexión establecida
+13/08/2025 - 17:14:00 [INFO] A punto de lanzar el thread del cliente: 1755116040961937783
+13/08/2025 - 17:14:00 [DEBUG] Comando de canal recibido: publish_nb prueba.docx update|felipe|INSERT:22:k-
+13/08/2025 - 17:14:00 [INFO] Comando de canal recibido: publish
+13/08/2025 - 17:14:00 [WARN] Se ha cerrado la conexion de canales con el cliente 1755116040961937783
+13/08/2025 - 17:14:01 [INFO] PING actualizado para nodo: 6c236977-00dc-4731-a909-28e022112586
+13/08/2025 - 17:14:01 [INFO] PING actualizado para nodo: 12149b8f-5a80-4c94-8c2a-5ee3e933f714
+13/08/2025 - 17:14:01 [INFO] Conexión establecida
+13/08/2025 - 17:14:01 [INFO] A punto de lanzar el thread del cliente: 1755116041173843790
+13/08/2025 - 17:14:01 [DEBUG] Comando de canal recibido: publish_nb prueba.docx update|felipe|INSERT:23:a-
+13/08/2025 - 17:14:01 [INFO] Comando de canal recibido: publish
+13/08/2025 - 17:14:01 [WARN] Se ha cerrado la conexion de canales con el cliente 1755116041173843790
+13/08/2025 - 17:14:03 [INFO] PING actualizado para nodo: ea2ad499-11a9-456f-9dc6-a691343ca044
+13/08/2025 - 17:14:07 [INFO] Conexión establecida
+13/08/2025 - 17:14:07 [INFO] A punto de lanzar el thread del cliente: 1755116047835235744
+13/08/2025 - 17:14:07 [DEBUG] Comando de canal recibido: publish_nb prueba.docx exit|test
+13/08/2025 - 17:14:07 [INFO] Comando de canal recibido: publish
+13/08/2025 - 17:14:07 [WARN] Se ha cerrado la conexion de canales con el cliente 1755116047835235744
+13/08/2025 - 17:14:07 [INFO] Conexión establecida
+13/08/2025 - 17:14:07 [INFO] A punto de lanzar el thread del cliente: 1755116047937873271
+13/08/2025 - 17:14:07 [DEBUG] Comando de canal recibido: publish_nb prueba.docx active_document_users|felipe
+13/08/2025 - 17:14:07 [INFO] Comando de canal recibido: publish
+13/08/2025 - 17:14:07 [WARN] Se ha cerrado la conexion de canales con el cliente 1755116047937873271
+13/08/2025 - 17:14:10 [INFO] PING enviado a 172.28.0.16:17399
+13/08/2025 - 17:14:10 [INFO] PING enviado a 172.28.0.13:16389
+13/08/2025 - 17:14:10 [INFO] PING enviado a 172.28.0.14:16388
+13/08/2025 - 17:14:10 [INFO] PING enviado a 172.28.0.12:16377
+13/08/2025 - 17:14:10 [INFO] PING enviado a 172.28.0.18:16397
+13/08/2025 - 17:14:10 [INFO] PING enviado a 172.28.0.15:16387
+13/08/2025 - 17:14:10 [INFO] PING enviado a 172.28.0.11:16378
+13/08/2025 - 17:14:10 [INFO] PING actualizado para nodo: 610e0f38-7aa1-4f84-b4b0-058fa840beb5
+13/08/2025 - 17:14:10 [INFO] PONG recibido de nodo: f59360cc-dbca-4ff9-9ac6-61ad289ca500
+13/08/2025 - 17:14:10 [INFO] PONG recibido de nodo: 6c236977-00dc-4731-a909-28e022112586
+13/08/2025 - 17:14:10 [INFO] Conexión establecida
+13/08/2025 - 17:14:10 [INFO] A punto de lanzar el thread del cliente: 1755116050914316697
+13/08/2025 - 17:14:10 [INFO] PONG recibido de nodo: d0199419-8d04-4fa5-bb50-2dbdcff95fdb
+13/08/2025 - 17:14:10 [INFO] PONG recibido de nodo: 610e0f38-7aa1-4f84-b4b0-058fa840beb5
+13/08/2025 - 17:14:10 [DEBUG] Comando de canal recibido: publish_nb prueba.docx join|test
+13/08/2025 - 17:14:10 [INFO] Comando de canal recibido: publish
+13/08/2025 - 17:14:10 [WARN] Se ha cerrado la conexion de canales con el cliente 1755116050914316697
+13/08/2025 - 17:14:10 [INFO] PONG recibido de nodo: 12149b8f-5a80-4c94-8c2a-5ee3e933f714
+13/08/2025 - 17:14:10 [INFO] PONG recibido de nodo: ea2ad499-11a9-456f-9dc6-a691343ca044
+13/08/2025 - 17:14:11 [INFO] Conexión establecida
+13/08/2025 - 17:14:11 [INFO] A punto de lanzar el thread del cliente: 1755116051007481710
+13/08/2025 - 17:14:11 [DEBUG] Comando de canal recibido: publish_nb prueba.docx accept_join|felipe,test|hola que tal ad hola oka
+13/08/2025 - 17:14:11 [INFO] Comando de canal recibido: publish
+13/08/2025 - 17:14:11 [WARN] Se ha cerrado la conexion de canales con el cliente 1755116051007481710
+13/08/2025 - 17:14:12 [INFO] Conexión establecida
+13/08/2025 - 17:14:12 [INFO] A punto de lanzar el thread del cliente: 1755116052419052048
+13/08/2025 - 17:14:12 [DEBUG] Comando de canal recibido: publish_nb prueba.docx update|test|INSERT:24: -
+13/08/2025 - 17:14:12 [INFO] Comando de canal recibido: publish
+13/08/2025 - 17:14:12 [WARN] Se ha cerrado la conexion de canales con el cliente 1755116052419052048
+13/08/2025 - 17:14:12 [INFO] Conexión establecida
+13/08/2025 - 17:14:12 [INFO] A punto de lanzar el thread del cliente: 1755116052576289940
+13/08/2025 - 17:14:12 [DEBUG] Comando de canal recibido: publish_nb prueba.docx update|test|INSERT:25:o-
+13/08/2025 - 17:14:12 [INFO] Comando de canal recibido: publish
+13/08/2025 - 17:14:12 [WARN] Se ha cerrado la conexion de canales con el cliente 1755116052576289940
+13/08/2025 - 17:14:12 [INFO] Conexión establecida
+13/08/2025 - 17:14:12 [INFO] A punto de lanzar el thread del cliente: 1755116052756953523
+13/08/2025 - 17:14:12 [DEBUG] Comando de canal recibido: publish_nb prueba.docx update|test|INSERT:26:l-
+13/08/2025 - 17:14:12 [INFO] Comando de canal recibido: publish
+13/08/2025 - 17:14:12 [WARN] Se ha cerrado la conexion de canales con el cliente 1755116052756953523
+13/08/2025 - 17:14:12 [INFO] Conexión establecida
+13/08/2025 - 17:14:12 [INFO] A punto de lanzar el thread del cliente: 1755116052898493792
+13/08/2025 - 17:14:12 [DEBUG] Comando de canal recibido: publish_nb prueba.docx update|test|INSERT:27:a-
+13/08/2025 - 17:14:12 [INFO] Comando de canal recibido: publish
+13/08/2025 - 17:14:12 [WARN] Se ha cerrado la conexion de canales con el cliente 1755116052898493792
+13/08/2025 - 17:14:14 [INFO] PING actualizado para nodo: f59360cc-dbca-4ff9-9ac6-61ad289ca500
+13/08/2025 - 17:14:14 [INFO] Conexión establecida
+13/08/2025 - 17:14:14 [INFO] A punto de lanzar el thread del cliente: 1755116054550386933
+13/08/2025 - 17:14:14 [DEBUG] Comando de canal recibido: publish_nb prueba.docx update|felipe|INSERT:28: -
+13/08/2025 - 17:14:14 [INFO] Comando de canal recibido: publish
+13/08/2025 - 17:14:14 [WARN] Se ha cerrado la conexion de canales con el cliente 1755116054550386933
+13/08/2025 - 17:14:14 [INFO] PING actualizado para nodo: d0199419-8d04-4fa5-bb50-2dbdcff95fdb
+13/08/2025 - 17:14:14 [INFO] Conexión establecida
+13/08/2025 - 17:14:14 [INFO] A punto de lanzar el thread del cliente: 1755116054923560016
+13/08/2025 - 17:14:14 [DEBUG] Comando de canal recibido: publish_nb prueba.docx update|felipe|INSERT:29:a-
+13/08/2025 - 17:14:14 [INFO] Comando de canal recibido: publish
+13/08/2025 - 17:14:14 [WARN] Se ha cerrado la conexion de canales con el cliente 1755116054923560016
+13/08/2025 - 17:14:15 [INFO] Conexión establecida
+13/08/2025 - 17:14:15 [INFO] A punto de lanzar el thread del cliente: 1755116055007291423
+13/08/2025 - 17:14:15 [DEBUG] Comando de canal recibido: publish_nb prueba.docx update|felipe|INSERT:30:s-
+13/08/2025 - 17:14:15 [INFO] Comando de canal recibido: publish
+13/08/2025 - 17:14:15 [WARN] Se ha cerrado la conexion de canales con el cliente 1755116055007291423
+13/08/2025 - 17:14:15 [INFO] PING actualizado para nodo: 6c236977-00dc-4731-a909-28e022112586
+13/08/2025 - 17:14:15 [INFO] PING actualizado para nodo: 12149b8f-5a80-4c94-8c2a-5ee3e933f714
+13/08/2025 - 17:14:17 [INFO] PING actualizado para nodo: ea2ad499-11a9-456f-9dc6-a691343ca044
+13/08/2025 - 17:14:25 [INFO] PING enviado a 172.28.0.16:17399
+13/08/2025 - 17:14:25 [INFO] PING enviado a 172.28.0.13:16389
+13/08/2025 - 17:14:25 [INFO] PING enviado a 172.28.0.14:16388
+13/08/2025 - 17:14:25 [INFO] PING enviado a 172.28.0.12:16377
+13/08/2025 - 17:14:25 [INFO] PING enviado a 172.28.0.18:16397
+13/08/2025 - 17:14:25 [INFO] PING enviado a 172.28.0.15:16387
+13/08/2025 - 17:14:26 [INFO] PING enviado a 172.28.0.11:16378
+13/08/2025 - 17:14:26 [INFO] PING actualizado para nodo: 610e0f38-7aa1-4f84-b4b0-058fa840beb5
+13/08/2025 - 17:14:26 [INFO] PONG recibido de nodo: 6c236977-00dc-4731-a909-28e022112586
+13/08/2025 - 17:14:26 [INFO] PONG recibido de nodo: f59360cc-dbca-4ff9-9ac6-61ad289ca500
+13/08/2025 - 17:14:26 [INFO] PONG recibido de nodo: 12149b8f-5a80-4c94-8c2a-5ee3e933f714
+13/08/2025 - 17:14:26 [INFO] PONG recibido de nodo: 610e0f38-7aa1-4f84-b4b0-058fa840beb5
+13/08/2025 - 17:14:26 [INFO] PONG recibido de nodo: d0199419-8d04-4fa5-bb50-2dbdcff95fdb
+13/08/2025 - 17:14:26 [INFO] PONG recibido de nodo: ea2ad499-11a9-456f-9dc6-a691343ca044
+13/08/2025 - 17:14:29 [INFO] PING actualizado para nodo: f59360cc-dbca-4ff9-9ac6-61ad289ca500
+13/08/2025 - 17:14:29 [INFO] PING actualizado para nodo: d0199419-8d04-4fa5-bb50-2dbdcff95fdb
+13/08/2025 - 17:14:30 [INFO] PING actualizado para nodo: 6c236977-00dc-4731-a909-28e022112586
+13/08/2025 - 17:14:30 [INFO] PING actualizado para nodo: 12149b8f-5a80-4c94-8c2a-5ee3e933f714
+13/08/2025 - 17:14:32 [INFO] PING actualizado para nodo: ea2ad499-11a9-456f-9dc6-a691343ca044
+13/08/2025 - 17:14:39 [INFO] PING actualizado para nodo: 610e0f38-7aa1-4f84-b4b0-058fa840beb5
+13/08/2025 - 17:14:40 [INFO] PING enviado a 172.28.0.16:17399
+13/08/2025 - 17:14:40 [INFO] PING enviado a 172.28.0.13:16389
+13/08/2025 - 17:14:40 [INFO] PING enviado a 172.28.0.14:16388
+13/08/2025 - 17:14:40 [INFO] PING enviado a 172.28.0.12:16377
+13/08/2025 - 17:14:40 [INFO] PING enviado a 172.28.0.18:16397
+13/08/2025 - 17:14:40 [INFO] PING enviado a 172.28.0.15:16387
+13/08/2025 - 17:14:40 [INFO] PING enviado a 172.28.0.11:16378
+13/08/2025 - 17:14:40 [INFO] PONG recibido de nodo: 6c236977-00dc-4731-a909-28e022112586
+13/08/2025 - 17:14:40 [INFO] PONG recibido de nodo: f59360cc-dbca-4ff9-9ac6-61ad289ca500
+13/08/2025 - 17:14:40 [INFO] PONG recibido de nodo: 610e0f38-7aa1-4f84-b4b0-058fa840beb5
+13/08/2025 - 17:14:40 [INFO] PONG recibido de nodo: d0199419-8d04-4fa5-bb50-2dbdcff95fdb
+13/08/2025 - 17:14:40 [INFO] PONG recibido de nodo: 12149b8f-5a80-4c94-8c2a-5ee3e933f714
+13/08/2025 - 17:14:40 [INFO] PONG recibido de nodo: ea2ad499-11a9-456f-9dc6-a691343ca044
+13/08/2025 - 17:14:43 [INFO] PING actualizado para nodo: f59360cc-dbca-4ff9-9ac6-61ad289ca500
+13/08/2025 - 17:14:43 [INFO] PING actualizado para nodo: d0199419-8d04-4fa5-bb50-2dbdcff95fdb
+13/08/2025 - 17:14:44 [INFO] PING actualizado para nodo: 6c236977-00dc-4731-a909-28e022112586
+13/08/2025 - 17:14:44 [INFO] PING actualizado para nodo: 12149b8f-5a80-4c94-8c2a-5ee3e933f714
+13/08/2025 - 17:14:46 [INFO] PING actualizado para nodo: ea2ad499-11a9-456f-9dc6-a691343ca044
+13/08/2025 - 17:14:54 [INFO] PING actualizado para nodo: 610e0f38-7aa1-4f84-b4b0-058fa840beb5
+13/08/2025 - 17:14:55 [INFO] PING enviado a 172.28.0.16:17399
+13/08/2025 - 17:14:55 [INFO] PING enviado a 172.28.0.13:16389
+13/08/2025 - 17:14:55 [INFO] PING enviado a 172.28.0.14:16388
+13/08/2025 - 17:14:55 [INFO] PING enviado a 172.28.0.12:16377
+13/08/2025 - 17:14:55 [INFO] PING enviado a 172.28.0.18:16397
+13/08/2025 - 17:14:55 [INFO] PING enviado a 172.28.0.15:16387
+13/08/2025 - 17:14:55 [INFO] PING enviado a 172.28.0.11:16378
+13/08/2025 - 17:14:55 [INFO] PONG recibido de nodo: f59360cc-dbca-4ff9-9ac6-61ad289ca500
+13/08/2025 - 17:14:55 [INFO] PONG recibido de nodo: 6c236977-00dc-4731-a909-28e022112586
+13/08/2025 - 17:14:55 [INFO] PONG recibido de nodo: 610e0f38-7aa1-4f84-b4b0-058fa840beb5
+13/08/2025 - 17:14:55 [INFO] PONG recibido de nodo: d0199419-8d04-4fa5-bb50-2dbdcff95fdb
+13/08/2025 - 17:14:55 [INFO] PONG recibido de nodo: 12149b8f-5a80-4c94-8c2a-5ee3e933f714
+13/08/2025 - 17:14:55 [INFO] PONG recibido de nodo: ea2ad499-11a9-456f-9dc6-a691343ca044
+13/08/2025 - 17:14:58 [INFO] PING actualizado para nodo: f59360cc-dbca-4ff9-9ac6-61ad289ca500
+13/08/2025 - 17:14:58 [INFO] PING actualizado para nodo: d0199419-8d04-4fa5-bb50-2dbdcff95fdb
+13/08/2025 - 17:14:59 [INFO] PING actualizado para nodo: 6c236977-00dc-4731-a909-28e022112586
+13/08/2025 - 17:14:59 [INFO] PING actualizado para nodo: 12149b8f-5a80-4c94-8c2a-5ee3e933f714
+13/08/2025 - 17:15:01 [INFO] PING actualizado para nodo: ea2ad499-11a9-456f-9dc6-a691343ca044
+13/08/2025 - 17:15:08 [INFO] PING actualizado para nodo: 610e0f38-7aa1-4f84-b4b0-058fa840beb5
+13/08/2025 - 17:15:09 [INFO] PING enviado a 172.28.0.16:17399
+13/08/2025 - 17:15:09 [INFO] PING enviado a 172.28.0.13:16389
+13/08/2025 - 17:15:09 [INFO] PING enviado a 172.28.0.14:16388
+13/08/2025 - 17:15:09 [INFO] PING enviado a 172.28.0.12:16377
+13/08/2025 - 17:15:09 [INFO] PING enviado a 172.28.0.18:16397
+13/08/2025 - 17:15:09 [INFO] PING enviado a 172.28.0.15:16387
+13/08/2025 - 17:15:09 [INFO] PING enviado a 172.28.0.11:16378
+13/08/2025 - 17:15:09 [INFO] PONG recibido de nodo: f59360cc-dbca-4ff9-9ac6-61ad289ca500
+13/08/2025 - 17:15:09 [INFO] PONG recibido de nodo: 610e0f38-7aa1-4f84-b4b0-058fa840beb5
+13/08/2025 - 17:15:09 [INFO] PONG recibido de nodo: 6c236977-00dc-4731-a909-28e022112586
+13/08/2025 - 17:15:09 [INFO] PONG recibido de nodo: d0199419-8d04-4fa5-bb50-2dbdcff95fdb
+13/08/2025 - 17:15:09 [INFO] PONG recibido de nodo: 12149b8f-5a80-4c94-8c2a-5ee3e933f714
+13/08/2025 - 17:15:09 [INFO] PONG recibido de nodo: ea2ad499-11a9-456f-9dc6-a691343ca044
+13/08/2025 - 17:15:12 [INFO] PING actualizado para nodo: f59360cc-dbca-4ff9-9ac6-61ad289ca500
+13/08/2025 - 17:15:12 [INFO] PING actualizado para nodo: d0199419-8d04-4fa5-bb50-2dbdcff95fdb
+13/08/2025 - 17:15:13 [INFO] PING actualizado para nodo: 6c236977-00dc-4731-a909-28e022112586
+13/08/2025 - 17:15:13 [INFO] PING actualizado para nodo: 12149b8f-5a80-4c94-8c2a-5ee3e933f714
+13/08/2025 - 17:15:15 [INFO] PING actualizado para nodo: ea2ad499-11a9-456f-9dc6-a691343ca044
+13/08/2025 - 17:15:23 [INFO] PING actualizado para nodo: 610e0f38-7aa1-4f84-b4b0-058fa840beb5
+13/08/2025 - 17:15:24 [INFO] PING enviado a 172.28.0.16:17399
+13/08/2025 - 17:15:24 [INFO] PING enviado a 172.28.0.13:16389
+13/08/2025 - 17:15:24 [INFO] PING enviado a 172.28.0.14:16388
+13/08/2025 - 17:15:24 [INFO] PING enviado a 172.28.0.12:16377
+13/08/2025 - 17:15:24 [INFO] PING enviado a 172.28.0.18:16397
+13/08/2025 - 17:15:24 [INFO] PING enviado a 172.28.0.15:16387
+13/08/2025 - 17:15:24 [INFO] PING enviado a 172.28.0.11:16378
+13/08/2025 - 17:15:24 [INFO] PONG recibido de nodo: f59360cc-dbca-4ff9-9ac6-61ad289ca500
+13/08/2025 - 17:15:24 [INFO] PONG recibido de nodo: 610e0f38-7aa1-4f84-b4b0-058fa840beb5
+13/08/2025 - 17:15:24 [INFO] PONG recibido de nodo: 6c236977-00dc-4731-a909-28e022112586
+13/08/2025 - 17:15:24 [INFO] PONG recibido de nodo: d0199419-8d04-4fa5-bb50-2dbdcff95fdb
+13/08/2025 - 17:15:24 [INFO] PONG recibido de nodo: 12149b8f-5a80-4c94-8c2a-5ee3e933f714
+13/08/2025 - 17:15:24 [INFO] PONG recibido de nodo: ea2ad499-11a9-456f-9dc6-a691343ca044
+13/08/2025 - 17:15:27 [INFO] PING actualizado para nodo: f59360cc-dbca-4ff9-9ac6-61ad289ca500
+13/08/2025 - 17:15:27 [INFO] PING actualizado para nodo: d0199419-8d04-4fa5-bb50-2dbdcff95fdb
+13/08/2025 - 17:15:28 [INFO] PING actualizado para nodo: 6c236977-00dc-4731-a909-28e022112586
+13/08/2025 - 17:15:28 [INFO] PING actualizado para nodo: 12149b8f-5a80-4c94-8c2a-5ee3e933f714
+13/08/2025 - 17:15:30 [INFO] PING actualizado para nodo: ea2ad499-11a9-456f-9dc6-a691343ca044
+13/08/2025 - 17:15:38 [INFO] PING actualizado para nodo: 610e0f38-7aa1-4f84-b4b0-058fa840beb5
+13/08/2025 - 17:15:38 [INFO] PING enviado a 172.28.0.16:17399
+13/08/2025 - 17:15:38 [INFO] PING enviado a 172.28.0.13:16389
+13/08/2025 - 17:15:38 [INFO] PING enviado a 172.28.0.14:16388
+13/08/2025 - 17:15:38 [INFO] PING enviado a 172.28.0.12:16377
+13/08/2025 - 17:15:38 [INFO] PING enviado a 172.28.0.18:16397
+13/08/2025 - 17:15:38 [INFO] PING enviado a 172.28.0.15:16387
+13/08/2025 - 17:15:38 [INFO] PING enviado a 172.28.0.11:16378
+13/08/2025 - 17:15:38 [INFO] PONG recibido de nodo: f59360cc-dbca-4ff9-9ac6-61ad289ca500
+13/08/2025 - 17:15:38 [INFO] PONG recibido de nodo: 610e0f38-7aa1-4f84-b4b0-058fa840beb5
+13/08/2025 - 17:15:38 [INFO] PONG recibido de nodo: 6c236977-00dc-4731-a909-28e022112586
+13/08/2025 - 17:15:38 [INFO] PONG recibido de nodo: d0199419-8d04-4fa5-bb50-2dbdcff95fdb
+13/08/2025 - 17:15:38 [INFO] PONG recibido de nodo: 12149b8f-5a80-4c94-8c2a-5ee3e933f714
+13/08/2025 - 17:15:38 [INFO] PONG recibido de nodo: ea2ad499-11a9-456f-9dc6-a691343ca044
+13/08/2025 - 17:15:41 [INFO] Comando recibido: neighbors
+13/08/2025 - 17:15:41 [INFO] Comando recibido: neighbors
+13/08/2025 - 17:15:41 [DEBUG] Obteniendo vecinos del nodo
+13/08/2025 - 17:15:41 [DEBUG] Vecinos obtenidos: ["REPLICA OF: 00000000-0000-0000-0000-000000000000 f59360cc-dbca-4ff9-9ac6-61ad289ca500 172.28.0.16:17399 10924-16383 1755116138175 1755116138156 0", "REPLICA OF: 00000000-0000-0000-0000-000000000000 b42fa02c-badc-467f-9138-2961a2598a04 172.28.0.13:16389 5462-10923 1755115818230 1755116138159 0", "REPLICA OF: b42fa02c-badc-467f-9138-2961a2598a04 610e0f38-7aa1-4f84-b4b0-058fa840beb5 172.28.0.14:16388 5462-10923 1755116138175 1755116138162 1", "REPLICA OF: 00000000-0000-0000-0000-000000000000 6c236977-00dc-4731-a909-28e022112586 172.28.0.12:16377 0-5461 1755116138175 1755116138166 2", "REPLICA OF: f59360cc-dbca-4ff9-9ac6-61ad289ca500 d0199419-8d04-4fa5-bb50-2dbdcff95fdb 172.28.0.18:16397 10924-16383 1755116138176 1755116138168 0", "REPLICA OF: b42fa02c-badc-467f-9138-2961a2598a04 12149b8f-5a80-4c94-8c2a-5ee3e933f714 172.28.0.15:16387 5462-10923 1755116138180 1755116138172 1", "REPLICA OF: 6c236977-00dc-4731-a909-28e022112586 ea2ad499-11a9-456f-9dc6-a691343ca044 172.28.0.11:16378 0-5461 1755116138184 1755116138175 1"]
+13/08/2025 - 17:15:41 [INFO] PING actualizado para nodo: f59360cc-dbca-4ff9-9ac6-61ad289ca500
+13/08/2025 - 17:15:41 [INFO] PING actualizado para nodo: d0199419-8d04-4fa5-bb50-2dbdcff95fdb
+13/08/2025 - 17:15:42 [INFO] PING actualizado para nodo: 6c236977-00dc-4731-a909-28e022112586
+13/08/2025 - 17:15:42 [INFO] PING actualizado para nodo: 12149b8f-5a80-4c94-8c2a-5ee3e933f714
+13/08/2025 - 17:15:44 [INFO] PING actualizado para nodo: ea2ad499-11a9-456f-9dc6-a691343ca044
+13/08/2025 - 17:15:46 [INFO] Comando recibido: SET
+13/08/2025 - 17:15:46 [INFO] Comando recibido: set
+13/08/2025 - 17:15:52 [INFO] Comando recibido: neighbors
+13/08/2025 - 17:15:52 [INFO] Comando recibido: neighbors
+13/08/2025 - 17:15:52 [DEBUG] Obteniendo vecinos del nodo
+13/08/2025 - 17:15:52 [DEBUG] Vecinos obtenidos: ["REPLICA OF: 00000000-0000-0000-0000-000000000000 f59360cc-dbca-4ff9-9ac6-61ad289ca500 172.28.0.16:17399 10924-16383 1755116141356 1755116138156 0", "REPLICA OF: 00000000-0000-0000-0000-000000000000 b42fa02c-badc-467f-9138-2961a2598a04 172.28.0.13:16389 5462-10923 1755115818230 1755116138159 0", "REPLICA OF: b42fa02c-badc-467f-9138-2961a2598a04 610e0f38-7aa1-4f84-b4b0-058fa840beb5 172.28.0.14:16388 5462-10923 1755116138175 1755116138162 1", "REPLICA OF: 00000000-0000-0000-0000-000000000000 6c236977-00dc-4731-a909-28e022112586 172.28.0.12:16377 0-5461 1755116142409 1755116138166 2", "REPLICA OF: f59360cc-dbca-4ff9-9ac6-61ad289ca500 d0199419-8d04-4fa5-bb50-2dbdcff95fdb 172.28.0.18:16397 10924-16383 1755116141898 1755116138168 0", "REPLICA OF: b42fa02c-badc-467f-9138-2961a2598a04 12149b8f-5a80-4c94-8c2a-5ee3e933f714 172.28.0.15:16387 5462-10923 1755116142459 1755116138172 2", "REPLICA OF: 6c236977-00dc-4731-a909-28e022112586 ea2ad499-11a9-456f-9dc6-a691343ca044 172.28.0.11:16378 0-5461 1755116144206 1755116138175 1"]
+13/08/2025 - 17:15:53 [INFO] PING actualizado para nodo: 610e0f38-7aa1-4f84-b4b0-058fa840beb5
+13/08/2025 - 17:15:53 [INFO] PING enviado a 172.28.0.16:17399
+13/08/2025 - 17:15:53 [INFO] PING enviado a 172.28.0.13:16389
+13/08/2025 - 17:15:53 [INFO] PING enviado a 172.28.0.14:16388
+13/08/2025 - 17:15:53 [INFO] PING enviado a 172.28.0.12:16377
+13/08/2025 - 17:15:53 [INFO] PING enviado a 172.28.0.18:16397
+13/08/2025 - 17:15:53 [INFO] PING enviado a 172.28.0.15:16387
+13/08/2025 - 17:15:53 [INFO] PING enviado a 172.28.0.11:16378
+13/08/2025 - 17:15:53 [INFO] PONG recibido de nodo: f59360cc-dbca-4ff9-9ac6-61ad289ca500
+13/08/2025 - 17:15:53 [INFO] PONG recibido de nodo: 610e0f38-7aa1-4f84-b4b0-058fa840beb5
+13/08/2025 - 17:15:53 [INFO] PONG recibido de nodo: 6c236977-00dc-4731-a909-28e022112586
+13/08/2025 - 17:15:53 [INFO] PONG recibido de nodo: d0199419-8d04-4fa5-bb50-2dbdcff95fdb
+13/08/2025 - 17:15:53 [INFO] PONG recibido de nodo: 12149b8f-5a80-4c94-8c2a-5ee3e933f714
+13/08/2025 - 17:15:53 [INFO] PONG recibido de nodo: ea2ad499-11a9-456f-9dc6-a691343ca044
+13/08/2025 - 17:15:56 [INFO] PING actualizado para nodo: f59360cc-dbca-4ff9-9ac6-61ad289ca500
+13/08/2025 - 17:15:56 [INFO] PING actualizado para nodo: d0199419-8d04-4fa5-bb50-2dbdcff95fdb
+13/08/2025 - 17:15:57 [INFO] PING actualizado para nodo: 6c236977-00dc-4731-a909-28e022112586
+13/08/2025 - 17:15:57 [INFO] PING actualizado para nodo: 12149b8f-5a80-4c94-8c2a-5ee3e933f714
+13/08/2025 - 17:15:57 [INFO] Comando recibido: SET
+13/08/2025 - 17:15:57 [INFO] Comando recibido: set
+13/08/2025 - 17:15:57 [INFO] PING actualizado para nodo: 12149b8f-5a80-4c94-8c2a-5ee3e933f714
+13/08/2025 - 17:15:57 [INFO] Descartando master duplicado para slots (5462, 10923)
+13/08/2025 - 17:15:57 [INFO] Nodo master duplicado removido: 12149b8f-5a80-4c94-8c2a-5ee3e933f714 para slots (5462, 10923)
+13/08/2025 - 17:15:59 [INFO] PING actualizado para nodo: ea2ad499-11a9-456f-9dc6-a691343ca044
+13/08/2025 - 17:16:02 [INFO] Comando recibido: neighbors
+13/08/2025 - 17:16:02 [INFO] Comando recibido: neighbors
+13/08/2025 - 17:16:02 [DEBUG] Obteniendo vecinos del nodo
+13/08/2025 - 17:16:02 [DEBUG] Vecinos obtenidos: ["REPLICA OF: 00000000-0000-0000-0000-000000000000 f59360cc-dbca-4ff9-9ac6-61ad289ca500 172.28.0.16:17399 10924-16383 1755116156410 1755116153188 0", "REPLICA OF: 00000000-0000-0000-0000-000000000000 b42fa02c-badc-467f-9138-2961a2598a04 172.28.0.13:16389 5462-10923 1755115818230 1755116153196 0", "REPLICA OF: b42fa02c-badc-467f-9138-2961a2598a04 610e0f38-7aa1-4f84-b4b0-058fa840beb5 172.28.0.14:16388 5462-10923 1755116153221 1755116153203 2", "REPLICA OF: 00000000-0000-0000-0000-000000000000 6c236977-00dc-4731-a909-28e022112586 172.28.0.12:16377 0-5461 1755116157477 1755116153208 2", "REPLICA OF: f59360cc-dbca-4ff9-9ac6-61ad289ca500 d0199419-8d04-4fa5-bb50-2dbdcff95fdb 172.28.0.18:16397 10924-16383 1755116156953 1755116153213 0", "REPLICA OF: 6c236977-00dc-4731-a909-28e022112586 ea2ad499-11a9-456f-9dc6-a691343ca044 172.28.0.11:16378 0-5461 1755116159269 1755116153221 1"]
+13/08/2025 - 17:16:07 [INFO] PING actualizado para nodo: 610e0f38-7aa1-4f84-b4b0-058fa840beb5
+13/08/2025 - 17:16:07 [INFO] PING enviado a 172.28.0.16:17399
+13/08/2025 - 17:16:07 [INFO] PING enviado a 172.28.0.13:16389
+13/08/2025 - 17:16:07 [INFO] PING enviado a 172.28.0.14:16388
+13/08/2025 - 17:16:07 [INFO] PING enviado a 172.28.0.12:16377
+13/08/2025 - 17:16:07 [INFO] PING enviado a 172.28.0.18:16397
+13/08/2025 - 17:16:07 [INFO] PING enviado a 172.28.0.11:16378
+13/08/2025 - 17:16:07 [INFO] PONG recibido de nodo: f59360cc-dbca-4ff9-9ac6-61ad289ca500
+13/08/2025 - 17:16:07 [INFO] PONG recibido de nodo: 610e0f38-7aa1-4f84-b4b0-058fa840beb5
+13/08/2025 - 17:16:07 [INFO] Conectando al nodo 172.28.0.15:16387
+13/08/2025 - 17:16:07 [INFO] Conexión establecida con el nodo 172.28.0.15:16387
+13/08/2025 - 17:16:07 [INFO] PONG recibido de nodo: 6c236977-00dc-4731-a909-28e022112586
+13/08/2025 - 17:16:07 [INFO] Conectando al nodo 172.28.0.15:16387
+13/08/2025 - 17:16:07 [INFO] Conexión establecida con el nodo 172.28.0.15:16387
+13/08/2025 - 17:16:07 [INFO] PONG recibido de nodo: d0199419-8d04-4fa5-bb50-2dbdcff95fdb
+13/08/2025 - 17:16:07 [INFO] PONG recibido de nodo: ea2ad499-11a9-456f-9dc6-a691343ca044
+13/08/2025 - 17:16:08 [INFO] Comando recibido: SET
+13/08/2025 - 17:16:08 [INFO] Comando recibido: set
+13/08/2025 - 17:16:11 [INFO] PING actualizado para nodo: d0199419-8d04-4fa5-bb50-2dbdcff95fdb
+13/08/2025 - 17:16:11 [WARN] Llego un PING-PONG de un nodo desconocido: 12149b8f-5a80-4c94-8c2a-5ee3e933f714
+13/08/2025 - 17:16:13 [INFO] PING actualizado para nodo: ea2ad499-11a9-456f-9dc6-a691343ca044
+13/08/2025 - 17:16:22 [INFO] PING actualizado para nodo: 610e0f38-7aa1-4f84-b4b0-058fa840beb5
+13/08/2025 - 17:16:22 [INFO] PING enviado a 172.28.0.16:17399
+13/08/2025 - 17:16:22 [INFO] PING enviado a 172.28.0.13:16389
+13/08/2025 - 17:16:22 [INFO] PING enviado a 172.28.0.14:16388
+13/08/2025 - 17:16:22 [INFO] PING enviado a 172.28.0.12:16377
+13/08/2025 - 17:16:22 [INFO] PING enviado a 172.28.0.18:16397
+13/08/2025 - 17:16:22 [INFO] PING enviado a 172.28.0.11:16378
+13/08/2025 - 17:16:22 [INFO] PONG recibido de nodo: 610e0f38-7aa1-4f84-b4b0-058fa840beb5
+13/08/2025 - 17:16:22 [INFO] PONG recibido de nodo: d0199419-8d04-4fa5-bb50-2dbdcff95fdb
+13/08/2025 - 17:16:22 [INFO] PONG recibido de nodo: ea2ad499-11a9-456f-9dc6-a691343ca044
+13/08/2025 - 17:16:26 [INFO] PING actualizado para nodo: d0199419-8d04-4fa5-bb50-2dbdcff95fdb
+13/08/2025 - 17:16:26 [WARN] Llego un PING-PONG de un nodo desconocido: 12149b8f-5a80-4c94-8c2a-5ee3e933f714
+13/08/2025 - 17:16:28 [INFO] PING actualizado para nodo: ea2ad499-11a9-456f-9dc6-a691343ca044
+13/08/2025 - 17:16:32 [INFO] Conexión establecida
+13/08/2025 - 17:16:32 [INFO] A punto de lanzar el thread del cliente: 1755116192020902670
+13/08/2025 - 17:16:32 [DEBUG] Comando de canal recibido: publish_nb prueba.docx update|felipe|INSERT:31: -
+13/08/2025 - 17:16:32 [INFO] Comando de canal recibido: publish
+13/08/2025 - 17:16:32 [WARN] Se ha cerrado la conexion de canales con el cliente 1755116192020902670
+13/08/2025 - 17:16:31 [INFO] Conexión establecida
+13/08/2025 - 17:16:31 [INFO] A punto de lanzar el thread del cliente: 1755116191560963557
+13/08/2025 - 17:16:31 [DEBUG] Comando de canal recibido: publish_nb prueba.docx update|felipe|INSERT:32:c-
+13/08/2025 - 17:16:31 [INFO] Comando de canal recibido: publish
+13/08/2025 - 17:16:31 [WARN] Se ha cerrado la conexion de canales con el cliente 1755116191560963557
+13/08/2025 - 17:16:31 [INFO] Conexión establecida
+13/08/2025 - 17:16:31 [INFO] A punto de lanzar el thread del cliente: 1755116191663601092
+13/08/2025 - 17:16:31 [DEBUG] Comando de canal recibido: publish_nb prueba.docx update|felipe|INSERT:33:h-
+13/08/2025 - 17:16:31 [INFO] Comando de canal recibido: publish
+13/08/2025 - 17:16:31 [WARN] Se ha cerrado la conexion de canales con el cliente 1755116191663601092
+13/08/2025 - 17:16:31 [INFO] Conexión establecida
+13/08/2025 - 17:16:31 [INFO] A punto de lanzar el thread del cliente: 1755116191763018127
+13/08/2025 - 17:16:31 [DEBUG] Comando de canal recibido: publish_nb prueba.docx update|felipe|INSERT:34:a-
+13/08/2025 - 17:16:31 [INFO] Comando de canal recibido: publish
+13/08/2025 - 17:16:31 [WARN] Se ha cerrado la conexion de canales con el cliente 1755116191763018127
+13/08/2025 - 17:16:31 [INFO] Conexión establecida
+13/08/2025 - 17:16:31 [INFO] A punto de lanzar el thread del cliente: 1755116191825710663
+13/08/2025 - 17:16:31 [DEBUG] Comando de canal recibido: publish_nb prueba.docx update|felipe|INSERT:35:u-
+13/08/2025 - 17:16:31 [INFO] Comando de canal recibido: publish
+13/08/2025 - 17:16:31 [WARN] Se ha cerrado la conexion de canales con el cliente 1755116191825710663
+13/08/2025 - 17:16:36 [INFO] PING actualizado para nodo: 610e0f38-7aa1-4f84-b4b0-058fa840beb5
+13/08/2025 - 17:16:36 [INFO] PING enviado a 172.28.0.16:17399
+13/08/2025 - 17:16:36 [INFO] PING enviado a 172.28.0.13:16389
+13/08/2025 - 17:16:36 [INFO] PING enviado a 172.28.0.14:16388
+13/08/2025 - 17:16:36 [INFO] PING enviado a 172.28.0.12:16377
+13/08/2025 - 17:16:36 [INFO] PING enviado a 172.28.0.18:16397
+13/08/2025 - 17:16:36 [INFO] PING enviado a 172.28.0.11:16378
+13/08/2025 - 17:16:36 [INFO] PONG recibido de nodo: 610e0f38-7aa1-4f84-b4b0-058fa840beb5
+13/08/2025 - 17:16:36 [INFO] PONG recibido de nodo: d0199419-8d04-4fa5-bb50-2dbdcff95fdb
+13/08/2025 - 17:16:36 [INFO] PONG recibido de nodo: ea2ad499-11a9-456f-9dc6-a691343ca044
+13/08/2025 - 17:16:36 [INFO] Conexión establecida
+13/08/2025 - 17:16:36 [INFO] A punto de lanzar el thread del cliente: 1755116196893252421
+13/08/2025 - 17:16:36 [DEBUG] Comando de canal recibido: publish_nb prueba.docx update|test|INSERT:36: -
+13/08/2025 - 17:16:36 [INFO] Comando de canal recibido: publish
+13/08/2025 - 17:16:36 [WARN] Se ha cerrado la conexion de canales con el cliente 1755116196893252421
+13/08/2025 - 17:16:37 [INFO] Conexión establecida
+13/08/2025 - 17:16:37 [INFO] A punto de lanzar el thread del cliente: 1755116197175673598
+13/08/2025 - 17:16:37 [DEBUG] Comando de canal recibido: publish_nb prueba.docx update|test|INSERT:37:o-
+13/08/2025 - 17:16:37 [INFO] Comando de canal recibido: publish
+13/08/2025 - 17:16:37 [WARN] Se ha cerrado la conexion de canales con el cliente 1755116197175673598
+13/08/2025 - 17:16:37 [INFO] Conexión establecida
+13/08/2025 - 17:16:37 [INFO] A punto de lanzar el thread del cliente: 1755116197288116952
+13/08/2025 - 17:16:37 [DEBUG] Comando de canal recibido: publish_nb prueba.docx update|test|INSERT:38:k-
+13/08/2025 - 17:16:37 [INFO] Comando de canal recibido: publish
+13/08/2025 - 17:16:37 [WARN] Se ha cerrado la conexion de canales con el cliente 1755116197288116952
+13/08/2025 - 17:16:40 [INFO] PING actualizado para nodo: d0199419-8d04-4fa5-bb50-2dbdcff95fdb
+13/08/2025 - 17:16:40 [WARN] Llego un PING-PONG de un nodo desconocido: 12149b8f-5a80-4c94-8c2a-5ee3e933f714
+13/08/2025 - 17:16:42 [INFO] PING actualizado para nodo: ea2ad499-11a9-456f-9dc6-a691343ca044
+13/08/2025 - 17:16:47 [INFO] Comando recibido: neighbors
+13/08/2025 - 17:16:47 [INFO] Comando recibido: neighbors
+13/08/2025 - 17:16:47 [DEBUG] Obteniendo vecinos del nodo
+13/08/2025 - 17:16:47 [DEBUG] Vecinos obtenidos: ["REPLICA OF: 00000000-0000-0000-0000-000000000000 f59360cc-dbca-4ff9-9ac6-61ad289ca500 172.28.0.16:17399 10924-16383 1755116167261 1755116196265 0", "REPLICA OF: 00000000-0000-0000-0000-000000000000 b42fa02c-badc-467f-9138-2961a2598a04 172.28.0.13:16389 5462-10923 1755115818230 1755116196271 0", "REPLICA OF: 12149b8f-5a80-4c94-8c2a-5ee3e933f714 610e0f38-7aa1-4f84-b4b0-058fa840beb5 172.28.0.14:16388 5462-10923 1755116196333 1755116196277 2", "REPLICA OF: 00000000-0000-0000-0000-000000000000 6c236977-00dc-4731-a909-28e022112586 172.28.0.12:16377 0-5461 1755116167273 1755116196283 2", "REPLICA OF: f59360cc-dbca-4ff9-9ac6-61ad289ca500 d0199419-8d04-4fa5-bb50-2dbdcff95fdb 172.28.0.18:16397 10924-16383 1755116200101 1755116196325 0", "REPLICA OF: 6c236977-00dc-4731-a909-28e022112586 ea2ad499-11a9-456f-9dc6-a691343ca044 172.28.0.11:16378 0-5461 1755116202386 1755116196333 1"]
+13/08/2025 - 17:16:47 [INFO] Conexión establecida
+13/08/2025 - 17:16:47 [INFO] A punto de lanzar el thread del cliente: 1755116207847650874
+13/08/2025 - 17:16:47 [DEBUG] Comando de canal recibido: publish_nb prueba.docx join|test
+13/08/2025 - 17:16:47 [INFO] Comando de canal recibido: publish
+13/08/2025 - 17:16:47 [WARN] Se ha cerrado la conexion de canales con el cliente 1755116207847650874
+13/08/2025 - 17:16:51 [INFO] PING actualizado para nodo: 610e0f38-7aa1-4f84-b4b0-058fa840beb5
+13/08/2025 - 17:16:51 [INFO] PING enviado a 172.28.0.16:17399
+13/08/2025 - 17:16:51 [INFO] PING enviado a 172.28.0.13:16389
+13/08/2025 - 17:16:51 [INFO] PING enviado a 172.28.0.14:16388
+13/08/2025 - 17:16:51 [INFO] PING enviado a 172.28.0.12:16377
+13/08/2025 - 17:16:51 [INFO] PING enviado a 172.28.0.18:16397
+13/08/2025 - 17:16:51 [INFO] PING enviado a 172.28.0.11:16378
+13/08/2025 - 17:16:51 [INFO] PONG recibido de nodo: 610e0f38-7aa1-4f84-b4b0-058fa840beb5
+13/08/2025 - 17:16:51 [INFO] PONG recibido de nodo: d0199419-8d04-4fa5-bb50-2dbdcff95fdb
+13/08/2025 - 17:16:51 [INFO] PONG recibido de nodo: ea2ad499-11a9-456f-9dc6-a691343ca044
+13/08/2025 - 17:16:55 [INFO] PING actualizado para nodo: d0199419-8d04-4fa5-bb50-2dbdcff95fdb
+13/08/2025 - 17:16:55 [WARN] Llego un PING-PONG de un nodo desconocido: 12149b8f-5a80-4c94-8c2a-5ee3e933f714
+13/08/2025 - 17:16:56 [INFO] Comando recibido: neighbors
+13/08/2025 - 17:16:56 [INFO] Comando recibido: neighbors
+13/08/2025 - 17:16:56 [DEBUG] Obteniendo vecinos del nodo
+13/08/2025 - 17:16:56 [DEBUG] Vecinos obtenidos: ["REPLICA OF: 00000000-0000-0000-0000-000000000000 f59360cc-dbca-4ff9-9ac6-61ad289ca500 172.28.0.16:17399 10924-16383 1755116167261 1755116211345 0", "REPLICA OF: 00000000-0000-0000-0000-000000000000 b42fa02c-badc-467f-9138-2961a2598a04 172.28.0.13:16389 5462-10923 1755115818230 1755116211354 0", "REPLICA OF: 12149b8f-5a80-4c94-8c2a-5ee3e933f714 610e0f38-7aa1-4f84-b4b0-058fa840beb5 172.28.0.14:16388 5462-10923 1755116211383 1755116211361 2", "REPLICA OF: 00000000-0000-0000-0000-000000000000 6c236977-00dc-4731-a909-28e022112586 172.28.0.12:16377 0-5461 1755116167273 1755116211370 2", "REPLICA OF: f59360cc-dbca-4ff9-9ac6-61ad289ca500 d0199419-8d04-4fa5-bb50-2dbdcff95fdb 172.28.0.18:16397 10924-16383 1755116215201 1755116211376 0", "REPLICA OF: 6c236977-00dc-4731-a909-28e022112586 ea2ad499-11a9-456f-9dc6-a691343ca044 172.28.0.11:16378 0-5461 1755116211402 1755116211383 1"]
+13/08/2025 - 17:16:56 [INFO] Conexión establecida
+13/08/2025 - 17:16:56 [INFO] A punto de lanzar el thread del cliente: 1755116216051986428
+13/08/2025 - 17:16:56 [DEBUG] Comando de canal recibido: publish_nb prueba.docx join|test
+13/08/2025 - 17:16:56 [INFO] Comando de canal recibido: publish
+13/08/2025 - 17:16:56 [WARN] Se ha cerrado la conexion de canales con el cliente 1755116216051986428
+13/08/2025 - 17:16:57 [INFO] PING actualizado para nodo: ea2ad499-11a9-456f-9dc6-a691343ca044
+13/08/2025 - 17:16:58 [INFO] Conexión establecida
+13/08/2025 - 17:16:58 [INFO] A punto de lanzar el thread del cliente: 1755116218313482741
+13/08/2025 - 17:16:58 [DEBUG] Comando de canal recibido: publish_nb prueba.docx update|felipe|INSERT:39: -
+13/08/2025 - 17:16:58 [INFO] Comando de canal recibido: publish
+13/08/2025 - 17:16:58 [WARN] Se ha cerrado la conexion de canales con el cliente 1755116218313482741
+13/08/2025 - 17:16:58 [INFO] Conexión establecida
+13/08/2025 - 17:16:58 [INFO] A punto de lanzar el thread del cliente: 1755116218412063505
+13/08/2025 - 17:16:58 [DEBUG] Comando de canal recibido: publish_nb prueba.docx update|felipe|INSERT:40:o-
+13/08/2025 - 17:16:58 [INFO] Comando de canal recibido: publish
+13/08/2025 - 17:16:58 [WARN] Se ha cerrado la conexion de canales con el cliente 1755116218412063505
+13/08/2025 - 17:16:58 [INFO] Conexión establecida
+13/08/2025 - 17:16:58 [INFO] A punto de lanzar el thread del cliente: 1755116218496308008
+13/08/2025 - 17:16:58 [DEBUG] Comando de canal recibido: publish_nb prueba.docx update|felipe|INSERT:41:k-
+13/08/2025 - 17:16:58 [INFO] Comando de canal recibido: publish
+13/08/2025 - 17:16:58 [WARN] Se ha cerrado la conexion de canales con el cliente 1755116218496308008
+13/08/2025 - 17:16:58 [INFO] Conexión establecida
+13/08/2025 - 17:16:58 [INFO] A punto de lanzar el thread del cliente: 1755116218598342410
+13/08/2025 - 17:16:58 [DEBUG] Comando de canal recibido: publish_nb prueba.docx update|felipe|INSERT:42:a-
+13/08/2025 - 17:16:58 [INFO] Comando de canal recibido: publish
+13/08/2025 - 17:16:58 [WARN] Se ha cerrado la conexion de canales con el cliente 1755116218598342410
+13/08/2025 - 17:17:04 [INFO] Comando recibido: neighbors
+13/08/2025 - 17:17:04 [INFO] Comando recibido: neighbors
+13/08/2025 - 17:17:04 [DEBUG] Obteniendo vecinos del nodo
+13/08/2025 - 17:17:04 [DEBUG] Vecinos obtenidos: ["REPLICA OF: 00000000-0000-0000-0000-000000000000 f59360cc-dbca-4ff9-9ac6-61ad289ca500 172.28.0.16:17399 10924-16383 1755116167261 1755116211345 0", "REPLICA OF: 00000000-0000-0000-0000-000000000000 b42fa02c-badc-467f-9138-2961a2598a04 172.28.0.13:16389 5462-10923 1755115818230 1755116211354 0", "REPLICA OF: 12149b8f-5a80-4c94-8c2a-5ee3e933f714 610e0f38-7aa1-4f84-b4b0-058fa840beb5 172.28.0.14:16388 5462-10923 1755116211383 1755116211361 2", "REPLICA OF: 00000000-0000-0000-0000-000000000000 6c236977-00dc-4731-a909-28e022112586 172.28.0.12:16377 0-5461 1755116167273 1755116211370 2", "REPLICA OF: f59360cc-dbca-4ff9-9ac6-61ad289ca500 d0199419-8d04-4fa5-bb50-2dbdcff95fdb 172.28.0.18:16397 10924-16383 1755116215201 1755116211376 0", "REPLICA OF: 6c236977-00dc-4731-a909-28e022112586 ea2ad499-11a9-456f-9dc6-a691343ca044 172.28.0.11:16378 0-5461 1755116217444 1755116211383 1"]
+13/08/2025 - 17:17:04 [INFO] Conexión establecida
+13/08/2025 - 17:17:04 [INFO] A punto de lanzar el thread del cliente: 1755116224290782032
+13/08/2025 - 17:17:04 [DEBUG] Comando de canal recibido: publish_nb prueba.docx join|test
+13/08/2025 - 17:17:04 [INFO] Comando de canal recibido: publish
+13/08/2025 - 17:17:04 [WARN] Se ha cerrado la conexion de canales con el cliente 1755116224290782032
+13/08/2025 - 17:17:05 [INFO] PING actualizado para nodo: 610e0f38-7aa1-4f84-b4b0-058fa840beb5
+13/08/2025 - 17:17:05 [INFO] PING enviado a 172.28.0.16:17399
+13/08/2025 - 17:17:05 [INFO] PING enviado a 172.28.0.13:16389
+13/08/2025 - 17:17:05 [INFO] PING enviado a 172.28.0.14:16388
+13/08/2025 - 17:17:05 [INFO] PING enviado a 172.28.0.12:16377
+13/08/2025 - 17:17:05 [INFO] PING enviado a 172.28.0.18:16397
+13/08/2025 - 17:17:05 [INFO] PING enviado a 172.28.0.11:16378
+13/08/2025 - 17:17:05 [INFO] PONG recibido de nodo: 610e0f38-7aa1-4f84-b4b0-058fa840beb5
+13/08/2025 - 17:17:05 [INFO] PONG recibido de nodo: d0199419-8d04-4fa5-bb50-2dbdcff95fdb
+13/08/2025 - 17:17:05 [INFO] PONG recibido de nodo: ea2ad499-11a9-456f-9dc6-a691343ca044
+13/08/2025 - 17:17:09 [INFO] PING actualizado para nodo: d0199419-8d04-4fa5-bb50-2dbdcff95fdb
+13/08/2025 - 17:17:09 [WARN] Llego un PING-PONG de un nodo desconocido: 12149b8f-5a80-4c94-8c2a-5ee3e933f714
+13/08/2025 - 17:17:11 [INFO] PING actualizado para nodo: ea2ad499-11a9-456f-9dc6-a691343ca044
+13/08/2025 - 17:17:14 [INFO] Comando recibido: neighbors
+13/08/2025 - 17:17:14 [INFO] Comando recibido: neighbors
+13/08/2025 - 17:17:14 [DEBUG] Obteniendo vecinos del nodo
+13/08/2025 - 17:17:14 [DEBUG] Vecinos obtenidos: ["REPLICA OF: 00000000-0000-0000-0000-000000000000 f59360cc-dbca-4ff9-9ac6-61ad289ca500 172.28.0.16:17399 10924-16383 1755116167261 1755116225373 0", "REPLICA OF: 00000000-0000-0000-0000-000000000000 b42fa02c-badc-467f-9138-2961a2598a04 172.28.0.13:16389 5462-10923 1755115818230 1755116225384 0", "REPLICA OF: 12149b8f-5a80-4c94-8c2a-5ee3e933f714 610e0f38-7aa1-4f84-b4b0-058fa840beb5 172.28.0.14:16388 5462-10923 1755116225425 1755116225394 2", "REPLICA OF: 00000000-0000-0000-0000-000000000000 6c236977-00dc-4731-a909-28e022112586 172.28.0.12:16377 0-5461 1755116167273 1755116225404 2", "REPLICA OF: f59360cc-dbca-4ff9-9ac6-61ad289ca500 d0199419-8d04-4fa5-bb50-2dbdcff95fdb 172.28.0.18:16397 10924-16383 1755116229248 1755116225415 0", "REPLICA OF: 6c236977-00dc-4731-a909-28e022112586 ea2ad499-11a9-456f-9dc6-a691343ca044 172.28.0.11:16378 0-5461 1755116231658 1755116225425 1"]
+13/08/2025 - 17:17:14 [INFO] Conexión establecida
+13/08/2025 - 17:17:14 [INFO] A punto de lanzar el thread del cliente: 1755116234094976063
+13/08/2025 - 17:17:14 [DEBUG] Comando de canal recibido: publish_nb prueba.docx join|felipe
+13/08/2025 - 17:17:14 [INFO] Comando de canal recibido: publish
+13/08/2025 - 17:17:14 [WARN] Se ha cerrado la conexion de canales con el cliente 1755116234094976063
+13/08/2025 - 17:17:17 [INFO] Conexión establecida
+13/08/2025 - 17:17:17 [INFO] A punto de lanzar el thread del cliente: 1755116237592012500
+13/08/2025 - 17:17:17 [DEBUG] Comando de canal recibido: publish_nb prueba.docx update|felipe|INSERT:0:d-
+13/08/2025 - 17:17:17 [INFO] Comando de canal recibido: publish
+13/08/2025 - 17:17:17 [WARN] Se ha cerrado la conexion de canales con el cliente 1755116237592012500
+13/08/2025 - 17:17:20 [INFO] PING actualizado para nodo: 610e0f38-7aa1-4f84-b4b0-058fa840beb5
+13/08/2025 - 17:17:20 [INFO] PING enviado a 172.28.0.16:17399
+13/08/2025 - 17:17:20 [INFO] PING enviado a 172.28.0.13:16389
+13/08/2025 - 17:17:20 [INFO] PING enviado a 172.28.0.14:16388
+13/08/2025 - 17:17:20 [INFO] PING enviado a 172.28.0.12:16377
+13/08/2025 - 17:17:20 [INFO] PING enviado a 172.28.0.18:16397
+13/08/2025 - 17:17:20 [INFO] PING enviado a 172.28.0.11:16378
+13/08/2025 - 17:17:20 [INFO] PONG recibido de nodo: 610e0f38-7aa1-4f84-b4b0-058fa840beb5
+13/08/2025 - 17:17:20 [INFO] PONG recibido de nodo: d0199419-8d04-4fa5-bb50-2dbdcff95fdb
+13/08/2025 - 17:17:20 [INFO] PONG recibido de nodo: ea2ad499-11a9-456f-9dc6-a691343ca044
+13/08/2025 - 17:17:24 [INFO] PING actualizado para nodo: d0199419-8d04-4fa5-bb50-2dbdcff95fdb
+13/08/2025 - 17:17:24 [WARN] Llego un PING-PONG de un nodo desconocido: 12149b8f-5a80-4c94-8c2a-5ee3e933f714
+13/08/2025 - 17:17:26 [INFO] PING actualizado para nodo: ea2ad499-11a9-456f-9dc6-a691343ca044
+13/08/2025 - 17:17:29 [INFO] Comando recibido: neighbors
+13/08/2025 - 17:17:29 [INFO] Comando recibido: neighbors
+13/08/2025 - 17:17:29 [DEBUG] Obteniendo vecinos del nodo
+13/08/2025 - 17:17:29 [DEBUG] Vecinos obtenidos: ["REPLICA OF: 00000000-0000-0000-0000-000000000000 f59360cc-dbca-4ff9-9ac6-61ad289ca500 172.28.0.16:17399 10924-16383 1755116167261 1755116240434 0", "REPLICA OF: 00000000-0000-0000-0000-000000000000 b42fa02c-badc-467f-9138-2961a2598a04 172.28.0.13:16389 5462-10923 1755115818230 1755116240449 0", "REPLICA OF: 12149b8f-5a80-4c94-8c2a-5ee3e933f714 610e0f38-7aa1-4f84-b4b0-058fa840beb5 172.28.0.14:16388 5462-10923 1755116240620 1755116240455 2", "REPLICA OF: 00000000-0000-0000-0000-000000000000 6c236977-00dc-4731-a909-28e022112586 172.28.0.12:16377 0-5461 1755116167273 1755116240507 2", "REPLICA OF: f59360cc-dbca-4ff9-9ac6-61ad289ca500 d0199419-8d04-4fa5-bb50-2dbdcff95fdb 172.28.0.18:16397 10924-16383 1755116244297 1755116240599 0", "REPLICA OF: 6c236977-00dc-4731-a909-28e022112586 ea2ad499-11a9-456f-9dc6-a691343ca044 172.28.0.11:16378 0-5461 1755116246714 1755116240610 1"]
+13/08/2025 - 17:17:33 [INFO] Conexión establecida
+13/08/2025 - 17:17:33 [INFO] A punto de lanzar el thread del cliente: 1755116253417753137
+13/08/2025 - 17:17:33 [DEBUG] Comando de canal recibido: publish_nb control_channel login|felipe|123
+13/08/2025 - 17:17:33 [INFO] Comando de canal recibido: publish
+13/08/2025 - 17:17:33 [WARN] Se ha cerrado la conexion de canales con el cliente 1755116253417753137
+13/08/2025 - 17:17:33 [INFO] Comando recibido: SISMEMBER
+13/08/2025 - 17:17:33 [INFO] Comando recibido: sismember
+13/08/2025 - 17:17:33 [INFO] Comando recibido: GET
+13/08/2025 - 17:17:33 [INFO] Comando recibido: get
+13/08/2025 - 17:17:34 [INFO] PING actualizado para nodo: 610e0f38-7aa1-4f84-b4b0-058fa840beb5
+13/08/2025 - 17:17:34 [INFO] PING enviado a 172.28.0.16:17399
+13/08/2025 - 17:17:34 [INFO] PING enviado a 172.28.0.13:16389
+13/08/2025 - 17:17:34 [INFO] PING enviado a 172.28.0.14:16388
+13/08/2025 - 17:17:34 [INFO] PING enviado a 172.28.0.12:16377
+13/08/2025 - 17:17:34 [INFO] PING enviado a 172.28.0.18:16397
+13/08/2025 - 17:17:34 [INFO] PING enviado a 172.28.0.11:16378
+13/08/2025 - 17:17:34 [INFO] PONG recibido de nodo: 610e0f38-7aa1-4f84-b4b0-058fa840beb5
+13/08/2025 - 17:17:34 [INFO] PONG recibido de nodo: d0199419-8d04-4fa5-bb50-2dbdcff95fdb
+13/08/2025 - 17:17:34 [INFO] PONG recibido de nodo: ea2ad499-11a9-456f-9dc6-a691343ca044
+13/08/2025 - 17:17:38 [INFO] PING actualizado para nodo: d0199419-8d04-4fa5-bb50-2dbdcff95fdb
+13/08/2025 - 17:17:38 [WARN] Llego un PING-PONG de un nodo desconocido: 12149b8f-5a80-4c94-8c2a-5ee3e933f714
+13/08/2025 - 17:17:40 [INFO] PING actualizado para nodo: ea2ad499-11a9-456f-9dc6-a691343ca044
+13/08/2025 - 17:17:49 [INFO] PING actualizado para nodo: 610e0f38-7aa1-4f84-b4b0-058fa840beb5
+13/08/2025 - 17:17:49 [INFO] PING enviado a 172.28.0.16:17399
+13/08/2025 - 17:17:49 [INFO] PING enviado a 172.28.0.13:16389
+13/08/2025 - 17:17:49 [INFO] PING enviado a 172.28.0.14:16388
+13/08/2025 - 17:17:49 [INFO] PING enviado a 172.28.0.12:16377
+13/08/2025 - 17:17:49 [INFO] PING enviado a 172.28.0.18:16397
+13/08/2025 - 17:17:49 [INFO] PING enviado a 172.28.0.11:16378
+13/08/2025 - 17:17:49 [INFO] PONG recibido de nodo: 610e0f38-7aa1-4f84-b4b0-058fa840beb5
+13/08/2025 - 17:17:49 [INFO] PONG recibido de nodo: d0199419-8d04-4fa5-bb50-2dbdcff95fdb
+13/08/2025 - 17:17:49 [INFO] PONG recibido de nodo: ea2ad499-11a9-456f-9dc6-a691343ca044
+13/08/2025 - 17:17:53 [INFO] PING actualizado para nodo: d0199419-8d04-4fa5-bb50-2dbdcff95fdb
+13/08/2025 - 17:17:53 [WARN] Llego un PING-PONG de un nodo desconocido: 12149b8f-5a80-4c94-8c2a-5ee3e933f714
+13/08/2025 - 17:17:55 [INFO] PING actualizado para nodo: ea2ad499-11a9-456f-9dc6-a691343ca044
+13/08/2025 - 17:18:03 [INFO] PING actualizado para nodo: 610e0f38-7aa1-4f84-b4b0-058fa840beb5
+13/08/2025 - 17:18:03 [INFO] PING enviado a 172.28.0.16:17399
+13/08/2025 - 17:18:03 [INFO] PING enviado a 172.28.0.13:16389
+13/08/2025 - 17:18:03 [INFO] PING enviado a 172.28.0.14:16388
+13/08/2025 - 17:18:03 [INFO] PING enviado a 172.28.0.12:16377
+13/08/2025 - 17:18:03 [INFO] PING enviado a 172.28.0.18:16397
+13/08/2025 - 17:18:03 [INFO] PING enviado a 172.28.0.11:16378
+13/08/2025 - 17:18:03 [INFO] PONG recibido de nodo: 610e0f38-7aa1-4f84-b4b0-058fa840beb5
+13/08/2025 - 17:18:03 [INFO] PONG recibido de nodo: d0199419-8d04-4fa5-bb50-2dbdcff95fdb
+13/08/2025 - 17:18:03 [INFO] PONG recibido de nodo: ea2ad499-11a9-456f-9dc6-a691343ca044
+13/08/2025 - 17:18:07 [INFO] PING actualizado para nodo: d0199419-8d04-4fa5-bb50-2dbdcff95fdb
+13/08/2025 - 17:18:07 [WARN] Llego un PING-PONG de un nodo desconocido: 12149b8f-5a80-4c94-8c2a-5ee3e933f714
+13/08/2025 - 17:18:09 [INFO] PING actualizado para nodo: ea2ad499-11a9-456f-9dc6-a691343ca044
+13/08/2025 - 17:18:18 [INFO] PING actualizado para nodo: 610e0f38-7aa1-4f84-b4b0-058fa840beb5
+13/08/2025 - 17:18:18 [INFO] PING enviado a 172.28.0.16:17399
+13/08/2025 - 17:18:18 [INFO] PING enviado a 172.28.0.13:16389
+13/08/2025 - 17:18:18 [INFO] PING enviado a 172.28.0.14:16388
+13/08/2025 - 17:18:18 [INFO] PING enviado a 172.28.0.12:16377
+13/08/2025 - 17:18:18 [INFO] PING enviado a 172.28.0.18:16397
+13/08/2025 - 17:18:18 [INFO] PING enviado a 172.28.0.11:16378
+13/08/2025 - 17:18:18 [INFO] PONG recibido de nodo: 610e0f38-7aa1-4f84-b4b0-058fa840beb5
+13/08/2025 - 17:18:18 [INFO] PONG recibido de nodo: d0199419-8d04-4fa5-bb50-2dbdcff95fdb
+13/08/2025 - 17:18:18 [INFO] PONG recibido de nodo: ea2ad499-11a9-456f-9dc6-a691343ca044
+13/08/2025 - 17:18:22 [INFO] PING actualizado para nodo: d0199419-8d04-4fa5-bb50-2dbdcff95fdb
+13/08/2025 - 17:18:22 [WARN] Llego un PING-PONG de un nodo desconocido: 12149b8f-5a80-4c94-8c2a-5ee3e933f714
+13/08/2025 - 17:18:23 [ERROR] Error parseando PONG: Incomplete message - Contenido crudo: 
+13/08/2025 - 17:18:23 [ERROR] Error parseando PONG: Incomplete message - Contenido crudo: 
+13/08/2025 - 17:18:23 [WARN] Leimos 0 bytes vamos a cerrar la conexión con 172.28.0.15:47646
+13/08/2025 - 17:18:23 [ERROR] Error parseando PONG: Incomplete message - Contenido crudo: 
+13/08/2025 - 17:18:23 [ERROR] Error parseando mensaje de 172.28.0.16:17399: Unknown message type
