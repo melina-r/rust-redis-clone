@@ -17,7 +17,7 @@ pub struct RedisRouter {
 }
 
 //const ADDR_NODE_1: &str = "172.28.0.10:6379";
-const ADDR_NODE_1: &str = "127.0.0.1:6379";
+// const ADDR_NODE_1: &str = "127.0.0.1:6379";
 
 
 impl RedisRouter {
@@ -64,11 +64,14 @@ impl RedisRouter {
         let mut errors = Vec::new();
 
         for addr in addresses {
+            println!("Intentando conectar con: {}", addr);
             match ClusterNode::new(addr) {
                 Ok(node) => {
+                    println!("Conectado al nodo: {}", node.get_addr());
                     return Ok(node);
                 }
                 Err(e) => {
+                    println!("Error al conectar con {}: {}", addr, e);
                     errors.push(format!("{addr}: {e}"));
                 }
             }

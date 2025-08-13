@@ -5,9 +5,8 @@ use client::client::Client;
 
 use protocol::resp_value::RespValue;
 use std::io::Read;
-use std::net::Shutdown;
 use std::sync::mpsc::{Sender, Receiver};
-use std::thread::{self, sleep};
+use std::thread;
 
 pub struct ChannelsManager {
     pub client: Client,
@@ -79,7 +78,7 @@ impl ChannelsManager {
                 let mut data = [0; 2048];
                 match stream.read(&mut data) {
                     Ok(0) => {
-                        sender.send(vec![]).unwrap(); // Enviar un mensaje vacío para indicar cierre
+                        let _ = sender.send(vec![]); // Enviar un mensaje vacío para indicar cierre
                         break;
                     }
                     Ok(value) => {
@@ -87,7 +86,7 @@ impl ChannelsManager {
                     }
                     Err(e) => {
                         eprintln!("Error al leer del stream: {}", e);
-                        sender.send(vec![]).unwrap(); // Enviar un mensaje vacío para indicar error
+                        let _ = sender.send(vec![]); // Enviar un mensaje vacío para indicar error
                         break;
                     }
                 }
@@ -110,7 +109,7 @@ impl ChannelsManager {
                     }
                 }
             }
-            
+
         }); */
 
         Ok(())

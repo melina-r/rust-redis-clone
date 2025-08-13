@@ -22,7 +22,7 @@ type ArcMutexRedisRouter = Arc<Mutex<RedisRouter>>;
 pub struct Microservice {
     router: ArcMutexRedisRouter,
     files: ArcMutexFilesHashmap,
-    channels_receiver: Arc<Mutex<Receiver<Vec<u8>>>>,
+    channels_receiver: Receiver<Vec<u8>>,
 }
 
 static ADDRESSES: &[&str] = &[
@@ -39,7 +39,6 @@ impl Microservice {
         let (mut router, channels_receiver) = RedisRouter::new(addresses, true)?; // devuelve None si falla
 
         let files = Arc::new(Mutex::new(HashMap::new()));
-        let channels_receiver = Arc::new(Mutex::new(channels_receiver));
 
         let pubsub_logger = Logger::new(LOG_PUBSUB_FILE)
             .ok_or("Error al crear el logger para thread de channels")?;
@@ -91,92 +90,80 @@ impl Microservice {
             channels_receiver
         };
 
-        ms.start_pubsub_thread(pubsub_logger_channel);
         ms.start_persistence_thread(persistence_logger_channel);
-
+        ms.start_pubsub_thread(pubsub_logger_channel);
+        
         Ok(ms)
     }
 
     pub fn start_pubsub_thread(&self, logger: Sender<Vec<u8>>) {
         let files = self.files.clone();
         let router = self.router.clone();
-        let channels_receiver = self.channels_receiver.clone();
 
-        thread::spawn(move || {
-            let mut parser = Parser::new();
-            log_info!(logger, "Iniciando thread de PUB/SUB");
-            loop {
-                log_info!(logger, "Esperando mensajes en el canal de control...");
+        let mut parser = Parser::new();
+        log_info!(logger, "Iniciando thread de PUB/SUB");
+        loop {
+            log_info!(logger, "Esperando mensajes en el canal de control...");
 
-                let message_result = {
-                    let receiver_guard = match channels_receiver.lock() {
-                        Ok(guard) => guard,
-                        Err(e) => {
-                            log_error!(logger, "Error al bloquear el receptor de canales: {}", e);
-                            continue;
-                        }
-                    };
-                    receiver_guard.recv()
-                };
+            let message_result = self.channels_receiver.recv();
 
-                match message_result {
-                    Ok(data) => {
-                        log_info!(logger, "Recibidos {} bytes: ", data.len());
-                        let msg = decrypt_message(&data)
-                                                    .unwrap_or_else(|_| data.to_vec());
-                        let parsed_response = parser.parse(&msg);
-                        match parsed_response {
-                            Ok((resp_val, _)) => {
-                                log_info!(logger, "Respuesta recibida: {:?}", resp_val);
-                                match resp_val {
-                                    RespValue::Array(Some(items)) if items.len() >= 3 => {
-                                        if let (
-                                            RespValue::BulkString(Some(cmd)),
-                                            RespValue::BulkString(Some(channel)),
-                                            RespValue::BulkString(Some(msg)),
-                                        ) = (&items[0], &items[1], &items[2])
-                                        {
-                                            if cmd == "message" {
-                                                // Aquí se maneja el mensaje recibido
-                                                if channel == CONTROL_CHANNEL_NAME {
-                                                    log_info!(
-                                                        logger,
-                                                        "[MENSAJE DE CANAL DE CONTROL] {}",
-                                                        msg
-                                                    );
-                                                    // Si es un mensaje de control, se maneja de forma especial
-                                                    control_channel_handler::handle_control_message(
-                                                        logger.clone(),
-                                                        files.clone(),
-                                                        router.clone(),
-                                                        msg,
-                                                    );
-                                                } else {
-                                                    // Si es un mensaje de documento, se actualiza el documento correspondiente
-                                                    log_info!(
-                                                        logger,
-                                                        "[MENSAJE DE DOCUMENTO] Canal: {}, Contenido: {}",
-                                                        channel,
-                                                        msg
-                                                    );
-                                                    documents_channel_handler::handle_documents_message(logger.clone(), files.clone(), router.clone(), channel, msg);
-                                                }
+            match message_result {
+                Ok(data) => {
+                    log_info!(logger, "Recibidos {} bytes: ", data.len());
+                    let msg = decrypt_message(&data)
+                                                .unwrap_or_else(|_| data.to_vec());
+                    let parsed_response = parser.parse(&msg);
+                    match parsed_response {
+                        Ok((resp_val, _)) => {
+                            log_info!(logger, "Respuesta recibida: {:?}", resp_val);
+                            match resp_val {
+                                RespValue::Array(Some(items)) if items.len() >= 3 => {
+                                    if let (
+                                        RespValue::BulkString(Some(cmd)),
+                                        RespValue::BulkString(Some(channel)),
+                                        RespValue::BulkString(Some(msg)),
+                                    ) = (&items[0], &items[1], &items[2])
+                                    {
+                                        if cmd == "message" {
+                                            // Aquí se maneja el mensaje recibido
+                                            if channel == CONTROL_CHANNEL_NAME {
+                                                log_info!(
+                                                    logger,
+                                                    "[MENSAJE DE CANAL DE CONTROL] {}",
+                                                    msg
+                                                );
+                                                // Si es un mensaje de control, se maneja de forma especial
+                                                control_channel_handler::handle_control_message(
+                                                    logger.clone(),
+                                                    files.clone(),
+                                                    router.clone(),
+                                                    msg,
+                                                );
+                                            } else {
+                                                // Si es un mensaje de documento, se actualiza el documento correspondiente
+                                                log_info!(
+                                                    logger,
+                                                    "[MENSAJE DE DOCUMENTO] Canal: {}, Contenido: {}",
+                                                    channel,
+                                                    msg
+                                                );
+                                                documents_channel_handler::handle_documents_message(logger.clone(), files.clone(), router.clone(), channel, msg);
                                             }
                                         }
                                     }
-                                    _ => log_error!(logger, "Respuesta inesperada: {:?}", resp_val),
                                 }
+                                _ => log_error!(logger, "Respuesta inesperada: {:?}", resp_val),
                             }
-                            Err(e) => log_error!(logger, "Error al parsear la respuesta: {:?}", e),
                         }
-                    }
-                    Err(_) => {
-                        log_error!(logger, "Error al recibir mensaje del canal");
-                        break;
+                        Err(e) => log_error!(logger, "Error al parsear la respuesta: {:?}", e),
                     }
                 }
+                Err(_) => {
+                    log_error!(logger, "Error al recibir mensaje del canal");
+                    break;
+                }
             }
-        });
+        }
     }
 
     pub fn start_persistence_thread(&self, logger: Sender<Vec<u8>>) {
