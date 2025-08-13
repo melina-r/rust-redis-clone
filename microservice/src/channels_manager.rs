@@ -19,17 +19,19 @@ pub struct ChannelsManager {
     agent_sender: Sender<Vec<u8>>,
     current_ip: String,
     logger: Sender<Vec<u8>>,
+    intra: bool
 }
 
 impl ChannelsManager {
 
-    pub fn new(cluster_ips: Vec<String>, logger: Sender<Vec<u8>>) -> Result<(ChannelsManager, Receiver<Vec<u8>>), String> {
+    pub fn new(cluster_ips: Vec<String>, logger: Sender<Vec<u8>>, intra: bool) -> Result<(ChannelsManager, Receiver<Vec<u8>>), String> {
         let address = cluster_ips.first()
             .ok_or("No se proporcionaron IPs de nodos del cluster")?
             .to_string(); //TODO: obtener aleatoriamente
 
         log_info!(logger, "Channels_manager conectado a {}", address);
-        let client = Client::new(&address).ok_or("Fallo conexion a canales")?; //TODO: cambiar
+        //let client = Client::new(&address).ok_or("Fallo conexion a canales")?; //TODO: cambiar
+        let client = connect_first(cluster_ips.clone(), logger.clone())?;
 
         let (agent_sender, agent_receiver) = std::sync::mpsc::channel();
 
@@ -40,6 +42,7 @@ impl ChannelsManager {
             agent_sender,
             current_ip: address,
             logger,
+            intra
         };
 
         channels_manager.start_listening_to_channels()?;
@@ -52,8 +55,10 @@ impl ChannelsManager {
         let cluster_ips = self.cluster_ips.clone();
 
         for ip in cluster_ips {
+            log_info!(self.logger, "Intentando reconectar a {}", ip);
             match Client::new(&ip) {
                 Some(client) => {
+                    log_info!(self.logger, "Conexión establecida con {}", ip);
                     self.client = client;
                     self.subscribe_to_saved_channels()?;
                     match self.start_listening_to_channels() {
@@ -79,6 +84,10 @@ impl ChannelsManager {
         let sender = self.agent_sender.clone();
         let mut stream = self.get_channels_stream(); // Obtenés el stream del Client
         let logger_ref = self.logger.clone();
+
+        let cluster_ips = get_cluster_ips(&mut self.client, self.logger.clone(), self.intra)
+            .map_err(|e| format!("Error al obtener IPs del cluster: {}", e))?;
+        self.cluster_ips = cluster_ips;
 
         thread::spawn(move || {
             loop {
@@ -106,7 +115,7 @@ impl ChannelsManager {
     fn subscribe_to_saved_channels(&mut self) -> Result<(), String> {
         let subscribed_channels = self.subscribed_channels.clone();
         for channel in subscribed_channels {
-            match self.subscribe_to_channel_without_response(&channel) {
+            match self.subscribe_to_channel(&channel, false) {
                 Ok(_) => log_info!(self.logger, "Suscrito al canal: {}", channel),
                 Err(e) => log_error!(self.logger, "Error al suscribirse al canal {}: {}", channel, e),
             }
@@ -114,17 +123,21 @@ impl ChannelsManager {
         Ok(())
     }
 
-    pub fn subscribe_to_channel(&mut self, channel: &str) -> Result<RespValue, String> {
+    pub fn subscribe_to_channel(&mut self, channel: &str, save_channel: bool) -> Result<RespValue, String> {
         let subscribe = format!("subscribe {}", channel);
         log_info!(self.logger, "{}", subscribe);
-        self.subscribed_channels.push(channel.to_string());
+        if save_channel {
+            self.subscribed_channels.push(channel.to_string());
+        }
         send_message(&mut self.client, &format!("subscribe {}", channel), self.logger.clone())
     }
 
-    pub fn subscribe_to_channel_without_response(&mut self, channel: &str) -> Result<(), String> {
+    pub fn subscribe_to_channel_without_response(&mut self, channel: &str, save_channel: bool) -> Result<(), String> {
         let subscribe = format!("subscribe {}", channel);
         log_info!(self.logger, "{}", subscribe);
-        self.subscribed_channels.push(channel.to_string());
+        if save_channel {
+            self.subscribed_channels.push(channel.to_string());
+        }
         send_message_without_response(&mut self.client, &format!("subscribe {}", channel), self.logger.clone())
     }
 
@@ -193,4 +206,69 @@ fn send_message_without_response(client: &mut Client, message: &str, logger: Sen
         .send_message(message)
         .map_err(|e| format!("Error al enviar mensaje: {}", e))?;
     Ok(())
+}
+
+fn get_cluster_ips(client: &mut Client, logger: Sender<Vec<u8>>, intra: bool) -> Result<Vec<String>, String> {
+    log_info!(logger, "Obteniendo IPs del clúster");
+    let logger_clone = logger.clone();
+    match send_message(client, "neighbors", logger) {
+        Ok(RespValue::Array(Some(items))) => {
+            Ok(items
+                .iter()
+                .filter_map(|item| {
+                    match item {
+                        RespValue::BulkString(Some(s)) => {
+                            log_info!(logger_clone, "Procesando neighbor: {}", s);
+                            let parts: Vec<&str> = s.split_whitespace().collect();
+                            if let Some(addr_str) = parts.get(4) {
+                                let addr_parts: Vec<&str> = addr_str.split(':').collect();
+                                if addr_parts.len() == 2 {
+                                    let ip = if intra {
+                                        addr_parts[0].to_string()
+                                    } else {
+                                        "127.0.0.1".to_string() //TODO: revisar
+                                    };
+
+                                    if let Ok(cluster_port) = addr_parts[1].parse::<u16>() {
+                                        let client_port = cluster_port.saturating_sub(10000); // evita overflow
+                                        log_info!(logger_clone, "IP obtenida: {}, Puerto cliente: {}", ip, client_port);
+                                        return Some(format!("{}:{}", ip, client_port));
+                                    }
+                                }
+                            }
+                            None
+                        }
+                        _ => None,
+                    }
+                })
+                .collect())
+        }
+        Ok(_) => Err("Respuesta inesperada al obtener neighbors".to_string()),
+        Err(e) => Err(e),
+    }
+}
+
+fn connect_first(addresses: Vec<String>, logger: Sender<Vec<u8>>) -> Result<Client, String> {
+    if addresses.is_empty() {
+        return Err("Lista de direcciones vacía".into());
+    }
+
+    let mut errors = Vec::new();
+
+    for addr in addresses {
+        log_info!(logger, "CHANNELS MANAGER - Intentando conectar a {}", addr);
+        match Client::new(addr.as_str()) {
+            Some(client) => {
+                return Ok(client);
+            }
+            None => {
+                errors.push(format!("{addr}: No se pudo crear el cliente"));
+            }
+        }
+    }
+
+    Err(format!(
+        "No se logró conexión con ningún nodo. Errores: {}",
+        errors.join(" | ")
+    ))
 }

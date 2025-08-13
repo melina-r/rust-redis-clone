@@ -16,12 +16,6 @@ pub fn handle_documents_message(
     channel: &str,
     message: &str,
 ) {
-    log_info!(
-        logger,
-        "Mensaje de documento recibido en canal {:?}: {}",
-        channel,
-        message
-    );
     let parts = message.split('|').collect::<Vec<&str>>();
 
     match parts.first() {
@@ -144,32 +138,29 @@ fn handle_join_message(
         channel
     );
 
-    let mut router_locked = router.lock().unwrap();
-    let message = format!("SADD {{{}}}users {}", channel, user);
-    let _ = router_locked.send_command_message(&message);
-
-    if let Some(file) = files.lock().unwrap().get_mut(channel) {
-        file.add_user(user);
-        let accept_join_message = build_accept_join_message(file.as_ref());
-        match router_locked.publish_to_channel_without_response(channel, &accept_join_message) {
-            Ok(_) => {
-                log_info!(
-                    logger,
-                    "Usuario '{}' agregado al documento '{}'",
-                    user,
-                    channel
-                );
-            }
-            Err(e) => {
-                log_error!(
-                    logger,
-                    "Error al agregar usuario al documento '{}': {}",
-                    channel,
-                    e
-                );
-            }
-        }
+    {
+        let mut r = router.lock().unwrap();
+        let _ = r.send_command_message(&format!("SADD {{{}}}users {}", channel, user));
     }
+
+    let accept_join_message = {
+        let mut files_guard = files.lock().unwrap();
+        if let Some(file) = files_guard.get_mut(channel) {
+            file.add_user(user);
+            build_accept_join_message(file.as_ref())
+        } else {
+            log_error!(logger, "No se encontró el documento '{}' para join.", channel);
+            return;
+        }
+    };
+
+    {
+        let mut r = router.lock().unwrap();
+        match r.publish_to_channel_without_response(channel, &accept_join_message) {
+            Ok(_) => log_info!(logger, "Usuario '{}' agregado a '{}'", user, channel),
+            Err(e) => log_error!(logger, "Error publish en '{}': {}", channel, e),
+        }
+    } 
 }
 
 fn handle_exit_message(
@@ -180,23 +171,27 @@ fn handle_exit_message(
     user: &str,
 ) {
     //  format exit|<user>
-    let mut router_locked = router.lock().unwrap();
-    let message = format!("SREM {{{}}}users {}", channel, user);
-    let _ = router_locked.send_command_message(&message);
-    let message = if let Some(file) = files.lock().unwrap().get_mut(channel) {
-        file.remove_user(user);
-        let users = file.get_users_joined();
-        log_info!(
-            logger,
-            "Usuario '{}' salio del documento '{}'",
-            user,
-            channel
-        );
-        format!("active_document_users|{}", users)
-    } else {
-        "".to_string()
+    {
+        let mut r = router.lock().unwrap();
+        let _ = r.send_command_message(&format!("SREM {{{}}}users {}", channel, user));
+    }
+    let message = {
+        let mut files_guard = files.lock().unwrap();
+        if let Some(file) = files_guard.get_mut(channel) {
+            file.remove_user(user);
+            let users = file.get_users_joined();
+            log_info!(logger, "Usuario '{}' salió de '{}'", user, channel);
+            format!("active_document_users|{}", users)
+        } else {
+            log_error!(logger, "No se encontró documento '{}' para exit.", channel);
+            return;
+        }
     };
-    let _ = router_locked.publish_to_channel_without_response(channel, &message);
+
+    {
+        let mut r = router.lock().unwrap();
+        let _ = r.publish_to_channel_without_response(channel, &message);
+    }
 }
 
 fn build_accept_join_message(file: &dyn File) -> String {

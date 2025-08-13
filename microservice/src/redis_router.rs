@@ -35,7 +35,7 @@ impl RedisRouter {
         let cluster_ips = get_cluster_ips(cluster_nodes.get_mut(&ip_current_node).unwrap(), intra, logger.clone())
         .map_err(|e| format!("Error al obtener IPs del cluster: {}", e))?;
 
-        let (channels_manager, channels_manager_receiver) = ChannelsManager::new(cluster_ips.clone(), logger.clone())
+        let (channels_manager, channels_manager_receiver) = ChannelsManager::new(cluster_ips.clone(), logger.clone(), intra)
             .map_err(|e| format!("Fallo conexion a canales: {}", e))?;
         let channels_manager = Arc::new(Mutex::new(channels_manager));
         let channels_manager_receiver = Arc::new(Mutex::new(channels_manager_receiver));
@@ -119,6 +119,13 @@ impl RedisRouter {
                             {
                                 log_info!(logger_clone, "Haciendo lock para reconectar con channels por data empty");
                                 let _ = channels_manager_mutex.lock().unwrap().reconnect_channels();
+                                if let Ok(rx) = channels_manager_receiver.lock() {
+                                    while let Ok(d) = rx.try_recv() {
+                                        if !d.is_empty() {
+                                            let _ = sender.send(d);
+                                        }
+                                    }
+                                }
                             }
                         } else {
                             let _ = sender.send(data);
@@ -128,6 +135,13 @@ impl RedisRouter {
                         {
                             log_info!(logger_clone, "Haciendo lock para reconectar con channels por error");
                             let _ = channels_manager_mutex.lock().unwrap().reconnect_channels();
+                            if let Ok(rx) = channels_manager_receiver.lock() {
+                                while let Ok(d) = rx.try_recv() {
+                                    if !d.is_empty() {
+                                        let _ = sender.send(d);
+                                    }
+                                }
+                            }
                         }
                     }
 
@@ -178,7 +192,7 @@ impl RedisRouter {
         self.channels_manager
             .lock()
             .unwrap()
-            .subscribe_to_channel(channel)
+            .subscribe_to_channel(channel, true)
             .map_err(|e| format!("Error al suscribirse al canal {}: {}", channel, e))
     }
 
@@ -187,7 +201,7 @@ impl RedisRouter {
         self.channels_manager
             .lock()
             .unwrap()
-            .subscribe_to_channel_without_response(channel)
+            .subscribe_to_channel_without_response(channel, true)
             .map_err(|e| format!("Error al suscribirse al canal {}: {}", channel, e))
     }
 
@@ -308,7 +322,6 @@ impl RedisRouter {
                     self.cluster_ips.push(ip);
                 }
             }
-            self.channels_manager.lock().unwrap().set_cluster_ips(self.cluster_ips.clone());
             log_info!(self.logger, "Nuevo nodo principal encontrado: {}", self.ip_current_node);
             log_info!(self.logger, "IPs del cluster actualizadas: {:?}", self.cluster_ips);
             Ok(())
