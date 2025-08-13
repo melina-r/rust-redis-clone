@@ -1,6 +1,6 @@
 {
-  "{usernames}": {"type": "Set", "value": ["aaa", "melina"]},
-  "{melina}name": {"type": "Text", "value": "melina"},
   "{melina}mail": {"type": "Text", "value": "melina"},
+  "{melina}name": {"type": "Text", "value": "melina"},
+  "{usernames}": {"type": "Set", "value": ["melina", "aaa"]},
   "{melina}password": {"type": "Text", "value": "123456"}
 }

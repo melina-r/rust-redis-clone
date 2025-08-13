@@ -526,3 +526,104 @@
 11/08/2025 - 22:12:01 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("ai_channel")), BulkString(Some("ai_document|felipe|hola.docx|traduceme todo el texto a ingles"))]))
 11/08/2025 - 22:12:01 [INFO] [MENSAJE DE CANAL DE CONTROL] ai_document|felipe|hola.docx|traduceme todo el texto a ingles
 11/08/2025 - 22:12:01 [INFO] Esperando mensajes en el canal de control de IA...
+12/08/2025 - 19:35:49 [INFO] Iniciando thread de PUB/SUB
+12/08/2025 - 19:35:49 [INFO] Esperando mensajes en el canal de control de IA...
+12/08/2025 - 19:35:49 [INFO] Recibidos 71 bytes: 
+12/08/2025 - 19:35:49 [INFO] Respuesta recibida: Array(Some([BulkString(Some("subscribe")), BulkString(Some("ai_channel")), BulkString(Some("1"))]))
+12/08/2025 - 19:35:49 [INFO] Esperando mensajes en el canal de control de IA...
+12/08/2025 - 20:00:19 [INFO] Iniciando thread de PUB/SUB
+12/08/2025 - 20:00:19 [INFO] Esperando mensajes en el canal de control de IA...
+12/08/2025 - 20:00:19 [INFO] Recibidos 71 bytes: 
+12/08/2025 - 20:00:19 [INFO] Respuesta recibida: Array(Some([BulkString(Some("subscribe")), BulkString(Some("ai_channel")), BulkString(Some("1"))]))
+12/08/2025 - 20:00:19 [INFO] Esperando mensajes en el canal de control de IA...
+12/08/2025 - 20:01:54 [INFO] Recibidos 126 bytes: 
+12/08/2025 - 20:01:54 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("ai_channel")), BulkString(Some("ai_prompt|aaa|nuevo.docx|166|dame un nombre de un planeta"))]))
+12/08/2025 - 20:01:54 [INFO] [MENSAJE DE CANAL DE CONTROL] ai_prompt|aaa|nuevo.docx|166|dame un nombre de un planeta
+12/08/2025 - 20:01:54 [INFO] Esperando mensajes en el canal de control de IA...
+12/08/2025 - 20:01:59 [INFO] Recibidos 129 bytes: 
+12/08/2025 - 20:01:59 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("ai_channel")), BulkString(Some("ai_prompt|melina|nuevo.docx|167|dame una lista de 100 frutas"))]))
+12/08/2025 - 20:01:59 [INFO] [MENSAJE DE CANAL DE CONTROL] ai_prompt|melina|nuevo.docx|167|dame una lista de 100 frutas
+12/08/2025 - 20:01:59 [INFO] Esperando mensajes en el canal de control de IA...
+12/08/2025 - 20:02:00 [INFO] Recibidos 126 bytes: 
+12/08/2025 - 20:02:00 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("ai_channel")), BulkString(Some("ai_prompt|aaa|nuevo.docx|181|dame un nombre de un planeta"))]))
+12/08/2025 - 20:02:00 [INFO] [MENSAJE DE CANAL DE CONTROL] ai_prompt|aaa|nuevo.docx|181|dame un nombre de un planeta
+12/08/2025 - 20:02:00 [INFO] Esperando mensajes en el canal de control de IA...
+12/08/2025 - 20:02:13 [INFO] Recibidos 126 bytes: 
+12/08/2025 - 20:02:13 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("ai_channel")), BulkString(Some("ai_prompt|aaa|nuevo.docx|181|dame un nombre de un planeta"))]))
+12/08/2025 - 20:02:13 [INFO] [MENSAJE DE CANAL DE CONTROL] ai_prompt|aaa|nuevo.docx|181|dame un nombre de un planeta
+12/08/2025 - 20:02:13 [INFO] Esperando mensajes en el canal de control de IA...
+12/08/2025 - 20:02:29 [ERROR] Error en la conexión con Gemini AI
+12/08/2025 - 20:05:25 [INFO] Recibidos 126 bytes: 
+12/08/2025 - 20:05:25 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("ai_channel")), BulkString(Some("ai_prompt|aaa|nuevo.docx|181|dame un nombre de un planeta"))]))
+12/08/2025 - 20:05:25 [INFO] [MENSAJE DE CANAL DE CONTROL] ai_prompt|aaa|nuevo.docx|181|dame un nombre de un planeta
+12/08/2025 - 20:05:25 [INFO] Esperando mensajes en el canal de control de IA...
+12/08/2025 - 20:05:40 [INFO] Recibidos 128 bytes: 
+12/08/2025 - 20:05:40 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("ai_channel")), BulkString(Some("ai_prompt|melina|nuevo.docx|167|dame una lista de 20 frutas"))]))
+12/08/2025 - 20:05:40 [INFO] [MENSAJE DE CANAL DE CONTROL] ai_prompt|melina|nuevo.docx|167|dame una lista de 20 frutas
+12/08/2025 - 20:05:40 [INFO] Esperando mensajes en el canal de control de IA...
+12/08/2025 - 20:05:41 [INFO] Recibidos 126 bytes: 
+12/08/2025 - 20:05:41 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("ai_channel")), BulkString(Some("ai_prompt|aaa|nuevo.docx|181|dame un nombre de un planeta"))]))
+12/08/2025 - 20:05:41 [INFO] [MENSAJE DE CANAL DE CONTROL] ai_prompt|aaa|nuevo.docx|181|dame un nombre de un planeta
+12/08/2025 - 20:05:41 [INFO] Esperando mensajes en el canal de control de IA...
+12/08/2025 - 20:06:14 [INFO] Recibidos 126 bytes: 
+12/08/2025 - 20:06:14 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("ai_channel")), BulkString(Some("ai_prompt|melina|nuevo.docx|0|dame una lista de 20 frutas"))]))
+12/08/2025 - 20:06:14 [INFO] [MENSAJE DE CANAL DE CONTROL] ai_prompt|melina|nuevo.docx|0|dame una lista de 20 frutas
+12/08/2025 - 20:06:14 [INFO] Esperando mensajes en el canal de control de IA...
+12/08/2025 - 20:06:15 [INFO] Recibidos 121 bytes: 
+12/08/2025 - 20:06:15 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("ai_channel")), BulkString(Some("ai_prompt|aaa|nuevo.docx|0|dame un nombre de un pais"))]))
+12/08/2025 - 20:06:15 [INFO] [MENSAJE DE CANAL DE CONTROL] ai_prompt|aaa|nuevo.docx|0|dame un nombre de un pais
+12/08/2025 - 20:06:15 [INFO] Esperando mensajes en el canal de control de IA...
+12/08/2025 - 20:06:43 [INFO] Recibidos 126 bytes: 
+12/08/2025 - 20:06:43 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("ai_channel")), BulkString(Some("ai_prompt|melina|nuevo.docx|0|dame una lista de 40 frutas"))]))
+12/08/2025 - 20:06:43 [INFO] [MENSAJE DE CANAL DE CONTROL] ai_prompt|melina|nuevo.docx|0|dame una lista de 40 frutas
+12/08/2025 - 20:06:43 [INFO] Esperando mensajes en el canal de control de IA...
+12/08/2025 - 20:06:44 [INFO] Recibidos 121 bytes: 
+12/08/2025 - 20:06:44 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("ai_channel")), BulkString(Some("ai_prompt|aaa|nuevo.docx|0|dame un nombre de un pais"))]))
+12/08/2025 - 20:06:44 [INFO] [MENSAJE DE CANAL DE CONTROL] ai_prompt|aaa|nuevo.docx|0|dame un nombre de un pais
+12/08/2025 - 20:06:44 [INFO] Esperando mensajes en el canal de control de IA...
+12/08/2025 - 20:27:36 [INFO] Iniciando thread de PUB/SUB
+12/08/2025 - 20:27:36 [INFO] Esperando mensajes en el canal de control de IA...
+12/08/2025 - 20:27:36 [INFO] Recibidos 71 bytes: 
+12/08/2025 - 20:27:36 [INFO] Respuesta recibida: Array(Some([BulkString(Some("subscribe")), BulkString(Some("ai_channel")), BulkString(Some("1"))]))
+12/08/2025 - 20:27:36 [INFO] Esperando mensajes en el canal de control de IA...
+12/08/2025 - 20:28:43 [INFO] Recibidos 126 bytes: 
+12/08/2025 - 20:28:43 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("ai_channel")), BulkString(Some("ai_prompt|melina|nuevo.docx|0|crea una lista de 20 frutas"))]))
+12/08/2025 - 20:28:43 [INFO] [MENSAJE DE CANAL DE CONTROL] ai_prompt|melina|nuevo.docx|0|crea una lista de 20 frutas
+12/08/2025 - 20:28:43 [INFO] Esperando mensajes en el canal de control de IA...
+12/08/2025 - 20:28:44 [INFO] Recibidos 124 bytes: 
+12/08/2025 - 20:28:44 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("ai_channel")), BulkString(Some("ai_prompt|aaa|nuevo.docx|0|dame el nombre de un planeta"))]))
+12/08/2025 - 20:28:44 [INFO] [MENSAJE DE CANAL DE CONTROL] ai_prompt|aaa|nuevo.docx|0|dame el nombre de un planeta
+12/08/2025 - 20:28:44 [INFO] Esperando mensajes en el canal de control de IA...
+12/08/2025 - 20:53:53 [INFO] Iniciando thread de PUB/SUB
+12/08/2025 - 20:53:53 [INFO] Esperando mensajes en el canal de control de IA...
+12/08/2025 - 20:53:53 [INFO] Recibidos 71 bytes: 
+12/08/2025 - 20:53:53 [INFO] Respuesta recibida: Array(Some([BulkString(Some("subscribe")), BulkString(Some("ai_channel")), BulkString(Some("1"))]))
+12/08/2025 - 20:53:53 [INFO] Esperando mensajes en el canal de control de IA...
+12/08/2025 - 20:55:59 [INFO] Recibidos 130 bytes: 
+12/08/2025 - 20:55:59 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("ai_channel")), BulkString(Some("ai_prompt|melina|nuevo.docx|0|Crea una lista de veinte frutas"))]))
+12/08/2025 - 20:55:59 [INFO] [MENSAJE DE CANAL DE CONTROL] ai_prompt|melina|nuevo.docx|0|Crea una lista de veinte frutas
+12/08/2025 - 20:55:59 [INFO] Esperando mensajes en el canal de control de IA...
+12/08/2025 - 20:56:00 [INFO] Recibidos 124 bytes: 
+12/08/2025 - 20:56:00 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("ai_channel")), BulkString(Some("ai_prompt|aaa|nuevo.docx|0|dame el nombre de un planeta"))]))
+12/08/2025 - 20:56:00 [INFO] [MENSAJE DE CANAL DE CONTROL] ai_prompt|aaa|nuevo.docx|0|dame el nombre de un planeta
+12/08/2025 - 20:56:00 [INFO] Esperando mensajes en el canal de control de IA...
+12/08/2025 - 20:56:47 [INFO] Recibidos 133 bytes: 
+12/08/2025 - 20:56:47 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("ai_channel")), BulkString(Some("ai_document|melina|nuevo.docx|conerti todo el texto a mayusculas"))]))
+12/08/2025 - 20:56:47 [INFO] [MENSAJE DE CANAL DE CONTROL] ai_document|melina|nuevo.docx|conerti todo el texto a mayusculas
+12/08/2025 - 20:56:47 [INFO] Esperando mensajes en el canal de control de IA...
+12/08/2025 - 20:56:48 [INFO] Recibidos 121 bytes: 
+12/08/2025 - 20:56:48 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("ai_channel")), BulkString(Some("ai_document|aaa|nuevo.docx|dame el nombre de un pais"))]))
+12/08/2025 - 20:56:48 [INFO] [MENSAJE DE CANAL DE CONTROL] ai_document|aaa|nuevo.docx|dame el nombre de un pais
+12/08/2025 - 20:56:48 [INFO] Esperando mensajes en el canal de control de IA...
+12/08/2025 - 20:57:53 [INFO] Recibidos 130 bytes: 
+12/08/2025 - 20:57:53 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("ai_channel")), BulkString(Some("ai_prompt|melina|nuevo.docx|0|dame una lista de veinte paises"))]))
+12/08/2025 - 20:57:53 [INFO] [MENSAJE DE CANAL DE CONTROL] ai_prompt|melina|nuevo.docx|0|dame una lista de veinte paises
+12/08/2025 - 20:57:53 [INFO] Esperando mensajes en el canal de control de IA...
+12/08/2025 - 20:57:54 [INFO] Recibidos 123 bytes: 
+12/08/2025 - 20:57:54 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("ai_channel")), BulkString(Some("ai_prompt|aaa|nuevo.docx|0|dame el nombre de una fruta"))]))
+12/08/2025 - 20:57:54 [INFO] [MENSAJE DE CANAL DE CONTROL] ai_prompt|aaa|nuevo.docx|0|dame el nombre de una fruta
+12/08/2025 - 20:57:54 [INFO] Esperando mensajes en el canal de control de IA...
+12/08/2025 - 20:58:29 [INFO] Recibidos 125 bytes: 
+12/08/2025 - 20:58:29 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("ai_channel")), BulkString(Some("ai_document|aaa|nuevo.docx|reescribí todo en mayusculas"))]))
+12/08/2025 - 20:58:29 [INFO] [MENSAJE DE CANAL DE CONTROL] ai_document|aaa|nuevo.docx|reescribí todo en mayusculas
+12/08/2025 - 20:58:29 [INFO] Esperando mensajes en el canal de control de IA...

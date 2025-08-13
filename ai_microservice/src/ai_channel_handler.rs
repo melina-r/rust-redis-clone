@@ -45,13 +45,6 @@ fn handle_prompt_message(
         let position = parts[3];
         let prompt = parts[4];
 
-        let mut router_locked = match router.lock() {
-            Ok(guard) => guard,
-            Err(e) => {
-                log_error!(logger, "Error al bloquear el router: {}", e);
-                return;
-            }
-        };
         let prompt_with_size = prompt.to_owned() + " (Con maximo de 1024 caracteres) ";
         let ai_result = match gemini_api::request_gemini(&prompt_with_size){
             Ok(result) => result,
@@ -61,6 +54,15 @@ fn handle_prompt_message(
         let parsed_result = escape(&ai_result);
         let message= format!("update|{}|INSERT:{}:{}", "ai_microservice", position, parsed_result);
 
+        println!("VAMOS A INTENTAR LOCKEAR EL ROUTER para {} ---------------------", prompt);
+        let mut router_locked = match router.lock() {
+            Ok(guard) => guard,
+            Err(e) => {
+                log_error!(logger, "Error al bloquear el router: {}", e);
+                return;
+            }
+        };
+        println!("ROUTER BLOQUEADO para {} --------------------------------------", prompt);
         let _ = router_locked.publish_to_channel_without_response(documento, &message);
     }
 }
@@ -76,22 +78,24 @@ fn handle_ai_document_message(
         let documento = parts[2];
         let prompt = parts[3];
 
-        let mut router_locked = match router.lock() {
-            Ok(guard) => guard,
+        let message = format!("GET {{{}}}content", documento);
+        let resp;
+        match router.lock() {
+            Ok(mut guard) => {
+                resp = match guard.send_command_message(&message) {
+                    Ok(resp) => resp,
+                    Err(e) => {
+                        log_error!(logger, "Error al enviar comando: {}", e);
+                        return;
+                    }
+                };
+            },
             Err(e) => {
                 log_error!(logger, "Error al bloquear el router: {}", e);
                 return;
             }
         };
 
-        let message = format!("GET {{{}}}content", documento);
-        let resp = match router_locked.send_command_message(&message) {
-            Ok(resp) => resp,
-            Err(e) => {
-                log_error!(logger, "Error al enviar comando: {}", e);
-                return;
-            }
-        };
         let content_with_prompt = match resp{
             RespValue::BulkString(Some(string)) => "Prompt a usar:".to_string() + prompt + "(Responder unicamente modificando el texto que colocaré a continuación de la frase TEXTO A MODIFICAR) (No usar comillas dobles)" + "\nTEXTO A MODIFICAR: \n" + &unescape(&string),
             _ => return,
@@ -103,7 +107,16 @@ fn handle_ai_document_message(
         };
         let message = format!("replace_content|{}", escape(&ai_result));
 
-        let _ = router_locked.publish_to_channel_without_response(documento, &message);
+        match router.lock() {
+            Ok(mut guard) => {
+                if let Err(e) = guard.publish_to_channel_without_response(documento, &message) {
+                    log_error!(logger, "Error al publicar en el canal {}: {}", documento, e);
+                }
+            },
+            Err(e) => {
+                log_error!(logger, "Error al bloquear el router: {}", e);
+            }
 
+        }
     }
 }

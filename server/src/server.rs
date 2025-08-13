@@ -545,7 +545,6 @@ fn read_from_stream(
     match stream.read(buffer) {
         Ok(value) => {
             let msg = decrypt_message(&buffer[..value]).unwrap_or_else(|_| {
-                println!("Error al desencriptar el mensaje");
                 buffer[..value].to_vec()
             });
             let msg_len = msg.len().min(buffer.len());
@@ -562,7 +561,6 @@ fn read_from_stream(
 
 fn send_response(stream: &mut TcpStream, response: Vec<u8>, logger: &Sender<Vec<u8>>) {
     let msg = encrypt_message(&response).unwrap_or_else(|_| {
-        println!("Error al encriptar el mensaje");
         response.clone()
     });
 

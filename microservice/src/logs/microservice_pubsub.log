@@ -3178,3 +3178,1070 @@
 11/08/2025 - 21:22:23 [INFO] Mensaje de documento recibido en canal "nuevo.docx": accept_join|melina,aaa|TEXTO:TEXTO:HOLA:COMOESTAS? HOLA:COMOESTAS?TODOBIENAQUÍTIENESUNALISTADECINCOFRUTAS: 1.MANZANA 2.PLÁTAN O 3.NARANJA 4.FRESA 5.UVAS HOLATODOBIEN
 11/08/2025 - 21:22:23 [WARN] Tipo de mensaje no reconocido: accept_join|melina,aaa|TEXTO:TEXTO:HOLA:COMOESTAS? HOLA:COMOESTAS?TODOBIENAQUÍTIENESUNALISTADECINCOFRUTAS: 1.MANZANA 2.PLÁTAN O 3.NARANJA 4.FRESA 5.UVAS HOLATODOBIEN
 11/08/2025 - 21:22:23 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 19:35:43 [INFO] Iniciando thread de PUB/SUB
+12/08/2025 - 19:35:43 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 19:35:43 [INFO] Recibidos 71 bytes: 
+12/08/2025 - 19:35:43 [INFO] Respuesta recibida: Array(Some([BulkString(Some("subscribe")), BulkString(Some("nuevo.docx")), BulkString(Some("1"))]))
+12/08/2025 - 19:35:43 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 19:35:43 [INFO] Recibidos 76 bytes: 
+12/08/2025 - 19:35:43 [INFO] Respuesta recibida: Array(Some([BulkString(Some("subscribe")), BulkString(Some("control_channel")), BulkString(Some("2"))]))
+12/08/2025 - 19:35:43 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 19:37:22 [INFO] Recibidos 93 bytes: 
+12/08/2025 - 19:37:22 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("login|melina|123456"))]))
+12/08/2025 - 19:37:22 [INFO] [MENSAJE DE CANAL DE CONTROL] login|melina|123456
+12/08/2025 - 19:37:22 [INFO] Login exitoso de usuario: melina
+12/08/2025 - 19:37:22 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 19:37:22 [INFO] Recibidos 97 bytes: 
+12/08/2025 - 19:37:22 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("successful_login|melina"))]))
+12/08/2025 - 19:37:22 [INFO] [MENSAJE DE CANAL DE CONTROL] successful_login|melina
+12/08/2025 - 19:37:22 [WARN] Tipo de mensaje de control no reconocido: successful_login|melina
+12/08/2025 - 19:37:22 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 19:41:06 [INFO] Recibidos 87 bytes: 
+12/08/2025 - 19:41:06 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("login|aaa|aaa"))]))
+12/08/2025 - 19:41:06 [INFO] [MENSAJE DE CANAL DE CONTROL] login|aaa|aaa
+12/08/2025 - 19:41:06 [INFO] Login exitoso de usuario: aaa
+12/08/2025 - 19:41:06 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 19:41:06 [INFO] Recibidos 94 bytes: 
+12/08/2025 - 19:41:06 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("successful_login|aaa"))]))
+12/08/2025 - 19:41:06 [INFO] [MENSAJE DE CANAL DE CONTROL] successful_login|aaa
+12/08/2025 - 19:41:06 [WARN] Tipo de mensaje de control no reconocido: successful_login|aaa
+12/08/2025 - 19:41:06 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 19:41:06 [INFO] Recibidos 88 bytes: 
+12/08/2025 - 19:41:06 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("list_documents"))]))
+12/08/2025 - 19:41:06 [INFO] [MENSAJE DE CANAL DE CONTROL] list_documents
+12/08/2025 - 19:41:06 [INFO] Documentos presentes: nuevo.docx
+12/08/2025 - 19:41:06 [INFO] Enviando los documentos activos.
+12/08/2025 - 19:41:06 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 19:41:06 [INFO] Recibidos 104 bytes: 
+12/08/2025 - 19:41:06 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("available_documents|nuevo.docx"))]))
+12/08/2025 - 19:41:06 [INFO] [MENSAJE DE CANAL DE CONTROL] available_documents|nuevo.docx
+12/08/2025 - 19:41:06 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 19:41:11 [INFO] Recibidos 76 bytes: 
+12/08/2025 - 19:41:11 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("join|aaa"))]))
+12/08/2025 - 19:41:11 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: join|aaa
+12/08/2025 - 19:41:11 [INFO] Mensaje de documento recibido en canal "nuevo.docx": join|aaa
+12/08/2025 - 19:41:11 [INFO] Usuario 'aaa' quiere unirse al documento 'nuevo.docx'
+12/08/2025 - 19:41:11 [INFO] Usuario 'aaa' agregado al documento 'nuevo.docx'
+12/08/2025 - 19:41:11 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 19:41:11 [INFO] Recibidos 260 bytes: 
+12/08/2025 - 19:41:11 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("accept_join|aaa,melina|TEXTO\\:TEXTO\\:HOLA\\:COMOESTAS?\\nHOLA\\:COMOESTAS?TODOBIENAQUÍTIENESUNALISTADECINCOFRUTAS\\:\\n\\n\\n1.MANZANA\\n\\n\\n2.PLÁTAN\\nO\\n\\n3.NARANJA\\n4.FRESA\\n5.UVAS\\nHOLATODOBIEN"))]))
+12/08/2025 - 19:41:11 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: accept_join|aaa,melina|TEXTO\:TEXTO\:HOLA\:COMOESTAS?\nHOLA\:COMOESTAS?TODOBIENAQUÍTIENESUNALISTADECINCOFRUTAS\:\n\n\n1.MANZANA\n\n\n2.PLÁTAN\nO\n\n3.NARANJA\n4.FRESA\n5.UVAS\nHOLATODOBIEN
+12/08/2025 - 19:41:11 [INFO] Mensaje de documento recibido en canal "nuevo.docx": accept_join|aaa,melina|TEXTO\:TEXTO\:HOLA\:COMOESTAS?\nHOLA\:COMOESTAS?TODOBIENAQUÍTIENESUNALISTADECINCOFRUTAS\:\n\n\n1.MANZANA\n\n\n2.PLÁTAN\nO\n\n3.NARANJA\n4.FRESA\n5.UVAS\nHOLATODOBIEN
+12/08/2025 - 19:41:11 [WARN] Tipo de mensaje no reconocido: accept_join|aaa,melina|TEXTO\:TEXTO\:HOLA\:COMOESTAS?\nHOLA\:COMOESTAS?TODOBIENAQUÍTIENESUNALISTADECINCOFRUTAS\:\n\n\n1.MANZANA\n\n\n2.PLÁTAN\nO\n\n3.NARANJA\n4.FRESA\n5.UVAS\nHOLATODOBIEN
+12/08/2025 - 19:41:11 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 19:41:12 [INFO] Recibidos 80 bytes: 
+12/08/2025 - 19:41:12 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("join|melina"))]))
+12/08/2025 - 19:41:12 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: join|melina
+12/08/2025 - 19:41:12 [INFO] Mensaje de documento recibido en canal "nuevo.docx": join|melina
+12/08/2025 - 19:41:12 [INFO] Usuario 'melina' quiere unirse al documento 'nuevo.docx'
+12/08/2025 - 19:41:12 [INFO] Usuario 'melina' agregado al documento 'nuevo.docx'
+12/08/2025 - 19:41:12 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 19:41:12 [INFO] Recibidos 260 bytes: 
+12/08/2025 - 19:41:12 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("accept_join|aaa,melina|TEXTO\\:TEXTO\\:HOLA\\:COMOESTAS?\\nHOLA\\:COMOESTAS?TODOBIENAQUÍTIENESUNALISTADECINCOFRUTAS\\:\\n\\n\\n1.MANZANA\\n\\n\\n2.PLÁTAN\\nO\\n\\n3.NARANJA\\n4.FRESA\\n5.UVAS\\nHOLATODOBIEN"))]))
+12/08/2025 - 19:41:12 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: accept_join|aaa,melina|TEXTO\:TEXTO\:HOLA\:COMOESTAS?\nHOLA\:COMOESTAS?TODOBIENAQUÍTIENESUNALISTADECINCOFRUTAS\:\n\n\n1.MANZANA\n\n\n2.PLÁTAN\nO\n\n3.NARANJA\n4.FRESA\n5.UVAS\nHOLATODOBIEN
+12/08/2025 - 19:41:12 [INFO] Mensaje de documento recibido en canal "nuevo.docx": accept_join|aaa,melina|TEXTO\:TEXTO\:HOLA\:COMOESTAS?\nHOLA\:COMOESTAS?TODOBIENAQUÍTIENESUNALISTADECINCOFRUTAS\:\n\n\n1.MANZANA\n\n\n2.PLÁTAN\nO\n\n3.NARANJA\n4.FRESA\n5.UVAS\nHOLATODOBIEN
+12/08/2025 - 19:41:12 [WARN] Tipo de mensaje no reconocido: accept_join|aaa,melina|TEXTO\:TEXTO\:HOLA\:COMOESTAS?\nHOLA\:COMOESTAS?TODOBIENAQUÍTIENESUNALISTADECINCOFRUTAS\:\n\n\n1.MANZANA\n\n\n2.PLÁTAN\nO\n\n3.NARANJA\n4.FRESA\n5.UVAS\nHOLATODOBIEN
+12/08/2025 - 19:41:12 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 19:41:17 [INFO] Recibidos 96 bytes: 
+12/08/2025 - 19:41:17 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("update|melina|INSERT:147:r-"))]))
+12/08/2025 - 19:41:17 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: update|melina|INSERT:147:r-
+12/08/2025 - 19:41:17 [INFO] Mensaje de documento recibido en canal "nuevo.docx": update|melina|INSERT:147:r-
+12/08/2025 - 19:41:17 [INFO] Contenido del documento 'nuevo.docx' actualizado: INSERT:147:r-
+12/08/2025 - 19:41:17 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 19:41:17 [INFO] Recibidos 97 bytes: 
+12/08/2025 - 19:41:17 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("update|melina|INSERT:148:\\n-"))]))
+12/08/2025 - 19:41:17 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: update|melina|INSERT:148:\n-
+12/08/2025 - 19:41:17 [INFO] Mensaje de documento recibido en canal "nuevo.docx": update|melina|INSERT:148:\n-
+12/08/2025 - 19:41:17 [INFO] Contenido del documento 'nuevo.docx' actualizado: INSERT:148:\n-
+12/08/2025 - 19:41:17 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 19:41:18 [INFO] Recibidos 96 bytes: 
+12/08/2025 - 19:41:18 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("update|melina|INSERT:149:r-"))]))
+12/08/2025 - 19:41:18 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: update|melina|INSERT:149:r-
+12/08/2025 - 19:41:18 [INFO] Mensaje de documento recibido en canal "nuevo.docx": update|melina|INSERT:149:r-
+12/08/2025 - 19:41:18 [INFO] Contenido del documento 'nuevo.docx' actualizado: INSERT:149:r-
+12/08/2025 - 19:41:18 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 19:41:18 [INFO] Recibidos 96 bytes: 
+12/08/2025 - 19:41:18 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("update|melina|INSERT:150:g-"))]))
+12/08/2025 - 19:41:18 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: update|melina|INSERT:150:g-
+12/08/2025 - 19:41:18 [INFO] Mensaje de documento recibido en canal "nuevo.docx": update|melina|INSERT:150:g-
+12/08/2025 - 19:41:18 [INFO] Contenido del documento 'nuevo.docx' actualizado: INSERT:150:g-
+12/08/2025 - 19:41:18 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 19:41:18 [INFO] Recibidos 97 bytes: 
+12/08/2025 - 19:41:18 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("update|melina|INSERT:151:er-"))]))
+12/08/2025 - 19:41:18 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: update|melina|INSERT:151:er-
+12/08/2025 - 19:41:18 [INFO] Mensaje de documento recibido en canal "nuevo.docx": update|melina|INSERT:151:er-
+12/08/2025 - 19:41:18 [INFO] Contenido del documento 'nuevo.docx' actualizado: INSERT:151:er-
+12/08/2025 - 19:41:18 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 19:41:18 [INFO] Recibidos 96 bytes: 
+12/08/2025 - 19:41:18 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("update|melina|INSERT:153:g-"))]))
+12/08/2025 - 19:41:18 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: update|melina|INSERT:153:g-
+12/08/2025 - 19:41:18 [INFO] Mensaje de documento recibido en canal "nuevo.docx": update|melina|INSERT:153:g-
+12/08/2025 - 19:41:18 [INFO] Contenido del documento 'nuevo.docx' actualizado: INSERT:153:g-
+12/08/2025 - 19:41:18 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 19:41:18 [INFO] Recibidos 96 bytes: 
+12/08/2025 - 19:41:18 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("update|melina|INSERT:154:r-"))]))
+12/08/2025 - 19:41:18 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: update|melina|INSERT:154:r-
+12/08/2025 - 19:41:18 [INFO] Mensaje de documento recibido en canal "nuevo.docx": update|melina|INSERT:154:r-
+12/08/2025 - 19:41:18 [INFO] Contenido del documento 'nuevo.docx' actualizado: INSERT:154:r-
+12/08/2025 - 19:41:18 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 19:41:18 [INFO] Recibidos 96 bytes: 
+12/08/2025 - 19:41:18 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("update|melina|INSERT:155:e-"))]))
+12/08/2025 - 19:41:18 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: update|melina|INSERT:155:e-
+12/08/2025 - 19:41:18 [INFO] Mensaje de documento recibido en canal "nuevo.docx": update|melina|INSERT:155:e-
+12/08/2025 - 19:41:18 [INFO] Contenido del documento 'nuevo.docx' actualizado: INSERT:155:e-
+12/08/2025 - 19:41:18 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 19:41:18 [INFO] Recibidos 96 bytes: 
+12/08/2025 - 19:41:18 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("update|melina|INSERT:156:g-"))]))
+12/08/2025 - 19:41:18 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: update|melina|INSERT:156:g-
+12/08/2025 - 19:41:18 [INFO] Mensaje de documento recibido en canal "nuevo.docx": update|melina|INSERT:156:g-
+12/08/2025 - 19:41:18 [INFO] Contenido del documento 'nuevo.docx' actualizado: INSERT:156:g-
+12/08/2025 - 19:41:18 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 19:41:19 [INFO] Recibidos 93 bytes: 
+12/08/2025 - 19:41:19 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("update|aaa|INSERT:156:g-"))]))
+12/08/2025 - 19:41:19 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: update|aaa|INSERT:156:g-
+12/08/2025 - 19:41:19 [INFO] Mensaje de documento recibido en canal "nuevo.docx": update|aaa|INSERT:156:g-
+12/08/2025 - 19:41:19 [INFO] Contenido del documento 'nuevo.docx' actualizado: INSERT:156:g-
+12/08/2025 - 19:41:19 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 19:41:19 [INFO] Recibidos 93 bytes: 
+12/08/2025 - 19:41:19 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("update|aaa|INSERT:158:r-"))]))
+12/08/2025 - 19:41:19 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: update|aaa|INSERT:158:r-
+12/08/2025 - 19:41:19 [INFO] Mensaje de documento recibido en canal "nuevo.docx": update|aaa|INSERT:158:r-
+12/08/2025 - 19:41:19 [INFO] Contenido del documento 'nuevo.docx' actualizado: INSERT:158:r-
+12/08/2025 - 19:41:19 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 19:41:19 [INFO] Recibidos 93 bytes: 
+12/08/2025 - 19:41:19 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("update|aaa|INSERT:159:e-"))]))
+12/08/2025 - 19:41:19 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: update|aaa|INSERT:159:e-
+12/08/2025 - 19:41:19 [INFO] Mensaje de documento recibido en canal "nuevo.docx": update|aaa|INSERT:159:e-
+12/08/2025 - 19:41:19 [INFO] Contenido del documento 'nuevo.docx' actualizado: INSERT:159:e-
+12/08/2025 - 19:41:19 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 19:41:19 [INFO] Recibidos 93 bytes: 
+12/08/2025 - 19:41:19 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("update|aaa|INSERT:160:g-"))]))
+12/08/2025 - 19:41:19 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: update|aaa|INSERT:160:g-
+12/08/2025 - 19:41:19 [INFO] Mensaje de documento recibido en canal "nuevo.docx": update|aaa|INSERT:160:g-
+12/08/2025 - 19:41:19 [INFO] Contenido del documento 'nuevo.docx' actualizado: INSERT:160:g-
+12/08/2025 - 19:41:19 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 19:41:22 [INFO] Recibidos 93 bytes: 
+12/08/2025 - 19:41:22 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("update|aaa|INSERT:160:g-"))]))
+12/08/2025 - 19:41:22 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: update|aaa|INSERT:160:g-
+12/08/2025 - 19:41:22 [INFO] Mensaje de documento recibido en canal "nuevo.docx": update|aaa|INSERT:160:g-
+12/08/2025 - 19:41:22 [INFO] Contenido del documento 'nuevo.docx' actualizado: INSERT:160:g-
+12/08/2025 - 19:41:22 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 19:41:25 [INFO] Recibidos 93 bytes: 
+12/08/2025 - 19:41:25 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("update|aaa|INSERT:160:g-"))]))
+12/08/2025 - 19:41:25 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: update|aaa|INSERT:160:g-
+12/08/2025 - 19:41:25 [INFO] Mensaje de documento recibido en canal "nuevo.docx": update|aaa|INSERT:160:g-
+12/08/2025 - 19:41:25 [INFO] Contenido del documento 'nuevo.docx' actualizado: INSERT:160:g-
+12/08/2025 - 19:41:25 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 19:41:25 [INFO] Recibidos 93 bytes: 
+12/08/2025 - 19:41:25 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("update|aaa|INSERT:160:g-"))]))
+12/08/2025 - 19:41:25 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: update|aaa|INSERT:160:g-
+12/08/2025 - 19:41:25 [INFO] Mensaje de documento recibido en canal "nuevo.docx": update|aaa|INSERT:160:g-
+12/08/2025 - 19:41:25 [INFO] Contenido del documento 'nuevo.docx' actualizado: INSERT:160:g-
+12/08/2025 - 19:41:25 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 19:42:08 [INFO] Recibidos 93 bytes: 
+12/08/2025 - 19:42:08 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("update|aaa|INSERT:164:h-"))]))
+12/08/2025 - 19:42:08 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: update|aaa|INSERT:164:h-
+12/08/2025 - 19:42:08 [INFO] Mensaje de documento recibido en canal "nuevo.docx": update|aaa|INSERT:164:h-
+12/08/2025 - 19:42:11 [INFO] Contenido del documento 'nuevo.docx' actualizado: INSERT:164:h-
+12/08/2025 - 19:42:11 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 19:42:11 [INFO] Recibidos 96 bytes: 
+12/08/2025 - 19:42:11 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("update|melina|INSERT:160:g-"))]))
+12/08/2025 - 19:42:11 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: update|melina|INSERT:160:g-
+12/08/2025 - 19:42:11 [INFO] Mensaje de documento recibido en canal "nuevo.docx": update|melina|INSERT:160:g-
+12/08/2025 - 19:42:11 [INFO] Contenido del documento 'nuevo.docx' actualizado: INSERT:160:g-
+12/08/2025 - 19:42:11 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 19:43:10 [INFO] Recibidos 80 bytes: 
+12/08/2025 - 19:43:10 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("exit|melina"))]))
+12/08/2025 - 19:43:10 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: exit|melina
+12/08/2025 - 19:43:10 [INFO] Mensaje de documento recibido en canal "nuevo.docx": exit|melina
+12/08/2025 - 19:43:10 [INFO] Usuario 'melina' salio del documento 'nuevo.docx'
+12/08/2025 - 19:43:10 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 19:43:10 [INFO] Recibidos 94 bytes: 
+12/08/2025 - 19:43:10 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("active_document_users|aaa"))]))
+12/08/2025 - 19:43:10 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: active_document_users|aaa
+12/08/2025 - 19:43:10 [INFO] Mensaje de documento recibido en canal "nuevo.docx": active_document_users|aaa
+12/08/2025 - 19:43:10 [WARN] Tipo de mensaje no reconocido: active_document_users|aaa
+12/08/2025 - 19:43:10 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 19:43:20 [INFO] Recibidos 76 bytes: 
+12/08/2025 - 19:43:20 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("exit|aaa"))]))
+12/08/2025 - 19:43:20 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: exit|aaa
+12/08/2025 - 19:43:20 [INFO] Mensaje de documento recibido en canal "nuevo.docx": exit|aaa
+12/08/2025 - 19:43:20 [INFO] Usuario 'aaa' salio del documento 'nuevo.docx'
+12/08/2025 - 19:43:20 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 19:43:20 [INFO] Recibidos 91 bytes: 
+12/08/2025 - 19:43:20 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("active_document_users|"))]))
+12/08/2025 - 19:43:20 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: active_document_users|
+12/08/2025 - 19:43:20 [INFO] Mensaje de documento recibido en canal "nuevo.docx": active_document_users|
+12/08/2025 - 19:43:20 [WARN] Tipo de mensaje no reconocido: active_document_users|
+12/08/2025 - 19:43:20 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:00:19 [INFO] Iniciando thread de PUB/SUB
+12/08/2025 - 20:00:19 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:00:19 [INFO] Recibidos 71 bytes: 
+12/08/2025 - 20:00:19 [INFO] Respuesta recibida: Array(Some([BulkString(Some("subscribe")), BulkString(Some("nuevo.docx")), BulkString(Some("1"))]))
+12/08/2025 - 20:00:19 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:00:19 [INFO] Recibidos 76 bytes: 
+12/08/2025 - 20:00:19 [INFO] Respuesta recibida: Array(Some([BulkString(Some("subscribe")), BulkString(Some("control_channel")), BulkString(Some("2"))]))
+12/08/2025 - 20:00:19 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:00:41 [INFO] Recibidos 93 bytes: 
+12/08/2025 - 20:00:41 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("login|melina|123456"))]))
+12/08/2025 - 20:00:41 [INFO] [MENSAJE DE CANAL DE CONTROL] login|melina|123456
+12/08/2025 - 20:00:41 [INFO] Login exitoso de usuario: melina
+12/08/2025 - 20:00:41 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:00:41 [INFO] Recibidos 97 bytes: 
+12/08/2025 - 20:00:41 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("successful_login|melina"))]))
+12/08/2025 - 20:00:41 [INFO] [MENSAJE DE CANAL DE CONTROL] successful_login|melina
+12/08/2025 - 20:00:41 [WARN] Tipo de mensaje de control no reconocido: successful_login|melina
+12/08/2025 - 20:00:41 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:00:41 [INFO] Recibidos 93 bytes: 
+12/08/2025 - 20:00:41 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("login|melina|123456"))]))
+12/08/2025 - 20:00:41 [INFO] [MENSAJE DE CANAL DE CONTROL] login|melina|123456
+12/08/2025 - 20:00:41 [INFO] Login exitoso de usuario: melina
+12/08/2025 - 20:00:41 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:00:41 [INFO] Recibidos 97 bytes: 
+12/08/2025 - 20:00:41 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("successful_login|melina"))]))
+12/08/2025 - 20:00:41 [INFO] [MENSAJE DE CANAL DE CONTROL] successful_login|melina
+12/08/2025 - 20:00:41 [WARN] Tipo de mensaje de control no reconocido: successful_login|melina
+12/08/2025 - 20:00:41 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:00:42 [INFO] Recibidos 88 bytes: 
+12/08/2025 - 20:00:42 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("list_documents"))]))
+12/08/2025 - 20:00:42 [INFO] [MENSAJE DE CANAL DE CONTROL] list_documents
+12/08/2025 - 20:00:42 [INFO] Documentos presentes: nuevo.docx
+12/08/2025 - 20:00:42 [INFO] Enviando los documentos activos.
+12/08/2025 - 20:00:42 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:00:42 [INFO] Recibidos 104 bytes: 
+12/08/2025 - 20:00:42 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("available_documents|nuevo.docx"))]))
+12/08/2025 - 20:00:42 [INFO] [MENSAJE DE CANAL DE CONTROL] available_documents|nuevo.docx
+12/08/2025 - 20:00:42 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:00:50 [INFO] Recibidos 87 bytes: 
+12/08/2025 - 20:00:50 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("login|aaa|aaa"))]))
+12/08/2025 - 20:00:50 [INFO] [MENSAJE DE CANAL DE CONTROL] login|aaa|aaa
+12/08/2025 - 20:00:50 [INFO] Login exitoso de usuario: aaa
+12/08/2025 - 20:00:50 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:00:50 [INFO] Recibidos 94 bytes: 
+12/08/2025 - 20:00:50 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("successful_login|aaa"))]))
+12/08/2025 - 20:00:50 [INFO] [MENSAJE DE CANAL DE CONTROL] successful_login|aaa
+12/08/2025 - 20:00:50 [WARN] Tipo de mensaje de control no reconocido: successful_login|aaa
+12/08/2025 - 20:00:50 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:00:50 [INFO] Recibidos 88 bytes: 
+12/08/2025 - 20:00:50 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("list_documents"))]))
+12/08/2025 - 20:00:50 [INFO] [MENSAJE DE CANAL DE CONTROL] list_documents
+12/08/2025 - 20:00:50 [INFO] Documentos presentes: nuevo.docx
+12/08/2025 - 20:00:50 [INFO] Enviando los documentos activos.
+12/08/2025 - 20:00:50 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:00:50 [INFO] Recibidos 104 bytes: 
+12/08/2025 - 20:00:50 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("available_documents|nuevo.docx"))]))
+12/08/2025 - 20:00:50 [INFO] [MENSAJE DE CANAL DE CONTROL] available_documents|nuevo.docx
+12/08/2025 - 20:00:50 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:00:56 [INFO] Recibidos 76 bytes: 
+12/08/2025 - 20:00:56 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("join|aaa"))]))
+12/08/2025 - 20:00:56 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: join|aaa
+12/08/2025 - 20:00:56 [INFO] Mensaje de documento recibido en canal "nuevo.docx": join|aaa
+12/08/2025 - 20:00:56 [INFO] Usuario 'aaa' quiere unirse al documento 'nuevo.docx'
+12/08/2025 - 20:00:56 [INFO] Usuario 'aaa' agregado al documento 'nuevo.docx'
+12/08/2025 - 20:00:56 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:00:56 [INFO] Recibidos 273 bytes: 
+12/08/2025 - 20:00:56 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("accept_join|aaa|TEXTO\\:TEXTO\\:HOLA\\:COMOESTAS?\\nHOLA\\:COMOESTAS?TODOBIENAQUÍTIENESUNALISTADECINCOFRUTAS\\:\\n\\n\\n1.MANZANA\\n\\n\\n2.PLÁTAN\\nO\\n\\n3.NARANJA\\n4.FRESA\\n5.UVAS\\nHOLATODOBIENr\\nrgergreggregggggh"))]))
+12/08/2025 - 20:00:56 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: accept_join|aaa|TEXTO\:TEXTO\:HOLA\:COMOESTAS?\nHOLA\:COMOESTAS?TODOBIENAQUÍTIENESUNALISTADECINCOFRUTAS\:\n\n\n1.MANZANA\n\n\n2.PLÁTAN\nO\n\n3.NARANJA\n4.FRESA\n5.UVAS\nHOLATODOBIENr\nrgergreggregggggh
+12/08/2025 - 20:00:56 [INFO] Mensaje de documento recibido en canal "nuevo.docx": accept_join|aaa|TEXTO\:TEXTO\:HOLA\:COMOESTAS?\nHOLA\:COMOESTAS?TODOBIENAQUÍTIENESUNALISTADECINCOFRUTAS\:\n\n\n1.MANZANA\n\n\n2.PLÁTAN\nO\n\n3.NARANJA\n4.FRESA\n5.UVAS\nHOLATODOBIENr\nrgergreggregggggh
+12/08/2025 - 20:00:56 [WARN] Tipo de mensaje no reconocido: accept_join|aaa|TEXTO\:TEXTO\:HOLA\:COMOESTAS?\nHOLA\:COMOESTAS?TODOBIENAQUÍTIENESUNALISTADECINCOFRUTAS\:\n\n\n1.MANZANA\n\n\n2.PLÁTAN\nO\n\n3.NARANJA\n4.FRESA\n5.UVAS\nHOLATODOBIENr\nrgergreggregggggh
+12/08/2025 - 20:00:56 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:00:57 [INFO] Recibidos 80 bytes: 
+12/08/2025 - 20:00:57 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("join|melina"))]))
+12/08/2025 - 20:00:57 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: join|melina
+12/08/2025 - 20:00:57 [INFO] Mensaje de documento recibido en canal "nuevo.docx": join|melina
+12/08/2025 - 20:00:57 [INFO] Usuario 'melina' quiere unirse al documento 'nuevo.docx'
+12/08/2025 - 20:00:57 [INFO] Usuario 'melina' agregado al documento 'nuevo.docx'
+12/08/2025 - 20:00:57 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:00:57 [INFO] Recibidos 280 bytes: 
+12/08/2025 - 20:00:57 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("accept_join|aaa,melina|TEXTO\\:TEXTO\\:HOLA\\:COMOESTAS?\\nHOLA\\:COMOESTAS?TODOBIENAQUÍTIENESUNALISTADECINCOFRUTAS\\:\\n\\n\\n1.MANZANA\\n\\n\\n2.PLÁTAN\\nO\\n\\n3.NARANJA\\n4.FRESA\\n5.UVAS\\nHOLATODOBIENr\\nrgergreggregggggh"))]))
+12/08/2025 - 20:00:57 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: accept_join|aaa,melina|TEXTO\:TEXTO\:HOLA\:COMOESTAS?\nHOLA\:COMOESTAS?TODOBIENAQUÍTIENESUNALISTADECINCOFRUTAS\:\n\n\n1.MANZANA\n\n\n2.PLÁTAN\nO\n\n3.NARANJA\n4.FRESA\n5.UVAS\nHOLATODOBIENr\nrgergreggregggggh
+12/08/2025 - 20:00:57 [INFO] Mensaje de documento recibido en canal "nuevo.docx": accept_join|aaa,melina|TEXTO\:TEXTO\:HOLA\:COMOESTAS?\nHOLA\:COMOESTAS?TODOBIENAQUÍTIENESUNALISTADECINCOFRUTAS\:\n\n\n1.MANZANA\n\n\n2.PLÁTAN\nO\n\n3.NARANJA\n4.FRESA\n5.UVAS\nHOLATODOBIENr\nrgergreggregggggh
+12/08/2025 - 20:00:57 [WARN] Tipo de mensaje no reconocido: accept_join|aaa,melina|TEXTO\:TEXTO\:HOLA\:COMOESTAS?\nHOLA\:COMOESTAS?TODOBIENAQUÍTIENESUNALISTADECINCOFRUTAS\:\n\n\n1.MANZANA\n\n\n2.PLÁTAN\nO\n\n3.NARANJA\n4.FRESA\n5.UVAS\nHOLATODOBIENr\nrgergreggregggggh
+12/08/2025 - 20:00:57 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:01:00 [INFO] Recibidos 97 bytes: 
+12/08/2025 - 20:01:00 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("update|melina|INSERT:166:\\n-"))]))
+12/08/2025 - 20:01:00 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: update|melina|INSERT:166:\n-
+12/08/2025 - 20:01:00 [INFO] Mensaje de documento recibido en canal "nuevo.docx": update|melina|INSERT:166:\n-
+12/08/2025 - 20:01:00 [INFO] Contenido del documento 'nuevo.docx' actualizado: INSERT:166:\n-
+12/08/2025 - 20:01:00 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:01:01 [INFO] Recibidos 96 bytes: 
+12/08/2025 - 20:01:01 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("update|melina|INSERT:167:k-"))]))
+12/08/2025 - 20:01:01 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: update|melina|INSERT:167:k-
+12/08/2025 - 20:01:01 [INFO] Mensaje de documento recibido en canal "nuevo.docx": update|melina|INSERT:167:k-
+12/08/2025 - 20:01:01 [INFO] Contenido del documento 'nuevo.docx' actualizado: INSERT:167:k-
+12/08/2025 - 20:01:01 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:01:02 [INFO] Recibidos 96 bytes: 
+12/08/2025 - 20:01:02 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("update|melina|INSERT:167:k-"))]))
+12/08/2025 - 20:01:02 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: update|melina|INSERT:167:k-
+12/08/2025 - 20:01:02 [INFO] Mensaje de documento recibido en canal "nuevo.docx": update|melina|INSERT:167:k-
+12/08/2025 - 20:01:02 [INFO] Contenido del documento 'nuevo.docx' actualizado: INSERT:167:k-
+12/08/2025 - 20:01:02 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:01:02 [INFO] Recibidos 96 bytes: 
+12/08/2025 - 20:01:02 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("update|melina|INSERT:167:k-"))]))
+12/08/2025 - 20:01:02 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: update|melina|INSERT:167:k-
+12/08/2025 - 20:01:02 [INFO] Mensaje de documento recibido en canal "nuevo.docx": update|melina|INSERT:167:k-
+12/08/2025 - 20:01:02 [INFO] Contenido del documento 'nuevo.docx' actualizado: INSERT:167:k-
+12/08/2025 - 20:01:02 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:01:02 [INFO] Recibidos 96 bytes: 
+12/08/2025 - 20:01:02 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("update|melina|INSERT:167:k-"))]))
+12/08/2025 - 20:01:02 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: update|melina|INSERT:167:k-
+12/08/2025 - 20:01:02 [INFO] Mensaje de documento recibido en canal "nuevo.docx": update|melina|INSERT:167:k-
+12/08/2025 - 20:01:02 [INFO] Contenido del documento 'nuevo.docx' actualizado: INSERT:167:k-
+12/08/2025 - 20:01:02 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:01:02 [INFO] Recibidos 96 bytes: 
+12/08/2025 - 20:01:02 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("update|melina|INSERT:167:k-"))]))
+12/08/2025 - 20:01:02 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: update|melina|INSERT:167:k-
+12/08/2025 - 20:01:02 [INFO] Mensaje de documento recibido en canal "nuevo.docx": update|melina|INSERT:167:k-
+12/08/2025 - 20:01:02 [INFO] Contenido del documento 'nuevo.docx' actualizado: INSERT:167:k-
+12/08/2025 - 20:01:02 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:01:09 [INFO] Recibidos 97 bytes: 
+12/08/2025 - 20:01:09 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("update|melina|INSERT:166:\\n-"))]))
+12/08/2025 - 20:01:09 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: update|melina|INSERT:166:\n-
+12/08/2025 - 20:01:09 [INFO] Mensaje de documento recibido en canal "nuevo.docx": update|melina|INSERT:166:\n-
+12/08/2025 - 20:01:09 [INFO] Contenido del documento 'nuevo.docx' actualizado: INSERT:166:\n-
+12/08/2025 - 20:01:09 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:01:55 [INFO] Recibidos 111 bytes: 
+12/08/2025 - 20:01:55 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("update|ai_microservice|INSERT:166:Mercurio"))]))
+12/08/2025 - 20:01:55 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: update|ai_microservice|INSERT:166:Mercurio
+12/08/2025 - 20:01:55 [INFO] Mensaje de documento recibido en canal "nuevo.docx": update|ai_microservice|INSERT:166:Mercurio
+12/08/2025 - 20:01:55 [INFO] Contenido del documento 'nuevo.docx' actualizado: INSERT:166:Mercurio
+12/08/2025 - 20:01:55 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:02:30 [INFO] Recibidos 109 bytes: 
+12/08/2025 - 20:02:30 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("update|ai_microservice|INSERT:181:Tierra"))]))
+12/08/2025 - 20:02:30 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: update|ai_microservice|INSERT:181:Tierra
+12/08/2025 - 20:02:30 [INFO] Mensaje de documento recibido en canal "nuevo.docx": update|ai_microservice|INSERT:181:Tierra
+12/08/2025 - 20:02:30 [INFO] Contenido del documento 'nuevo.docx' actualizado: INSERT:181:Tierra
+12/08/2025 - 20:02:30 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:02:32 [INFO] Recibidos 108 bytes: 
+12/08/2025 - 20:02:32 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("update|ai_microservice|INSERT:181:Marte"))]))
+12/08/2025 - 20:02:32 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: update|ai_microservice|INSERT:181:Marte
+12/08/2025 - 20:02:32 [INFO] Mensaje de documento recibido en canal "nuevo.docx": update|ai_microservice|INSERT:181:Marte
+12/08/2025 - 20:02:32 [INFO] Contenido del documento 'nuevo.docx' actualizado: INSERT:181:Marte
+12/08/2025 - 20:02:32 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:05:27 [INFO] Recibidos 109 bytes: 
+12/08/2025 - 20:05:27 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("update|ai_microservice|INSERT:181:Tierra"))]))
+12/08/2025 - 20:05:27 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: update|ai_microservice|INSERT:181:Tierra
+12/08/2025 - 20:05:27 [INFO] Mensaje de documento recibido en canal "nuevo.docx": update|ai_microservice|INSERT:181:Tierra
+12/08/2025 - 20:05:27 [INFO] Contenido del documento 'nuevo.docx' actualizado: INSERT:181:Tierra
+12/08/2025 - 20:05:27 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:05:45 [INFO] Recibidos 303 bytes: 
+12/08/2025 - 20:05:45 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("update|ai_microservice|INSERT:167:Aquí tienes una lista de 20 frutas\\:\\n\\nManzana, plátano, naranja, fresa, uva, piña, mango, pera, kiwi, sandía, melón, cereza, limón, lima, mandarina, aguacate, durazno, ciruela, granada, coco."))]))
+12/08/2025 - 20:05:45 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: update|ai_microservice|INSERT:167:Aquí tienes una lista de 20 frutas\:\n\nManzana, plátano, naranja, fresa, uva, piña, mango, pera, kiwi, sandía, melón, cereza, limón, lima, mandarina, aguacate, durazno, ciruela, granada, coco.
+12/08/2025 - 20:05:45 [INFO] Mensaje de documento recibido en canal "nuevo.docx": update|ai_microservice|INSERT:167:Aquí tienes una lista de 20 frutas\:\n\nManzana, plátano, naranja, fresa, uva, piña, mango, pera, kiwi, sandía, melón, cereza, limón, lima, mandarina, aguacate, durazno, ciruela, granada, coco.
+12/08/2025 - 20:05:45 [INFO] Contenido del documento 'nuevo.docx' actualizado: INSERT:167:Aquí tienes una lista de 20 frutas\:\n\nManzana, plátano, naranja, fresa, uva, piña, mango, pera, kiwi, sandía, melón, cereza, limón, lima, mandarina, aguacate, durazno, ciruela, granada, coco.
+12/08/2025 - 20:05:45 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:05:47 [INFO] Recibidos 141 bytes: 
+12/08/2025 - 20:05:47 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("update|ai_microservice|INSERT:181:Claro, aquí tienes uno\\:\\n\\n**Marte**"))]))
+12/08/2025 - 20:05:47 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: update|ai_microservice|INSERT:181:Claro, aquí tienes uno\:\n\n**Marte**
+12/08/2025 - 20:05:47 [INFO] Mensaje de documento recibido en canal "nuevo.docx": update|ai_microservice|INSERT:181:Claro, aquí tienes uno\:\n\n**Marte**
+12/08/2025 - 20:05:47 [INFO] Contenido del documento 'nuevo.docx' actualizado: INSERT:181:Claro, aquí tienes uno\:\n\n**Marte**
+12/08/2025 - 20:05:47 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:06:11 [INFO] Recibidos 93 bytes: 
+12/08/2025 - 20:06:11 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("update|aaa|DELETE:0:422-"))]))
+12/08/2025 - 20:06:11 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: update|aaa|DELETE:0:422-
+12/08/2025 - 20:06:11 [INFO] Mensaje de documento recibido en canal "nuevo.docx": update|aaa|DELETE:0:422-
+12/08/2025 - 20:06:11 [INFO] Contenido del documento 'nuevo.docx' actualizado: DELETE:0:422-
+12/08/2025 - 20:06:11 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:06:21 [INFO] Recibidos 376 bytes: 
+12/08/2025 - 20:06:21 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("update|ai_microservice|INSERT:0:Aquí tienes una lista de 20 frutas\\:\\n\\n1. Manzana\\n2. Plátano\\n3. Naranja\\n4. Fresa\\n5. Uva\\n6. Pera\\n7. Melocotón\\n8. Sandía\\n9. Melón\\n10. Piña\\n11. Kiwi\\n12. Mango\\n13. Cereza\\n14. Limón\\n15. Granada\\n16. Aguacate\\n17. Frambuesa\\n18. Mora\\n19. Mandarina\\n20. Coco"))]))
+12/08/2025 - 20:06:21 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: update|ai_microservice|INSERT:0:Aquí tienes una lista de 20 frutas\:\n\n1. Manzana\n2. Plátano\n3. Naranja\n4. Fresa\n5. Uva\n6. Pera\n7. Melocotón\n8. Sandía\n9. Melón\n10. Piña\n11. Kiwi\n12. Mango\n13. Cereza\n14. Limón\n15. Granada\n16. Aguacate\n17. Frambuesa\n18. Mora\n19. Mandarina\n20. Coco
+12/08/2025 - 20:06:21 [INFO] Mensaje de documento recibido en canal "nuevo.docx": update|ai_microservice|INSERT:0:Aquí tienes una lista de 20 frutas\:\n\n1. Manzana\n2. Plátano\n3. Naranja\n4. Fresa\n5. Uva\n6. Pera\n7. Melocotón\n8. Sandía\n9. Melón\n10. Piña\n11. Kiwi\n12. Mango\n13. Cereza\n14. Limón\n15. Granada\n16. Aguacate\n17. Frambuesa\n18. Mora\n19. Mandarina\n20. Coco
+12/08/2025 - 20:06:21 [INFO] Contenido del documento 'nuevo.docx' actualizado: INSERT:0:Aquí tienes una lista de 20 frutas\:\n\n1. Manzana\n2. Plátano\n3. Naranja\n4. Fresa\n5. Uva\n6. Pera\n7. Melocotón\n8. Sandía\n9. Melón\n10. Piña\n11. Kiwi\n12. Mango\n13. Cereza\n14. Limón\n15. Granada\n16. Aguacate\n17. Frambuesa\n18. Mora\n19. Mandarina\n20. Coco
+12/08/2025 - 20:06:21 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:06:22 [INFO] Recibidos 108 bytes: 
+12/08/2025 - 20:06:22 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("update|ai_microservice|INSERT:0:España"))]))
+12/08/2025 - 20:06:22 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: update|ai_microservice|INSERT:0:España
+12/08/2025 - 20:06:22 [INFO] Mensaje de documento recibido en canal "nuevo.docx": update|ai_microservice|INSERT:0:España
+12/08/2025 - 20:06:22 [INFO] Contenido del documento 'nuevo.docx' actualizado: INSERT:0:España
+12/08/2025 - 20:06:22 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:06:41 [INFO] Recibidos 96 bytes: 
+12/08/2025 - 20:06:41 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("update|melina|DELETE:0:251-"))]))
+12/08/2025 - 20:06:41 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: update|melina|DELETE:0:251-
+12/08/2025 - 20:06:41 [INFO] Mensaje de documento recibido en canal "nuevo.docx": update|melina|DELETE:0:251-
+12/08/2025 - 20:06:41 [INFO] Contenido del documento 'nuevo.docx' actualizado: DELETE:0:251-
+12/08/2025 - 20:06:41 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:06:54 [INFO] Recibidos 493 bytes: 
+12/08/2025 - 20:06:54 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("update|ai_microservice|INSERT:0:Aquí tienes una lista de 40 frutas\\:\\n\\nManzana, Plátano, Naranja, Uva, Fresa, Pera, Kiwi, Mango, Piña, Sandía, Melón, Limón, Mandarina, Cereza, Melocotón, Ciruela, Albaricoque, Granada, Higo, Frambuesa, Arándano, Mora, Pomelo, Papaya, Guayaba, Maracuyá, Lichí, Carambola, Pitahaya, Rambután, Chirimoya, Caqui, Níspero, Dátil, Coco, Lima, Nectarina, Mamey, Guanábana, Aguacate."))]))
+12/08/2025 - 20:06:54 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: update|ai_microservice|INSERT:0:Aquí tienes una lista de 40 frutas\:\n\nManzana, Plátano, Naranja, Uva, Fresa, Pera, Kiwi, Mango, Piña, Sandía, Melón, Limón, Mandarina, Cereza, Melocotón, Ciruela, Albaricoque, Granada, Higo, Frambuesa, Arándano, Mora, Pomelo, Papaya, Guayaba, Maracuyá, Lichí, Carambola, Pitahaya, Rambután, Chirimoya, Caqui, Níspero, Dátil, Coco, Lima, Nectarina, Mamey, Guanábana, Aguacate.
+12/08/2025 - 20:06:54 [INFO] Mensaje de documento recibido en canal "nuevo.docx": update|ai_microservice|INSERT:0:Aquí tienes una lista de 40 frutas\:\n\nManzana, Plátano, Naranja, Uva, Fresa, Pera, Kiwi, Mango, Piña, Sandía, Melón, Limón, Mandarina, Cereza, Melocotón, Ciruela, Albaricoque, Granada, Higo, Frambuesa, Arándano, Mora, Pomelo, Papaya, Guayaba, Maracuyá, Lichí, Carambola, Pitahaya, Rambután, Chirimoya, Caqui, Níspero, Dátil, Coco, Lima, Nectarina, Mamey, Guanábana, Aguacate.
+12/08/2025 - 20:06:54 [INFO] Contenido del documento 'nuevo.docx' actualizado: INSERT:0:Aquí tienes una lista de 40 frutas\:\n\nManzana, Plátano, Naranja, Uva, Fresa, Pera, Kiwi, Mango, Piña, Sandía, Melón, Limón, Mandarina, Cereza, Melocotón, Ciruela, Albaricoque, Granada, Higo, Frambuesa, Arándano, Mora, Pomelo, Papaya, Guayaba, Maracuyá, Lichí, Carambola, Pitahaya, Rambután, Chirimoya, Caqui, Níspero, Dátil, Coco, Lima, Nectarina, Mamey, Guanábana, Aguacate.
+12/08/2025 - 20:06:54 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:06:56 [INFO] Recibidos 130 bytes: 
+12/08/2025 - 20:06:56 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("update|ai_microservice|INSERT:0:Aquí tienes uno\\:\\n\\nEspaña"))]))
+12/08/2025 - 20:06:56 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: update|ai_microservice|INSERT:0:Aquí tienes uno\:\n\nEspaña
+12/08/2025 - 20:06:56 [INFO] Mensaje de documento recibido en canal "nuevo.docx": update|ai_microservice|INSERT:0:Aquí tienes uno\:\n\nEspaña
+12/08/2025 - 20:06:56 [INFO] Contenido del documento 'nuevo.docx' actualizado: INSERT:0:Aquí tienes uno\:\n\nEspaña
+12/08/2025 - 20:06:56 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:19:38 [INFO] Recibidos 94 bytes: 
+12/08/2025 - 20:19:38 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("update|aaa|INSERT:398:\\n-"))]))
+12/08/2025 - 20:19:38 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: update|aaa|INSERT:398:\n-
+12/08/2025 - 20:19:38 [INFO] Mensaje de documento recibido en canal "nuevo.docx": update|aaa|INSERT:398:\n-
+12/08/2025 - 20:20:41 [INFO] Contenido del documento 'nuevo.docx' actualizado: INSERT:398:\n-
+12/08/2025 - 20:20:41 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:20:41 [INFO] Recibidos 80 bytes: 
+12/08/2025 - 20:20:41 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("exit|melina"))]))
+12/08/2025 - 20:20:41 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: exit|melina
+12/08/2025 - 20:20:41 [INFO] Mensaje de documento recibido en canal "nuevo.docx": exit|melina
+12/08/2025 - 20:20:41 [INFO] Usuario 'melina' salio del documento 'nuevo.docx'
+12/08/2025 - 20:20:41 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:20:41 [INFO] Recibidos 80 bytes: 
+12/08/2025 - 20:20:41 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("join|melina"))]))
+12/08/2025 - 20:20:41 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: join|melina
+12/08/2025 - 20:20:41 [INFO] Mensaje de documento recibido en canal "nuevo.docx": join|melina
+12/08/2025 - 20:20:41 [INFO] Usuario 'melina' quiere unirse al documento 'nuevo.docx'
+12/08/2025 - 20:20:41 [INFO] Usuario 'melina' agregado al documento 'nuevo.docx'
+12/08/2025 - 20:20:41 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:20:41 [INFO] Recibidos 76 bytes: 
+12/08/2025 - 20:20:41 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("exit|aaa"))]))
+12/08/2025 - 20:20:41 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: exit|aaa
+12/08/2025 - 20:20:41 [INFO] Mensaje de documento recibido en canal "nuevo.docx": exit|aaa
+12/08/2025 - 20:20:41 [INFO] Usuario 'aaa' salio del documento 'nuevo.docx'
+12/08/2025 - 20:20:41 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:20:41 [INFO] Recibidos 94 bytes: 
+12/08/2025 - 20:20:41 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("active_document_users|aaa"))]))
+12/08/2025 - 20:20:41 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: active_document_users|aaa
+12/08/2025 - 20:20:41 [INFO] Mensaje de documento recibido en canal "nuevo.docx": active_document_users|aaa
+12/08/2025 - 20:20:41 [WARN] Tipo de mensaje no reconocido: active_document_users|aaa
+12/08/2025 - 20:20:41 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:20:41 [INFO] Recibidos 515 bytes: 
+12/08/2025 - 20:20:41 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("accept_join|aaa,melina|Aquí tienes uno\\:\\n\\nEspañaAquí tienes una lista de 40 frutas\\:\\n\\nManzana, Plátano, Naranja, Uva, Fresa, Pera, Kiwi, Mango, Piña, Sandía, Melón, Limón, Mandarina, Cereza, Melocotón, Ciruela, Albaricoque, Granada, Higo, Frambuesa, Arándano, Mora, Pomelo, Papaya, Guayaba, Maracuyá, Lichí, Carambola, Pitahaya, Rambután, Chirimoya, Caqui, Níspero, Dátil, Coco, Lima, Nectarina, Mamey, Guanábana, Aguacate.\\n"))]))
+12/08/2025 - 20:20:41 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: accept_join|aaa,melina|Aquí tienes uno\:\n\nEspañaAquí tienes una lista de 40 frutas\:\n\nManzana, Plátano, Naranja, Uva, Fresa, Pera, Kiwi, Mango, Piña, Sandía, Melón, Limón, Mandarina, Cereza, Melocotón, Ciruela, Albaricoque, Granada, Higo, Frambuesa, Arándano, Mora, Pomelo, Papaya, Guayaba, Maracuyá, Lichí, Carambola, Pitahaya, Rambután, Chirimoya, Caqui, Níspero, Dátil, Coco, Lima, Nectarina, Mamey, Guanábana, Aguacate.\n
+12/08/2025 - 20:20:41 [INFO] Mensaje de documento recibido en canal "nuevo.docx": accept_join|aaa,melina|Aquí tienes uno\:\n\nEspañaAquí tienes una lista de 40 frutas\:\n\nManzana, Plátano, Naranja, Uva, Fresa, Pera, Kiwi, Mango, Piña, Sandía, Melón, Limón, Mandarina, Cereza, Melocotón, Ciruela, Albaricoque, Granada, Higo, Frambuesa, Arándano, Mora, Pomelo, Papaya, Guayaba, Maracuyá, Lichí, Carambola, Pitahaya, Rambután, Chirimoya, Caqui, Níspero, Dátil, Coco, Lima, Nectarina, Mamey, Guanábana, Aguacate.\n
+12/08/2025 - 20:20:41 [WARN] Tipo de mensaje no reconocido: accept_join|aaa,melina|Aquí tienes uno\:\n\nEspañaAquí tienes una lista de 40 frutas\:\n\nManzana, Plátano, Naranja, Uva, Fresa, Pera, Kiwi, Mango, Piña, Sandía, Melón, Limón, Mandarina, Cereza, Melocotón, Ciruela, Albaricoque, Granada, Higo, Frambuesa, Arándano, Mora, Pomelo, Papaya, Guayaba, Maracuyá, Lichí, Carambola, Pitahaya, Rambután, Chirimoya, Caqui, Níspero, Dátil, Coco, Lima, Nectarina, Mamey, Guanábana, Aguacate.\n
+12/08/2025 - 20:20:41 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:20:41 [INFO] Recibidos 97 bytes: 
+12/08/2025 - 20:20:41 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("active_document_users|melina"))]))
+12/08/2025 - 20:20:41 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: active_document_users|melina
+12/08/2025 - 20:20:41 [INFO] Mensaje de documento recibido en canal "nuevo.docx": active_document_users|melina
+12/08/2025 - 20:20:41 [WARN] Tipo de mensaje no reconocido: active_document_users|melina
+12/08/2025 - 20:20:41 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:20:57 [INFO] Recibidos 97 bytes: 
+12/08/2025 - 20:20:57 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("update|melina|INSERT:398:\\n-"))]))
+12/08/2025 - 20:20:57 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: update|melina|INSERT:398:\n-
+12/08/2025 - 20:20:57 [INFO] Mensaje de documento recibido en canal "nuevo.docx": update|melina|INSERT:398:\n-
+12/08/2025 - 20:20:57 [INFO] Contenido del documento 'nuevo.docx' actualizado: INSERT:398:\n-
+12/08/2025 - 20:20:57 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:20:58 [INFO] Recibidos 96 bytes: 
+12/08/2025 - 20:20:58 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("update|melina|INSERT:400:s-"))]))
+12/08/2025 - 20:20:58 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: update|melina|INSERT:400:s-
+12/08/2025 - 20:20:58 [INFO] Mensaje de documento recibido en canal "nuevo.docx": update|melina|INSERT:400:s-
+12/08/2025 - 20:20:58 [INFO] Contenido del documento 'nuevo.docx' actualizado: INSERT:400:s-
+12/08/2025 - 20:20:58 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:20:58 [INFO] Recibidos 96 bytes: 
+12/08/2025 - 20:20:58 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("update|melina|INSERT:400:s-"))]))
+12/08/2025 - 20:20:58 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: update|melina|INSERT:400:s-
+12/08/2025 - 20:20:58 [INFO] Mensaje de documento recibido en canal "nuevo.docx": update|melina|INSERT:400:s-
+12/08/2025 - 20:20:58 [INFO] Contenido del documento 'nuevo.docx' actualizado: INSERT:400:s-
+12/08/2025 - 20:20:58 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:20:58 [INFO] Recibidos 96 bytes: 
+12/08/2025 - 20:20:58 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("update|melina|INSERT:400:s-"))]))
+12/08/2025 - 20:20:58 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: update|melina|INSERT:400:s-
+12/08/2025 - 20:20:58 [INFO] Mensaje de documento recibido en canal "nuevo.docx": update|melina|INSERT:400:s-
+12/08/2025 - 20:20:58 [INFO] Contenido del documento 'nuevo.docx' actualizado: INSERT:400:s-
+12/08/2025 - 20:20:58 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:21:00 [INFO] Recibidos 97 bytes: 
+12/08/2025 - 20:21:00 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("update|melina|INSERT:403:\\n-"))]))
+12/08/2025 - 20:21:00 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: update|melina|INSERT:403:\n-
+12/08/2025 - 20:21:00 [INFO] Mensaje de documento recibido en canal "nuevo.docx": update|melina|INSERT:403:\n-
+12/08/2025 - 20:21:00 [INFO] Contenido del documento 'nuevo.docx' actualizado: INSERT:403:\n-
+12/08/2025 - 20:21:00 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:21:01 [INFO] Recibidos 96 bytes: 
+12/08/2025 - 20:21:01 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("update|melina|INSERT:404:g-"))]))
+12/08/2025 - 20:21:01 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: update|melina|INSERT:404:g-
+12/08/2025 - 20:21:01 [INFO] Mensaje de documento recibido en canal "nuevo.docx": update|melina|INSERT:404:g-
+12/08/2025 - 20:21:01 [INFO] Contenido del documento 'nuevo.docx' actualizado: INSERT:404:g-
+12/08/2025 - 20:21:01 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:21:01 [INFO] Recibidos 96 bytes: 
+12/08/2025 - 20:21:01 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("update|melina|INSERT:405:r-"))]))
+12/08/2025 - 20:21:01 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: update|melina|INSERT:405:r-
+12/08/2025 - 20:21:01 [INFO] Mensaje de documento recibido en canal "nuevo.docx": update|melina|INSERT:405:r-
+12/08/2025 - 20:21:01 [INFO] Contenido del documento 'nuevo.docx' actualizado: INSERT:405:r-
+12/08/2025 - 20:21:01 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:21:01 [INFO] Recibidos 96 bytes: 
+12/08/2025 - 20:21:01 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("update|melina|INSERT:406:e-"))]))
+12/08/2025 - 20:21:01 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: update|melina|INSERT:406:e-
+12/08/2025 - 20:21:01 [INFO] Mensaje de documento recibido en canal "nuevo.docx": update|melina|INSERT:406:e-
+12/08/2025 - 20:21:01 [INFO] Contenido del documento 'nuevo.docx' actualizado: INSERT:406:e-
+12/08/2025 - 20:21:01 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:21:01 [INFO] Recibidos 96 bytes: 
+12/08/2025 - 20:21:01 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("update|melina|INSERT:407:g-"))]))
+12/08/2025 - 20:21:01 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: update|melina|INSERT:407:g-
+12/08/2025 - 20:21:01 [INFO] Mensaje de documento recibido en canal "nuevo.docx": update|melina|INSERT:407:g-
+12/08/2025 - 20:21:01 [INFO] Contenido del documento 'nuevo.docx' actualizado: INSERT:407:g-
+12/08/2025 - 20:21:01 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:21:02 [INFO] Recibidos 96 bytes: 
+12/08/2025 - 20:21:02 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("update|melina|INSERT:408:r-"))]))
+12/08/2025 - 20:21:02 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: update|melina|INSERT:408:r-
+12/08/2025 - 20:21:02 [INFO] Mensaje de documento recibido en canal "nuevo.docx": update|melina|INSERT:408:r-
+12/08/2025 - 20:21:02 [INFO] Contenido del documento 'nuevo.docx' actualizado: INSERT:408:r-
+12/08/2025 - 20:21:02 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:21:02 [INFO] Recibidos 96 bytes: 
+12/08/2025 - 20:21:02 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("update|melina|INSERT:409:e-"))]))
+12/08/2025 - 20:21:02 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: update|melina|INSERT:409:e-
+12/08/2025 - 20:21:02 [INFO] Mensaje de documento recibido en canal "nuevo.docx": update|melina|INSERT:409:e-
+12/08/2025 - 20:21:02 [INFO] Contenido del documento 'nuevo.docx' actualizado: INSERT:409:e-
+12/08/2025 - 20:21:02 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:21:06 [INFO] Recibidos 97 bytes: 
+12/08/2025 - 20:21:06 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("update|melina|INSERT:410:\\n-"))]))
+12/08/2025 - 20:21:06 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: update|melina|INSERT:410:\n-
+12/08/2025 - 20:21:06 [INFO] Mensaje de documento recibido en canal "nuevo.docx": update|melina|INSERT:410:\n-
+12/08/2025 - 20:21:06 [INFO] Contenido del documento 'nuevo.docx' actualizado: INSERT:410:\n-
+12/08/2025 - 20:21:06 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:21:07 [INFO] Recibidos 96 bytes: 
+12/08/2025 - 20:21:07 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("update|melina|INSERT:411:r-"))]))
+12/08/2025 - 20:21:07 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: update|melina|INSERT:411:r-
+12/08/2025 - 20:21:07 [INFO] Mensaje de documento recibido en canal "nuevo.docx": update|melina|INSERT:411:r-
+12/08/2025 - 20:21:07 [INFO] Contenido del documento 'nuevo.docx' actualizado: INSERT:411:r-
+12/08/2025 - 20:21:07 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:21:07 [INFO] Recibidos 96 bytes: 
+12/08/2025 - 20:21:07 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("update|melina|INSERT:412:e-"))]))
+12/08/2025 - 20:21:07 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: update|melina|INSERT:412:e-
+12/08/2025 - 20:21:07 [INFO] Mensaje de documento recibido en canal "nuevo.docx": update|melina|INSERT:412:e-
+12/08/2025 - 20:21:07 [INFO] Contenido del documento 'nuevo.docx' actualizado: INSERT:412:e-
+12/08/2025 - 20:21:07 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:21:07 [INFO] Recibidos 96 bytes: 
+12/08/2025 - 20:21:07 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("update|melina|INSERT:413:g-"))]))
+12/08/2025 - 20:21:07 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: update|melina|INSERT:413:g-
+12/08/2025 - 20:21:07 [INFO] Mensaje de documento recibido en canal "nuevo.docx": update|melina|INSERT:413:g-
+12/08/2025 - 20:21:07 [INFO] Contenido del documento 'nuevo.docx' actualizado: INSERT:413:g-
+12/08/2025 - 20:21:07 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:21:07 [INFO] Recibidos 96 bytes: 
+12/08/2025 - 20:21:07 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("update|melina|INSERT:413:g-"))]))
+12/08/2025 - 20:21:07 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: update|melina|INSERT:413:g-
+12/08/2025 - 20:21:07 [INFO] Mensaje de documento recibido en canal "nuevo.docx": update|melina|INSERT:413:g-
+12/08/2025 - 20:21:07 [INFO] Contenido del documento 'nuevo.docx' actualizado: INSERT:413:g-
+12/08/2025 - 20:21:07 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:21:14 [INFO] Recibidos 97 bytes: 
+12/08/2025 - 20:21:14 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("update|melina|INSERT:415:\\n-"))]))
+12/08/2025 - 20:21:14 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: update|melina|INSERT:415:\n-
+12/08/2025 - 20:21:14 [INFO] Mensaje de documento recibido en canal "nuevo.docx": update|melina|INSERT:415:\n-
+12/08/2025 - 20:21:14 [INFO] Contenido del documento 'nuevo.docx' actualizado: INSERT:415:\n-
+12/08/2025 - 20:21:14 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:21:14 [INFO] Recibidos 96 bytes: 
+12/08/2025 - 20:21:14 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("update|melina|INSERT:416:g-"))]))
+12/08/2025 - 20:21:14 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: update|melina|INSERT:416:g-
+12/08/2025 - 20:21:14 [INFO] Mensaje de documento recibido en canal "nuevo.docx": update|melina|INSERT:416:g-
+12/08/2025 - 20:21:14 [INFO] Contenido del documento 'nuevo.docx' actualizado: INSERT:416:g-
+12/08/2025 - 20:21:14 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:21:15 [INFO] Recibidos 96 bytes: 
+12/08/2025 - 20:21:15 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("update|melina|INSERT:417:r-"))]))
+12/08/2025 - 20:21:15 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: update|melina|INSERT:417:r-
+12/08/2025 - 20:21:15 [INFO] Mensaje de documento recibido en canal "nuevo.docx": update|melina|INSERT:417:r-
+12/08/2025 - 20:21:15 [INFO] Contenido del documento 'nuevo.docx' actualizado: INSERT:417:r-
+12/08/2025 - 20:21:15 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:21:15 [INFO] Recibidos 96 bytes: 
+12/08/2025 - 20:21:15 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("update|melina|INSERT:418:g-"))]))
+12/08/2025 - 20:21:15 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: update|melina|INSERT:418:g-
+12/08/2025 - 20:21:15 [INFO] Mensaje de documento recibido en canal "nuevo.docx": update|melina|INSERT:418:g-
+12/08/2025 - 20:21:15 [INFO] Contenido del documento 'nuevo.docx' actualizado: INSERT:418:g-
+12/08/2025 - 20:21:15 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:21:15 [INFO] Recibidos 96 bytes: 
+12/08/2025 - 20:21:15 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("update|melina|INSERT:419:r-"))]))
+12/08/2025 - 20:21:15 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: update|melina|INSERT:419:r-
+12/08/2025 - 20:21:15 [INFO] Mensaje de documento recibido en canal "nuevo.docx": update|melina|INSERT:419:r-
+12/08/2025 - 20:21:15 [INFO] Contenido del documento 'nuevo.docx' actualizado: INSERT:419:r-
+12/08/2025 - 20:21:15 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:21:15 [INFO] Recibidos 96 bytes: 
+12/08/2025 - 20:21:15 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("update|melina|INSERT:420:e-"))]))
+12/08/2025 - 20:21:15 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: update|melina|INSERT:420:e-
+12/08/2025 - 20:21:15 [INFO] Mensaje de documento recibido en canal "nuevo.docx": update|melina|INSERT:420:e-
+12/08/2025 - 20:21:15 [INFO] Contenido del documento 'nuevo.docx' actualizado: INSERT:420:e-
+12/08/2025 - 20:21:15 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:21:23 [INFO] Recibidos 97 bytes: 
+12/08/2025 - 20:21:23 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("update|melina|INSERT:421:\\n-"))]))
+12/08/2025 - 20:21:23 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: update|melina|INSERT:421:\n-
+12/08/2025 - 20:21:23 [INFO] Mensaje de documento recibido en canal "nuevo.docx": update|melina|INSERT:421:\n-
+12/08/2025 - 20:21:23 [INFO] Contenido del documento 'nuevo.docx' actualizado: INSERT:421:\n-
+12/08/2025 - 20:21:23 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:21:24 [INFO] Recibidos 96 bytes: 
+12/08/2025 - 20:21:24 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("update|melina|INSERT:422:h-"))]))
+12/08/2025 - 20:21:24 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: update|melina|INSERT:422:h-
+12/08/2025 - 20:21:24 [INFO] Mensaje de documento recibido en canal "nuevo.docx": update|melina|INSERT:422:h-
+12/08/2025 - 20:21:24 [INFO] Contenido del documento 'nuevo.docx' actualizado: INSERT:422:h-
+12/08/2025 - 20:21:24 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:21:24 [INFO] Recibidos 96 bytes: 
+12/08/2025 - 20:21:24 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("update|melina|INSERT:423:o-"))]))
+12/08/2025 - 20:21:24 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: update|melina|INSERT:423:o-
+12/08/2025 - 20:21:24 [INFO] Mensaje de documento recibido en canal "nuevo.docx": update|melina|INSERT:423:o-
+12/08/2025 - 20:21:24 [INFO] Contenido del documento 'nuevo.docx' actualizado: INSERT:423:o-
+12/08/2025 - 20:21:24 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:21:24 [INFO] Recibidos 96 bytes: 
+12/08/2025 - 20:21:24 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("update|melina|INSERT:424:l-"))]))
+12/08/2025 - 20:21:24 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: update|melina|INSERT:424:l-
+12/08/2025 - 20:21:24 [INFO] Mensaje de documento recibido en canal "nuevo.docx": update|melina|INSERT:424:l-
+12/08/2025 - 20:21:24 [INFO] Contenido del documento 'nuevo.docx' actualizado: INSERT:424:l-
+12/08/2025 - 20:21:24 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:21:24 [INFO] Recibidos 96 bytes: 
+12/08/2025 - 20:21:24 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("update|melina|INSERT:425:a-"))]))
+12/08/2025 - 20:21:24 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: update|melina|INSERT:425:a-
+12/08/2025 - 20:21:24 [INFO] Mensaje de documento recibido en canal "nuevo.docx": update|melina|INSERT:425:a-
+12/08/2025 - 20:21:24 [INFO] Contenido del documento 'nuevo.docx' actualizado: INSERT:425:a-
+12/08/2025 - 20:21:24 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:21:24 [INFO] Recibidos 96 bytes: 
+12/08/2025 - 20:21:24 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("update|melina|INSERT:426: -"))]))
+12/08/2025 - 20:21:24 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: update|melina|INSERT:426: -
+12/08/2025 - 20:21:24 [INFO] Mensaje de documento recibido en canal "nuevo.docx": update|melina|INSERT:426: -
+12/08/2025 - 20:21:24 [INFO] Contenido del documento 'nuevo.docx' actualizado: INSERT:426: -
+12/08/2025 - 20:21:24 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:21:24 [INFO] Recibidos 96 bytes: 
+12/08/2025 - 20:21:24 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("update|melina|INSERT:427:q-"))]))
+12/08/2025 - 20:21:24 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: update|melina|INSERT:427:q-
+12/08/2025 - 20:21:24 [INFO] Mensaje de documento recibido en canal "nuevo.docx": update|melina|INSERT:427:q-
+12/08/2025 - 20:21:24 [INFO] Contenido del documento 'nuevo.docx' actualizado: INSERT:427:q-
+12/08/2025 - 20:21:24 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:21:24 [INFO] Recibidos 97 bytes: 
+12/08/2025 - 20:21:24 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("update|melina|INSERT:428:ui-"))]))
+12/08/2025 - 20:21:24 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: update|melina|INSERT:428:ui-
+12/08/2025 - 20:21:24 [INFO] Mensaje de documento recibido en canal "nuevo.docx": update|melina|INSERT:428:ui-
+12/08/2025 - 20:21:24 [INFO] Contenido del documento 'nuevo.docx' actualizado: INSERT:428:ui-
+12/08/2025 - 20:21:24 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:21:25 [INFO] Recibidos 96 bytes: 
+12/08/2025 - 20:21:25 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("update|melina|INSERT:430:e-"))]))
+12/08/2025 - 20:21:25 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: update|melina|INSERT:430:e-
+12/08/2025 - 20:21:25 [INFO] Mensaje de documento recibido en canal "nuevo.docx": update|melina|INSERT:430:e-
+12/08/2025 - 20:21:25 [INFO] Contenido del documento 'nuevo.docx' actualizado: INSERT:430:e-
+12/08/2025 - 20:21:25 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:21:25 [INFO] Recibidos 96 bytes: 
+12/08/2025 - 20:21:25 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("update|melina|DELETE:430:1-"))]))
+12/08/2025 - 20:21:25 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: update|melina|DELETE:430:1-
+12/08/2025 - 20:21:25 [INFO] Mensaje de documento recibido en canal "nuevo.docx": update|melina|DELETE:430:1-
+12/08/2025 - 20:21:25 [INFO] Contenido del documento 'nuevo.docx' actualizado: DELETE:430:1-
+12/08/2025 - 20:21:25 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:21:25 [INFO] Recibidos 96 bytes: 
+12/08/2025 - 20:21:25 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("update|melina|DELETE:429:1-"))]))
+12/08/2025 - 20:21:25 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: update|melina|DELETE:429:1-
+12/08/2025 - 20:21:25 [INFO] Mensaje de documento recibido en canal "nuevo.docx": update|melina|DELETE:429:1-
+12/08/2025 - 20:21:25 [INFO] Contenido del documento 'nuevo.docx' actualizado: DELETE:429:1-
+12/08/2025 - 20:21:25 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:21:26 [INFO] Recibidos 96 bytes: 
+12/08/2025 - 20:21:26 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("update|melina|INSERT:429:e-"))]))
+12/08/2025 - 20:21:26 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: update|melina|INSERT:429:e-
+12/08/2025 - 20:21:26 [INFO] Mensaje de documento recibido en canal "nuevo.docx": update|melina|INSERT:429:e-
+12/08/2025 - 20:21:26 [INFO] Contenido del documento 'nuevo.docx' actualizado: INSERT:429:e-
+12/08/2025 - 20:21:26 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:21:26 [INFO] Recibidos 96 bytes: 
+12/08/2025 - 20:21:26 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("update|melina|INSERT:430: -"))]))
+12/08/2025 - 20:21:26 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: update|melina|INSERT:430: -
+12/08/2025 - 20:21:26 [INFO] Mensaje de documento recibido en canal "nuevo.docx": update|melina|INSERT:430: -
+12/08/2025 - 20:21:26 [INFO] Contenido del documento 'nuevo.docx' actualizado: INSERT:430: -
+12/08/2025 - 20:21:26 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:21:26 [INFO] Recibidos 96 bytes: 
+12/08/2025 - 20:21:26 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("update|melina|INSERT:431:t-"))]))
+12/08/2025 - 20:21:26 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: update|melina|INSERT:431:t-
+12/08/2025 - 20:21:26 [INFO] Mensaje de documento recibido en canal "nuevo.docx": update|melina|INSERT:431:t-
+12/08/2025 - 20:21:26 [INFO] Contenido del documento 'nuevo.docx' actualizado: INSERT:431:t-
+12/08/2025 - 20:21:26 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:21:26 [INFO] Recibidos 96 bytes: 
+12/08/2025 - 20:21:26 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("update|melina|INSERT:432:a-"))]))
+12/08/2025 - 20:21:26 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: update|melina|INSERT:432:a-
+12/08/2025 - 20:21:26 [INFO] Mensaje de documento recibido en canal "nuevo.docx": update|melina|INSERT:432:a-
+12/08/2025 - 20:21:26 [INFO] Contenido del documento 'nuevo.docx' actualizado: INSERT:432:a-
+12/08/2025 - 20:21:26 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:21:26 [INFO] Recibidos 96 bytes: 
+12/08/2025 - 20:21:26 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("update|melina|INSERT:433:l-"))]))
+12/08/2025 - 20:21:26 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: update|melina|INSERT:433:l-
+12/08/2025 - 20:21:26 [INFO] Mensaje de documento recibido en canal "nuevo.docx": update|melina|INSERT:433:l-
+12/08/2025 - 20:21:26 [INFO] Contenido del documento 'nuevo.docx' actualizado: INSERT:433:l-
+12/08/2025 - 20:21:26 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:27:32 [INFO] Iniciando thread de PUB/SUB
+12/08/2025 - 20:27:32 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:27:32 [INFO] Recibidos 71 bytes: 
+12/08/2025 - 20:27:32 [INFO] Respuesta recibida: Array(Some([BulkString(Some("subscribe")), BulkString(Some("nuevo.docx")), BulkString(Some("1"))]))
+12/08/2025 - 20:27:32 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:27:32 [INFO] Recibidos 76 bytes: 
+12/08/2025 - 20:27:32 [INFO] Respuesta recibida: Array(Some([BulkString(Some("subscribe")), BulkString(Some("control_channel")), BulkString(Some("2"))]))
+12/08/2025 - 20:27:32 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:28:01 [INFO] Recibidos 93 bytes: 
+12/08/2025 - 20:28:01 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("login|melina|123456"))]))
+12/08/2025 - 20:28:01 [INFO] [MENSAJE DE CANAL DE CONTROL] login|melina|123456
+12/08/2025 - 20:28:02 [INFO] Login exitoso de usuario: melina
+12/08/2025 - 20:28:02 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:28:02 [INFO] Recibidos 97 bytes: 
+12/08/2025 - 20:28:02 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("successful_login|melina"))]))
+12/08/2025 - 20:28:02 [INFO] [MENSAJE DE CANAL DE CONTROL] successful_login|melina
+12/08/2025 - 20:28:02 [WARN] Tipo de mensaje de control no reconocido: successful_login|melina
+12/08/2025 - 20:28:02 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:28:03 [INFO] Recibidos 88 bytes: 
+12/08/2025 - 20:28:03 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("list_documents"))]))
+12/08/2025 - 20:28:03 [INFO] [MENSAJE DE CANAL DE CONTROL] list_documents
+12/08/2025 - 20:28:03 [INFO] Documentos presentes: nuevo.docx
+12/08/2025 - 20:28:03 [INFO] Enviando los documentos activos.
+12/08/2025 - 20:28:03 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:28:03 [INFO] Recibidos 104 bytes: 
+12/08/2025 - 20:28:03 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("available_documents|nuevo.docx"))]))
+12/08/2025 - 20:28:03 [INFO] [MENSAJE DE CANAL DE CONTROL] available_documents|nuevo.docx
+12/08/2025 - 20:28:03 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:28:11 [INFO] Recibidos 87 bytes: 
+12/08/2025 - 20:28:11 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("login|aaa|aaa"))]))
+12/08/2025 - 20:28:11 [INFO] [MENSAJE DE CANAL DE CONTROL] login|aaa|aaa
+12/08/2025 - 20:28:11 [INFO] Login exitoso de usuario: aaa
+12/08/2025 - 20:28:11 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:28:11 [INFO] Recibidos 94 bytes: 
+12/08/2025 - 20:28:11 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("successful_login|aaa"))]))
+12/08/2025 - 20:28:11 [INFO] [MENSAJE DE CANAL DE CONTROL] successful_login|aaa
+12/08/2025 - 20:28:11 [WARN] Tipo de mensaje de control no reconocido: successful_login|aaa
+12/08/2025 - 20:28:11 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:28:11 [INFO] Recibidos 88 bytes: 
+12/08/2025 - 20:28:11 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("list_documents"))]))
+12/08/2025 - 20:28:11 [INFO] [MENSAJE DE CANAL DE CONTROL] list_documents
+12/08/2025 - 20:28:11 [INFO] Documentos presentes: nuevo.docx
+12/08/2025 - 20:28:11 [INFO] Enviando los documentos activos.
+12/08/2025 - 20:28:11 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:28:11 [INFO] Recibidos 104 bytes: 
+12/08/2025 - 20:28:11 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("available_documents|nuevo.docx"))]))
+12/08/2025 - 20:28:11 [INFO] [MENSAJE DE CANAL DE CONTROL] available_documents|nuevo.docx
+12/08/2025 - 20:28:11 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:28:14 [INFO] Recibidos 76 bytes: 
+12/08/2025 - 20:28:14 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("join|aaa"))]))
+12/08/2025 - 20:28:14 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: join|aaa
+12/08/2025 - 20:28:14 [INFO] Mensaje de documento recibido en canal "nuevo.docx": join|aaa
+12/08/2025 - 20:28:14 [INFO] Usuario 'aaa' quiere unirse al documento 'nuevo.docx'
+12/08/2025 - 20:28:14 [INFO] Usuario 'aaa' agregado al documento 'nuevo.docx'
+12/08/2025 - 20:28:14 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:28:14 [INFO] Recibidos 506 bytes: 
+12/08/2025 - 20:28:14 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("accept_join|melina,aaa|Aquítienesuno\\:\\n\\nEspañaAquítienesunalistade40frutas\\:\\n\\nManzana,Plátano,Naranja,Uva,Fresa,Pera,Kiwi,Mango,Piña,Sandía,Melón,Limón,Mandarina,Cereza,Melocotón,Ciruela,Albaricoque,Granada,Higo,Frambuesa,Arándano,Mora,Pomelo,Papaya,Guayaba,Maracuyá,Lichí,Carambola,Pitahaya,Rambután,Chirimoya,Caqui,Níspero,Dátil,Coco,Lima,Nectarina,Mamey,Guanábana,Aguacate.\\n\\nsss\\ngregre\\nregg\\ngrgre\\nholaquetal"))]))
+12/08/2025 - 20:28:14 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: accept_join|melina,aaa|Aquítienesuno\:\n\nEspañaAquítienesunalistade40frutas\:\n\nManzana,Plátano,Naranja,Uva,Fresa,Pera,Kiwi,Mango,Piña,Sandía,Melón,Limón,Mandarina,Cereza,Melocotón,Ciruela,Albaricoque,Granada,Higo,Frambuesa,Arándano,Mora,Pomelo,Papaya,Guayaba,Maracuyá,Lichí,Carambola,Pitahaya,Rambután,Chirimoya,Caqui,Níspero,Dátil,Coco,Lima,Nectarina,Mamey,Guanábana,Aguacate.\n\nsss\ngregre\nregg\ngrgre\nholaquetal
+12/08/2025 - 20:28:14 [INFO] Mensaje de documento recibido en canal "nuevo.docx": accept_join|melina,aaa|Aquítienesuno\:\n\nEspañaAquítienesunalistade40frutas\:\n\nManzana,Plátano,Naranja,Uva,Fresa,Pera,Kiwi,Mango,Piña,Sandía,Melón,Limón,Mandarina,Cereza,Melocotón,Ciruela,Albaricoque,Granada,Higo,Frambuesa,Arándano,Mora,Pomelo,Papaya,Guayaba,Maracuyá,Lichí,Carambola,Pitahaya,Rambután,Chirimoya,Caqui,Níspero,Dátil,Coco,Lima,Nectarina,Mamey,Guanábana,Aguacate.\n\nsss\ngregre\nregg\ngrgre\nholaquetal
+12/08/2025 - 20:28:14 [WARN] Tipo de mensaje no reconocido: accept_join|melina,aaa|Aquítienesuno\:\n\nEspañaAquítienesunalistade40frutas\:\n\nManzana,Plátano,Naranja,Uva,Fresa,Pera,Kiwi,Mango,Piña,Sandía,Melón,Limón,Mandarina,Cereza,Melocotón,Ciruela,Albaricoque,Granada,Higo,Frambuesa,Arándano,Mora,Pomelo,Papaya,Guayaba,Maracuyá,Lichí,Carambola,Pitahaya,Rambután,Chirimoya,Caqui,Níspero,Dátil,Coco,Lima,Nectarina,Mamey,Guanábana,Aguacate.\n\nsss\ngregre\nregg\ngrgre\nholaquetal
+12/08/2025 - 20:28:14 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:28:19 [INFO] Recibidos 80 bytes: 
+12/08/2025 - 20:28:19 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("join|melina"))]))
+12/08/2025 - 20:28:19 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: join|melina
+12/08/2025 - 20:28:19 [INFO] Mensaje de documento recibido en canal "nuevo.docx": join|melina
+12/08/2025 - 20:28:19 [INFO] Usuario 'melina' quiere unirse al documento 'nuevo.docx'
+12/08/2025 - 20:28:19 [INFO] Usuario 'melina' agregado al documento 'nuevo.docx'
+12/08/2025 - 20:28:19 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:28:19 [INFO] Recibidos 506 bytes: 
+12/08/2025 - 20:28:19 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("accept_join|melina,aaa|Aquítienesuno\\:\\n\\nEspañaAquítienesunalistade40frutas\\:\\n\\nManzana,Plátano,Naranja,Uva,Fresa,Pera,Kiwi,Mango,Piña,Sandía,Melón,Limón,Mandarina,Cereza,Melocotón,Ciruela,Albaricoque,Granada,Higo,Frambuesa,Arándano,Mora,Pomelo,Papaya,Guayaba,Maracuyá,Lichí,Carambola,Pitahaya,Rambután,Chirimoya,Caqui,Níspero,Dátil,Coco,Lima,Nectarina,Mamey,Guanábana,Aguacate.\\n\\nsss\\ngregre\\nregg\\ngrgre\\nholaquetal"))]))
+12/08/2025 - 20:28:19 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: accept_join|melina,aaa|Aquítienesuno\:\n\nEspañaAquítienesunalistade40frutas\:\n\nManzana,Plátano,Naranja,Uva,Fresa,Pera,Kiwi,Mango,Piña,Sandía,Melón,Limón,Mandarina,Cereza,Melocotón,Ciruela,Albaricoque,Granada,Higo,Frambuesa,Arándano,Mora,Pomelo,Papaya,Guayaba,Maracuyá,Lichí,Carambola,Pitahaya,Rambután,Chirimoya,Caqui,Níspero,Dátil,Coco,Lima,Nectarina,Mamey,Guanábana,Aguacate.\n\nsss\ngregre\nregg\ngrgre\nholaquetal
+12/08/2025 - 20:28:19 [INFO] Mensaje de documento recibido en canal "nuevo.docx": accept_join|melina,aaa|Aquítienesuno\:\n\nEspañaAquítienesunalistade40frutas\:\n\nManzana,Plátano,Naranja,Uva,Fresa,Pera,Kiwi,Mango,Piña,Sandía,Melón,Limón,Mandarina,Cereza,Melocotón,Ciruela,Albaricoque,Granada,Higo,Frambuesa,Arándano,Mora,Pomelo,Papaya,Guayaba,Maracuyá,Lichí,Carambola,Pitahaya,Rambután,Chirimoya,Caqui,Níspero,Dátil,Coco,Lima,Nectarina,Mamey,Guanábana,Aguacate.\n\nsss\ngregre\nregg\ngrgre\nholaquetal
+12/08/2025 - 20:28:19 [WARN] Tipo de mensaje no reconocido: accept_join|melina,aaa|Aquítienesuno\:\n\nEspañaAquítienesunalistade40frutas\:\n\nManzana,Plátano,Naranja,Uva,Fresa,Pera,Kiwi,Mango,Piña,Sandía,Melón,Limón,Mandarina,Cereza,Melocotón,Ciruela,Albaricoque,Granada,Higo,Frambuesa,Arándano,Mora,Pomelo,Papaya,Guayaba,Maracuyá,Lichí,Carambola,Pitahaya,Rambután,Chirimoya,Caqui,Níspero,Dátil,Coco,Lima,Nectarina,Mamey,Guanábana,Aguacate.\n\nsss\ngregre\nregg\ngrgre\nholaquetal
+12/08/2025 - 20:28:19 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:28:23 [INFO] Recibidos 96 bytes: 
+12/08/2025 - 20:28:23 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("update|melina|DELETE:0:385-"))]))
+12/08/2025 - 20:28:23 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: update|melina|DELETE:0:385-
+12/08/2025 - 20:28:23 [INFO] Mensaje de documento recibido en canal "nuevo.docx": update|melina|DELETE:0:385-
+12/08/2025 - 20:28:23 [INFO] Contenido del documento 'nuevo.docx' actualizado: DELETE:0:385-
+12/08/2025 - 20:28:23 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:28:48 [INFO] Recibidos 374 bytes: 
+12/08/2025 - 20:28:48 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("update|ai_microservice|INSERT:0:Aquí tienes una lista de 20 frutas\\:\\n\\n1. Manzana\\n2. Plátano\\n3. Naranja\\n4. Fresa\\n5. Uva\\n6. Pera\\n7. Melocotón\\n8. Cereza\\n9. Kiwi\\n10. Piña\\n11. Mango\\n12. Sandía\\n13. Melón\\n14. Limón\\n15. Aguacate\\n16. Ciruela\\n17. Frambuesa\\n18. Mora\\n19. Granada\\n20. Higo"))]))
+12/08/2025 - 20:28:48 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: update|ai_microservice|INSERT:0:Aquí tienes una lista de 20 frutas\:\n\n1. Manzana\n2. Plátano\n3. Naranja\n4. Fresa\n5. Uva\n6. Pera\n7. Melocotón\n8. Cereza\n9. Kiwi\n10. Piña\n11. Mango\n12. Sandía\n13. Melón\n14. Limón\n15. Aguacate\n16. Ciruela\n17. Frambuesa\n18. Mora\n19. Granada\n20. Higo
+12/08/2025 - 20:28:48 [INFO] Mensaje de documento recibido en canal "nuevo.docx": update|ai_microservice|INSERT:0:Aquí tienes una lista de 20 frutas\:\n\n1. Manzana\n2. Plátano\n3. Naranja\n4. Fresa\n5. Uva\n6. Pera\n7. Melocotón\n8. Cereza\n9. Kiwi\n10. Piña\n11. Mango\n12. Sandía\n13. Melón\n14. Limón\n15. Aguacate\n16. Ciruela\n17. Frambuesa\n18. Mora\n19. Granada\n20. Higo
+12/08/2025 - 20:28:48 [INFO] Contenido del documento 'nuevo.docx' actualizado: INSERT:0:Aquí tienes una lista de 20 frutas\:\n\n1. Manzana\n2. Plátano\n3. Naranja\n4. Fresa\n5. Uva\n6. Pera\n7. Melocotón\n8. Cereza\n9. Kiwi\n10. Piña\n11. Mango\n12. Sandía\n13. Melón\n14. Limón\n15. Aguacate\n16. Ciruela\n17. Frambuesa\n18. Mora\n19. Granada\n20. Higo
+12/08/2025 - 20:28:48 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:28:50 [INFO] Recibidos 135 bytes: 
+12/08/2025 - 20:28:50 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("update|ai_microservice|INSERT:0:Claro, aquí tienes uno\\:\\n\\nMarte"))]))
+12/08/2025 - 20:28:50 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: update|ai_microservice|INSERT:0:Claro, aquí tienes uno\:\n\nMarte
+12/08/2025 - 20:28:50 [INFO] Mensaje de documento recibido en canal "nuevo.docx": update|ai_microservice|INSERT:0:Claro, aquí tienes uno\:\n\nMarte
+12/08/2025 - 20:28:50 [INFO] Contenido del documento 'nuevo.docx' actualizado: INSERT:0:Claro, aquí tienes uno\:\n\nMarte
+12/08/2025 - 20:28:50 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:53:53 [INFO] Iniciando thread de PUB/SUB
+12/08/2025 - 20:53:53 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:53:53 [INFO] Recibidos 71 bytes: 
+12/08/2025 - 20:53:53 [INFO] Respuesta recibida: Array(Some([BulkString(Some("subscribe")), BulkString(Some("nuevo.docx")), BulkString(Some("1"))]))
+12/08/2025 - 20:53:53 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:53:53 [INFO] Recibidos 76 bytes: 
+12/08/2025 - 20:53:53 [INFO] Respuesta recibida: Array(Some([BulkString(Some("subscribe")), BulkString(Some("control_channel")), BulkString(Some("2"))]))
+12/08/2025 - 20:53:53 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:54:53 [INFO] Recibidos 93 bytes: 
+12/08/2025 - 20:54:53 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("login|melina|123456"))]))
+12/08/2025 - 20:54:53 [INFO] [MENSAJE DE CANAL DE CONTROL] login|melina|123456
+12/08/2025 - 20:54:53 [INFO] Login exitoso de usuario: melina
+12/08/2025 - 20:54:53 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:54:53 [INFO] Recibidos 97 bytes: 
+12/08/2025 - 20:54:53 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("successful_login|melina"))]))
+12/08/2025 - 20:54:53 [INFO] [MENSAJE DE CANAL DE CONTROL] successful_login|melina
+12/08/2025 - 20:54:53 [WARN] Tipo de mensaje de control no reconocido: successful_login|melina
+12/08/2025 - 20:54:53 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:54:53 [INFO] Recibidos 88 bytes: 
+12/08/2025 - 20:54:53 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("list_documents"))]))
+12/08/2025 - 20:54:53 [INFO] [MENSAJE DE CANAL DE CONTROL] list_documents
+12/08/2025 - 20:54:53 [INFO] Documentos presentes: nuevo.docx
+12/08/2025 - 20:54:53 [INFO] Enviando los documentos activos.
+12/08/2025 - 20:54:53 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:54:53 [INFO] Recibidos 104 bytes: 
+12/08/2025 - 20:54:53 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("available_documents|nuevo.docx"))]))
+12/08/2025 - 20:54:53 [INFO] [MENSAJE DE CANAL DE CONTROL] available_documents|nuevo.docx
+12/08/2025 - 20:54:53 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:55:00 [INFO] Recibidos 87 bytes: 
+12/08/2025 - 20:55:00 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("login|aaa|aaa"))]))
+12/08/2025 - 20:55:00 [INFO] [MENSAJE DE CANAL DE CONTROL] login|aaa|aaa
+12/08/2025 - 20:55:00 [INFO] Login exitoso de usuario: aaa
+12/08/2025 - 20:55:00 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:55:00 [INFO] Recibidos 94 bytes: 
+12/08/2025 - 20:55:00 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("successful_login|aaa"))]))
+12/08/2025 - 20:55:00 [INFO] [MENSAJE DE CANAL DE CONTROL] successful_login|aaa
+12/08/2025 - 20:55:00 [WARN] Tipo de mensaje de control no reconocido: successful_login|aaa
+12/08/2025 - 20:55:00 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:55:00 [INFO] Recibidos 88 bytes: 
+12/08/2025 - 20:55:00 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("list_documents"))]))
+12/08/2025 - 20:55:00 [INFO] [MENSAJE DE CANAL DE CONTROL] list_documents
+12/08/2025 - 20:55:00 [INFO] Documentos presentes: nuevo.docx
+12/08/2025 - 20:55:00 [INFO] Enviando los documentos activos.
+12/08/2025 - 20:55:00 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:55:00 [INFO] Recibidos 104 bytes: 
+12/08/2025 - 20:55:00 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("control_channel")), BulkString(Some("available_documents|nuevo.docx"))]))
+12/08/2025 - 20:55:00 [INFO] [MENSAJE DE CANAL DE CONTROL] available_documents|nuevo.docx
+12/08/2025 - 20:55:00 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:55:13 [INFO] Recibidos 80 bytes: 
+12/08/2025 - 20:55:13 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("join|melina"))]))
+12/08/2025 - 20:55:13 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: join|melina
+12/08/2025 - 20:55:13 [INFO] Mensaje de documento recibido en canal "nuevo.docx": join|melina
+12/08/2025 - 20:55:13 [INFO] Usuario 'melina' quiere unirse al documento 'nuevo.docx'
+12/08/2025 - 20:55:13 [INFO] Usuario 'melina' agregado al documento 'nuevo.docx'
+12/08/2025 - 20:55:13 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:55:13 [INFO] Recibidos 370 bytes: 
+12/08/2025 - 20:55:13 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("accept_join|aaa,melina|Claro,aquítienesuno\\:\\n\\nMarteAquítienesunalistade20frutas\\:\\n\\n1.Manzana\\n2.Plátano\\n3.Naranja\\n4.Fresa\\n5.Uva\\n6.Pera\\n7.Melocotón\\n8.Cereza\\n9.Kiwi\\n10.Piña\\n11.Mango\\n12.Sandía\\n13.Melón\\n14.Limón\\n15.Aguacate\\n16.Ciruela\\n17.Frambuesa\\n18.Mora\\n19.Granada\\n20.Higo"))]))
+12/08/2025 - 20:55:13 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: accept_join|aaa,melina|Claro,aquítienesuno\:\n\nMarteAquítienesunalistade20frutas\:\n\n1.Manzana\n2.Plátano\n3.Naranja\n4.Fresa\n5.Uva\n6.Pera\n7.Melocotón\n8.Cereza\n9.Kiwi\n10.Piña\n11.Mango\n12.Sandía\n13.Melón\n14.Limón\n15.Aguacate\n16.Ciruela\n17.Frambuesa\n18.Mora\n19.Granada\n20.Higo
+12/08/2025 - 20:55:13 [INFO] Mensaje de documento recibido en canal "nuevo.docx": accept_join|aaa,melina|Claro,aquítienesuno\:\n\nMarteAquítienesunalistade20frutas\:\n\n1.Manzana\n2.Plátano\n3.Naranja\n4.Fresa\n5.Uva\n6.Pera\n7.Melocotón\n8.Cereza\n9.Kiwi\n10.Piña\n11.Mango\n12.Sandía\n13.Melón\n14.Limón\n15.Aguacate\n16.Ciruela\n17.Frambuesa\n18.Mora\n19.Granada\n20.Higo
+12/08/2025 - 20:55:13 [WARN] Tipo de mensaje no reconocido: accept_join|aaa,melina|Claro,aquítienesuno\:\n\nMarteAquítienesunalistade20frutas\:\n\n1.Manzana\n2.Plátano\n3.Naranja\n4.Fresa\n5.Uva\n6.Pera\n7.Melocotón\n8.Cereza\n9.Kiwi\n10.Piña\n11.Mango\n12.Sandía\n13.Melón\n14.Limón\n15.Aguacate\n16.Ciruela\n17.Frambuesa\n18.Mora\n19.Granada\n20.Higo
+12/08/2025 - 20:55:13 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:55:14 [INFO] Recibidos 76 bytes: 
+12/08/2025 - 20:55:14 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("join|aaa"))]))
+12/08/2025 - 20:55:14 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: join|aaa
+12/08/2025 - 20:55:14 [INFO] Mensaje de documento recibido en canal "nuevo.docx": join|aaa
+12/08/2025 - 20:55:14 [INFO] Usuario 'aaa' quiere unirse al documento 'nuevo.docx'
+12/08/2025 - 20:55:14 [INFO] Usuario 'aaa' agregado al documento 'nuevo.docx'
+12/08/2025 - 20:55:14 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:55:14 [INFO] Recibidos 370 bytes: 
+12/08/2025 - 20:55:14 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("accept_join|aaa,melina|Claro,aquítienesuno\\:\\n\\nMarteAquítienesunalistade20frutas\\:\\n\\n1.Manzana\\n2.Plátano\\n3.Naranja\\n4.Fresa\\n5.Uva\\n6.Pera\\n7.Melocotón\\n8.Cereza\\n9.Kiwi\\n10.Piña\\n11.Mango\\n12.Sandía\\n13.Melón\\n14.Limón\\n15.Aguacate\\n16.Ciruela\\n17.Frambuesa\\n18.Mora\\n19.Granada\\n20.Higo"))]))
+12/08/2025 - 20:55:14 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: accept_join|aaa,melina|Claro,aquítienesuno\:\n\nMarteAquítienesunalistade20frutas\:\n\n1.Manzana\n2.Plátano\n3.Naranja\n4.Fresa\n5.Uva\n6.Pera\n7.Melocotón\n8.Cereza\n9.Kiwi\n10.Piña\n11.Mango\n12.Sandía\n13.Melón\n14.Limón\n15.Aguacate\n16.Ciruela\n17.Frambuesa\n18.Mora\n19.Granada\n20.Higo
+12/08/2025 - 20:55:14 [INFO] Mensaje de documento recibido en canal "nuevo.docx": accept_join|aaa,melina|Claro,aquítienesuno\:\n\nMarteAquítienesunalistade20frutas\:\n\n1.Manzana\n2.Plátano\n3.Naranja\n4.Fresa\n5.Uva\n6.Pera\n7.Melocotón\n8.Cereza\n9.Kiwi\n10.Piña\n11.Mango\n12.Sandía\n13.Melón\n14.Limón\n15.Aguacate\n16.Ciruela\n17.Frambuesa\n18.Mora\n19.Granada\n20.Higo
+12/08/2025 - 20:55:14 [WARN] Tipo de mensaje no reconocido: accept_join|aaa,melina|Claro,aquítienesuno\:\n\nMarteAquítienesunalistade20frutas\:\n\n1.Manzana\n2.Plátano\n3.Naranja\n4.Fresa\n5.Uva\n6.Pera\n7.Melocotón\n8.Cereza\n9.Kiwi\n10.Piña\n11.Mango\n12.Sandía\n13.Melón\n14.Limón\n15.Aguacate\n16.Ciruela\n17.Frambuesa\n18.Mora\n19.Granada\n20.Higo
+12/08/2025 - 20:55:14 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:55:16 [INFO] Recibidos 93 bytes: 
+12/08/2025 - 20:55:16 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("update|aaa|DELETE:0:244-"))]))
+12/08/2025 - 20:55:16 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: update|aaa|DELETE:0:244-
+12/08/2025 - 20:55:16 [INFO] Mensaje de documento recibido en canal "nuevo.docx": update|aaa|DELETE:0:244-
+12/08/2025 - 20:55:16 [INFO] Contenido del documento 'nuevo.docx' actualizado: DELETE:0:244-
+12/08/2025 - 20:55:16 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:56:02 [INFO] Recibidos 106 bytes: 
+12/08/2025 - 20:56:02 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("update|ai_microservice|INSERT:0:Marte"))]))
+12/08/2025 - 20:56:02 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: update|ai_microservice|INSERT:0:Marte
+12/08/2025 - 20:56:02 [INFO] Mensaje de documento recibido en canal "nuevo.docx": update|ai_microservice|INSERT:0:Marte
+12/08/2025 - 20:56:02 [INFO] Contenido del documento 'nuevo.docx' actualizado: INSERT:0:Marte
+12/08/2025 - 20:56:02 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:56:06 [INFO] Recibidos 378 bytes: 
+12/08/2025 - 20:56:06 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("update|ai_microservice|INSERT:0:Aquí tienes una lista de veinte frutas\\:\\n\\n1. Manzana\\n2. Plátano\\n3. Naranja\\n4. Uva\\n5. Fresa\\n6. Kiwi\\n7. Mango\\n8. Piña\\n9. Cereza\\n10. Melón\\n11. Sandía\\n12. Pera\\n13. Limón\\n14. Mandarina\\n15. Durazno\\n16. Ciruela\\n17. Frambuesa\\n18. Mora\\n19. Granada\\n20. Papaya"))]))
+12/08/2025 - 20:56:06 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: update|ai_microservice|INSERT:0:Aquí tienes una lista de veinte frutas\:\n\n1. Manzana\n2. Plátano\n3. Naranja\n4. Uva\n5. Fresa\n6. Kiwi\n7. Mango\n8. Piña\n9. Cereza\n10. Melón\n11. Sandía\n12. Pera\n13. Limón\n14. Mandarina\n15. Durazno\n16. Ciruela\n17. Frambuesa\n18. Mora\n19. Granada\n20. Papaya
+12/08/2025 - 20:56:06 [INFO] Mensaje de documento recibido en canal "nuevo.docx": update|ai_microservice|INSERT:0:Aquí tienes una lista de veinte frutas\:\n\n1. Manzana\n2. Plátano\n3. Naranja\n4. Uva\n5. Fresa\n6. Kiwi\n7. Mango\n8. Piña\n9. Cereza\n10. Melón\n11. Sandía\n12. Pera\n13. Limón\n14. Mandarina\n15. Durazno\n16. Ciruela\n17. Frambuesa\n18. Mora\n19. Granada\n20. Papaya
+12/08/2025 - 20:56:06 [INFO] Contenido del documento 'nuevo.docx' actualizado: INSERT:0:Aquí tienes una lista de veinte frutas\:\n\n1. Manzana\n2. Plátano\n3. Naranja\n4. Uva\n5. Fresa\n6. Kiwi\n7. Mango\n8. Piña\n9. Cereza\n10. Melón\n11. Sandía\n12. Pera\n13. Limón\n14. Mandarina\n15. Durazno\n16. Ciruela\n17. Frambuesa\n18. Mora\n19. Granada\n20. Papaya
+12/08/2025 - 20:56:06 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:56:49 [INFO] Recibidos 367 bytes: 
+12/08/2025 - 20:56:49 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("replace_content|AQUÍ TIENES UNA LISTA DE VEINTE FRUTAS\\:\\n\\n1. MANZANA\\n2. PLÁTANO\\n3. NARANJA\\n4. UVA\\n5. FRESA\\n6. KIWI\\n7. MANGO\\n8. PIÑA\\n9. CEREZA\\n10. MELÓN\\n11. SANDÍA\\n12. PERA\\n13. LIMÓN\\n14. MANDARINA\\n15. DURAZNO\\n16. CIRUELA\\n17. FRAMBUESA\\n18. MORA\\n19. GRANADA\\n20. PAPAYAMARTE"))]))
+12/08/2025 - 20:56:49 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: replace_content|AQUÍ TIENES UNA LISTA DE VEINTE FRUTAS\:\n\n1. MANZANA\n2. PLÁTANO\n3. NARANJA\n4. UVA\n5. FRESA\n6. KIWI\n7. MANGO\n8. PIÑA\n9. CEREZA\n10. MELÓN\n11. SANDÍA\n12. PERA\n13. LIMÓN\n14. MANDARINA\n15. DURAZNO\n16. CIRUELA\n17. FRAMBUESA\n18. MORA\n19. GRANADA\n20. PAPAYAMARTE
+12/08/2025 - 20:56:49 [INFO] Mensaje de documento recibido en canal "nuevo.docx": replace_content|AQUÍ TIENES UNA LISTA DE VEINTE FRUTAS\:\n\n1. MANZANA\n2. PLÁTANO\n3. NARANJA\n4. UVA\n5. FRESA\n6. KIWI\n7. MANGO\n8. PIÑA\n9. CEREZA\n10. MELÓN\n11. SANDÍA\n12. PERA\n13. LIMÓN\n14. MANDARINA\n15. DURAZNO\n16. CIRUELA\n17. FRAMBUESA\n18. MORA\n19. GRANADA\n20. PAPAYAMARTE
+12/08/2025 - 20:56:49 [INFO] Contenido del documento 'nuevo.docx' reemplazado: AQUÍ TIENES UNA LISTA DE VEINTE FRUTAS\:\n\n1. MANZANA\n2. PLÁTANO\n3. NARANJA\n4. UVA\n5. FRESA\n6. KIWI\n7. MANGO\n8. PIÑA\n9. CEREZA\n10. MELÓN\n11. SANDÍA\n12. PERA\n13. LIMÓN\n14. MANDARINA\n15. DURAZNO\n16. CIRUELA\n17. FRAMBUESA\n18. MORA\n19. GRANADA\n20. PAPAYAMARTE
+12/08/2025 - 20:56:49 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:56:51 [INFO] Recibidos 395 bytes: 
+12/08/2025 - 20:56:51 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("replace_content|TEXTO A MODIFICAR\\:\\nAquí tienes una lista de veinte frutas\\:\\n\\n1. Manzana\\n2. Plátano\\n3. Naranja\\n4. Uva\\n5. Fresa\\n6. Kiwi\\n7. Mango\\n8. Piña\\n9. Cereza\\n10. Melón\\n11. Sandía\\n12. Pera\\n13. Limón\\n14. Mandarina\\n15. Durazno\\n16. Ciruela\\n17. Frambuesa\\n18. Mora\\n19. Granada\\n20. PapayaMarteEspaña"))]))
+12/08/2025 - 20:56:51 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: replace_content|TEXTO A MODIFICAR\:\nAquí tienes una lista de veinte frutas\:\n\n1. Manzana\n2. Plátano\n3. Naranja\n4. Uva\n5. Fresa\n6. Kiwi\n7. Mango\n8. Piña\n9. Cereza\n10. Melón\n11. Sandía\n12. Pera\n13. Limón\n14. Mandarina\n15. Durazno\n16. Ciruela\n17. Frambuesa\n18. Mora\n19. Granada\n20. PapayaMarteEspaña
+12/08/2025 - 20:56:51 [INFO] Mensaje de documento recibido en canal "nuevo.docx": replace_content|TEXTO A MODIFICAR\:\nAquí tienes una lista de veinte frutas\:\n\n1. Manzana\n2. Plátano\n3. Naranja\n4. Uva\n5. Fresa\n6. Kiwi\n7. Mango\n8. Piña\n9. Cereza\n10. Melón\n11. Sandía\n12. Pera\n13. Limón\n14. Mandarina\n15. Durazno\n16. Ciruela\n17. Frambuesa\n18. Mora\n19. Granada\n20. PapayaMarteEspaña
+12/08/2025 - 20:56:51 [INFO] Contenido del documento 'nuevo.docx' reemplazado: TEXTO A MODIFICAR\:\nAquí tienes una lista de veinte frutas\:\n\n1. Manzana\n2. Plátano\n3. Naranja\n4. Uva\n5. Fresa\n6. Kiwi\n7. Mango\n8. Piña\n9. Cereza\n10. Melón\n11. Sandía\n12. Pera\n13. Limón\n14. Mandarina\n15. Durazno\n16. Ciruela\n17. Frambuesa\n18. Mora\n19. Granada\n20. PapayaMarteEspaña
+12/08/2025 - 20:56:51 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:57:26 [INFO] Recibidos 92 bytes: 
+12/08/2025 - 20:57:26 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("update|aaa|DELETE:0:18-"))]))
+12/08/2025 - 20:57:26 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: update|aaa|DELETE:0:18-
+12/08/2025 - 20:57:26 [INFO] Mensaje de documento recibido en canal "nuevo.docx": update|aaa|DELETE:0:18-
+12/08/2025 - 20:57:26 [INFO] Contenido del documento 'nuevo.docx' actualizado: DELETE:0:18-
+12/08/2025 - 20:57:26 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:57:29 [INFO] Recibidos 91 bytes: 
+12/08/2025 - 20:57:29 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("update|aaa|DELETE:0:1-"))]))
+12/08/2025 - 20:57:29 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: update|aaa|DELETE:0:1-
+12/08/2025 - 20:57:29 [INFO] Mensaje de documento recibido en canal "nuevo.docx": update|aaa|DELETE:0:1-
+12/08/2025 - 20:57:29 [INFO] Contenido del documento 'nuevo.docx' actualizado: DELETE:0:1-
+12/08/2025 - 20:57:29 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:57:34 [INFO] Recibidos 93 bytes: 
+12/08/2025 - 20:57:34 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("update|aaa|DELETE:0:259-"))]))
+12/08/2025 - 20:57:34 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: update|aaa|DELETE:0:259-
+12/08/2025 - 20:57:34 [INFO] Mensaje de documento recibido en canal "nuevo.docx": update|aaa|DELETE:0:259-
+12/08/2025 - 20:57:34 [INFO] Contenido del documento 'nuevo.docx' actualizado: DELETE:0:259-
+12/08/2025 - 20:57:34 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:57:55 [INFO] Recibidos 108 bytes: 
+12/08/2025 - 20:57:55 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("update|ai_microservice|INSERT:0:Manzana"))]))
+12/08/2025 - 20:57:55 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: update|ai_microservice|INSERT:0:Manzana
+12/08/2025 - 20:57:55 [INFO] Mensaje de documento recibido en canal "nuevo.docx": update|ai_microservice|INSERT:0:Manzana
+12/08/2025 - 20:57:55 [INFO] Contenido del documento 'nuevo.docx' actualizado: INSERT:0:Manzana
+12/08/2025 - 20:57:55 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:58:01 [INFO] Recibidos 411 bytes: 
+12/08/2025 - 20:58:01 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("update|ai_microservice|INSERT:0:Aquí tienes una lista de veinte países\\:\\n\\n1. Estados Unidos\\n2. Canadá\\n3. México\\n4. Brasil\\n5. Argentina\\n6. España\\n7. Francia\\n8. Alemania\\n9. Italia\\n10. Reino Unido\\n11. China\\n12. India\\n13. Japón\\n14. Corea del Sur\\n15. Australia\\n16. Egipto\\n17. Sudáfrica\\n18. Nigeria\\n19. Rusia\\n20. Suecia"))]))
+12/08/2025 - 20:58:01 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: update|ai_microservice|INSERT:0:Aquí tienes una lista de veinte países\:\n\n1. Estados Unidos\n2. Canadá\n3. México\n4. Brasil\n5. Argentina\n6. España\n7. Francia\n8. Alemania\n9. Italia\n10. Reino Unido\n11. China\n12. India\n13. Japón\n14. Corea del Sur\n15. Australia\n16. Egipto\n17. Sudáfrica\n18. Nigeria\n19. Rusia\n20. Suecia
+12/08/2025 - 20:58:01 [INFO] Mensaje de documento recibido en canal "nuevo.docx": update|ai_microservice|INSERT:0:Aquí tienes una lista de veinte países\:\n\n1. Estados Unidos\n2. Canadá\n3. México\n4. Brasil\n5. Argentina\n6. España\n7. Francia\n8. Alemania\n9. Italia\n10. Reino Unido\n11. China\n12. India\n13. Japón\n14. Corea del Sur\n15. Australia\n16. Egipto\n17. Sudáfrica\n18. Nigeria\n19. Rusia\n20. Suecia
+12/08/2025 - 20:58:01 [INFO] Contenido del documento 'nuevo.docx' actualizado: INSERT:0:Aquí tienes una lista de veinte países\:\n\n1. Estados Unidos\n2. Canadá\n3. México\n4. Brasil\n5. Argentina\n6. España\n7. Francia\n8. Alemania\n9. Italia\n10. Reino Unido\n11. China\n12. India\n13. Japón\n14. Corea del Sur\n15. Australia\n16. Egipto\n17. Sudáfrica\n18. Nigeria\n19. Rusia\n20. Suecia
+12/08/2025 - 20:58:01 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:58:11 [INFO] Recibidos 76 bytes: 
+12/08/2025 - 20:58:11 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("exit|aaa"))]))
+12/08/2025 - 20:58:11 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: exit|aaa
+12/08/2025 - 20:58:11 [INFO] Mensaje de documento recibido en canal "nuevo.docx": exit|aaa
+12/08/2025 - 20:58:11 [INFO] Usuario 'aaa' salio del documento 'nuevo.docx'
+12/08/2025 - 20:58:11 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:58:11 [INFO] Recibidos 97 bytes: 
+12/08/2025 - 20:58:11 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("active_document_users|melina"))]))
+12/08/2025 - 20:58:11 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: active_document_users|melina
+12/08/2025 - 20:58:11 [INFO] Mensaje de documento recibido en canal "nuevo.docx": active_document_users|melina
+12/08/2025 - 20:58:11 [WARN] Tipo de mensaje no reconocido: active_document_users|melina
+12/08/2025 - 20:58:11 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:58:13 [INFO] Recibidos 76 bytes: 
+12/08/2025 - 20:58:13 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("join|aaa"))]))
+12/08/2025 - 20:58:13 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: join|aaa
+12/08/2025 - 20:58:13 [INFO] Mensaje de documento recibido en canal "nuevo.docx": join|aaa
+12/08/2025 - 20:58:13 [INFO] Usuario 'aaa' quiere unirse al documento 'nuevo.docx'
+12/08/2025 - 20:58:13 [INFO] Usuario 'aaa' agregado al documento 'nuevo.docx'
+12/08/2025 - 20:58:13 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:58:13 [INFO] Recibidos 409 bytes: 
+12/08/2025 - 20:58:13 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("accept_join|melina,aaa|Aquí tienes una lista de veinte países\\:\\n\\n1. Estados Unidos\\n2. Canadá\\n3. México\\n4. Brasil\\n5. Argentina\\n6. España\\n7. Francia\\n8. Alemania\\n9. Italia\\n10. Reino Unido\\n11. China\\n12. India\\n13. Japón\\n14. Corea del Sur\\n15. Australia\\n16. Egipto\\n17. Sudáfrica\\n18. Nigeria\\n19. Rusia\\n20. SueciaManzana"))]))
+12/08/2025 - 20:58:13 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: accept_join|melina,aaa|Aquí tienes una lista de veinte países\:\n\n1. Estados Unidos\n2. Canadá\n3. México\n4. Brasil\n5. Argentina\n6. España\n7. Francia\n8. Alemania\n9. Italia\n10. Reino Unido\n11. China\n12. India\n13. Japón\n14. Corea del Sur\n15. Australia\n16. Egipto\n17. Sudáfrica\n18. Nigeria\n19. Rusia\n20. SueciaManzana
+12/08/2025 - 20:58:13 [INFO] Mensaje de documento recibido en canal "nuevo.docx": accept_join|melina,aaa|Aquí tienes una lista de veinte países\:\n\n1. Estados Unidos\n2. Canadá\n3. México\n4. Brasil\n5. Argentina\n6. España\n7. Francia\n8. Alemania\n9. Italia\n10. Reino Unido\n11. China\n12. India\n13. Japón\n14. Corea del Sur\n15. Australia\n16. Egipto\n17. Sudáfrica\n18. Nigeria\n19. Rusia\n20. SueciaManzana
+12/08/2025 - 20:58:13 [WARN] Tipo de mensaje no reconocido: accept_join|melina,aaa|Aquí tienes una lista de veinte países\:\n\n1. Estados Unidos\n2. Canadá\n3. México\n4. Brasil\n5. Argentina\n6. España\n7. Francia\n8. Alemania\n9. Italia\n10. Reino Unido\n11. China\n12. India\n13. Japón\n14. Corea del Sur\n15. Australia\n16. Egipto\n17. Sudáfrica\n18. Nigeria\n19. Rusia\n20. SueciaManzana
+12/08/2025 - 20:58:13 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:58:15 [INFO] Recibidos 80 bytes: 
+12/08/2025 - 20:58:15 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("exit|melina"))]))
+12/08/2025 - 20:58:15 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: exit|melina
+12/08/2025 - 20:58:15 [INFO] Mensaje de documento recibido en canal "nuevo.docx": exit|melina
+12/08/2025 - 20:58:15 [INFO] Usuario 'melina' salio del documento 'nuevo.docx'
+12/08/2025 - 20:58:15 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:58:15 [INFO] Recibidos 94 bytes: 
+12/08/2025 - 20:58:15 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("active_document_users|aaa"))]))
+12/08/2025 - 20:58:15 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: active_document_users|aaa
+12/08/2025 - 20:58:15 [INFO] Mensaje de documento recibido en canal "nuevo.docx": active_document_users|aaa
+12/08/2025 - 20:58:15 [WARN] Tipo de mensaje no reconocido: active_document_users|aaa
+12/08/2025 - 20:58:15 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:58:16 [INFO] Recibidos 80 bytes: 
+12/08/2025 - 20:58:16 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("join|melina"))]))
+12/08/2025 - 20:58:16 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: join|melina
+12/08/2025 - 20:58:16 [INFO] Mensaje de documento recibido en canal "nuevo.docx": join|melina
+12/08/2025 - 20:58:16 [INFO] Usuario 'melina' quiere unirse al documento 'nuevo.docx'
+12/08/2025 - 20:58:16 [INFO] Usuario 'melina' agregado al documento 'nuevo.docx'
+12/08/2025 - 20:58:16 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:58:16 [INFO] Recibidos 409 bytes: 
+12/08/2025 - 20:58:16 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("accept_join|aaa,melina|Aquí tienes una lista de veinte países\\:\\n\\n1. Estados Unidos\\n2. Canadá\\n3. México\\n4. Brasil\\n5. Argentina\\n6. España\\n7. Francia\\n8. Alemania\\n9. Italia\\n10. Reino Unido\\n11. China\\n12. India\\n13. Japón\\n14. Corea del Sur\\n15. Australia\\n16. Egipto\\n17. Sudáfrica\\n18. Nigeria\\n19. Rusia\\n20. SueciaManzana"))]))
+12/08/2025 - 20:58:16 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: accept_join|aaa,melina|Aquí tienes una lista de veinte países\:\n\n1. Estados Unidos\n2. Canadá\n3. México\n4. Brasil\n5. Argentina\n6. España\n7. Francia\n8. Alemania\n9. Italia\n10. Reino Unido\n11. China\n12. India\n13. Japón\n14. Corea del Sur\n15. Australia\n16. Egipto\n17. Sudáfrica\n18. Nigeria\n19. Rusia\n20. SueciaManzana
+12/08/2025 - 20:58:16 [INFO] Mensaje de documento recibido en canal "nuevo.docx": accept_join|aaa,melina|Aquí tienes una lista de veinte países\:\n\n1. Estados Unidos\n2. Canadá\n3. México\n4. Brasil\n5. Argentina\n6. España\n7. Francia\n8. Alemania\n9. Italia\n10. Reino Unido\n11. China\n12. India\n13. Japón\n14. Corea del Sur\n15. Australia\n16. Egipto\n17. Sudáfrica\n18. Nigeria\n19. Rusia\n20. SueciaManzana
+12/08/2025 - 20:58:16 [WARN] Tipo de mensaje no reconocido: accept_join|aaa,melina|Aquí tienes una lista de veinte países\:\n\n1. Estados Unidos\n2. Canadá\n3. México\n4. Brasil\n5. Argentina\n6. España\n7. Francia\n8. Alemania\n9. Italia\n10. Reino Unido\n11. China\n12. India\n13. Japón\n14. Corea del Sur\n15. Australia\n16. Egipto\n17. Sudáfrica\n18. Nigeria\n19. Rusia\n20. SueciaManzana
+12/08/2025 - 20:58:16 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 20:58:32 [INFO] Recibidos 402 bytes: 
+12/08/2025 - 20:58:32 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("replace_content|AQUÍ TIENES UNA LISTA DE VEINTE PAÍSES\\:\\n\\n1. ESTADOS UNIDOS\\n2. CANADÁ\\n3. MÉXICO\\n4. BRASIL\\n5. ARGENTINA\\n6. ESPAÑA\\n7. FRANCIA\\n8. ALEMANIA\\n9. ITALIA\\n10. REINO UNIDO\\n11. CHINA\\n12. INDIA\\n13. JAPÓN\\n14. COREA DEL SUR\\n15. AUSTRALIA\\n16. EGIPTO\\n17. SUDÁFRICA\\n18. NIGERIA\\n19. RUSIA\\n20. SUECIAMANZANA"))]))
+12/08/2025 - 20:58:32 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: replace_content|AQUÍ TIENES UNA LISTA DE VEINTE PAÍSES\:\n\n1. ESTADOS UNIDOS\n2. CANADÁ\n3. MÉXICO\n4. BRASIL\n5. ARGENTINA\n6. ESPAÑA\n7. FRANCIA\n8. ALEMANIA\n9. ITALIA\n10. REINO UNIDO\n11. CHINA\n12. INDIA\n13. JAPÓN\n14. COREA DEL SUR\n15. AUSTRALIA\n16. EGIPTO\n17. SUDÁFRICA\n18. NIGERIA\n19. RUSIA\n20. SUECIAMANZANA
+12/08/2025 - 20:58:32 [INFO] Mensaje de documento recibido en canal "nuevo.docx": replace_content|AQUÍ TIENES UNA LISTA DE VEINTE PAÍSES\:\n\n1. ESTADOS UNIDOS\n2. CANADÁ\n3. MÉXICO\n4. BRASIL\n5. ARGENTINA\n6. ESPAÑA\n7. FRANCIA\n8. ALEMANIA\n9. ITALIA\n10. REINO UNIDO\n11. CHINA\n12. INDIA\n13. JAPÓN\n14. COREA DEL SUR\n15. AUSTRALIA\n16. EGIPTO\n17. SUDÁFRICA\n18. NIGERIA\n19. RUSIA\n20. SUECIAMANZANA
+12/08/2025 - 20:58:32 [INFO] Contenido del documento 'nuevo.docx' reemplazado: AQUÍ TIENES UNA LISTA DE VEINTE PAÍSES\:\n\n1. ESTADOS UNIDOS\n2. CANADÁ\n3. MÉXICO\n4. BRASIL\n5. ARGENTINA\n6. ESPAÑA\n7. FRANCIA\n8. ALEMANIA\n9. ITALIA\n10. REINO UNIDO\n11. CHINA\n12. INDIA\n13. JAPÓN\n14. COREA DEL SUR\n15. AUSTRALIA\n16. EGIPTO\n17. SUDÁFRICA\n18. NIGERIA\n19. RUSIA\n20. SUECIAMANZANA
+12/08/2025 - 20:58:32 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 21:01:13 [INFO] Recibidos 97 bytes: 
+12/08/2025 - 21:01:13 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("update|melina|INSERT:287:\\n-"))]))
+12/08/2025 - 21:01:13 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: update|melina|INSERT:287:\n-
+12/08/2025 - 21:01:13 [INFO] Mensaje de documento recibido en canal "nuevo.docx": update|melina|INSERT:287:\n-
+12/08/2025 - 21:01:13 [INFO] Contenido del documento 'nuevo.docx' actualizado: INSERT:287:\n-
+12/08/2025 - 21:01:13 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 21:01:13 [INFO] Recibidos 97 bytes: 
+12/08/2025 - 21:01:13 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("update|melina|INSERT:287:\\n-"))]))
+12/08/2025 - 21:01:13 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: update|melina|INSERT:287:\n-
+12/08/2025 - 21:01:13 [INFO] Mensaje de documento recibido en canal "nuevo.docx": update|melina|INSERT:287:\n-
+12/08/2025 - 21:01:13 [INFO] Contenido del documento 'nuevo.docx' actualizado: INSERT:287:\n-
+12/08/2025 - 21:01:13 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 21:01:14 [INFO] Recibidos 96 bytes: 
+12/08/2025 - 21:01:14 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("update|melina|INSERT:289:H-"))]))
+12/08/2025 - 21:01:14 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: update|melina|INSERT:289:H-
+12/08/2025 - 21:01:14 [INFO] Mensaje de documento recibido en canal "nuevo.docx": update|melina|INSERT:289:H-
+12/08/2025 - 21:01:14 [INFO] Contenido del documento 'nuevo.docx' actualizado: INSERT:289:H-
+12/08/2025 - 21:01:14 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 21:01:14 [INFO] Recibidos 96 bytes: 
+12/08/2025 - 21:01:14 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("update|melina|INSERT:290:o-"))]))
+12/08/2025 - 21:01:14 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: update|melina|INSERT:290:o-
+12/08/2025 - 21:01:14 [INFO] Mensaje de documento recibido en canal "nuevo.docx": update|melina|INSERT:290:o-
+12/08/2025 - 21:01:14 [INFO] Contenido del documento 'nuevo.docx' actualizado: INSERT:290:o-
+12/08/2025 - 21:01:14 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 21:01:15 [INFO] Recibidos 96 bytes: 
+12/08/2025 - 21:01:15 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("update|melina|INSERT:291:a-"))]))
+12/08/2025 - 21:01:15 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: update|melina|INSERT:291:a-
+12/08/2025 - 21:01:15 [INFO] Mensaje de documento recibido en canal "nuevo.docx": update|melina|INSERT:291:a-
+12/08/2025 - 21:01:15 [INFO] Contenido del documento 'nuevo.docx' actualizado: INSERT:291:a-
+12/08/2025 - 21:01:15 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 21:01:15 [INFO] Recibidos 96 bytes: 
+12/08/2025 - 21:01:15 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("update|melina|DELETE:291:1-"))]))
+12/08/2025 - 21:01:15 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: update|melina|DELETE:291:1-
+12/08/2025 - 21:01:15 [INFO] Mensaje de documento recibido en canal "nuevo.docx": update|melina|DELETE:291:1-
+12/08/2025 - 21:01:15 [INFO] Contenido del documento 'nuevo.docx' actualizado: DELETE:291:1-
+12/08/2025 - 21:01:15 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 21:01:15 [INFO] Recibidos 96 bytes: 
+12/08/2025 - 21:01:15 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("update|melina|INSERT:291:l-"))]))
+12/08/2025 - 21:01:15 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: update|melina|INSERT:291:l-
+12/08/2025 - 21:01:15 [INFO] Mensaje de documento recibido en canal "nuevo.docx": update|melina|INSERT:291:l-
+12/08/2025 - 21:01:15 [INFO] Contenido del documento 'nuevo.docx' actualizado: INSERT:291:l-
+12/08/2025 - 21:01:15 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 21:01:15 [INFO] Recibidos 96 bytes: 
+12/08/2025 - 21:01:15 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("update|melina|INSERT:292:a-"))]))
+12/08/2025 - 21:01:15 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: update|melina|INSERT:292:a-
+12/08/2025 - 21:01:15 [INFO] Mensaje de documento recibido en canal "nuevo.docx": update|melina|INSERT:292:a-
+12/08/2025 - 21:01:15 [INFO] Contenido del documento 'nuevo.docx' actualizado: INSERT:292:a-
+12/08/2025 - 21:01:15 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 21:01:16 [INFO] Recibidos 96 bytes: 
+12/08/2025 - 21:01:16 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("update|melina|INSERT:293: -"))]))
+12/08/2025 - 21:01:16 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: update|melina|INSERT:293: -
+12/08/2025 - 21:01:16 [INFO] Mensaje de documento recibido en canal "nuevo.docx": update|melina|INSERT:293: -
+12/08/2025 - 21:01:16 [INFO] Contenido del documento 'nuevo.docx' actualizado: INSERT:293: -
+12/08/2025 - 21:01:16 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 21:01:16 [INFO] Recibidos 96 bytes: 
+12/08/2025 - 21:01:16 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("update|melina|INSERT:294:q-"))]))
+12/08/2025 - 21:01:16 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: update|melina|INSERT:294:q-
+12/08/2025 - 21:01:16 [INFO] Mensaje de documento recibido en canal "nuevo.docx": update|melina|INSERT:294:q-
+12/08/2025 - 21:01:16 [INFO] Contenido del documento 'nuevo.docx' actualizado: INSERT:294:q-
+12/08/2025 - 21:01:16 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 21:01:16 [INFO] Recibidos 96 bytes: 
+12/08/2025 - 21:01:16 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("update|melina|INSERT:295:u-"))]))
+12/08/2025 - 21:01:16 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: update|melina|INSERT:295:u-
+12/08/2025 - 21:01:16 [INFO] Mensaje de documento recibido en canal "nuevo.docx": update|melina|INSERT:295:u-
+12/08/2025 - 21:01:16 [INFO] Contenido del documento 'nuevo.docx' actualizado: INSERT:295:u-
+12/08/2025 - 21:01:16 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 21:01:16 [INFO] Recibidos 96 bytes: 
+12/08/2025 - 21:01:16 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("update|melina|INSERT:296:e-"))]))
+12/08/2025 - 21:01:16 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: update|melina|INSERT:296:e-
+12/08/2025 - 21:01:16 [INFO] Mensaje de documento recibido en canal "nuevo.docx": update|melina|INSERT:296:e-
+12/08/2025 - 21:01:16 [INFO] Contenido del documento 'nuevo.docx' actualizado: INSERT:296:e-
+12/08/2025 - 21:01:16 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 21:01:16 [INFO] Recibidos 96 bytes: 
+12/08/2025 - 21:01:16 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("update|melina|INSERT:297: -"))]))
+12/08/2025 - 21:01:16 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: update|melina|INSERT:297: -
+12/08/2025 - 21:01:16 [INFO] Mensaje de documento recibido en canal "nuevo.docx": update|melina|INSERT:297: -
+12/08/2025 - 21:01:16 [INFO] Contenido del documento 'nuevo.docx' actualizado: INSERT:297: -
+12/08/2025 - 21:01:16 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 21:01:16 [INFO] Recibidos 96 bytes: 
+12/08/2025 - 21:01:16 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("update|melina|INSERT:298:t-"))]))
+12/08/2025 - 21:01:16 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: update|melina|INSERT:298:t-
+12/08/2025 - 21:01:16 [INFO] Mensaje de documento recibido en canal "nuevo.docx": update|melina|INSERT:298:t-
+12/08/2025 - 21:01:16 [INFO] Contenido del documento 'nuevo.docx' actualizado: INSERT:298:t-
+12/08/2025 - 21:01:16 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 21:01:17 [INFO] Recibidos 96 bytes: 
+12/08/2025 - 21:01:17 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("update|melina|INSERT:299:a-"))]))
+12/08/2025 - 21:01:17 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: update|melina|INSERT:299:a-
+12/08/2025 - 21:01:17 [INFO] Mensaje de documento recibido en canal "nuevo.docx": update|melina|INSERT:299:a-
+12/08/2025 - 21:01:17 [INFO] Contenido del documento 'nuevo.docx' actualizado: INSERT:299:a-
+12/08/2025 - 21:01:17 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 21:01:17 [INFO] Recibidos 96 bytes: 
+12/08/2025 - 21:01:17 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("update|melina|INSERT:300:l-"))]))
+12/08/2025 - 21:01:17 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: update|melina|INSERT:300:l-
+12/08/2025 - 21:01:17 [INFO] Mensaje de documento recibido en canal "nuevo.docx": update|melina|INSERT:300:l-
+12/08/2025 - 21:01:17 [INFO] Contenido del documento 'nuevo.docx' actualizado: INSERT:300:l-
+12/08/2025 - 21:01:17 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 21:01:21 [INFO] Recibidos 80 bytes: 
+12/08/2025 - 21:01:21 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("exit|melina"))]))
+12/08/2025 - 21:01:21 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: exit|melina
+12/08/2025 - 21:01:21 [INFO] Mensaje de documento recibido en canal "nuevo.docx": exit|melina
+12/08/2025 - 21:01:21 [INFO] Usuario 'melina' salio del documento 'nuevo.docx'
+12/08/2025 - 21:01:21 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 21:01:21 [INFO] Recibidos 94 bytes: 
+12/08/2025 - 21:01:21 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("active_document_users|aaa"))]))
+12/08/2025 - 21:01:21 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: active_document_users|aaa
+12/08/2025 - 21:01:21 [INFO] Mensaje de documento recibido en canal "nuevo.docx": active_document_users|aaa
+12/08/2025 - 21:01:21 [WARN] Tipo de mensaje no reconocido: active_document_users|aaa
+12/08/2025 - 21:01:21 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 21:01:33 [INFO] Recibidos 76 bytes: 
+12/08/2025 - 21:01:33 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("exit|aaa"))]))
+12/08/2025 - 21:01:33 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: exit|aaa
+12/08/2025 - 21:01:33 [INFO] Mensaje de documento recibido en canal "nuevo.docx": exit|aaa
+12/08/2025 - 21:01:33 [INFO] Usuario 'aaa' salio del documento 'nuevo.docx'
+12/08/2025 - 21:01:33 [INFO] Esperando mensajes en el canal de control...
+12/08/2025 - 21:01:33 [INFO] Recibidos 91 bytes: 
+12/08/2025 - 21:01:33 [INFO] Respuesta recibida: Array(Some([BulkString(Some("message")), BulkString(Some("nuevo.docx")), BulkString(Some("active_document_users|"))]))
+12/08/2025 - 21:01:33 [INFO] [MENSAJE DE DOCUMENTO] Canal: nuevo.docx, Contenido: active_document_users|
+12/08/2025 - 21:01:33 [INFO] Mensaje de documento recibido en canal "nuevo.docx": active_document_users|
+12/08/2025 - 21:01:33 [WARN] Tipo de mensaje no reconocido: active_document_users|
+12/08/2025 - 21:01:33 [INFO] Esperando mensajes en el canal de control...
