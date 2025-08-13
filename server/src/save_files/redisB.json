@@ -1,3 +1,7 @@
 {
-
+  "{nuevo.docx}content": {"type": "Text", "value": "AQUÍ TIENES UNA LISTA DE VEINTE PAÍSES\:\n\n1. ESTADOS UNIDOS\n2. CANADÁ\n3. MÉXICO\n4. BRASIL\n5. ARGENTINA\n6. ESPAÑA\n7. FRANCIA\n8. ALEMANIA\n9. ITALIA\n10. REINO UNIDO\n11. CHINA\n12. INDIA\n13. JAPÓN\n14. COREA DEL SUR\n15. AUSTRALIA\n16. EGIPTO\n17. SUDÁFRICA\n18. NIGERIA\n19. RUSIA\n20. SUECIAMANZANA\n\nHola que tal"},
+  "{aaa}name": {"type": "Text", "value": "aaa"},
+  "{aaa}mail": {"type": "Text", "value": "aaa"},
+  "{nuevo.docx}users": {"type": "Set", "value": []},
+  "{aaa}password": {"type": "Text", "value": "aaa"}
 }
