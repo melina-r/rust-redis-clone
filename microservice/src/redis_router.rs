@@ -118,7 +118,6 @@ impl RedisRouter {
                         if data.is_empty() {
                             {
                                 log_info!(logger_clone, "Haciendo lock para reconectar con channels por data empty");
-                                let _ = channels_manager_mutex.lock().unwrap().reconnect_channels();
                                 if let Ok(rx) = channels_manager_receiver.lock() {
                                     while let Ok(d) = rx.try_recv() {
                                         if !d.is_empty() {
@@ -126,6 +125,7 @@ impl RedisRouter {
                                         }
                                     }
                                 }
+                                let _ = channels_manager_mutex.lock().unwrap().reconnect_channels();
                             }
                         } else {
                             let _ = sender.send(data);
@@ -134,7 +134,6 @@ impl RedisRouter {
                     Err(_) => {
                         {
                             log_info!(logger_clone, "Haciendo lock para reconectar con channels por error");
-                            let _ = channels_manager_mutex.lock().unwrap().reconnect_channels();
                             if let Ok(rx) = channels_manager_receiver.lock() {
                                 while let Ok(d) = rx.try_recv() {
                                     if !d.is_empty() {
@@ -142,6 +141,7 @@ impl RedisRouter {
                                     }
                                 }
                             }
+                            let _ = channels_manager_mutex.lock().unwrap().reconnect_channels();
                         }
                     }
 

@@ -29,7 +29,7 @@ impl ChannelsManager {
             .ok_or("No se proporcionaron IPs de nodos del cluster")?
             .to_string(); //TODO: obtener aleatoriamente
 
-        log_info!(logger, "Channels_manager conectado a {}", address);
+        log_info!(logger, "CHANNELS MANAGER - conectado a {}", address);
         //let client = Client::new(&address).ok_or("Fallo conexion a canales")?; //TODO: cambiar
         let client = connect_first(cluster_ips.clone(), logger.clone())?;
 
@@ -51,31 +51,31 @@ impl ChannelsManager {
     }
 
     pub fn reconnect_channels(&mut self) -> Result<(), String> {
-        log_info!(self.logger, "Reconectando a canales con IPs: {:?}", self.cluster_ips);
+        log_info!(self.logger, "CHANNELS MANAGER - Se intentará reconectar a los nodos con IPs: {:?}", self.cluster_ips);
         let cluster_ips = self.cluster_ips.clone();
 
         for ip in cluster_ips {
-            log_info!(self.logger, "Intentando reconectar a {}", ip);
+            log_info!(self.logger, "CHANNELS MANAGER - Intentando reconectar a {}", ip);
             match Client::new(&ip) {
                 Some(client) => {
-                    log_info!(self.logger, "Conexión establecida con {}", ip);
+                    log_info!(self.logger, "CHANNELS MANAGER - Conexión establecida con {}", ip);
                     self.client = client;
                     self.subscribe_to_saved_channels()?;
                     match self.start_listening_to_channels() {
-                        Ok(_) => log_info!(self.logger, "Reconectado a canales en {}", ip),
+                        Ok(_) => log_info!(self.logger, "CHANNELS MANAGER - Reconectado a canales en {}", ip),
                         Err(e) => {
-                            log_error!(self.logger, "Error al iniciar escucha de canales en {}: {}", ip, e);
+                            log_error!(self.logger, "CHANNELS MANAGER - Error al iniciar escucha de canales en {}: {}", ip, e);
                             continue; // Intentar con el siguiente IP
                         }
                     }
                     return Ok(());
                 }
                 None => {
-                    log_error!(self.logger, "Error al reconectar a {}: No se pudo crear el cliente", ip);
+                    log_error!(self.logger, "CHANNELS MANAGER - Error al reconectar a {}: No se pudo crear el cliente", ip);
                 }
             }
         }
-        log_error!(self.logger, "No se pudo reconectar a ningún canal");
+        log_error!(self.logger, "CHANNELS MANAGER - No se pudo reconectar a ningún canal");
         Err("No se pudo reconectar a ningún canal".to_string())
     }
 
@@ -90,10 +90,12 @@ impl ChannelsManager {
         self.cluster_ips = cluster_ips;
 
         thread::spawn(move || {
+            log_info!(logger_ref, "CHANNELS MANAGER - Thread de escucha de canales iniciado");
             loop {
                 let mut data = [0; 2048];
                 match stream.read(&mut data) {
                     Ok(0) => {
+                        let _ = stream.shutdown(std::net::Shutdown::Both);
                         let _ = sender.send(vec![]); // Enviar un mensaje vacío para indicar cierre
                         break;
                     }
@@ -101,7 +103,7 @@ impl ChannelsManager {
                         let _ = sender.send(data[..value].to_vec());
                     }
                     Err(e) => {
-                        log_error!(logger_ref, "Error al leer del stream: {}", e);
+                        log_error!(logger_ref, "CHANNELS MANAGER - Error al leer del stream: {}", e);
                         let _ = sender.send(vec![]); // Enviar un mensaje vacío para indicar error
                         break;
                     }
@@ -116,8 +118,8 @@ impl ChannelsManager {
         let subscribed_channels = self.subscribed_channels.clone();
         for channel in subscribed_channels {
             match self.subscribe_to_channel(&channel, false) {
-                Ok(_) => log_info!(self.logger, "Suscrito al canal: {}", channel),
-                Err(e) => log_error!(self.logger, "Error al suscribirse al canal {}: {}", channel, e),
+                Ok(_) => log_info!(self.logger, "CHANNELS MANAGER - Suscrito al canal: {}", channel),
+                Err(e) => log_error!(self.logger, "CHANNELS MANAGER - Error al suscribirse al canal {}: {}", channel, e),
             }
         }
         Ok(())
@@ -125,7 +127,7 @@ impl ChannelsManager {
 
     pub fn subscribe_to_channel(&mut self, channel: &str, save_channel: bool) -> Result<RespValue, String> {
         let subscribe = format!("subscribe {}", channel);
-        log_info!(self.logger, "{}", subscribe);
+        log_info!(self.logger, "CHANNELS MANAGER - {}", subscribe);
         if save_channel {
             self.subscribed_channels.push(channel.to_string());
         }
@@ -134,7 +136,7 @@ impl ChannelsManager {
 
     pub fn subscribe_to_channel_without_response(&mut self, channel: &str, save_channel: bool) -> Result<(), String> {
         let subscribe = format!("subscribe {}", channel);
-        log_info!(self.logger, "{}", subscribe);
+        log_info!(self.logger, "CHANNELS MANAGER - {}", subscribe);
         if save_channel {
             self.subscribed_channels.push(channel.to_string());
         }
@@ -160,7 +162,7 @@ impl ChannelsManager {
         message: &str,
     ) -> Result<RespValue, String> {
         let to_print = format!("publish {} {}", channel, message);
-        log_info!(self.logger, "{}", to_print);
+        log_info!(self.logger, "CHANNELS MANAGER - {}", to_print);
         send_message(
             &mut self.client,
             &format!("publish {} {}", channel, message),
